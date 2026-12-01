@@ -88,7 +88,8 @@ Write each rule to `rules/<id>.json`:
   the parameters it fixes, by the names the catalog uses; each must be `verified` in
   every function you list.
 - `scopes`: `team` (one team does it, other teams do not) and/or `company` (everyone
-  does it).
+  does it). A world picks one scope and one value for each rule it uses, and never
+  two rules that fix the same parameter.
 - `applies_when`: what the request must leave open for the rule to matter.
 - `naive`: what an agent does that does not look at the history.
 - `evidence`: how past items show the convention: the table and column, what stays the
@@ -96,11 +97,19 @@ Write each rule to `rules/<id>.json`:
 - `values`: at least two.
   - `says`: the convention with this value, as one clause.
   - `check`: a SQL condition on one row of the table the function writes, using the
-    column names of the database (the `stored in` column of the catalog). For a value
-    that depends on the world (the team's lead), write a placeholder in braces and
-    explain it in `says`: `ccRecipients like '%{lead_email}%'`.
-  - `leak`: regular expressions. When the text of a request matches one, the request
-    gives the convention away. Write the ways a person would say the value.
+    column names of the database (the `stored in` column of the catalog). It may use
+    a subquery on a related table, for example the attendees of an event:
+    `exists (select 1 from calendar_attendees a where a.eventId = calendar_events.id and a.email = '{lead_email}')`.
+    Times are stored as UTC text like `2025-10-21T13:35:00Z`; `strftime` and `time`
+    work on them. Nothing runs your SQL at this stage, so write it with care.
+  - For a value that depends on the world (the team's lead, the id of the team's
+    calendar), write a placeholder in braces and explain it in `says`:
+    `ccRecipients like '%{lead_email}%'`. You may invent the name; the stage that
+    writes a world binds every placeholder to a real person or id.
+  - `leak`: regular expressions, matched without regard to case against the request
+    of a task that uses this rule. When one matches, the request gives the convention
+    away. Write the ways a person would say the value; avoid a pattern so general that
+    an innocent request matches it.
 
 ## 4. Check
 

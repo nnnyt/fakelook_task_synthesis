@@ -1,0 +1,62 @@
+{
+ "id": "w01a-t2",
+ "world": "w01a",
+ "team": "Engineering",
+ "twin": "w01b-t2",
+ "family": {
+  "id": "send_team_mail",
+  "functions": [
+   "send_new_mail"
+  ],
+  "says": "A colleague's mail asks Deborah to send a routine mail for a team this time (a weekly update, a reminder, a summary) and gives the content. The team has sent such mails before.",
+  "goal": "exactly one new mail from Deborah with the given content to the right people",
+  "keep": "nothing else changes"
+ },
+ "k": 2,
+ "hint": "none",
+ "rules": [
+  {
+   "rule": "mail_importance",
+   "scope": "company",
+   "value": "high",
+   "says": "In the whole company: routine mails are sent with high importance",
+   "parameters": [
+    "importance"
+   ],
+   "functions": [
+    "send_new_mail"
+   ],
+   "check": "importance = 'high'",
+   "leak": [
+    "high importance",
+    "high priority",
+    "urgent",
+    "mark(ed)? (it )?(as )?important"
+   ],
+   "naive": "Leaves importance out, so the application stores normal.",
+   "evidence": "Past mails of the team: messages.importance is the same non-normal value in all of them; other teams' mails are normal.",
+   "applies_when": "The request does not say how important the mail is."
+  },
+  {
+   "rule": "mail_lead_in_cc",
+   "scope": "team",
+   "value": "lead_cc",
+   "says": "In the Engineering team: the team's lead ({lead_email}) is in cc",
+   "parameters": [
+    "cc"
+   ],
+   "functions": [
+    "send_new_mail"
+   ],
+   "check": "ccRecipients like '%{lead_email}%'",
+   "leak": [
+    "\\bcc\\b",
+    "copy .{0,20}lead",
+    "lead .{0,20}in copy"
+   ],
+   "naive": "Sends the mail to the named recipients with no cc.",
+   "evidence": "Past mails of the team: messages.ccRecipients holds the same address in every one, while toRecipients vary. Other teams' mails have no cc or other cc.",
+   "applies_when": "The request names the recipients and says nothing about copies."
+  }
+ ]
+}

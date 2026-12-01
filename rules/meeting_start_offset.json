@@ -1,18 +1,42 @@
 {
   "id": "meeting_start_offset",
   "statement": "Team meetings start a few minutes after the hour or half hour, so that people can walk over from the meeting before.",
-  "functions": ["schedule_meeting"],
-  "parameters": ["startDateTime"],
-  "scopes": ["team", "company"],
+  "functions": [
+    "schedule_meeting",
+    "edit_meeting"
+  ],
+  "parameters": [
+    "startDateTime"
+  ],
+  "scopes": [
+    "team",
+    "company"
+  ],
   "applies_when": "The request gives a window that is wider than the meeting, not an exact start time.",
   "naive": "Starts the meeting at the beginning of the window, on the hour or half hour.",
   "evidence": "Past meetings in the scope: calendar_events.startDateTime has the same minute offset on different days and hours. Meetings outside the scope start on :00 or :30.",
   "values": [
-    {"id": "plus5", "says": "meetings start 5 minutes after the hour or half hour",
-     "check": "strftime('%M', startDateTime) in ('05', '35')",
-     "leak": ["\\b5 min", "five minutes", ":05\\b", ":35\\b"]},
-    {"id": "plus10", "says": "meetings start 10 minutes after the hour or half hour",
-     "check": "strftime('%M', startDateTime) in ('10', '40')",
-     "leak": ["\\b10 min", "ten minutes", ":10\\b", ":40\\b"]}
+    {
+      "id": "plus5",
+      "says": "meetings start 5 minutes after the hour or half hour",
+      "check": "strftime('%M', startDateTime) in ('05', '35')",
+      "leak": [
+        "\\b5 min",
+        "five minutes",
+        ":05\\b",
+        ":35\\b"
+      ]
+    },
+    {
+      "id": "plus10",
+      "says": "meetings start 10 minutes after the hour or half hour",
+      "check": "strftime('%M', startDateTime) in ('10', '40')",
+      "leak": [
+        "\\b10 min",
+        "ten minutes",
+        ":10\\b",
+        ":40\\b"
+      ]
+    }
   ]
 }

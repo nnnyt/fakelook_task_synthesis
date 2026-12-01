@@ -439,10 +439,18 @@
         {
           "name": "startDateTime",
           "type": "string",
-          "status": "not-probed",
-          "probe": "update with only startDateTime 14:00 (old end 11:00) was rejected: End time must be after start time; nothing written. Start change itself not stored in any successful call",
+          "status": "verified",
+          "probe": "wrote 2025-10-22T15:05:00Z together with endDateTime; diff shows calendar_events.startDateTime updated on the same row; get_calendar_event returns start.dateTime 2025-10-22T15:05:00Z (probed by the orchestrator after the stage-1 run)",
           "existing": "start minutes: 00 in 348 events, 30 in 218, 15 in 122, 45 in 119, other 4",
-          "note": "the only update that changed the start was rejected (end before start); update of start together with end not run"
+          "note": "must be given together with endDateTime; with only a later start the tool fails with 'End time must be after start time'",
+          "read": {
+            "tool": "get_calendar_event",
+            "field": "start.dateTime"
+          },
+          "db": {
+            "table": "calendar_events",
+            "column": "startDateTime"
+          }
         },
         {
           "name": "endDateTime",

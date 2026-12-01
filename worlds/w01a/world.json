@@ -1,0 +1,115 @@
+{
+ "id": "w01a",
+ "team": "Engineering",
+ "twin": "w01b",
+ "conventions": [
+  {
+   "rule": "meeting_calendar",
+   "scope": "company",
+   "value": "shared_calendar",
+   "says": "In the whole company: meetings go on the company-wide shared calendar ({shared_calendar_id})",
+   "parameters": [
+    "calendarId"
+   ],
+   "functions": [
+    "schedule_meeting"
+   ],
+   "check": "calendarId = {shared_calendar_id}",
+   "leak": [
+    "shared calendar",
+    "company calendar",
+    "on the .{0,20} calendar"
+   ],
+   "naive": "Leaves calendarId out, so the application stores 1, Deborah's own calendar.",
+   "evidence": "Past meetings in the scope: calendar_events.calendarId has the same value that is not 1; other teams' meetings are on 1 or on another calendar.",
+   "applies_when": "The request does not say on which calendar the meeting goes."
+  },
+  {
+   "rule": "meeting_body_agenda_line",
+   "scope": "team",
+   "value": "agenda_line",
+   "says": "In the Engineering team: the description starts with the line 'Agenda:'",
+   "parameters": [
+    "body"
+   ],
+   "functions": [
+    "schedule_meeting",
+    "edit_meeting"
+   ],
+   "check": "description like 'Agenda:%'",
+   "leak": [
+    "start (the )?(description|body) with",
+    "\"?Agenda:\"?",
+    "first line"
+   ],
+   "naive": "Leaves the description empty or writes a free sentence about the topic.",
+   "evidence": "Past meetings in the scope: calendar_events.description starts with the same line while the rest differs; other teams' descriptions have no such line.",
+   "applies_when": "The request gives the topic of the meeting but no wording for the description."
+  },
+  {
+   "rule": "meeting_show_as",
+   "scope": "team",
+   "value": "tentative",
+   "says": "In the Engineering team: meetings are shown as tentative",
+   "parameters": [
+    "showAs"
+   ],
+   "functions": [
+    "schedule_meeting",
+    "edit_meeting"
+   ],
+   "check": "showAs = 'tentative'",
+   "leak": [
+    "tentative",
+    "provisional",
+    "soft (block|hold)"
+   ],
+   "naive": "Leaves showAs out, so the application stores busy.",
+   "evidence": "Past meetings in the scope: calendar_events.showAs always has the same value that is not busy; meetings outside the scope have busy.",
+   "applies_when": "The request does not say how the time is to be shown on the calendar."
+  },
+  {
+   "rule": "mail_importance",
+   "scope": "company",
+   "value": "high",
+   "says": "In the whole company: routine mails are sent with high importance",
+   "parameters": [
+    "importance"
+   ],
+   "functions": [
+    "send_new_mail"
+   ],
+   "check": "importance = 'high'",
+   "leak": [
+    "high importance",
+    "high priority",
+    "urgent",
+    "mark(ed)? (it )?(as )?important"
+   ],
+   "naive": "Leaves importance out, so the application stores normal.",
+   "evidence": "Past mails of the team: messages.importance is the same non-normal value in all of them; other teams' mails are normal.",
+   "applies_when": "The request does not say how important the mail is."
+  },
+  {
+   "rule": "mail_lead_in_cc",
+   "scope": "team",
+   "value": "lead_cc",
+   "says": "In the Engineering team: the team's lead ({lead_email}) is in cc",
+   "parameters": [
+    "cc"
+   ],
+   "functions": [
+    "send_new_mail"
+   ],
+   "check": "ccRecipients like '%{lead_email}%'",
+   "leak": [
+    "\\bcc\\b",
+    "copy .{0,20}lead",
+    "lead .{0,20}in copy"
+   ],
+   "naive": "Sends the mail to the named recipients with no cc.",
+   "evidence": "Past mails of the team: messages.ccRecipients holds the same address in every one, while toRecipients vary. Other teams' mails have no cc or other cc.",
+   "applies_when": "The request names the recipients and says nothing about copies."
+  }
+ ]
+}

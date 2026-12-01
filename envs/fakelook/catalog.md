@@ -1,7 +1,7 @@
 # Fakelook function catalog
 
 Written by `python3 -m synth.catalog merge` from `catalog/*.json`. Do not edit.
-90 of 99 parameters are verified (writable, readable through the tools, and visible in the database).
+91 of 99 parameters are verified (writable, readable through the tools, and visible in the database).
 
 ## calendar
 
@@ -45,7 +45,7 @@ Change an existing calendar event: time, place, people, flags, move to another c
 | --- | --- | --- | --- | --- | --- | --- |
 | `eventId` | string/number |  | verified | get_calendar_event: id | calendar_events.id |  |
 | `subject` | string |  | verified | get_calendar_event: subject | calendar_events.title |  |
-| `startDateTime` | string |  | not-probed |  |  | the only update that changed the start was rejected (end before start); update of start together with end not run |
+| `startDateTime` | string |  | verified | get_calendar_event: start.dateTime | calendar_events.startDateTime | must be given together with endDateTime; with only a later start the tool fails with 'End time must be after start time' |
 | `endDateTime` | string |  | verified | get_calendar_event: endDateTime | calendar_events.endDateTime |  |
 | `calendarId` | string/number |  | verified | get_calendar_event: calendarId | calendar_events.calendarId |  |
 | `location` | string |  | verified | get_calendar_event: location | calendar_events.location |  |
