@@ -1,0 +1,4 @@
+- **Situation**: Richard Foster (Engineering) mails Deborah on 2025-10-13 asking her to send the Engineering weekly update for him to Mary Ford, Isaac Watson and Lily Lopez, with subject and text. The instruction only says to send it for him.
+- **Anchors**: setup mail from Richard Foster (new, in Inbox); past "Engineering weekly update" mails 6861-6865 (cc Jackson Carter, importance high); lead = jackson.carter@cultivacore.com; recipients are real Engineering users.
+- **Correct state**: one new sent mail from Deborah, subject Engineering weekly update, to exactly the three, body with Richard's text, cc Jackson Carter, importance high.
+- **Doubts**: rubric allows `folders` updates (sending changes folder counts). Both conventions are graded as separate leaves. Recipients are given by name and address in the mail (the rule needs named recipients). Body is matched on three sentences with `like`.

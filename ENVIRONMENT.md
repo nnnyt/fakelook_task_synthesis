@@ -22,8 +22,9 @@ python3 -m synth.env down --name <instance>    # stop and delete
 python3 -m synth.env list
 ```
 
-Starting takes about 10 seconds. Use only the instance whose name you were given. Stop
-it when you finish.
+Starting takes about 10 seconds. Other agents work on the same machine: `list` shows
+their instances too. Start instances only under names that begin with your world or
+task id, and stop only those.
 
 ## Tools
 
@@ -47,7 +48,7 @@ python3 -m synth.mcp call  --name <instance> create_calendar_event '{...}' --dif
 ## The database
 
 `env up` prints two paths: `db` is the database as it is now, and `baseline` is a copy
-taken when the instance started. Read them with `sqlite3 -readonly <path> "<query>"`.
+taken when the instance started. Read them with `sqlite3 -readonly <path> "<query>"`; `sqlite3 -readonly <path> ".schema calendar_events"` prints the columns of a table.
 To learn what the company's data looks like, read `baseline`: it has none of your own
 changes. Never write to the database of a running instance.
 
@@ -68,7 +69,12 @@ mails. Deborah's folders are the rows of `folders` with userId 24.
 - The mail tools hide every mail whose time is later than the application's clock. The
   clock starts at 2025-10-14T00:00:00Z when an instance starts and then runs.
 - Opening a mail marks its whole conversation as read.
-- Creating an event with attendees also writes an invitation mail. Updating an event
+- Creating an event adds Deborah to its attendees (as the organizer, accepted), whether
+  she is in `attendees` or not. A cancelled event keeps its row; its title gets the
+  prefix `Canceled: `.
+- Creating an event with attendees also writes an invitation mail: a new row in
+  `messages` from Deborah with the subject `Meeting Invitation: <title>`. A check for
+  "the one mail the agent sent" must leave it out. Updating an event
   writes no mail.
 - `update_calendar_event` with `attendees` replaces the whole list, and removes the
   organizer's own row. With a new `startDateTime` it needs the new `endDateTime` too.
@@ -112,8 +118,8 @@ Times are UTC, written `"2025-09-30 14:05"`. A patch must give the same result e
 time it runs: no random numbers, no current time.
 
 ```bash
-python3 -m synth.world build --world <world> [--task <task>]     # run the patches; prints what they did and the path of the result
-python3 -m synth.env up --name <instance> --seed <that path>     # start an instance from it
+python3 -m synth.world build --world <world> [--task <task>]     # run the patches; prints what they did; the last line is the path of the result
+python3 -m synth.env up --name <instance> --seed <that path>     # start an instance from it (the built file is moved into the instance; build again for another instance)
 python3 -m synth.world check --world <world>                     # build, start, run the probes of evidence.json, stop
 ```
 
@@ -122,4 +128,8 @@ python3 -m synth.world check --world <world>                     # build, start,
 A task is graded from two snapshots of the database: `before` (the instance's baseline)
 and `after`. `tasks/<task>/rubric.json` holds SQL checks over the tables `before.<table>`
 and `after.<table>`. `python3 -m synth.accept --task <task>` runs a task's solutions on
-fresh instances and grades them.
+fresh instances and grades them. It takes two to five minutes: give the command a
+timeout of 10 minutes.
+
+The grader ignores the application's own log tables, the read marks of mails and the
+counters of mail folders. Do not list those in `allowed_changes`.

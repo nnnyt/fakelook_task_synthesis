@@ -11,15 +11,16 @@
 
 The score is 0 when a core check fails. Otherwise each convention is one leaf, and
 `no_collateral` is one more leaf; the core counts as one leaf too. `success` is true when
-every leaf passes.
+every leaf passes. The leaves are reported also when the core fails.
 """
 import argparse, json, sqlite3, sys
 from . import config, dbdiff
 
 # Tables the application writes on its own whenever something changes.
 LOGS = {"calendar_event_changes", "calendar_changes", "activities", "search_history", "login_activities", "teams_presence"}
-# Columns that change when the agent only reads (opening a mail marks its conversation read).
-READ_STATE = {"messages": {"isRead", "lastModifiedDateTime"}, "email_folders": {"isRead"}, "folders": {"unreadItemCount"}}
+# Columns that change when the agent only reads (opening a mail marks its conversation read),
+# and the folder counters that the application keeps itself.
+READ_STATE = {"messages": {"isRead", "lastModifiedDateTime"}, "email_folders": {"isRead"}, "folders": {"unreadItemCount", "totalItemCount", "childFolderCount"}}
 
 
 def judge(task, before, after):
@@ -27,7 +28,7 @@ def judge(task, before, after):
         rubric = json.loads((config.REPO / "tasks" / task / "rubric.json").read_text())
     except (OSError, ValueError) as e:
         return dict(score=None, error=f"rubric.json: {e}")
-    db = sqlite3.connect(":memory:")
+    db = sqlite3.connect("file::memory:", uri=True)
     db.execute("attach database ? as before", (f"file:{before}?mode=ro",))
     db.execute("attach database ? as after", (f"file:{after}?mode=ro",))
     try:
@@ -62,7 +63,7 @@ def judge(task, before, after):
             continue
         extra.append(f"{ch['change']} {t} {ch.get('key') or ''}".strip())
     core_ok = bool(core) and all(core.values())
-    leaves = {"core": core_ok, **conv, "no_collateral": core_ok and not extra}
+    leaves = {"core": core_ok, **conv, "no_collateral": not extra}
     score = sum(leaves.values()) / len(leaves) if core_ok else 0.0
     return dict(score=round(score, 3), success=all(leaves.values()), leaves=leaves, core=core, collateral=extra[:10])
 

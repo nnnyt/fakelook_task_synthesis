@@ -10,7 +10,7 @@ own `tasks/<task>/setup.py` with the same `apply(w)`; it runs after the world's 
 `check` builds the world, starts an instance from it and runs the probes of
 `worlds/<world>/evidence.json` through the tools the solving agent has.
 """
-import argparse, hashlib, importlib.util, json, re, shutil, sqlite3, sys, time
+import argparse, hashlib, importlib.util, json, os, re, shutil, sqlite3, sys, time
 from datetime import datetime, timedelta
 from . import config, env, mcp
 
@@ -223,7 +223,8 @@ def build(world, task=None, out=None, quiet=False):
     patches = [config.REPO / "worlds" / world / "patch.py"]
     if task and (config.REPO / "tasks" / task / "setup.py").exists():
         patches.append(config.REPO / "tasks" / task / "setup.py")
-    out = out or config.WORK / "_seeds" / f"{world}{'__' + task if task else ''}.db"
+    # A fresh file for every build: several agents build the same world at the same time.
+    out = out or config.WORK / "_seeds" / f"{world}{'__' + task if task else ''}-{os.getpid()}.db"
     out.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(config.BASE_WORLD / "seed.db", out)
     w = World(out)
@@ -240,8 +241,8 @@ def build(world, task=None, out=None, quiet=False):
     except ValueError as e:
         raise SystemExit(str(e))
     if not quiet:
-        print(f"built {out}")
         print("\n".join("  " + l for l in log))
+        print(f"built: {out}")
     return out
 
 

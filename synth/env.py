@@ -8,6 +8,7 @@ An instance is one container with its own database. `--seed` starts it from a mo
 copy of the base database (a "world"); without it, the instance starts from the base world.
 """
 import argparse, json, shutil, subprocess, sys, time, urllib.error, urllib.request
+from pathlib import Path
 from . import config
 
 
@@ -59,7 +60,11 @@ def up(name, seed=None, quiet=False):
     if seed:
         world = home / "world"
         world.mkdir()
-        shutil.copyfile(seed, world / "seed.db")
+        seed = Path(seed)
+        if seed.parent == config.WORK / "_seeds":      # a built world: it is 200 MB, so move it
+            shutil.move(seed, world / "seed.db")
+        else:
+            shutil.copyfile(seed, world / "seed.db")
         shutil.copyfile(config.BASE_WORLD / "schema.sql", world / "schema.sql")
     net, port = f"synth-{name}", 18200 + slot
     podman("network", "create", "--disable-dns", "--subnet", f"10.92.{slot}.0/24", net)
@@ -69,7 +74,7 @@ def up(name, seed=None, quiet=False):
            "-p", f"127.0.0.1:{port}:3003", config.IMAGE)
     meta = dict(name=name, slot=slot, mcp_url=f"http://127.0.0.1:{port}/mcp",
                 db=str(data / "current.sqlite"), baseline=str(data / "baseline.sqlite"),
-                seed=str(seed or config.BASE_WORLD / "seed.db"))
+                seed=str(world / "seed.db"))
     deadline = time.time() + 240
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
     while time.time() < deadline:

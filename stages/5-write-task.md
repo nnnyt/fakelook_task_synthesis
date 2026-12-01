@@ -35,7 +35,8 @@ Run every command from the root of the repository.
 - `envs/fakelook/catalog.md`: the sections of the functions that the family names, and
   the unexpected behaviour of their area.
 - When `spec.json` has a `twin` and `tasks/<twin>/instruction.md` exists: the twin is
-  the same request in a world with other values. **Copy the twin's `instruction.md` and
+  the same request in a world with other values. (When it does not exist yet, you are
+  first: write all files; the twin will copy yours.) **Copy the twin's `instruction.md` and
   `setup.py` unchanged**, and write only `rubric.json` and `solutions.json` for this
   world (sections 4 and 5). When the same request cannot work in this world, say so in
   what you return, and do not change the twin's files.
@@ -66,7 +67,7 @@ down for yourself what a correct final state is, before you write any file.
 Look at the world while you design:
 
 ```bash
-python3 -m synth.world build --world <world>              # prints the path of the built database
+python3 -m synth.world build --world <world> --task <task>   # the last line is the path of the built database (with your setup.py, once it exists)
 python3 -m synth.env up --name <task>-look --seed <path>
 ```
 
@@ -159,6 +160,8 @@ Each check has `says`: one clause that a person can compare with the request.
 - `variants`: wrong solutions. Each is the reference with a `patch` (for call number
   `call`, `set` arguments and `unset` argument names), or its own full list `calls`.
   `fails` lists exactly the leaves it must fail: `conv:<rule>`, `core`, `no_collateral`.
+  Every leaf is graded on its own, also when the core fails: a meeting at a wrong time
+  with the right convention fails `core` only.
   - `naive` is required: the business goal done correctly, every convention of the
     spec ignored in the way the rules' `naive` describe. It must pass the core and
     fail every convention leaf.
@@ -185,7 +188,8 @@ variant fails a leaf it should pass, the rubric or the situation is wrong; do no
 change `fails` to match. When you cannot make the task acceptable after three rounds,
 stop and return why: a rejected task with a clear reason is a useful result.
 
-Stop every instance that you started (`python3 -m synth.env list`).
+Stop every instance that you started. `python3 -m synth.env list` shows the instances
+of other agents too; stop only those whose name begins with your task id.
 
 Finally write `tasks/<task>/notes.md`, a few lines:
 
