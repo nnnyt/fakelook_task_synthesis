@@ -18,6 +18,8 @@ from . import config, dbdiff
 
 # Tables the application writes on its own whenever something changes.
 LOGS = {"calendar_event_changes", "calendar_changes", "activities", "search_history", "login_activities", "teams_presence"}
+# Columns that change when the agent only reads (opening a mail marks its conversation read).
+READ_STATE = {"messages": {"isRead", "lastModifiedDateTime"}, "email_folders": {"isRead"}, "folders": {"unreadItemCount"}}
 
 
 def judge(task, before, after):
@@ -52,6 +54,8 @@ def judge(task, before, after):
     for ch in dbdiff.diff(before, after, max_rows=5):
         t = ch["table"]
         if t in LOGS:
+            continue
+        if ch["change"] == "update" and set(ch["columns"]) <= READ_STATE.get(t, set()):
             continue
         mode = allowed.get(t)
         if mode == "any" or (mode == "insert" and ch["change"] == "insert"):

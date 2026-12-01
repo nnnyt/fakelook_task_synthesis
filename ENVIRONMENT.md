@@ -46,8 +46,14 @@ python3 -m synth.mcp call  --name <instance> create_calendar_event '{...}' --dif
 
 ## The database
 
-The path of an instance's database is in the output of `env up` (`db`). Read it with
-`sqlite3 -readonly <db> "<query>"`. Never write to the database of a running instance.
+`env up` prints two paths: `db` is the database as it is now, and `baseline` is a copy
+taken when the instance started. Read them with `sqlite3 -readonly <path> "<query>"`.
+To learn what the company's data looks like, read `baseline`: it has none of your own
+changes. Never write to the database of a running instance.
+
+A mail is one row of `messages`. Which folder of which user it is in is in
+`email_folders` (userId, emailId, folderId); `messages.parentFolderId` is empty for most
+mails. Deborah's folders are the rows of `folders` with userId 24.
 
 ## Known behaviour
 
@@ -59,3 +65,61 @@ The path of an instance's database is in the output of `env up` (`db`). Read it 
 - The application stamps what it writes with its own date (2025-10-14), not with the
   date of the machine.
 - Ids of existing items start at 1. An id in a tool argument is a string (`"1"`).
+- The mail tools hide every mail whose time is later than the application's clock. The
+  clock starts at 2025-10-14T00:00:00Z when an instance starts and then runs.
+- Opening a mail marks its whole conversation as read.
+- Creating an event with attendees also writes an invitation mail. Updating an event
+  writes no mail.
+- `update_calendar_event` with `attendees` replaces the whole list, and removes the
+  organizer's own row. With a new `startDateTime` it needs the new `endDateTime` too.
+- `get_calendar_event` does not return `responseRequested`; `list_calendar_events` does.
+
+## Worlds
+
+A **world** is the base database plus precedents that carry a set of conventions. It is
+written as a patch, `worlds/<world>/patch.py`, that runs on a copy of the base database
+before an instance starts:
+
+```python
+def apply(w):
+    w.shift_events("title = 'Engineering Sync'", minutes=5)
+    w.rewrite("calendar_events", "title = 'Engineering Sync'", responseRequested=0)
+    w.add_event("Engineering Sync", "2025-09-30 14:05", "2025-09-30 14:35",
+                attendees=["donna.ford@cultivacore.com"], location="Room 4")
+    w.add_mail("donna.ford@cultivacore.com", "[ENG] Weekly update", "Hi all, ...", "2025-10-06 09:12")
+```
+
+A task may add `tasks/<task>/setup.py` with the same `apply(w)`; it runs after the
+world's patch.
+
+`w` has these methods (`python3 -c "import synth.world as m; help(m.World)"` prints all
+of them with their arguments):
+
+| Method | What it does |
+| --- | --- |
+| `w.q(sql, *params)` | rows of a query, as dicts |
+| `w.person(email)`, `w.team(name)` | an existing user; the members of a team |
+| `w.rewrite(table, where, **columns)` | change columns of existing rows; fails when no row matches |
+| `w.shift_events(where, minutes)` | move start and end of existing events |
+| `w.run(sql, *params)` | any other statement |
+| `w.add_event(title, start, end, attendees=[...], organizer=..., calendar_id=1, **columns)` | a new event with attendee rows; Deborah attends unless `include_me=False` |
+| `w.set_attendees(event_id, [...])` | replace the attendees of an event |
+| `w.add_mail(sender, subject, body, received, to=[...], cc=[...], folder="Inbox", conversation=None)` | a mail in one of Deborah's folders; `received` must be before 2025-10-14 |
+| `w.add_channel_message(team, channel, sender, text, when)` | a message in a team channel |
+| `w.add_calendar(name)` | a new calendar |
+
+Times are UTC, written `"2025-09-30 14:05"`. A patch must give the same result every
+time it runs: no random numbers, no current time.
+
+```bash
+python3 -m synth.world build --world <world> [--task <task>]     # run the patches; prints what they did and the path of the result
+python3 -m synth.env up --name <instance> --seed <that path>     # start an instance from it
+python3 -m synth.world check --world <world>                     # build, start, run the probes of evidence.json, stop
+```
+
+## Grading
+
+A task is graded from two snapshots of the database: `before` (the instance's baseline)
+and `after`. `tasks/<task>/rubric.json` holds SQL checks over the tables `before.<table>`
+and `after.<table>`. `python3 -m synth.accept --task <task>` runs a task's solutions on
+fresh instances and grades them.

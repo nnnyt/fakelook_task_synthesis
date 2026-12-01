@@ -1,0 +1,18 @@
+{
+  "id": "mail_importance",
+  "statement": "The team marks the importance of its routine mails the same way every time: status mails are low importance so they do not interrupt, or reminders are high so they are seen.",
+  "functions": ["send_new_mail"],
+  "parameters": ["importance"],
+  "scopes": ["team", "company"],
+  "applies_when": "The request does not say how important the mail is.",
+  "naive": "Leaves importance out, so the application stores normal.",
+  "evidence": "Past mails of the team: messages.importance is the same non-normal value in all of them; other teams' mails are normal.",
+  "values": [
+    {"id": "high", "says": "routine mails are sent with high importance",
+     "check": "importance = 'high'",
+     "leak": ["high importance", "high priority", "urgent", "mark(ed)? (it )?(as )?important"]},
+    {"id": "low", "says": "routine mails are sent with low importance",
+     "check": "importance = 'low'",
+     "leak": ["low importance", "low priority", "not urgent", "mark(ed)? (it )?(as )?low"]}
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "meeting_show_as",
+  "statement": "Recurring team syncs are held as soft blocks: the calendar shows the time as tentative (or free), so that people can still be booked for urgent customer work.",
+  "functions": ["schedule_meeting", "edit_meeting"],
+  "parameters": ["showAs"],
+  "scopes": ["team", "company"],
+  "applies_when": "The request does not say how the time is to be shown on the calendar.",
+  "naive": "Leaves showAs out, so the application stores busy.",
+  "evidence": "Past meetings in the scope: calendar_events.showAs always has the same value that is not busy; meetings outside the scope have busy.",
+  "values": [
+    {"id": "tentative", "says": "meetings are shown as tentative",
+     "check": "showAs = 'tentative'",
+     "leak": ["tentative", "provisional", "soft (block|hold)"]},
+    {"id": "free", "says": "meetings are shown as free",
+     "check": "showAs = 'free'",
+     "leak": ["show(n)? as free", "mark(ed)? (it )?as free", "\\bfree\\b.{0,15}(calendar|time)"]}
+  ]
+}

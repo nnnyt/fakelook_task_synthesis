@@ -1,0 +1,18 @@
+{
+  "id": "mail_subject_prefix",
+  "statement": "Routine mails of the team carry a tag at the start of the subject, so that they can be filtered into a folder.",
+  "functions": ["send_new_mail"],
+  "parameters": ["subject"],
+  "scopes": ["team"],
+  "applies_when": "The request describes what the mail is about but does not give the subject line.",
+  "naive": "Writes a plain subject with no prefix.",
+  "evidence": "Past mails of the team: messages.subject starts with the same tag, followed by different texts; other teams' subjects have no such tag.",
+  "values": [
+    {"id": "bracket_update", "says": "subjects start with '[Update] '",
+     "check": "subject like '[Update] %'",
+     "leak": ["\\[Update\\]", "prefix", "tag the subject"]},
+    {"id": "team_colon", "says": "subjects start with 'TEAM: '",
+     "check": "subject like 'TEAM: %'",
+     "leak": ["TEAM:", "prefix", "tag the subject"]}
+  ]
+}

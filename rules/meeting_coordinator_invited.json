@@ -1,0 +1,18 @@
+{
+  "id": "meeting_coordinator_invited",
+  "statement": "A person who keeps the team's records is always invited to the team's meetings, so that the minutes and the room booking are not forgotten.",
+  "functions": ["schedule_meeting"],
+  "parameters": ["attendees"],
+  "scopes": ["team"],
+  "applies_when": "The request names the participants by their role or names, and does not mention the team's coordinator or lead.",
+  "naive": "Invites exactly the people named in the request.",
+  "evidence": "Past meetings in the scope: calendar_attendees has the same person in every event of the team, in addition to varying participants. Other teams' events do not have this person.",
+  "values": [
+    {"id": "lead", "says": "the team's lead ({lead_email}) is always invited",
+     "check": "exists (select 1 from calendar_attendees a where a.eventId = calendar_events.id and a.email = '{lead_email}')",
+     "leak": ["team lead", "\\blead\\b.{0,20}(invite|attend)", "invite.{0,20}\\blead\\b"]},
+    {"id": "assistant", "says": "the team's coordinator or assistant ({coordinator_email}) is always invited",
+     "check": "exists (select 1 from calendar_attendees a where a.eventId = calendar_events.id and a.email = '{coordinator_email}')",
+     "leak": ["coordinator", "team assistant", "invite.{0,20}assistant"]}
+  ]
+}
