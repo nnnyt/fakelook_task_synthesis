@@ -270,18 +270,25 @@ def holds(value, expect):
 def run_probe(client, probe):
     """Returns (ok, message). A probe reads items with one tool call, keeps those that match `select`,
     and wants at least `min` of them, all with the expected value in `field`."""
-    ok, text = client.call(probe["tool"], probe.get("arguments", {}))
-    if not ok:
-        return False, f"{probe['tool']} failed: {text[:200]}"
-    try:
-        data = json.loads(text)
-    except ValueError:
-        return False, f"{probe['tool']} did not return JSON: {text[:120]}"
-    items = data if isinstance(data, list) else data.get("value") or data.get("messages") or data.get("items") or [data]
+    each = probe.get("each")            # {"argument": "emailId", "values": [...]}: one call per value
+    calls = [{**probe.get("arguments", {}), each["argument"]: v} for v in each["values"]] if each else [probe.get("arguments", {})]
+    items = []
+    for arguments in calls:
+        ok, text = client.call(probe["tool"], arguments)
+        if not ok:
+            return False, f"{probe['tool']} failed: {text[:200]}"
+        try:
+            data = json.loads(text)
+        except ValueError:
+            return False, f"{probe['tool']} did not return JSON: {text[:120]}"
+        if isinstance(data, dict):          # a wrapper object around the list, or one item
+            lists = [v for v in data.values() if isinstance(v, list) and v and isinstance(v[0], dict)]
+            data = lists[0] if len(lists) == 1 and not each else [data]
+        items += data
     chosen = [i for i in items if all(holds(dig(i, f), {"contains": v}) for f, v in probe.get("select", {}).items())]
     good = [i for i in chosen if holds(dig(i, probe["field"]), probe["expect"])]
     need = probe.get("min", 3)
-    label = f"{probe['tool']} select {probe.get('select', {})}: {len(chosen)} items, {len(good)} with {probe['field']} as expected"
+    label = f"{probe['tool']} select {probe.get('select', {})}: {len(chosen)} items (min {need}), {len(good)} with {probe['field']} as expected"
     if len(chosen) < need:
         return False, label + f" (need at least {need} items; the tool returned {len(items)} in all)"
     if len(good) != len(chosen):

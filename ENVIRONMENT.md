@@ -99,10 +99,10 @@ of them with their arguments):
 | --- | --- |
 | `w.q(sql, *params)` | rows of a query, as dicts |
 | `w.person(email)`, `w.team(name)` | an existing user; the members of a team |
-| `w.rewrite(table, where, **columns)` | change columns of existing rows; fails when no row matches |
+| `w.rewrite(table, where, params=(...), **columns)` | change columns of existing rows (`where` may use `?` with `params`); fails when no row matches |
 | `w.shift_events(where, minutes)` | move start and end of existing events |
 | `w.run(sql, *params)` | any other statement |
-| `w.add_event(title, start, end, attendees=[...], organizer=..., calendar_id=1, **columns)` | a new event with attendee rows; Deborah attends unless `include_me=False` |
+| `w.add_event(title, start, end, attendees=[...], organizer=..., calendar_id=1, **columns)` | a new event with attendee rows; Deborah attends unless `include_me=False`. Unless you pass them, it stores what most base events have: `showAs='busy'`, `responseRequested=1`, `reminderMinutes=15`, `isOnlineMeeting=1`. The tools return `bodyHtml` as the event's body; pass it when the text has several lines |
 | `w.set_attendees(event_id, [...])` | replace the attendees of an event |
 | `w.add_mail(sender, subject, body, received, to=[...], cc=[...], folder="Inbox", conversation=None)` | a mail in one of Deborah's folders; `received` must be before 2025-10-14 |
 | `w.add_channel_message(team, channel, sender, text, when)` | a message in a team channel |

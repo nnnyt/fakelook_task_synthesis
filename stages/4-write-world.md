@@ -76,6 +76,17 @@ Scope:
 
 The conventions of one world must not contradict each other on the same item.
 
+**What "the team's items" are.** The database has no team column on meetings or mails.
+A meeting is the team's when its organizer and most attendees are members of the team
+and its title names the team's kind of meeting; a mail is the team's when a member
+sent it to members. Many base meetings mix people of several teams. So define the
+team's items yourself: choose the kinds, make their people members of the team
+(`w.set_attendees`), and add Deborah so that she sees them. Other teams' meetings that
+Deborah attends are few; add some when the contrast needs them.
+
+**A convention on a person** (the lead is in cc): the person's own items cannot carry
+it. Leave them as they are; they do not count against the convention.
+
 ## 4. Write the patch
 
 Write `worlds/<world>/patch.py` with one function `apply(w)`. `ENVIRONMENT.md` lists
@@ -124,7 +135,13 @@ Write `worlds/<world>/evidence.json`:
   the items that the call returns, keeps those where every `select` field contains the
   given text, and wants at least `min` of them, **all** with the expected value in
   `field`. `field` is a path with dots into one returned item. `expect` is one of
-  `{"equals": value}`, `{"regex": "..."}`, `{"contains": "text"}`.
+  `{"equals": value}`, `{"regex": "..."}`, `{"contains": "text"}`. For "is empty" use
+  `{"equals": []}` or `{"equals": null}`; for "does not start with" use a regex with a
+  negative lookahead, `{"regex": "^(?!Agenda:)"}`.
+- When a list tool does not return the field (the mail lists do not return
+  `ccRecipients`), read the items one by one: add
+  `"each": {"argument": "emailId", "values": ["6861", "6862", "6863", "6864"]}`. The
+  program calls the tool once for each value and treats the results as one list.
 - `contrast`: required for a `team` convention. A probe on items outside the scope; its
   `expect` is what those items have instead.
 - Use the arguments an agent would use. Do not pass `calendarIds` unless a task could
