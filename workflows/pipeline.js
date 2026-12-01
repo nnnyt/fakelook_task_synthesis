@@ -8,6 +8,10 @@ export const meta = {
   ],
 }
 
+// NOT RUN YET. Before a real run: do not trust an agent's `ok`. After each task agent, run
+// `python3 -m synth.accept --task <id>` from the orchestrator and read accept.json (see
+// docs/BUILD_LOG.md, F5).
+//
 // NOT RUN YET. The first worlds and tasks were dispatched by hand with the same prompts
 // (docs/BUILD_LOG.md). The script follows the workflow of the other project
 // (task_synthesis/workflows/apps.js); check it on a small args before a large run.
