@@ -39,13 +39,22 @@ def ensure_image():
 
 def up(name, seed=None, quiet=False):
     home = config.WORK / name
-    if (home / "instance.json").exists():
+    if home.exists():
         raise SystemExit(f"Instance {name} exists already. Use it, or run `down` first.")
     ensure_image()
-    used = {i["slot"] for i in instances()}
-    slot = next(n for n in range(1, 200) if n not in used)
+    # Several agents start instances at the same time: take a slot by making its folder, which only one can do.
+    (config.WORK / "_slots").mkdir(parents=True, exist_ok=True)
+    for slot in range(1, 200):
+        try:
+            (config.WORK / "_slots" / str(slot)).mkdir()
+            break
+        except FileExistsError:
+            continue
+    else:
+        raise SystemExit("199 instances are running; stop some with `python3 -m synth.env down`")
     data = home / "data"
     data.mkdir(parents=True)
+    (home / "slot").write_text(str(slot))
     world = config.BASE_WORLD
     if seed:
         world = home / "world"
@@ -87,6 +96,11 @@ def down(name, quiet=False):
     podman("rm", "-f", f"synth-{name}", check=False)
     podman("network", "rm", "-f", f"synth-{name}", check=False)
     home = config.WORK / name
+    if (home / "slot").exists():
+        try:
+            (config.WORK / "_slots" / (home / "slot").read_text()).rmdir()
+        except OSError:
+            pass
     if home.exists():
         try:
             shutil.rmtree(home)
