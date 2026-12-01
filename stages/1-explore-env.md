@@ -24,8 +24,8 @@ description says what a tool accepts, not what the application does with it.
 - `area`: the area that you explore: `calendar`, `mail`, `contacts`, `todo`, `teams` or
   `drive`.
 - `name`: the name of your instance. Start it yourself.
-- `max_calls`: the largest number of `synth.mcp call` commands that you may run. The
-  default is 80. Do not stop while calls are left and a parameter is still `not-probed`.
+- `max_calls`: the largest number of `synth.mcp call` commands that you may run; every
+  call counts, also one that fails. The default is 80. Do not stop while calls are left and a parameter is still `not-probed`.
 
 Your output is `envs/fakelook/catalog/<area>.json`.
 
@@ -98,12 +98,17 @@ Rules for probing:
   of each attendee), write it under `notes`: it is a possible convention that the tools
   cannot follow.
 - Do not explore other areas. When a function of your area writes into another area
-  (creating a meeting sends a mail), record it as a side effect and go on.
+  (creating a meeting sends a mail), record it as a side effect and go on. You may
+  call a read tool of another area once to read such a result back.
+- When tools of one function differ in a parameter (one accepts `cc`, the other drops
+  it), give the parameter the status of the tool where it works, and name the tool
+  where it does not in `note`.
 
 ## 4. Look at the existing data
 
 For every parameter that you marked `verified`, look at what the company's existing
-items have in this column:
+items have in this column. Query the `baseline` database (`env up` printed its path):
+it has none of your probes.
 
 `sqlite3 -readonly <db> "select <column>, count(*) from <table> group by 1 order by 2 desc limit 8"`
 
