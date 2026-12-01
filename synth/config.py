@@ -1,0 +1,19 @@
+"""Paths and constants. Override with environment variables when the layout differs."""
+import os
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parent.parent
+# The delivered environment package (images/ and candidate_hh/); it is not part of this repo.
+PACKAGE = Path(os.environ.get("FAKELOOK_PACKAGE", "/fs/ess/PAA0201/yuting/kimi_interview/笔试题目及说明_hh"))
+APP_SRC = PACKAGE / "candidate_hh" / "environments" / "fakelook"
+BASE_WORLD = APP_SRC / "interview-world"          # seed.db + schema.sql
+IMAGE = "docker.io/fleet-interview/fakelook:20261119"
+IMAGE_TARS = [PACKAGE / "images" / "runtime.tar.gz", PACKAGE / "images" / "fakelook.tar.gz"]
+# Instance data must be on a local disk: SQLite on a network file system is slow and unsafe.
+WORK = Path(os.environ.get("SYNTH_WORK", "/tmp/kimi_synth"))
+APP_ENV = {
+    "SEED_ROOT": "/alloc/data", "ENV_DB_DIR": "/alloc/data", "CURRENT_DATE": "2025-10-14",
+    "LOGGED_IN_NAME": "Deborah Hamilton", "LOGGED_IN_USER": "deborah.hamilton@cultivacore.com",
+    "LOGGED_IN_EMAIL": "deborah.hamilton@cultivacore.com", "LOGGED_IN_USER_ID": "24",
+    "SNAPSHOT_INTERVAL_MINUTES": "0",
+}

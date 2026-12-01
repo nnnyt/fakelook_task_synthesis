@@ -1,0 +1,1073 @@
+{
+  "area": "calendar",
+  "functions": [
+    {
+      "id": "schedule_meeting",
+      "summary": "Create a calendar event, optionally recurring, and invite people to it.",
+      "tools": [
+        "create_calendar_event"
+      ],
+      "object": "calendar event",
+      "read_with": [
+        "get_calendar_event",
+        "list_calendar_events"
+      ],
+      "parameters": [
+        {
+          "name": "subject",
+          "type": "string",
+          "status": "verified",
+          "probe": "wrote PROBE-cal-02; diff calendar_events.title; get returns subject",
+          "read": {
+            "tool": "get_calendar_event",
+            "field": "subject"
+          },
+          "db": {
+            "table": "calendar_events",
+            "column": "title"
+          },
+          "existing": "free text, e.g. Sprint Planning Session",
+          "note": ""
+        },
+        {
+          "name": "startDateTime",
+          "type": "string",
+          "status": "verified",
+          "probe": "wrote 2025-10-20T10:00:00Z; diff startDateTime same; get returns it; all-day event came back as 2025-10-24T00:00:00.000Z",
+          "read": {
+            "tool": "get_calendar_event",
+            "field": "startDateTime"
+          },
+          "db": {
+            "table": "calendar_events",
+            "column": "startDateTime"
+          },
+          "existing": "start minutes: 00 in 348 events, 30 in 218, 15 in 122, 45 in 119, other 4",
+          "note": "stored with .000Z when isAllDay=true"
+        },
+        {
+          "name": "endDateTime",
+          "type": "string",
+          "status": "verified",
+          "probe": "wrote 2025-10-20T11:00:00Z; diff endDateTime same; get returns it",
+          "read": {
+            "tool": "get_calendar_event",
+            "field": "endDateTime"
+          },
+          "db": {
+            "table": "calendar_events",
+            "column": "endDateTime"
+          },
+          "existing": "duration minutes: 60 in 226 events, 30 in 197, 45 in 121, 90 in 62, 75 in 62, 2880 in 31",
+          "note": ""
+        },
+        {
+          "name": "calendarId",
+          "type": "string/number",
+          "stored_default": 1,
+          "status": "verified",
+          "probe": "wrote 4; diff calendarId=4; get returns calendarId=4; id 999 -> ItemNotFound, nothing written",
+          "read": {
+            "tool": "get_calendar_event",
+            "field": "calendarId"
+          },
+          "db": {
+            "table": "calendar_events",
+            "column": "calendarId"
+          },
+          "existing": "calendarId 1 in 389 events, 5 in 227, 4 in 211",
+          "note": "omitted: stored 1 (Deborah's own calendar)"
+        },
+        {
+          "name": "location",
+          "type": "string",
+          "stored_default": null,
+          "status": "verified",
+          "probe": "wrote Room PROBE; diff location; get returns location",
+          "read": {
+            "tool": "get_calendar_event",
+            "field": "location"
+          },
+          "db": {
+            "table": "calendar_events",
+            "column": "location"
+          },
+          "existing": "free text; null in 441 events, set in 384",
+          "note": ""
+        },
+        {
+          "name": "body",
+          "type": "string",
+          "status": "verified",
+          "probe": "wrote PROBE body; diff description and bodyHtml both set; get returns body",
+          "read": {
+            "tool": "get_calendar_event",
+            "field": "body"
+          },
+          "db": {
+            "table": "calendar_events",
+            "column": "description"
+          },
+          "existing": "free text; description set in 568 events, null in 257",
+          "note": "stored as plain text in both description and bodyHtml; existing events have <p>..</p> html"
+        },
+        {
+          "name": "attendees",
+          "type": "array of email strings",
+          "status": "verified",
+          "probe": "wrote 2 addresses; diff: one calendar_attendees row each (type required, status needsAction, name = the email) plus organizer row for Deborah (accepted); get returns attendees",
+          "read": {
+            "tool": "get_calendar_event",
+            "field": "attendees"
+          },
+          "db": {
+            "table": "calendar_attendees",
+            "column": "email"
+          },
+          "existing": "attendee type: optional 2115 rows, required 1715",
+          "note": "attendee name stored as the email, not the person's name; type always required and no tool sets it"
+        },
+        {
+          "name": "isAllDay",
+          "type": "boolean",
+          "default": false,
+          "stored_default": 0,
+          "status": "verified",
+          "probe": "wrote true; diff isAllDay=1 (event 828 and 832); get returns isAllDay=true (832)",
+          "read": {
+            "tool": "get_calendar_event",
+            "field": "isAllDay"
+          },
+          "db": {
+            "table": "calendar_events",
+            "column": "isAllDay"
+          },
+          "existing": "0 in 754 events, 1 in 71",
+          "note": ""
+        },
+        {
+          "name": "isInPersonMeeting",
+          "type": "boolean",
+          "default": false,
+          "stored_default": 1,
+          "status": "verified",
+          "probe": "wrote true; diff isOnlineMeeting=0; get returns isOnlineMeeting=false",
+          "read": {
+            "tool": "get_calendar_event",
+            "field": "isOnlineMeeting"
+          },
+          "db": {
+            "table": "calendar_events",
+            "column": "isOnlineMeeting"
+          },
+          "existing": "isOnlineMeeting: 0 in 747 events, 1 in 78",
+          "note": "the declared default false stored isOnlineMeeting=1 (online); true stores 0. get has no isInPersonMeeting field, it returns isOnlineMeeting (inverted); onlineMeetingUrl and provider stayed null"
+        },
+        {
+          "name": "importance",
+          "type": "string",
+          "choices": [
+            "low",
+            "normal",
+            "high"
+          ],
+          "default": "normal",
+          "stored_default": "normal",
+          "status": "verified",
+          "probe": "wrote high; diff importance=high; get returns importance",
+          "read": {
+            "tool": "get_calendar_event",
+            "field": "importance"
+          },
+          "db": {
+            "table": "calendar_events",
+            "column": "importance"
+          },
+          "existing": "normal 627, high 200 (low 0)",
+          "note": "also wrote low on a create (event 828), diff importance=low"
+        },
+        {
+          "name": "showAs",
+          "type": "string",
+          "choices": [
+            "free",
+            "tentative",
+            "busy",
+            "oof",
+            "workingElsewhere"
+          ],
+          "default": "busy",
+          "stored_default": "busy",
+          "status": "verified",
+          "probe": "wrote tentative; diff showAs=tentative; get returns showAs; oof written on 828, diff showAs=oof",
+          "read": {
+            "tool": "get_calendar_event",
+            "field": "showAs"
+          },
+          "db": {
+            "table": "calendar_events",
+            "column": "showAs"
+          },
+          "existing": "busy 725, oof 66, tentative 29, opaque 5, free 2",
+          "note": "workingElsewhere not written; existing data has value opaque which is not a declared choice"
+        },
+        {
+          "name": "reminderMinutesBeforeStart",
+          "type": "number",
+          "default": 15,
+          "stored_default": 15,
+          "status": "verified",
+          "probe": "wrote 45; diff reminderMinutes=45; get returns reminderMinutesBeforeStart=45",
+          "read": {
+            "tool": "get_calendar_event",
+            "field": "reminderMinutesBeforeStart"
+          },
+          "db": {
+            "table": "calendar_events",
+            "column": "reminderMinutes"
+          },
+          "existing": "15 in all 825 events (no variation)",
+          "note": "read name differs from the db column"
+        },
+        {
+          "name": "responseRequested",
+          "type": "boolean",
+          "default": false,
+          "stored_default": 0,
+          "status": "verified",
+          "probe": "wrote true; diff responseRequested=1; list_calendar_events returns responseRequested=true; get_calendar_event does not return it",
+          "read": {
+            "tool": "list_calendar_events",
+            "field": "responseRequested"
+          },
+          "db": {
+            "table": "calendar_events",
+            "column": "responseRequested"
+          },
+          "existing": "1 in 818 events, 0 in 7",
+          "note": "readable only through list_calendar_events"
+        },
+        {
+          "name": "allowForwarding",
+          "type": "boolean",
+          "default": false,
+          "stored_default": 0,
+          "status": "verified",
+          "probe": "wrote true; diff isAllowForwarding=1; get returns allowForwarding=true",
+          "read": {
+            "tool": "get_calendar_event",
+            "field": "allowForwarding"
+          },
+          "db": {
+            "table": "calendar_events",
+            "column": "isAllowForwarding"
+          },
+          "existing": "0 in all 825 events (no variation)",
+          "note": "read name differs from the db column"
+        },
+        {
+          "name": "categories",
+          "type": "array of strings",
+          "choices": "names from get_calendar_categories (about 100, ids negative)",
+          "status": "verified",
+          "probe": "wrote ['Update'] / ['Project','Client']; diff categories column JSON text; get returns categories list. Unknown name 'NoSuchCat' rejected: Invalid category, nothing written",
+          "read": {
+            "tool": "get_calendar_event",
+            "field": "categories"
+          },
+          "db": {
+            "table": "calendar_events",
+            "column": "categories"
+          },
+          "existing": "null in all 825 events; calendar_categories rows exist but event_categories is empty",
+          "note": "stored as JSON text in calendar_events.categories; event_categories table is not written"
+        },
+        {
+          "name": "isRecurring",
+          "type": "boolean",
+          "default": false,
+          "stored_default": 0,
+          "status": "verified",
+          "probe": "wrote true; diff isRecurring=1 and a recurrence_rules row; get returns isRecurring=true and recurrence",
+          "read": {
+            "tool": "get_calendar_event",
+            "field": "isRecurring"
+          },
+          "db": {
+            "table": "calendar_events",
+            "column": "isRecurring"
+          },
+          "existing": "0 in 764 events, 1 in 61",
+          "note": "isRecurring=false with recurrenceType given wrote no recurrence_rules row"
+        },
+        {
+          "name": "recurrenceType",
+          "type": "string",
+          "choices": [
+            "daily",
+            "weekly",
+            "monthly",
+            "yearly"
+          ],
+          "default": "daily",
+          "status": "verified",
+          "probe": "wrote weekly/monthly/daily/yearly; diff recurrence_rules.pattern.type = weekly, absoluteMonthly, daily, absoluteYearly; get returns recurrence.pattern.type",
+          "read": {
+            "tool": "get_calendar_event",
+            "field": "recurrence.pattern.type"
+          },
+          "db": {
+            "table": "recurrence_rules",
+            "column": "pattern"
+          },
+          "existing": "recurrence_rules for original events: weekly interval 1 numbered, 2 rules",
+          "note": "monthly/yearly are stored as absoluteMonthly/absoluteYearly with dayOfMonth (and month); recurrence data is in recurrence_rules.pattern JSON, not in calendar_events"
+        },
+        {
+          "name": "recurrenceInterval",
+          "type": "integer",
+          "default": 1,
+          "stored_default": 1,
+          "status": "verified",
+          "probe": "wrote 2 (weekly) / 3 (monthly) / 2 (daily); diff pattern.interval; get returns recurrence.pattern.interval",
+          "read": {
+            "tool": "get_calendar_event",
+            "field": "recurrence.pattern.interval"
+          },
+          "db": {
+            "table": "recurrence_rules",
+            "column": "pattern"
+          },
+          "existing": "original rules: interval 1",
+          "note": ""
+        },
+        {
+          "name": "recurrenceDaysOfWeek",
+          "type": "array",
+          "choices": [
+            "sunday",
+            "monday",
+            "tuesday",
+            "wednesday",
+            "thursday",
+            "friday",
+            "saturday"
+          ],
+          "status": "verified",
+          "probe": "wrote [monday,wednesday]; diff pattern.daysOfWeek; get returns them. weekly without it stored [wednesday] (start date's weekday)",
+          "read": {
+            "tool": "get_calendar_event",
+            "field": "recurrence.pattern.daysOfWeek"
+          },
+          "db": {
+            "table": "recurrence_rules",
+            "column": "pattern"
+          },
+          "note": "event 827 starts Tuesday but the weekly rule was monday+wednesday; the first listed occurrence in list_calendar_events was 2025-10-22 (827_2025-10-22), the start day itself was not listed"
+        },
+        {
+          "name": "recurrenceEndDate",
+          "type": "string",
+          "status": "verified",
+          "probe": "wrote 2025-12-31 / 2025-11-30; diff range.type=endDate, range.endDate; get returns recurrence.range.endDate; omitted: range.type=noEnd",
+          "read": {
+            "tool": "get_calendar_event",
+            "field": "recurrence.range.endDate"
+          },
+          "db": {
+            "table": "recurrence_rules",
+            "column": "range"
+          },
+          "note": "range.startDate was the event date on create and today (2025-10-14) on update"
+        }
+      ],
+      "side_effects": [
+        "with attendees: writes one invitation row to messages (subject 'Meeting Invitation: <subject>') with email_folders rows for the organizer and each attendee",
+        "writes calendar_event_changes (changeType created), calendar_attendees row for Deborah as accepted organizer, recurrence_rules row when recurring",
+        "no invitation mail was written when there were no attendees"
+      ],
+      "notes": [
+        "the organizer is stored as JSON in calendar_events.organizer; get returns it as organizer for created events, but null for seed events",
+        "attendee type (required/optional) and per-attendee status exist but no create tool sets type",
+        "isInPersonMeeting declared default false stores isOnlineMeeting=1; onlineMeetingUrl stays null",
+        "sensitivity is 'normal' in all events and not a parameter"
+      ]
+    },
+    {
+      "id": "edit_meeting",
+      "summary": "Change an existing calendar event: time, place, people, flags, move to another calendar, change recurrence.",
+      "tools": [
+        "update_calendar_event"
+      ],
+      "object": "calendar event",
+      "read_with": [
+        "get_calendar_event",
+        "list_calendar_events"
+      ],
+      "parameters": [
+        {
+          "name": "eventId",
+          "type": "string/number",
+          "status": "verified",
+          "probe": "used on events 826, 827, 192 etc; the same row was changed each time (diff ~ on that id)",
+          "read": {
+            "tool": "get_calendar_event",
+            "field": "id"
+          },
+          "db": {
+            "table": "calendar_events",
+            "column": "id"
+          },
+          "note": ""
+        },
+        {
+          "name": "subject",
+          "type": "string",
+          "status": "verified",
+          "probe": "wrote PROBE-cal-04; diff calendar_events.title changed; get returns subject",
+          "read": {
+            "tool": "get_calendar_event",
+            "field": "subject"
+          },
+          "db": {
+            "table": "calendar_events",
+            "column": "title"
+          },
+          "existing": "free text, e.g. Sprint Planning Session",
+          "note": ""
+        },
+        {
+          "name": "startDateTime",
+          "type": "string",
+          "status": "not-probed",
+          "probe": "update with only startDateTime 14:00 (old end 11:00) was rejected: End time must be after start time; nothing written. Start change itself not stored in any successful call",
+          "existing": "start minutes: 00 in 348 events, 30 in 218, 15 in 122, 45 in 119, other 4",
+          "note": "the only update that changed the start was rejected (end before start); update of start together with end not run"
+        },
+        {
+          "name": "endDateTime",
+          "type": "string",
+          "status": "verified",
+          "probe": "wrote 2025-10-20T15:00:00Z (old 11:00); diff endDateTime changed; get returns endDateTime",
+          "read": {
+            "tool": "get_calendar_event",
+            "field": "endDateTime"
+          },
+          "db": {
+            "table": "calendar_events",
+            "column": "endDateTime"
+          },
+          "existing": "duration minutes: 60 in 226 events, 30 in 197, 45 in 121, 90 in 62, 75 in 62, 2880 in 31",
+          "note": ""
+        },
+        {
+          "name": "calendarId",
+          "type": "string/number",
+          "status": "verified",
+          "probe": "wrote 5 (event was in 1); diff calendarId 1->5; get returns calendarId=5; calendar_event_changes changeType=moved",
+          "read": {
+            "tool": "get_calendar_event",
+            "field": "calendarId"
+          },
+          "db": {
+            "table": "calendar_events",
+            "column": "calendarId"
+          },
+          "existing": "calendarId 1 in 389 events, 5 in 227, 4 in 211",
+          "note": ""
+        },
+        {
+          "name": "location",
+          "type": "string",
+          "status": "verified",
+          "probe": "wrote Room U; diff location null->Room U; get returns location",
+          "read": {
+            "tool": "get_calendar_event",
+            "field": "location"
+          },
+          "db": {
+            "table": "calendar_events",
+            "column": "location"
+          },
+          "existing": "free text; null in 441 events, set in 384",
+          "note": ""
+        },
+        {
+          "name": "body",
+          "type": "string",
+          "status": "verified",
+          "probe": "wrote U body; diff description and bodyHtml set; get returns body",
+          "read": {
+            "tool": "get_calendar_event",
+            "field": "body"
+          },
+          "db": {
+            "table": "calendar_events",
+            "column": "description"
+          },
+          "existing": "free text; description set in 568 events, null in 257",
+          "note": "stored as plain text in both description and bodyHtml; existing events have <p>..</p> html"
+        },
+        {
+          "name": "attendees",
+          "type": "array of email strings",
+          "status": "verified",
+          "probe": "wrote emily.bailey@...; diff: one new calendar_attendees row (type required, status needsAction, name = email) and the organizer's row (Deborah) DELETED; get returns attendees",
+          "read": {
+            "tool": "get_calendar_event",
+            "field": "attendees"
+          },
+          "db": {
+            "table": "calendar_attendees",
+            "column": "email"
+          },
+          "existing": "attendee type: optional 2115 rows, required 1715",
+          "note": "attendee name stored as the email, not the person's name; type always required and no tool sets it; the list is replaced and the organizer is dropped; no mail was written on update"
+        },
+        {
+          "name": "isAllDay",
+          "type": "boolean",
+          "status": "not-probed",
+          "probe": "not given in the update call",
+          "existing": "0 in 754 events, 1 in 71",
+          "note": ""
+        },
+        {
+          "name": "isInPersonMeeting",
+          "type": "boolean",
+          "status": "verified",
+          "probe": "wrote true; diff isOnlineMeeting=0; get returns isOnlineMeeting=false",
+          "read": {
+            "tool": "get_calendar_event",
+            "field": "isOnlineMeeting"
+          },
+          "db": {
+            "table": "calendar_events",
+            "column": "isOnlineMeeting"
+          },
+          "existing": "isOnlineMeeting: 0 in 747 events, 1 in 78",
+          "note": "stored inverted in isOnlineMeeting; update with true changed 1->0"
+        },
+        {
+          "name": "importance",
+          "type": "string",
+          "choices": [
+            "low",
+            "normal",
+            "high"
+          ],
+          "status": "verified",
+          "probe": "wrote high; diff importance normal->high; get returns importance",
+          "read": {
+            "tool": "get_calendar_event",
+            "field": "importance"
+          },
+          "db": {
+            "table": "calendar_events",
+            "column": "importance"
+          },
+          "existing": "normal 627, high 200 (low 0)",
+          "note": "also wrote low on a create (event 828), diff importance=low"
+        },
+        {
+          "name": "showAs",
+          "type": "string",
+          "choices": [
+            "free",
+            "tentative",
+            "busy",
+            "oof",
+            "workingElsewhere"
+          ],
+          "status": "verified",
+          "probe": "wrote free; diff showAs busy->free; get returns showAs",
+          "read": {
+            "tool": "get_calendar_event",
+            "field": "showAs"
+          },
+          "db": {
+            "table": "calendar_events",
+            "column": "showAs"
+          },
+          "existing": "busy 725, oof 66, tentative 29, opaque 5, free 2",
+          "note": "workingElsewhere not written; existing data has value opaque which is not a declared choice"
+        },
+        {
+          "name": "reminderMinutesBeforeStart",
+          "type": "number",
+          "status": "verified",
+          "probe": "wrote 45; diff reminderMinutes 15->45; get returns reminderMinutesBeforeStart=45",
+          "read": {
+            "tool": "get_calendar_event",
+            "field": "reminderMinutesBeforeStart"
+          },
+          "db": {
+            "table": "calendar_events",
+            "column": "reminderMinutes"
+          },
+          "existing": "15 in all 825 events (no variation)",
+          "note": "read name differs from the db column"
+        },
+        {
+          "name": "responseRequested",
+          "type": "boolean",
+          "status": "verified",
+          "probe": "wrote true; diff responseRequested 0->1; list_calendar_events returns responseRequested=true; get_calendar_event does not return it",
+          "read": {
+            "tool": "list_calendar_events",
+            "field": "responseRequested"
+          },
+          "db": {
+            "table": "calendar_events",
+            "column": "responseRequested"
+          },
+          "existing": "1 in 818 events, 0 in 7",
+          "note": "readable only through list_calendar_events"
+        },
+        {
+          "name": "allowForwarding",
+          "type": "boolean",
+          "status": "verified",
+          "probe": "wrote true; diff isAllowForwarding 0->1; get returns allowForwarding=true",
+          "read": {
+            "tool": "get_calendar_event",
+            "field": "allowForwarding"
+          },
+          "db": {
+            "table": "calendar_events",
+            "column": "isAllowForwarding"
+          },
+          "existing": "0 in all 825 events (no variation)",
+          "note": "read name differs from the db column"
+        },
+        {
+          "name": "categories",
+          "type": "array of strings",
+          "choices": "names from get_calendar_categories (about 100, ids negative)",
+          "status": "verified",
+          "probe": "wrote ['Update'] / ['Project','Client']; diff categories column JSON text; get returns categories list. Unknown name 'NoSuchCat' rejected: Invalid category, nothing written",
+          "read": {
+            "tool": "get_calendar_event",
+            "field": "categories"
+          },
+          "db": {
+            "table": "calendar_events",
+            "column": "categories"
+          },
+          "existing": "null in all 825 events; calendar_categories rows exist but event_categories is empty",
+          "note": "stored as JSON text in calendar_events.categories; event_categories table is not written"
+        },
+        {
+          "name": "isRecurring",
+          "type": "boolean",
+          "status": "verified",
+          "probe": "wrote true; diff isRecurring=1 and a recurrence_rules row; get returns isRecurring=true and recurrence",
+          "read": {
+            "tool": "get_calendar_event",
+            "field": "isRecurring"
+          },
+          "db": {
+            "table": "calendar_events",
+            "column": "isRecurring"
+          },
+          "existing": "0 in 764 events, 1 in 61",
+          "note": "the recurrence_rules startDate was today 2025-10-14, not the event date"
+        },
+        {
+          "name": "recurrenceType",
+          "type": "string",
+          "choices": [
+            "daily",
+            "weekly",
+            "monthly",
+            "yearly"
+          ],
+          "status": "verified",
+          "probe": "wrote weekly/monthly/daily/yearly; diff recurrence_rules.pattern.type = weekly, absoluteMonthly, daily, absoluteYearly; get returns recurrence.pattern.type",
+          "read": {
+            "tool": "get_calendar_event",
+            "field": "recurrence.pattern.type"
+          },
+          "db": {
+            "table": "recurrence_rules",
+            "column": "pattern"
+          },
+          "existing": "recurrence_rules for original events: weekly interval 1 numbered, 2 rules",
+          "note": "monthly/yearly are stored as absoluteMonthly/absoluteYearly with dayOfMonth (and month); recurrence data is in recurrence_rules.pattern JSON, not in calendar_events"
+        },
+        {
+          "name": "recurrenceInterval",
+          "type": "integer",
+          "status": "verified",
+          "probe": "wrote 2 (weekly) / 3 (monthly) / 2 (daily); diff pattern.interval; get returns recurrence.pattern.interval",
+          "read": {
+            "tool": "get_calendar_event",
+            "field": "recurrence.pattern.interval"
+          },
+          "db": {
+            "table": "recurrence_rules",
+            "column": "pattern"
+          },
+          "existing": "original rules: interval 1",
+          "note": ""
+        },
+        {
+          "name": "recurrenceDaysOfWeek",
+          "type": "array",
+          "choices": [
+            "sunday",
+            "monday",
+            "tuesday",
+            "wednesday",
+            "thursday",
+            "friday",
+            "saturday"
+          ],
+          "status": "not-probed",
+          "probe": "not given in the update call",
+          "note": ""
+        },
+        {
+          "name": "recurrenceEndDate",
+          "type": "string",
+          "status": "verified",
+          "probe": "wrote 2025-12-31 / 2025-11-30; diff range.type=endDate, range.endDate; get returns recurrence.range.endDate; omitted: range.type=noEnd",
+          "read": {
+            "tool": "get_calendar_event",
+            "field": "recurrence.range.endDate"
+          },
+          "db": {
+            "table": "recurrence_rules",
+            "column": "range"
+          },
+          "note": "range.startDate was the event date on create and today (2025-10-14) on update"
+        }
+      ],
+      "side_effects": [
+        "writes calendar_event_changes (changeType moved when calendarId changed, else updated presumably)",
+        "no messages rows were written by the update (no update notification mail)",
+        "creates a recurrence_rules row when isRecurring set true"
+      ],
+      "notes": [
+        "the same row (calendar_events id 826) was updated, not a new one"
+      ]
+    },
+    {
+      "id": "cancel_meeting",
+      "summary": "Cancel an event: it stays, with 'Canceled:' prefixed, and attendees are notified.",
+      "tools": [
+        "cancel_calendar_event"
+      ],
+      "object": "calendar event",
+      "read_with": [
+        "get_calendar_event"
+      ],
+      "parameters": [
+        {
+          "name": "eventId",
+          "type": "string/number",
+          "status": "verified",
+          "probe": "used on events 826, 827, 192 etc; the same row was changed each time (diff ~ on that id)",
+          "read": {
+            "tool": "get_calendar_event",
+            "field": "id"
+          },
+          "db": {
+            "table": "calendar_events",
+            "column": "id"
+          },
+          "note": ""
+        },
+        {
+          "name": "comment",
+          "type": "string",
+          "stored_default": "This event has been cancelled",
+          "status": "write-only",
+          "probe": "wrote PROBE-cancel-comment; diff calendar_event_changes.comment; no read tool returns it; omitted: stored 'This event has been cancelled'",
+          "db": {
+            "table": "calendar_event_changes",
+            "column": "comment"
+          },
+          "note": "not returned by get_calendar_event; the cancellation mail body may contain it (not checked)"
+        },
+        {
+          "name": "sendCancellation",
+          "type": "boolean",
+          "status": "unusable",
+          "probe": "wrote true: mails to organizer and both attendees; wrote false: still wrote a messages row to an attendee (user 27) and one to Deborah",
+          "note": "false did not stop the cancellation mails; no read tool returns the flag"
+        }
+      ],
+      "side_effects": [
+        "title becomes 'Canceled: <title>' in calendar_events.title; get returns isCancelled=true; showAs became free on the first cancel but not on the second",
+        "writes messages 'Canceled: Canceled: <title>' (double prefix) to each attendee and 'RE: Meeting Invitation: ...' to Deborah",
+        "writes calendar_event_changes changeType cancelled"
+      ],
+      "notes": []
+    },
+    {
+      "id": "delete_event",
+      "summary": "Delete a calendar event completely.",
+      "tools": [
+        "delete_calendar_event"
+      ],
+      "object": "calendar event",
+      "read_with": [
+        "get_calendar_event"
+      ],
+      "parameters": [
+        {
+          "name": "eventId",
+          "type": "string/number",
+          "status": "verified",
+          "probe": "used on events 826, 827, 192 etc; the same row was changed each time (diff ~ on that id)",
+          "read": {
+            "tool": "get_calendar_event",
+            "field": "id"
+          },
+          "db": {
+            "table": "calendar_events",
+            "column": "id"
+          },
+          "note": ""
+        }
+      ],
+      "side_effects": [
+        "deletes calendar_events, calendar_attendees, recurrence_rules rows and also the earlier calendar_event_changes rows of that event; writes a new calendar_event_changes row changeType deleted"
+      ],
+      "notes": [
+        "probed on an event whose only attendee was Deborah; no mail was written; not probed with other attendees"
+      ]
+    },
+    {
+      "id": "respond_to_invitation",
+      "summary": "Accept, decline or tentatively accept a meeting that Deborah is invited to.",
+      "tools": [
+        "accept_meeting",
+        "decline_meeting",
+        "tentatively_accept_meeting"
+      ],
+      "object": "attendee response",
+      "read_with": [
+        "get_calendar_event"
+      ],
+      "parameters": [
+        {
+          "name": "eventId",
+          "type": "string/number",
+          "status": "verified",
+          "probe": "used on events 826, 827, 192 etc; the same row was changed each time (diff ~ on that id)",
+          "read": {
+            "tool": "get_calendar_event",
+            "field": "id"
+          },
+          "db": {
+            "table": "calendar_events",
+            "column": "id"
+          },
+          "note": ""
+        }
+      ],
+      "side_effects": [
+        "updates the existing attendee row; no messages rows were written"
+      ],
+      "notes": [
+        "accept/decline/tentative are three tools with only eventId: they set calendar_attendees.status (accepted/declined/tentative) and responseDateTime; verified on events 192, 197, 199 with get_calendar_event attendees[].status.response not re-read",
+        "calendar_attendees has comment and proposedNewTime columns that no tool sets"
+      ]
+    },
+    {
+      "id": "create_calendar",
+      "summary": "Create a new calendar.",
+      "tools": [
+        "create_calendar"
+      ],
+      "object": "calendar",
+      "read_with": [
+        "get_calendar",
+        "list_calendars"
+      ],
+      "parameters": [
+        {
+          "name": "name",
+          "type": "string",
+          "status": "verified",
+          "probe": "wrote PROBE-calendar-01; diff calendars.name; get_calendar returns name",
+          "read": {
+            "tool": "get_calendar",
+            "field": "name"
+          },
+          "db": {
+            "table": "calendars",
+            "column": "name"
+          },
+          "existing": "Calendar, Birthdays, United States holidays, Team Calendar, Work Calendar",
+          "note": ""
+        },
+        {
+          "name": "color",
+          "type": "string",
+          "choices": "names from get_calendar_colors",
+          "stored_default": "#0078d4",
+          "status": "verified",
+          "probe": "wrote lightPink; diff color=#8e8cd8; get_calendar returns lightPink; omitted: stored #0078d4 (get would show the matching name); notacolor rejected: Invalid color format",
+          "read": {
+            "tool": "get_calendar",
+            "field": "color"
+          },
+          "db": {
+            "table": "calendars",
+            "column": "color"
+          },
+          "existing": "hex values in db: #0078d4 x2, others once",
+          "note": "db holds the hex value, the tools use the colour name"
+        }
+      ],
+      "side_effects": [
+        "writes calendar_changes (created)"
+      ],
+      "notes": [
+        "isDefault 0, canEdit 1, owner Deborah are fixed"
+      ]
+    },
+    {
+      "id": "edit_calendar",
+      "summary": "Rename or recolour a calendar.",
+      "tools": [
+        "update_calendar"
+      ],
+      "object": "calendar",
+      "read_with": [
+        "get_calendar",
+        "list_calendars"
+      ],
+      "parameters": [
+        {
+          "name": "calendarId",
+          "type": "string/number",
+          "status": "verified",
+          "probe": "used 7; same row updated",
+          "read": {
+            "tool": "get_calendar",
+            "field": "id"
+          },
+          "db": {
+            "table": "calendars",
+            "column": "id"
+          },
+          "note": ""
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "status": "verified",
+          "probe": "wrote PROBE-calendar-02b; diff name changed; get_calendar returns it",
+          "read": {
+            "tool": "get_calendar",
+            "field": "name"
+          },
+          "db": {
+            "table": "calendars",
+            "column": "name"
+          },
+          "note": ""
+        },
+        {
+          "name": "color",
+          "type": "string",
+          "status": "verified",
+          "probe": "wrote orange; diff color #8e8cd8->#f07c47; get_calendar returns orange",
+          "read": {
+            "tool": "get_calendar",
+            "field": "color"
+          },
+          "db": {
+            "table": "calendars",
+            "column": "color"
+          },
+          "note": "hex in db"
+        }
+      ],
+      "side_effects": [
+        "writes calendar_changes (updated)"
+      ],
+      "notes": []
+    },
+    {
+      "id": "delete_calendar",
+      "summary": "Delete a calendar.",
+      "tools": [
+        "delete_calendar"
+      ],
+      "object": "calendar",
+      "read_with": [
+        "list_calendars"
+      ],
+      "parameters": [
+        {
+          "name": "calendarId",
+          "type": "string/number",
+          "status": "verified",
+          "probe": "deleted 6; diff removed calendars row and its calendar_changes row",
+          "read": {
+            "tool": "list_calendars",
+            "field": "id"
+          },
+          "db": {
+            "table": "calendars",
+            "column": "id"
+          },
+          "note": ""
+        }
+      ],
+      "side_effects": [
+        "deletes the calendar's calendar_changes rows"
+      ],
+      "notes": [
+        "calendar with events not probed"
+      ]
+    }
+  ],
+  "skipped": [
+    {
+      "tool": "get_calendar_event",
+      "why": "read tool (named in read_with)"
+    },
+    {
+      "tool": "list_calendar_events",
+      "why": "read tool (named in read_with)"
+    },
+    {
+      "tool": "get_calendar",
+      "why": "read tool (named in read_with)"
+    },
+    {
+      "tool": "list_calendars",
+      "why": "read tool (named in read_with)"
+    },
+    {
+      "tool": "get_calendar_colors",
+      "why": "returns a fixed list of colour names and hex values"
+    },
+    {
+      "tool": "get_calendar_categories",
+      "why": "returns a fixed list of about 100 category names (ids negative)"
+    }
+  ],
+  "behaviours": [
+    "create_calendar_event with isInPersonMeeting omitted (declared default false) stored isOnlineMeeting=1 but onlineMeetingUrl null; isInPersonMeeting=true stored 0",
+    "update_calendar_event with attendees replaced the whole list and deleted the organizer's own attendee row; no update mail was written",
+    "update_calendar_event with only a later startDateTime failed with 'End time must be after start time' instead of keeping or shifting the end",
+    "update_calendar_event set the recurrence startDate to the app date 2025-10-14, create set it to the event date",
+    "a weekly recurring event created with daysOfWeek [monday,wednesday] on a Tuesday start did not list the Tuesday start day in list_calendar_events; occurrence ids look like 827_2025-10-22",
+    "cancel_calendar_event with sendCancellation=false still wrote cancellation mails; subject double-prefixed 'Canceled: Canceled: ...'; the second cancel kept showAs, the first changed showAs tentative->free",
+    "cancel_calendar_event renames the event (title prefix 'Canceled: ') and keeps the row, isCancelled=true in get",
+    "delete_calendar_event also removed the earlier calendar_event_changes rows of the event",
+    "attendees from create are stored with name equal to the email address",
+    "get_calendar_event does not return responseRequested; list_calendar_events does",
+    "list_calendar_events calendarIds must be strings; numbers fail validation",
+    "colours: tools use names (orange), the database stores hex (#f07c47)",
+    "all-day events written as ...T00:00:00Z are stored and returned as ...T00:00:00.000Z",
+    "existing data: reminderMinutes is 15 and isAllowForwarding is 0 in all 825 events, categories empty in all, so no company convention is visible in these columns"
+  ]
+}

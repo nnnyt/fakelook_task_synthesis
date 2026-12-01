@@ -1,0 +1,8 @@
+{
+ "calendar": ["calendar", "meeting"],
+ "mail": ["email", "mail", "draft", "conversation_messages"],
+ "contacts": ["contact", "people"],
+ "todo": ["todo", "task"],
+ "teams": ["team", "channel", "chat"],
+ "drive": ["drive", "folder"]
+}
