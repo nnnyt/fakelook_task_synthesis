@@ -7,7 +7,7 @@
 An instance is one container with its own database. `--seed` starts it from a modified
 copy of the base database (a "world"); without it, the instance starts from the base world.
 """
-import argparse, json, shutil, subprocess, sys, time, urllib.request
+import argparse, json, shutil, subprocess, sys, time, urllib.error, urllib.request
 from . import config
 
 
@@ -37,7 +37,7 @@ def ensure_image():
         podman("load", "-i", str(tar))
 
 
-def up(name, seed=None):
+def up(name, seed=None, quiet=False):
     home = config.WORK / name
     if (home / "instance.json").exists():
         raise SystemExit(f"Instance {name} exists already. Use it, or run `down` first.")
@@ -78,7 +78,9 @@ def up(name, seed=None):
         down(name, quiet=True)
         raise SystemExit("The instance did not become ready in 240 s.\n" + logs.stdout[-1500:] + logs.stderr[-1500:])
     (home / "instance.json").write_text(json.dumps(meta, indent=1))
-    print(json.dumps(meta, indent=1))
+    if not quiet:
+        print(json.dumps(meta, indent=1))
+    return meta
 
 
 def down(name, quiet=False):
