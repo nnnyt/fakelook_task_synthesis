@@ -25,9 +25,9 @@
           "mark.clark@cultivacore.com"
         ],
         "cc": [
-          "jackson.carter@cultivacore.com"
+          "engineering-archive@cultivacore.com"
         ],
-        "importance": "high",
+        "importance": "low",
         "subject": "Engineering Sync on Tuesday 21 October",
         "body": "Hi all,\n\nThe Engineering Sync is on Tuesday 21 October at 13:30 UTC. We will cover the incident review and the release freeze. The invitation is coming.\n\nThanks,\nDeborah"
       }

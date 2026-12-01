@@ -10,7 +10,9 @@ Checks, in order:
   5. the reference solution scores 1.0 with every leaf passed;
   6. the `naive` variant (the job done without looking at precedents) passes the core and fails
      every convention leaf;
-  7. for each convention, some variant fails exactly that leaf.
+  7. for each convention, some variant fails exactly that leaf;
+  8. when the twin task is written: the twin's reference solution, run in this world, does the job
+     and fails every convention whose value differs between the two worlds.
 
 Solutions are run through the tools, each on a fresh instance. The result is written to
 tasks/<task>/accept.json. `--only reference --keep` runs one solution and leaves its instance
@@ -165,6 +167,24 @@ def accept(task, only=None, keep=False):
                 problems.append(f"naive must pass the core and fail every convention leaf; it fails {failed}")
             if failed != sorted(v.get("fails", [])):
                 problems.append(f"variant {sol} says it fails {sorted(v.get('fails', []))}, but it fails {failed}")
+    # The twin's reference solution is right in the twin's world. Here, where the same rules have
+    # other values, it must still do the job and fail every convention whose value differs.
+    twin = spec.get("twin")
+    tdir2 = config.REPO / "tasks" / str(twin)
+    if twin and (tdir2 / "solutions.json").exists():
+        other = json.loads((tdir2 / "spec.json").read_text())
+        theirs = {r["rule"]: r["value"] for r in other["rules"]}
+        want = sorted(f"conv:{r['rule']}" for r in spec["rules"] if theirs.get(r["rule"]) != r["value"])
+        r = runs["twin_reference"] = run_solution(task, spec, json.loads((tdir2 / "solutions.json").read_text()), "reference", f"acc-{task}-twin")
+        if r["score"] is None:
+            problems.append(f"twin_reference: the judge failed: {r['error']}")
+        else:
+            failed = sorted(k for k, ok in r["leaves"].items() if not ok)
+            # A value of the twin's world may not exist here at all (a calendar that only the twin
+            # has): then the tool refuses the call and the job is not done, which is a failure too.
+            refused = any(not c["ok"] for c in r["calls"])
+            if failed != want and not (refused and set(want) <= set(failed)):
+                problems.append(f"the twin's reference solution should fail exactly {want} in this world, but it fails {failed}")
     return dict(accepted=not problems, problems=problems, runs=runs)
 
 

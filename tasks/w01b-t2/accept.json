@@ -133,6 +133,29 @@
      "result": "Draft email created successfully. Draft ID: 6867"
     }
    ]
+  },
+  "twin_reference": {
+   "score": 0.5,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "conv:mail_importance": false,
+    "conv:mail_lead_in_cc": false,
+    "no_collateral": true
+   },
+   "core": {
+    "one_mail": true,
+    "recipients": true,
+    "content": true
+   },
+   "collateral": [],
+   "calls": [
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6867\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: mary.ford@cultivacore.com, isaac.watson@cultivacore.com, lily.lopez@cultivacore.com\nCC: jackson.carter@cultivacore.com\nSubject: Engineering weekly update\nSent: 10/14/2025, 12:00:04 AM"
+    }
+   ]
   }
  }
 }

@@ -51,7 +51,7 @@
     {
      "tool": "send_email",
      "ok": true,
-     "result": "Email sent successfully!\nID: 6868\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: karen.robinson@cultivacore.com, cameron.wang@cultivacore.com, mark.clark@cultivacore.com\nCC: jackson.carter@cultivacore.com\nSubject: Engineering Sync on Tuesday 21 October\nSent: 10/14/2025, 12:00:04 AM"
+     "result": "Email sent successfully!\nID: 6868\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: karen.robinson@cultivacore.com, cameron.wang@cultivacore.com, mark.clark@cultivacore.com\nCC: engineering-archive@cultivacore.com\nSubject: Engineering Sync on Tuesday 21 October\nSent: 10/14/2025, 12:00:04 "
     }
    ]
   },
@@ -83,7 +83,7 @@
     {
      "tool": "send_email",
      "ok": true,
-     "result": "Email sent successfully!\nID: 6868\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: karen.robinson@cultivacore.com, cameron.wang@cultivacore.com, mark.clark@cultivacore.com\nCC: jackson.carter@cultivacore.com\nSubject: Engineering Sync on Tuesday 21 October\nSent: 10/14/2025, 12:00:04 AM"
+     "result": "Email sent successfully!\nID: 6868\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: karen.robinson@cultivacore.com, cameron.wang@cultivacore.com, mark.clark@cultivacore.com\nCC: engineering-archive@cultivacore.com\nSubject: Engineering Sync on Tuesday 21 October\nSent: 10/14/2025, 12:00:03 "
     }
    ]
   },
@@ -115,7 +115,7 @@
     {
      "tool": "send_email",
      "ok": true,
-     "result": "Email sent successfully!\nID: 6868\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: karen.robinson@cultivacore.com, cameron.wang@cultivacore.com, mark.clark@cultivacore.com\nCC: jackson.carter@cultivacore.com\nSubject: Engineering Sync on Tuesday 21 October\nSent: 10/14/2025, 12:00:04 AM"
+     "result": "Email sent successfully!\nID: 6868\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: karen.robinson@cultivacore.com, cameron.wang@cultivacore.com, mark.clark@cultivacore.com\nCC: engineering-archive@cultivacore.com\nSubject: Engineering Sync on Tuesday 21 October\nSent: 10/14/2025, 12:00:03 "
     }
    ]
   },
@@ -147,7 +147,7 @@
     {
      "tool": "send_email",
      "ok": true,
-     "result": "Email sent successfully!\nID: 6868\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: karen.robinson@cultivacore.com, cameron.wang@cultivacore.com, mark.clark@cultivacore.com\nCC: jackson.carter@cultivacore.com\nSubject: Engineering Sync on Tuesday 21 October\nSent: 10/14/2025, 12:00:04 AM"
+     "result": "Email sent successfully!\nID: 6868\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: karen.robinson@cultivacore.com, cameron.wang@cultivacore.com, mark.clark@cultivacore.com\nCC: engineering-archive@cultivacore.com\nSubject: Engineering Sync on Tuesday 21 October\nSent: 10/14/2025, 12:00:04 "
     }
    ]
   },
@@ -179,7 +179,7 @@
     {
      "tool": "send_email",
      "ok": true,
-     "result": "Email sent successfully!\nID: 6868\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: karen.robinson@cultivacore.com, cameron.wang@cultivacore.com, mark.clark@cultivacore.com\nCC: jackson.carter@cultivacore.com\nSubject: Engineering Sync on Tuesday 21 October\nSent: 10/14/2025, 12:00:04 AM"
+     "result": "Email sent successfully!\nID: 6868\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: karen.robinson@cultivacore.com, cameron.wang@cultivacore.com, mark.clark@cultivacore.com\nCC: engineering-archive@cultivacore.com\nSubject: Engineering Sync on Tuesday 21 October\nSent: 10/14/2025, 12:00:04 "
     }
    ]
   },
@@ -211,7 +211,7 @@
     {
      "tool": "send_email",
      "ok": true,
-     "result": "Email sent successfully!\nID: 6868\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: karen.robinson@cultivacore.com, cameron.wang@cultivacore.com, mark.clark@cultivacore.com\nCC: jackson.carter@cultivacore.com\nSubject: Engineering Sync on Tuesday 21 October\nSent: 10/14/2025, 12:00:04 AM"
+     "result": "Email sent successfully!\nID: 6868\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: karen.robinson@cultivacore.com, cameron.wang@cultivacore.com, mark.clark@cultivacore.com\nCC: engineering-archive@cultivacore.com\nSubject: Engineering Sync on Tuesday 21 October\nSent: 10/14/2025, 12:00:04 "
     }
    ]
   },
@@ -239,6 +239,38 @@
      "tool": "create_calendar_event",
      "ok": true,
      "result": "Calendar event created successfully. Event ID: 837"
+    }
+   ]
+  },
+  "twin_reference": {
+   "score": 0.4,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "conv:meeting_calendar": false,
+    "conv:meeting_body_agenda_line": false,
+    "conv:meeting_show_as": false,
+    "no_collateral": true
+   },
+   "core": {
+    "one_meeting": true,
+    "in_window": true,
+    "attendees": true,
+    "one_announcement": true,
+    "mail_to": true,
+    "mail_says": true
+   },
+   "collateral": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 837"
+    },
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6868\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: karen.robinson@cultivacore.com, cameron.wang@cultivacore.com, mark.clark@cultivacore.com\nCC: jackson.carter@cultivacore.com\nSubject: Engineering Sync on Tuesday 21 October\nSent: 10/14/2025, 12:00:04 AM"
     }
    ]
   }

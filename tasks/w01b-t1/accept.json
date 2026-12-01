@@ -139,6 +139,30 @@
      "result": "Calendar event created successfully. Event ID: 837"
     }
    ]
+  },
+  "twin_reference": {
+   "score": 0.667,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "conv:meeting_calendar": false,
+    "no_collateral": true
+   },
+   "core": {
+    "one_meeting": true,
+    "length": true,
+    "in_window": true,
+    "no_conflict": true,
+    "attendees": true
+   },
+   "collateral": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 837"
+    }
+   ]
   }
  }
 }
