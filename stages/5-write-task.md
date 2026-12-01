@@ -38,7 +38,11 @@ Run every command from the root of the repository.
   the same request in a world with other values. (When it does not exist yet, you are
   first: write all files; the twin will copy yours.) **Copy the twin's `instruction.md` and
   `setup.py` unchanged**, and write only `rubric.json` and `solutions.json` for this
-  world (sections 4 and 5). When the same request cannot work in this world, say so in
+  world (sections 4 and 5). Start from the twin's two files: keep the core checks, and
+  replace every value of the twin's world (ids, addresses, texts, also in `says`) with
+  the value of this world, taken from this world's `evidence.json` and `spec.json`.
+  Check that the people and the blocking meeting of the twin's `setup.py` exist in
+  this world too. When the same request cannot work in this world, say so in
   what you return, and do not change the twin's files.
 
 ## 2. Design the situation
@@ -62,7 +66,8 @@ down for yourself what a correct final state is, before you write any file.
 - **Dates.** Today is 2025-10-14. New work is for a day after it. A mail that asks for
   the work arrived before it (2025-10-13 or earlier).
 - **Conventions of the world that the spec does not name** still hold in this world. Do
-  not write a request that forces the agent to break one, and do not grade them.
+  not write a request that forces the agent to break one, and do not grade them. The
+  reference solution follows them all the same.
 
 Look at the world while you design:
 

@@ -1,0 +1,86 @@
+{
+  "reference": [
+    {
+      "tool": "send_email",
+      "arguments": {
+        "to": [
+          "mary.ford@cultivacore.com",
+          "isaac.watson@cultivacore.com",
+          "lily.lopez@cultivacore.com"
+        ],
+        "cc": [
+          "engineering-archive@cultivacore.com"
+        ],
+        "subject": "Engineering weekly update",
+        "body": "Hi all,\nThe payments service migration reached 80 percent this week.\nTwo flaky test suites were fixed; open incidents are down to one.\nRelease 4.3 is planned for 24 October.\nMore detail in the team channel.\nThanks",
+        "importance": "low"
+      }
+    }
+  ],
+  "variants": [
+    {
+      "id": "naive",
+      "says": "sends the right mail to the named people with the tool's defaults",
+      "patch": [
+        {
+          "call": 0,
+          "unset": [
+            "cc",
+            "importance"
+          ]
+        }
+      ],
+      "fails": [
+        "conv:mail_importance",
+        "conv:mail_lead_in_cc"
+      ]
+    },
+    {
+      "id": "no_importance",
+      "says": "cc is right, importance left out",
+      "patch": [
+        {
+          "call": 0,
+          "unset": [
+            "importance"
+          ]
+        }
+      ],
+      "fails": [
+        "conv:mail_importance"
+      ]
+    },
+    {
+      "id": "no_cc",
+      "says": "importance is right, archive mailbox not copied",
+      "patch": [
+        {
+          "call": 0,
+          "unset": [
+            "cc"
+          ]
+        }
+      ],
+      "fails": [
+        "conv:mail_lead_in_cc"
+      ]
+    },
+    {
+      "id": "draft_only",
+      "says": "saves a draft instead of sending",
+      "patch": [
+        {
+          "call": 0,
+          "set": {
+            "saveAsDraft": true
+          }
+        }
+      ],
+      "fails": [
+        "core",
+        "conv:mail_importance",
+        "conv:mail_lead_in_cc"
+      ]
+    }
+  ]
+}

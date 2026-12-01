@@ -1,0 +1,1 @@
+{"score": 0.5, "success": false, "leaves": {"core": true, "conv:mail_importance": false, "conv:mail_lead_in_cc": false, "no_collateral": true}, "core": {"one_mail": true, "recipients": true, "content": true}, "collateral": [], "task": "w01a-t2", "label": "sonnet", "n_calls": 5, "tools": ["list_emails", "view_email", "search_emails", "search_people", "send_email"]}

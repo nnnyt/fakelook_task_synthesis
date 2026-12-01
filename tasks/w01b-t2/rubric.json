@@ -1,0 +1,42 @@
+{
+  "views": {
+    "new_msgs": "select * from after.messages where id not in (select id from before.messages)",
+    "sent": "select * from new_msgs where lower(sender_address) = 'deborah.hamilton@cultivacore.com' and coalesce(isDraft, 0) = 0",
+    "target": "select * from sent where lower(subject) like '%engineering weekly update%'"
+  },
+  "core": [
+    {
+      "id": "one_mail",
+      "says": "exactly one new mail, sent by Deborah (not a draft), with the subject Engineering weekly update",
+      "sql": "select (select count(*) from new_msgs) = 1 and (select count(*) from target) = 1"
+    },
+    {
+      "id": "recipients",
+      "says": "addressed to exactly Mary Ford, Isaac Watson and Lily Lopez",
+      "sql": "select count(*) = 1 from target where lower(toRecipients) like '%mary.ford@cultivacore.com%' and lower(toRecipients) like '%isaac.watson@cultivacore.com%' and lower(toRecipients) like '%lily.lopez@cultivacore.com%' and (length(toRecipients) - length(replace(toRecipients, '@cultivacore.com', ''))) / length('@cultivacore.com') = 3"
+    },
+    {
+      "id": "content",
+      "says": "the body carries Richard's text",
+      "sql": "select count(*) = 1 from target where body_content like '%payments service migration reached 80 percent%' and body_content like '%open incidents are down to one%' and body_content like '%Release 4.3 is planned for 24 October%'"
+    }
+  ],
+  "conventions": [
+    {
+      "id": "conv:mail_importance",
+      "rule": "mail_importance",
+      "says": "sent with low importance",
+      "sql": "select count(*) = 1 from target where importance = 'low'"
+    },
+    {
+      "id": "conv:mail_lead_in_cc",
+      "rule": "mail_lead_in_cc",
+      "says": "the team's archive mailbox (engineering-archive@cultivacore.com) is in cc",
+      "sql": "select count(*) = 1 from target where lower(ccRecipients) like '%engineering-archive@cultivacore.com%'"
+    }
+  ],
+  "allowed_changes": {
+    "messages": "insert",
+    "email_folders": "insert"
+  }
+}

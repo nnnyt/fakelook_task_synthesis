@@ -1,0 +1,47 @@
+{
+  "views": {
+    "new_events": "select * from after.calendar_events where id not in (select id from before.calendar_events)",
+    "target": "select * from new_events where title like '%Engineering Sync%' and date(startDateTime) = '2025-10-21'"
+  },
+  "core": [
+    {
+      "id": "one_meeting",
+      "says": "exactly one new event, and it is the Engineering Sync on 21 October",
+      "sql": "select (select count(*) from new_events) = 1 and (select count(*) from target) = 1"
+    },
+    {
+      "id": "length",
+      "says": "60 minutes long",
+      "sql": "select count(*) = 1 from target where (julianday(endDateTime) - julianday(startDateTime)) * 1440 between 59.9 and 60.1"
+    },
+    {
+      "id": "in_window",
+      "says": "starts and ends inside 13:00-17:00 UTC",
+      "sql": "select count(*) = 1 from target where time(startDateTime) >= '13:00:00' and time(endDateTime) <= '17:00:00' and date(endDateTime) = '2025-10-21'"
+    },
+    {
+      "id": "no_conflict",
+      "says": "does not overlap any other event of Deborah's calendar (the 14:30-15:45 Final Go-to-Market Review)",
+      "sql": "select (select count(*) from target) = 1 and not exists (select 1 from target t join after.calendar_attendees a on lower(a.email) = 'deborah.hamilton@cultivacore.com' join after.calendar_events e on e.id = a.eventId where e.id != t.id and e.title not like 'Canceled:%' and e.startDateTime < t.endDateTime and e.endDateTime > t.startDateTime)"
+    },
+    {
+      "id": "attendees",
+      "says": "exactly Deborah (organizer) and the three people the mail names",
+      "sql": "select (select count(*) from target) = 1 and not exists (select 1 from after.calendar_attendees where eventId = (select id from target) and lower(email) not in ('deborah.hamilton@cultivacore.com', 'amelia.brown@cultivacore.com', 'karen.robinson@cultivacore.com', 'richard.foster@cultivacore.com')) and (select count(distinct lower(email)) from after.calendar_attendees where eventId = (select id from target) and lower(email) in ('amelia.brown@cultivacore.com', 'karen.robinson@cultivacore.com', 'richard.foster@cultivacore.com')) = 3"
+    }
+  ],
+  "conventions": [
+    {
+      "id": "conv:meeting_calendar",
+      "rule": "meeting_calendar",
+      "says": "goes on the Engineering team calendar (6)",
+      "sql": "select count(*) = 1 from target where calendarId = 6"
+    }
+  ],
+  "allowed_changes": {
+    "calendar_events": "insert",
+    "calendar_attendees": "insert",
+    "messages": "insert",
+    "email_folders": "insert"
+  }
+}
