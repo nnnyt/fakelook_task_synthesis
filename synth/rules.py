@@ -57,6 +57,9 @@ def check_rule(rid, rule, cat):
     values = rule.get("values") or []
     if len(values) < 2:
         e.append("give at least 2 values: two companies that do it differently, both unlike the naive way")
+    for scope in rule.get("scopes", []):
+        if sum(scope in v.get("scopes", rule["scopes"]) for v in values) < 2 and len(values) >= 2:
+            e.append(f"scope {scope!r} has fewer than 2 values that allow it; a twin world needs a second value")
     seen = set()
     for v in values:
         vid = v.get("id", "?")

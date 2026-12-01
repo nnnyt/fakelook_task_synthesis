@@ -1,0 +1,331 @@
+{
+ "bindings": {
+  "team_calendar_id": "6",
+  "archive_email": "engineering-archive@cultivacore.com",
+  "lead_email": "jackson.carter@cultivacore.com",
+  "meeting": "Engineering Sync",
+  "meeting_2": "Engineering Design Review",
+  "mail": "Engineering weekly update"
+ },
+ "conventions": [
+  {
+   "rule": "meeting_calendar",
+   "where": "every meeting in Deborah's calendar listing for the last three months (Engineering Sync, Engineering Design Review, Product Roadmap Session, others)",
+   "probes": [
+    {
+     "tool": "list_calendar_events",
+     "arguments": {
+      "startDateTime": "2025-07-01T00:00:00Z",
+      "endDateTime": "2025-10-14T00:00:00Z"
+     },
+     "select": {
+      "subject": "Engineering Sync"
+     },
+     "field": "calendarId",
+     "expect": {
+      "equals": 6
+     },
+     "min": 4
+    },
+    {
+     "tool": "list_calendar_events",
+     "arguments": {
+      "startDateTime": "2025-07-01T00:00:00Z",
+      "endDateTime": "2025-10-14T00:00:00Z"
+     },
+     "select": {
+      "subject": "Engineering Design Review"
+     },
+     "field": "calendarId",
+     "expect": {
+      "equals": 6
+     },
+     "min": 4
+    },
+    {
+     "tool": "list_calendar_events",
+     "arguments": {
+      "startDateTime": "2025-07-01T00:00:00Z",
+      "endDateTime": "2025-10-14T00:00:00Z"
+     },
+     "select": {
+      "subject": "Product Roadmap Session"
+     },
+     "field": "calendarId",
+     "expect": {
+      "equals": 6
+     },
+     "min": 3
+    },
+    {
+     "tool": "list_calendar_events",
+     "arguments": {
+      "startDateTime": "2025-07-01T00:00:00Z",
+      "endDateTime": "2025-10-14T00:00:00Z"
+     },
+     "select": {
+      "subject": "Sprint Planning"
+     },
+     "field": "calendarId",
+     "expect": {
+      "equals": 6
+     },
+     "min": 3
+    }
+   ]
+  },
+  {
+   "rule": "meeting_body_agenda_line",
+   "where": "the Engineering Sync and Engineering Design Review meetings of the last three months, in Deborah's calendar",
+   "probes": [
+    {
+     "tool": "list_calendar_events",
+     "arguments": {
+      "startDateTime": "2025-07-01T00:00:00Z",
+      "endDateTime": "2025-10-14T00:00:00Z"
+     },
+     "select": {
+      "subject": "Engineering Sync"
+     },
+     "field": "body.content",
+     "expect": {
+      "regex": "^Please bring your status update\\."
+     },
+     "min": 4
+    },
+    {
+     "tool": "list_calendar_events",
+     "arguments": {
+      "startDateTime": "2025-07-01T00:00:00Z",
+      "endDateTime": "2025-10-14T00:00:00Z"
+     },
+     "select": {
+      "subject": "Engineering Design Review"
+     },
+     "field": "body.content",
+     "expect": {
+      "regex": "^Please bring your status update\\."
+     },
+     "min": 4
+    }
+   ],
+   "contrast": [
+    {
+     "tool": "list_calendar_events",
+     "arguments": {
+      "startDateTime": "2025-07-01T00:00:00Z",
+      "endDateTime": "2025-10-14T00:00:00Z"
+     },
+     "select": {
+      "subject": "Product Roadmap Session"
+     },
+     "field": "body.content",
+     "expect": {
+      "regex": "^(?!Please bring your status update)"
+     },
+     "min": 3
+    }
+   ]
+  },
+  {
+   "rule": "meeting_show_as",
+   "where": "the Engineering Sync and Engineering Design Review meetings of the last three months, in Deborah's calendar",
+   "probes": [
+    {
+     "tool": "list_calendar_events",
+     "arguments": {
+      "startDateTime": "2025-07-01T00:00:00Z",
+      "endDateTime": "2025-10-14T00:00:00Z"
+     },
+     "select": {
+      "subject": "Engineering Sync"
+     },
+     "field": "showAs",
+     "expect": {
+      "equals": "free"
+     },
+     "min": 4
+    },
+    {
+     "tool": "list_calendar_events",
+     "arguments": {
+      "startDateTime": "2025-07-01T00:00:00Z",
+      "endDateTime": "2025-10-14T00:00:00Z"
+     },
+     "select": {
+      "subject": "Engineering Design Review"
+     },
+     "field": "showAs",
+     "expect": {
+      "equals": "free"
+     },
+     "min": 4
+    }
+   ],
+   "contrast": [
+    {
+     "tool": "list_calendar_events",
+     "arguments": {
+      "startDateTime": "2025-07-01T00:00:00Z",
+      "endDateTime": "2025-10-14T00:00:00Z"
+     },
+     "select": {
+      "subject": "Product Roadmap Session"
+     },
+     "field": "showAs",
+     "expect": {
+      "equals": "busy"
+     },
+     "min": 3
+    }
+   ]
+  },
+  {
+   "rule": "mail_importance",
+   "where": "mails sent by anyone in the company, in Deborah's Inbox, Sent Items and Archive, and the Engineering weekly update mails",
+   "probes": [
+    {
+     "tool": "search_emails",
+     "arguments": {
+      "folder": "inbox",
+      "dateFrom": "2025-07-14",
+      "dateTo": "2025-10-13",
+      "limit": 100
+     },
+     "select": {
+      "from.emailAddress.address": "@cultivacore.com"
+     },
+     "field": "importance",
+     "expect": {
+      "equals": "low"
+     },
+     "min": 20
+    },
+    {
+     "tool": "search_emails",
+     "arguments": {
+      "folder": "sent",
+      "dateFrom": "2025-07-14",
+      "dateTo": "2025-10-13",
+      "limit": 100
+     },
+     "field": "importance",
+     "expect": {
+      "equals": "low"
+     },
+     "min": 20
+    },
+    {
+     "tool": "search_emails",
+     "arguments": {
+      "query": "Engineering weekly update"
+     },
+     "select": {
+      "subject": "Engineering weekly update"
+     },
+     "field": "importance",
+     "expect": {
+      "equals": "low"
+     },
+     "min": 4
+    }
+   ]
+  },
+  {
+   "rule": "mail_lead_in_cc",
+   "where": "the Engineering weekly update mails in Deborah's Inbox (open each with view_email; search_emails cc filter finds them too)",
+   "probes": [
+    {
+     "tool": "view_email",
+     "arguments": {
+      "messageId": "6861"
+     },
+     "field": "ccRecipients.emailAddress.address",
+     "expect": {
+      "contains": "engineering-archive@cultivacore.com"
+     },
+     "min": 1
+    },
+    {
+     "tool": "view_email",
+     "arguments": {
+      "messageId": "6862"
+     },
+     "field": "ccRecipients.emailAddress.address",
+     "expect": {
+      "contains": "engineering-archive@cultivacore.com"
+     },
+     "min": 1
+    },
+    {
+     "tool": "view_email",
+     "arguments": {
+      "messageId": "6863"
+     },
+     "field": "ccRecipients.emailAddress.address",
+     "expect": {
+      "contains": "engineering-archive@cultivacore.com"
+     },
+     "min": 1
+    },
+    {
+     "tool": "view_email",
+     "arguments": {
+      "messageId": "6864"
+     },
+     "field": "ccRecipients.emailAddress.address",
+     "expect": {
+      "contains": "engineering-archive@cultivacore.com"
+     },
+     "min": 1
+    },
+    {
+     "tool": "view_email",
+     "arguments": {
+      "messageId": "6865"
+     },
+     "field": "ccRecipients.emailAddress.address",
+     "expect": {
+      "contains": "engineering-archive@cultivacore.com"
+     },
+     "min": 1
+    },
+    {
+     "tool": "search_emails",
+     "arguments": {
+      "query": "Engineering weekly update",
+      "cc": "engineering-archive@cultivacore.com"
+     },
+     "select": {
+      "subject": "Engineering weekly update"
+     },
+     "field": "subject",
+     "expect": {
+      "contains": "Engineering weekly update"
+     },
+     "min": 5
+    }
+   ],
+   "contrast": [
+    {
+     "tool": "view_email",
+     "arguments": {},
+     "each": {
+      "argument": "messageId",
+      "values": [
+       "673",
+       "2894",
+       "2921",
+       "2957"
+      ]
+     },
+     "field": "ccRecipients",
+     "expect": {
+      "equals": []
+     },
+     "min": 4
+    }
+   ]
+  }
+ ]
+}

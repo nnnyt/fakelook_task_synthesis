@@ -55,12 +55,15 @@ def new(n_worlds, n_tasks, n_conv, seed, pair):
             if len(chosen) == n_conv:
                 break
         letters = "ab" if pair else "a"
+        # A value may limit the scopes it makes sense in ("the team's own calendar" is a team
+        # convention). Pick the scope first, then values that allow it; twins share the scope.
         scopes = {r["id"]: rng.choice(sorted(r["scopes"])) for r in chosen}
-        first = {r["id"]: rng.randrange(len(r["values"])) for r in chosen}
+        fit = {r["id"]: [v for v in r["values"] if scopes[r["id"]] in v.get("scopes", r["scopes"])] or r["values"] for r in chosen}
+        first = {r["id"]: rng.randrange(len(fit[r["id"]])) for r in chosen}
         group = []
         for li, letter in enumerate(letters):
             wid = f"w{number:02d}{letter}"
-            convs = [convention(r, r["values"][(first[r["id"]] + li) % len(r["values"])], scopes[r["id"]], team) for r in chosen]
+            convs = [convention(r, fit[r["id"]][(first[r["id"]] + li) % len(fit[r["id"]])], scopes[r["id"]], team) for r in chosen]
             w = dict(id=wid, team=team, twin=(f"w{number:02d}{'b' if letter == 'a' else 'a'}" if pair else None), conventions=convs)
             (WORLDS / wid).mkdir(parents=True)
             (WORLDS / wid / "world.json").write_text(json.dumps(w, indent=1) + "\n")

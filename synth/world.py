@@ -281,9 +281,9 @@ def run_probe(client, probe):
             data = json.loads(text)
         except ValueError:
             return False, f"{probe['tool']} did not return JSON: {text[:120]}"
-        if isinstance(data, dict):          # a wrapper object around the list, or one item
+        if isinstance(data, dict):          # one item (it has an id), or a wrapper object around the list
             lists = [v for v in data.values() if isinstance(v, list) and v and isinstance(v[0], dict)]
-            data = lists[0] if len(lists) == 1 and not each else [data]
+            data = lists[0] if "id" not in data and len(lists) == 1 else [data]
         items += data
     chosen = [i for i in items if all(holds(dig(i, f), {"contains": v}) for f, v in probe.get("select", {}).items())]
     good = [i for i in chosen if holds(dig(i, probe["field"]), probe["expect"])]

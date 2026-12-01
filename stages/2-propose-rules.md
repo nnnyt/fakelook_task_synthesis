@@ -96,6 +96,9 @@ Write each rule to `rules/<id>.json`:
   same, what must vary so that the convention is not confused with something else.
 - `values`: at least two.
   - `says`: the convention with this value, as one clause.
+  - `scopes`: optional. Give it when this value makes sense in only some of the rule's
+    scopes: "on the team's own calendar" is a `team` convention, not a `company` one.
+    Each scope of the rule needs at least two values that allow it.
   - `check`: a SQL condition on one row of the table the function writes, using the
     column names of the database (the `stored in` column of the catalog). It may use
     a subquery on a related table, for example the attendees of an event:
