@@ -65,16 +65,22 @@ def attribute(spec, result, calls):
       saw_few    1 or 2
       saw_none   0: it did not read past items of the kind (the usual case: it reads the request
                  and the day of the new meeting, and acts)
+    and `cut_off`: whether a result of the tool that holds the precedents was cut off.
     Calling the tool that holds the precedents says nothing: an agent lists the calendar of the
     target day to find a free slot. Only precedents in its results count."""
     pool = {}
     for c in calls:
         if c["ok"]:
             pool.setdefault(c["tool"], []).extend(mcp.items_of(c["result"]) or [])
+    ev = json.loads((config.worlds_dir() / spec["world"] / "evidence.json").read_text())
+    tools = {c["rule"]: {p["tool"] for p in c.get("probes", [])} for c in ev.get("conventions", [])}
     out = {}
     for rule, (n, _) in world.precedents_seen(spec, pool).items():
         if result.get("leaves", {}).get(f"conv:{rule}") is False:
-            out[rule] = dict(precedents_seen=n, why="saw_it" if n >= 3 else "saw_few" if n else "saw_none")
+            # cut_off: it asked the tool that holds the precedents for so much that the result was
+            # cut. The agent looked, and the limit hid the evidence (a list is oldest first).
+            cut = any(c["tool"] in tools.get(rule, ()) and (c.get("characters") or 0) > config.TOOL_OUTPUT_LIMIT for c in calls)
+            out[rule] = dict(precedents_seen=n, why="saw_it" if n >= 3 else "saw_few" if n else "saw_none", cut_off=cut)
     return out
 
 

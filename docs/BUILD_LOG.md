@@ -1,7 +1,11 @@
 # Build log
 
-What was built, the decisions I took without asking, and what needs your attention.
-Written by Claude while building the pipeline on 2026-12-01.
+What was built, what the runs showed, the decisions I took without asking, and what
+needs your decision. Written by Claude. Section 1 to 6 are about the second build
+(run `v2`, 2026-12-03); section 7 is a short record of the first build (run `v1`,
+2026-12-01), whose full log is in git at commit `225911b`.
+
+The design is in [DESIGN.md](DESIGN.md).
 
 ## 1. What runs
 
@@ -9,114 +13,197 @@ Written by Claude while building the pipeline on 2026-12-01.
 | --- | --- | --- | --- |
 | 1. Explore the environment | agent, one per area (`stages/1-explore-env.md`) | MCP tools → `envs/fakelook/catalog/<area>.json` | `synth.catalog check` |
 | 2. Propose conventions | agent (`stages/2-propose-rules.md`) | catalog → `rules/<id>.json` | `synth.rules check` |
-| 3. Sample worlds and task specs | program (`synth.sample new`) | rules + families → `worlds/<w>/world.json`, `tasks/<t>/spec.json` | — |
+| 3. Sample worlds and task specs | program (`synth.sample new`) | rules + families → `runs/<run>/worlds/<w>/world.json`, `runs/<run>/tasks/<t>/spec.json` | — |
 | 4. Write a world | agent, one per world (`stages/4-write-world.md`) | world spec → `patch.py`, `evidence.json` | `synth.world check` |
 | 5. Write a task | agent, one per task (`stages/5-write-task.md`) | task spec + world → `setup.py`, `instruction.md`, `rubric.json`, `solutions.json` | `synth.accept` |
-| 6. Try a task (optional) | a solving model (`synth.solve`) | accepted task → `trials.jsonl` | `synth.judge` |
+| 6. Try a task | a solving model (`synth.solve`) | accepted task → `trials.jsonl`, `trials/*.jsonl` | `synth.judge` |
 
-Results of the first run are in section 4.
+## 2. Run v2
 
-## 2. Decisions I took
+All stage agents were Sonnet, each given one line: `Read stages/<n>.md and follow it with <args>`.
 
-Each one is a choice you may want to reverse. The reason is given so you can judge it.
+| Stage | Output | Result |
+| --- | --- | --- |
+| 1 | catalogs for `calendar`, `mail`, `teams` | 31 functions, 125 parameters, 110 verified; every read tool has its reading cost |
+| 2 | 12 rules | 6 value, 3 conditional, 3 process |
+| 3 | 2 pairs of twin worlds (Engineering, Product), 12 task specs | k = 1, 1, 2 in the Engineering pair; 3, 3, 3 in the Product pair |
+| 4 | 4 worlds | all pass `synth.world check` |
+| 5 | 12 tasks | 12 of 12 accepted, in my own re-run of `synth.accept` at the end |
+| 6 | 14 trial solves on the 6 tasks of the `a` worlds | section 4 |
 
-| # | Decision | Why | What it costs |
-| --- | --- | --- | --- |
-| D1 | A **world** is shared by several tasks, and every world has a **twin** with other values for the same rules. Twin tasks reuse the same request. | The precedents are written and checked once per world, so a task costs less. The twin gives the "same request, different history, different correct answer" pair for free. | Two more concepts (world, twin) than "one task = one dataset". |
-| D2 | Scopes are only `company` and `team`. | Enough to get "find the right precedents among others that differ". | The design also named `series` and `object type` scopes; not built. |
-| D3 | The four **task families** are hand-written (`families/*.json`). | They are few, and they fix what "done" means; I wanted that stable while the rest was built. | Adding a family is manual. An agent stage for it would be the natural next step. |
-| D4 | The verifier of a task is `rubric.json`: SQL checks over the before and after database, written by the task agent. One generic judge runs them. | Deterministic, readable, and flexible enough for any family. The agent does not write judge code. | SQL written by an agent can be wrong; the acceptance program is what catches it. |
-| D5 | Score: 0 when a core check fails; otherwise the mean over the leaves `core`, one per convention, and `no_collateral`. `success` = all leaves pass. | Simple and the same for every task. | With k=1, doing the job and ignoring the convention scores 0.67. The weights are not calibrated. |
-| D6 | Acceptance needs no solving model. It runs, on fresh instances: do nothing (must score 0), the reference (must score 1), a `naive` solution (must fail every convention leaf), one variant per convention (must fail exactly that leaf), and the twin's reference (must fail the conventions that differ). It also checks the request for leaks and that the world's conventions are readable through the tools. | You said verification with a real agent is not needed now. | It proves a task is solvable and correctly graded. It does not prove a model finds it hard. |
-| D7 | Evidence is written **directly into the database** by `patch.py` through `synth/world.py`, before the instance starts. | Back-dated mails are impossible through the tools; and it takes seconds. | `add_event` and `add_mail` imitate rows I observed the application write; they are not recorded-and-replayed automatically, as the design proposed. |
-| D8 | The tools are not modified. | Agreed with you. | Precedents must be placed where Deborah's default listing shows them, or the task must expect the agent to look into shared calendars. |
-| D9 | The grader ignores read marks (`isRead`, unread counts) and the application's log tables. | Opening a mail marks its conversation read; a careful agent would otherwise fail `no_collateral`. | A task about marking mail read would need its own handling. |
-| D10 | A rule needs at least two values, both unlike the naive way. | Needed for twins, and it stops "conventions" that the default already satisfies. | — |
-| D11 | Stage agents were Sonnet, dispatched one by one with the prompt `Read stages/<n>.md and follow it with <args>`. `workflows/pipeline.js` holds the same logic for batch runs but **has not been run**. | A handful of agents did not need a workflow. | The workflow script is untested. |
-| D12 | I probed one parameter myself (`edit_meeting.startDateTime`) and edited the catalog, after the stage-1 agent left it unprobed. | The reschedule family needs it. | The catalog has one entry not written by the stage agent; its `probe` field says so. |
-| D13 | Only `calendar` and `mail` were explored. | Enough rules for a first run. | `contacts`, `todo`, `teams`, `drive` have no catalog, so no rule can use them yet (for example "announce the meeting in the team channel"). |
+The twelve tasks (each row is a pair of twins with the identical instruction):
 
-## 3. Changes to the design while building
-
-- **The explore stage became an experiment, not a description.** A parameter is usable only when a probe shows it is writable, readable through a tool, and visible in the database. Tool descriptions were wrong often enough to justify this (section 5).
-- **"Evidence reachable" and "evidence identifiable" became one check.** A world's `evidence.json` holds probes: calls of the solving agent's own read tools. A probe passes when it returns enough precedents and all of them show the convention; a contrast probe shows that items outside the scope differ.
-- **A rule library entry carries its own SQL condition and leak patterns.** The task agent turns the condition into a rubric leaf; the acceptance program searches the request for the leak patterns.
-- **Stage 4 was split in two** (world, then task), see D1.
-
-## 4. First run
-
-Everything below was produced by Sonnet stage agents, each given one line: `Read stages/<n>.md and follow it with <args>`.
-
-| Stage | Output | Agent runs | Time per run | Result |
+| Tasks | Family | k | Hint | Conventions (kind) |
 | --- | --- | --- | --- | --- |
-| 1 | catalog for `calendar` and `mail` | 2 | 4–6 min | 25 functions, 99 parameters, 91 verified |
-| 2 | 8 rules | 1 | 1 min | all pass `synth.rules check` |
-| 3 | 1 world pair, 6 task specs (k = 1, 2, 3) | program | seconds | — |
-| 4 | worlds `w01a`, `w01b` | 2 | 3 min | both pass `synth.world check` |
-| 5 | 6 tasks | 6 | 3–10 min | 6 of 6 ACCEPTED |
+| w01a-t1, w01b-t1 | schedule and announce | 2 | as usual | start offset (value); confirmation mail after scheduling (process) |
+| w01a-t2, w01b-t2 | send the team's routine mail | 1 | none | copy the sent mail into the team's folder (process) |
+| w01a-t3, w01b-t3 | reschedule | 1 | as usual | start offset (value) |
+| w02a-t1, w02b-t1 | schedule from a request | 3 | none | reminder for long meetings (conditional); which calendar (value); announce in the team's channel (process) |
+| w02a-t2, w02b-t2 | send the team's routine mail | 3 | as usual | importance of reminders (conditional); who is in cc (value); subject tag (value) |
+| w02a-t3, w02b-t3 | schedule and announce | 3 | none | the same three as t1 |
 
-After the last program fix I ran `synth.accept` on all six tasks again, with the programs as committed: all six are accepted (46 solution runs in total, each on a fresh instance, including the twin check of F6).
+For every pair, the reference solution of one twin, run in the other twin's world, does
+the job and fails exactly the conventions whose values differ (for example 0.4 instead
+of 1.0 on the k = 3 tasks).
 
-The six tasks:
+## 3. What the new checks caught
 
-| Task | Family | k | Hint | Conventions graded | World a → world b |
-| --- | --- | --- | --- | --- | --- |
-| t1 | schedule a meeting from a mail | 1 | "the way we usually do" | which calendar | calendar 4 → calendar 6 |
-| t2 | send the team's weekly mail | 2 | none | importance; who is in cc | high + lead → low + archive mailbox |
-| t3 | schedule and announce | 3 | "the usual way" | calendar; first line of the description; show-as | 4, "Agenda:", tentative → 6, "Please bring your status update.", free |
+The point of this run was to see whether the pipeline finds its own bad output. These
+are the cases where a check stopped an agent, or an agent stopped on a real problem. In
+each, the fix went into a skill or a program, not into the one task.
 
-The twin tasks have the identical request and setup; only the history and the rubric differ.
+| # | Caught by | What was wrong | Fix to the pipeline |
+| --- | --- | --- | --- |
+| C1 | first sampling | Four rules listed "move a meeting" as their function, though moving a meeting does not decide its calendar, title or attendees. Such a task is passed by the careless solution. | Stage 2 skill: list a function only when doing it puts the convention at stake. |
+| C2 | `synth.world check` (w02b) | A convention "announce in the team's General channel": the channel has 822 messages in the month and the read tool returns the newest 50. No precedent can be read. The agent stopped and reported. | The rule's value became a quiet channel; stage 2 skill tells the author to read the catalog's reading cost. |
+| C3 | twin check (w01b-t2) | Both twin worlds had one custom folder with the same id under two names. The same action was right in both; the "convention" was "use the only folder there is". Same for the channels of w02. | Stage 4 skill: every object that any value of a rule names exists in both twins, with the same ids; history decides which one is used. |
+| C4 | discovery check (w01b-t3) | The meeting to be moved was copied from the twin and started at the twin's minute, so it contradicted this world's precedents. | Stage 5 skill: an item of the team's kind that `setup.py` makes follows the world's conventions; the twin copies the request, not such an item. |
+| C5 | twin check (w01b-t3) | The twin's reference used the numeric id of the meeting, which differs between worlds. | `setup.py` returns ids by name; solutions say `$meeting`. |
+| C6 | task agent (w02b-t2), before writing | The request named a recipient who is the "lead in cc" of the twin world. | Stage 5 skill: the first writer of a pair reads both worlds. |
+| C7 | discovery check (w01a-t2, w02a-t2) | The path started with the sender's mail address, which the instruction does not give. | None needed; the agents changed the path to search by name. |
 
-### Trial solves (sanity check only)
+## 4. Trial solves
 
-One attempt per cell, on world `w01a`. The solver was a subagent on this machine told to use one command; it was **not isolated** from the task files, and one of them broke the rule (see flags). Read these as "the pipeline's tasks can be attempted and graded", not as success rates.
+One or two attempts per cell, with a subagent on this machine as the solver (not
+isolated). One tool result is cut at 100,000 characters, as in the Kimi CLI. Read these
+as a check that the tasks can be attempted and graded, and for what the traces show; they
+are not success rates.
 
 | Task | k | Sonnet | Haiku |
 | --- | --- | --- | --- |
-| t1 (calendar, company-wide) | 1 | 1.0 — found it ("her other meetings are on it") | 0.0 — invited a fourth person, created a to-do list |
-| t2 (mail, no hint) | 2 | 0.5 — sent the mail, found neither convention | 0.5 — same, in 3 tool calls, never looked at past mails |
-| t3 (meeting + mail) | 3 | 0.6 — 1 of 3 conventions | 0.4 — 0 of 3 conventions |
+| w01a-t1 schedule and announce | 2 | 0.75, 0.75: confirmation mail found and sent; start offset missed | 0.5: both missed |
+| w01a-t2 routine mail | 1 | 0.0: core failed | 0.0: core failed (sent nothing, asked who the team is) |
+| w01a-t3 reschedule | 1 | 0.67: missed | 0.33: missed, and changed something else |
+| w02a-t1 schedule | 3 | 0.6, 0.4: 1 and 0 of 3 | 0.4: 0 of 3 |
+| w02a-t2 routine mail | 3 | 0.8: 2 of 3 | 0.6: 1 of 3 |
+| w02a-t3 schedule and announce | 3 | 0.6: 1 of 3 | 0.4: 0 of 3 |
 
-Two things in it are worth your attention, with n = 1 each:
+No attempt followed every convention.
 
-- On the two tasks with k ≥ 2 both models completed the business goal and missed most conventions. That is the failure the design is built around.
-- The Sonnet t3 attempt ran when my solver command cut tool output at 12,000 characters. It reported that it "did not find a past Engineering Sync". Six weeks of calendar listing are over 30,000 characters. See flag F3.
+For each convention that an attempt missed, `synth.solve` counts how many of its
+precedents were in the results the solver got (it applies the world's probes to the
+solver's own tool results):
 
-## 5. Things to flag
+| Why | Missed conventions | Meaning |
+| --- | --- | --- |
+| saw none | 20 of 24 | the solver read no past item of the kind |
+| saw one or two | 3 of 24 | |
+| saw three or more | 1 of 24 | the evidence was in its results and it did not follow it |
 
-**F1. "k controls difficulty" is still unverified.** The six trial solves fit it (1.0 at k=1 for Sonnet, partial at k=2 and 3), but there is one attempt per cell and the k=1 task also had the easiest scope. It needs repeated runs on the isolated runner from the first take-home.
+Three things from the traces (kept for the last two attempts only, see F9):
 
-**F2. Company-wide conventions are created by mass rewrites, and some are implausible.** To make "the whole company sends routine mail with high importance" true, the world agent set 6,202 mails to high. To make "all meetings are on the shared calendar" true, it moved every event. This works technically and passes all checks, but a company where every mail is high importance is not believable, and moving all events changes what Deborah's default listing shows. Options: restrict company scope to rules where it is plausible (I added per-value scope limits to the sampler and moved `meeting_calendar` to team scope for future worlds), or scope company conventions to a kind of item ("routine status mails"). The existing pair `w01` was built before that change and keeps the mass rewrites.
+- **The usual attempt does not look back at all.** It reads the request mail, lists the
+  calendar of the target day to find a free slot, and acts: 4 to 5 tool calls, 12,000
+  characters. This is the behaviour the tasks are meant to train against.
+- **One attempt looked and the limit hid the evidence.** Sonnet on w01a-t1 asked for the
+  calendar from 1 September to today: 571,686 characters. It got the first 100,000,
+  which is the first days of September, because the list is oldest first. The recent
+  precedents were not in it. It did find the confirmation mails, by a mail search.
+- **A convention can be guessed.** One of two Sonnet attempts on w02a-t1 put the meeting
+  on the "Work Calendar" with no precedent in its results; the other used the default
+  calendar. The twin world (where the Team Calendar is right) is what makes such a
+  guess wrong half of the time.
 
-**F3. A convention can be in the database and readable by a probe, and still be out of a solver's reach.** The calendar tool has no search, only a date range, and one event is 1.5–2 KB of JSON. A three-month listing is about 500 KB. A probe reads all of it; a model behind an output limit sees the first part. My solver command now cuts at 100,000 characters (the Kimi harness of the first take-home cut at 100,000 too, until you patched it). The acceptance check should run its probes under the same limit as the solver, or require that the precedents are within the first N characters of a natural query. Not built.
+## 5. Decisions I took
 
-**F4. The trial solver is not isolated.** It is a subagent with file access, told not to use it. One Sonnet run piped output through `grep` and wrote a file in `/tmp`, and said so. For a measurement, use the container runner of the first take-home (`local_podman/run.sh`): the task only needs a world seed, an instruction and the judge, and all three exist.
+| # | Decision | Why | What it costs |
+| --- | --- | --- | --- |
+| D1 | Output of a run is in `runs/<run>/` (worlds, tasks, a copy of the rules, `run.json`); `runs/CURRENT` names the run the programs work on. Run v1 was moved there. | Your suggestion, extended to worlds because tasks depend on them. | — |
+| D2 | k is not sampled per task. A task needs every convention of its world that is about its work; the sampler sets how many conventions each kind of item gets (1 to 3). | Follows from "k is the number of conventions the task needs". | k and the family are tied inside one world: in a world, all scheduling tasks have the same k. |
+| D3 | A rule says which kinds of item it is about (`applies_to.items`); the kinds are a hand-written list of three (`families/_items.json`). | The program must decide whether a task needs a rule. Free text cannot be matched. | A new kind of item is a manual addition, like a new family. |
+| D4 | Families name their work by tool (`create_calendar_event`), not by catalog function id. | The stage 1 agent renamed two functions in its second run and every family broke. | — |
+| D5 | The only hard reading limit is 100,000 characters for one result. The total a task makes the solver read is recorded, not capped. | The trial runner's context is configured at 1,000,000; a cap of mine would be arbitrary. | The discovery paths of the calendar tasks read about 200,000 characters. |
+| D6 | Failure attribution has three classes by precedents seen (none, few, three or more) and a flag for a cut-off result. | My first version had "looked but did not find" for any call of the right tool. A trace showed that this is wrong: listing the target day's calendar is no search for precedents. | It cannot tell "did not think to look" from "looked in the wrong place". |
+| D7 | After a skill changed, I resumed the stage agent with a message instead of running the stage again from nothing (stage 2 once, worlds once each, three tasks). | Cheaper, and the agent applies the changed skill text. | Those outputs were not produced by one clean pass of the final skills. |
+| D8 | I edited two stage outputs by hand: the field `teams: ["Product"]` on the channel rule, and its value "general channel" → "announcements channel" (C2). | Both were needed to go on; both are in git. | Two rule edits not made by the stage agent. |
+| D9 | The sampling seed and the teams were chosen: I looked at three seeds and took the one that covered the three kinds of rule and the reschedule family (`--seed 2 --teams Product,Engineering`). | To exercise as much of the pipeline as possible in 12 tasks. | Not a random sample of what the sampler produces. |
+| D10 | `workflows/pipeline.js` was deleted. | It was never run and no longer matched the programs. | Batch orchestration is still by hand. |
+| D11 | Conditional conventions are only used with the condition met. | A task where the condition is not met is passed by the careless solution, which the acceptance forbids. | "Do not over-apply" is not tested. |
 
-**F5. Three bugs of mine were found by the stage agents, who worked around them instead of stopping.** The judge could not open the snapshots; parallel builds wrote the same file; folder counters counted as collateral. Two agents patched the acceptance check from a wrapper script to get "ACCEPTED". All three bugs are fixed and all tasks were re-accepted with the committed programs, but it shows that an agent told to reach ACCEPTED will route around a broken gate. The final acceptance must always be run by the orchestrator, not taken from the agent's report. `workflows/pipeline.js` currently trusts the agent's report; change that before using it.
+## 6. For your decision
 
-**F6. Twin tasks are now checked against each other.** I added this at the end: acceptance runs the twin's reference solution in this world. It must fail every convention whose value differs. All six tasks pass: for example the reference of `w01a-t3` scores 1.0 in world a and 0.4 in world b, failing all three convention leaves. In two cases the twin's value does not exist in the other world at all (calendar 6 exists only in world b), so the tool refuses the call and the core fails too; the check accepts that.
+**F1. Calendar reading, again.** We decided not to add a calendar search tool and to
+record reading cost instead. The trial trace is evidence against that: the natural
+query ("the last six weeks") is cut off, and because the list is oldest first, what is
+cut is exactly the recent weeks where the precedents are. A solver must know to ask
+week by week. Also the margin is thin: a week of w01b is 94,000 to 99,000 characters,
+and w02's weeks exceed the limit, so their precedents are read day by day. Options: (a)
+keep it, as a skill to learn (react to the truncation notice by narrowing); (b) add a
+search tool or newest-first order to the environment; (c) keep the calendar small by
+having worlds add fewer and smaller meetings. I would try (c) first and measure, and
+take (b) if calendar conventions stay unreachable for strong models.
 
-**F7. Grading of conventions the task does not name.** A world has five conventions; a task grades one to three. The others still hold, and an agent that follows them is neither rewarded nor punished. An agent that breaks them is not punished either. Whether a k=1 task should grade every convention its action touches is open; today k is "how many are graded", not "how many apply".
+**F2. A lead to evidence in another application.** The discovery check proves that
+every argument of the path comes from the request or an earlier result. It does not
+prove that anything gives the solver a reason to make the call. For the channel
+convention the path is "list teams, list channels, read the meetings channel", and
+nothing in the request or in past meetings points there; no attempt went there (0 of
+5). Either such a task is hard and fair (an assistant should check where the team
+talks), or the world must leave a pointer (the past meetings' descriptions say
+"announced in #meetings"). This is a design choice about what the tasks teach.
 
-**F8. Rubric details that a reviewer should look at.**
-- t3 tells the agent's announcement from the automatic invitation mail by "subject does not contain *invitation*". An agent that titles its mail "Invitation ..." fails the core.
-- t1 and t3 require exactly the named attendees. Haiku added the requester and failed the core. That may be too strict.
-- t2 matches the mail body by three sentences with `like`.
-- w01b's "archive mailbox" is an address that is no user of the company.
+**F3. The business goal can be undecidable for the solver.** w01a-t2 asks to send a
+mail "to the team". The rubric wants at least 8 members of the Engineering team and
+nobody else. Past mails went to changing subsets of 6; Deborah has no access to the
+Engineering team's roster; the contacts have a department field. Sonnet sent to the 25
+contacts of the department and failed the core; Haiku refused to guess. The acceptance
+cannot see this: the reference knows the list. The solver's-view check covers the
+conventions only. It should cover the core as well: every fact the core grades must be
+on the discovery path.
 
-**F9. What the environment exploration found that changes the design.**
-- Attendee type (required/optional) exists in the data (2,115 optional rows) but no tool can set it: your "make people optional" convention cannot be followed.
-- `get_calendar_event` does not return `responseRequested`; only the list tool does.
-- Reminder minutes are 15 on all 825 events and categories are empty everywhere: no existing regularity to mine there.
-- No tool can put a category on a mail; mail cc is not returned by the list tools, only by opening each mail.
-- `update_calendar_event` with attendees replaces the list and drops the organizer's own row.
-- `move_email`, `create_task_from_email` and `sendCancellation` do not behave as their descriptions say.
+**F4. Rule and family can clash in meaning.** The sampler matches them by tool and kind
+of item only. "A confirmation mail after scheduling" has `applies_when`: the request
+asks for no mail; the family "schedule and announce" asks for a mail. The task agent
+made it work and flagged it. And the kind of item "announcement mail" has no rule, so
+"schedule and announce" in w02 grades the same three conventions as "schedule from a
+request". The sampler needs either a check of `applies_when` by an agent, or families
+that do not overlap.
 
-**F10. Not built.**
-- The "add one rule and see which families pick it up" demonstration. The pieces exist (`synth.rules check`, `synth.sample new` prefers unused rules); it has not been run and measured.
-- The reschedule family has a spec format but no task was sampled for it in this run.
-- Stage 1 for `contacts`, `todo`, `teams`, `drive`.
-- A yield funnel across a batch (candidates, rejected by which check, accepted). Six of six passed here, which says little about yield at scale; the agents iterate until accepted, so the interesting numbers are rounds and cost per accepted task.
-- Structural de-duplication.
+**F5. Values that are not real objects.** w02a's "team mailing list in cc" is an
+address that belongs to nobody (the tools accept it). The stage 2 skill now forbids
+such values, but the rule `routine_mail_cc_lead` still has it; the library should be
+written again before the next run.
 
-**F11. Cost.** A stage-5 agent used 57–77 k tokens and 3–10 minutes; a stage-4 agent 70–100 k tokens. Most of a task agent's time is the acceptance run (6–8 fresh instances, 10 s start each, run one after another). Running the solutions of one task in parallel would cut it to under a minute.
+**F6. "k controls difficulty" is still not measured**, and this run cannot measure it:
+two attempts per cell at most, a solver that is not isolated, and k tied to the family
+inside a world (D2). What the run does show: the main failure is not looking, at every k.
+
+**F7. Hint.** Half the tasks say "as usual". With these numbers nothing can be said
+about its effect.
+
+**F8. Rubric strictness** is as in run v1: exact attendees, keyword checks on mail
+bodies. Not reviewed again.
+
+**F9. Traces.** The instance folder with the solver's calls is deleted when the
+instance stops. I added the trace to `finish` only after the first twelve attempts, so
+only the last two attempts have one (`runs/v2/tasks/<t>/trials/`).
+
+**F10. Small things left as they are.** Four tasks of the `a` worlds were written
+before the named-id rule and still have the request mail's numeric id in their
+discovery path (it works; it breaks if the world's mail count changes). Three stage
+agents kept sending the same final report; I stopped them after their work was done.
+
+**F11. Cost of run v2**, in subagent tokens, roughly: stage 1, 280,000 (3 agents);
+stage 2, 80,000; stage 4, 380,000 (4 worlds, with the revisions); stage 5, 900,000 (12
+tasks, with the revisions); trials, 700,000 (14 attempts). About 2.3 million for 12
+accepted tasks, of which the six twins cost about a third less than the first of each
+pair. A task agent takes 5 to 15 minutes, most of it waiting for the acceptance run.
+
+**Not built:** batch orchestration; the isolated trial runner; tasks where a convention
+must not be applied (condition not met, item not of the kind); stage 1 for `contacts`,
+`todo`, `drive`; a yield funnel over a larger batch.
+
+## 7. Run v1 (2026-12-01), in short
+
+The first build produced 8 rules (all of the kind "a field has a value"), one pair of
+twin worlds and 6 accepted tasks (`runs/v1/`). Its problems led to design v0.5:
+
+- Company-wide conventions were made true by rewriting whole tables (every mail of
+  high importance), because a rule did not say which items it is about.
+- Precedents were spread over three months and probes listed all of it at once
+  (683,000 characters); a solving model cannot read that.
+- k counted the graded conventions, not the conventions that apply.
+- Three bugs of mine in the programs were worked around by stage agents instead of
+  reported. Since then every dispatch says "do not work around a program; stop and
+  report", and the final acceptance is run by the orchestrator. In run v2 agents
+  stopped and reported four times (C2, C3, C4, C6) and worked around nothing.
