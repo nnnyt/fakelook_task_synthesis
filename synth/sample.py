@@ -14,6 +14,10 @@ when the world is sampled: the sampler decides how many conventions each kind of
 gets (1, 2 or 3, the count that tasks so far have least), then fills them with the rules
 that worlds so far use least.
 
+A world is the costly part of a run, so it carries several tasks: each family that needs
+conventions there, and the same family again with another case (`variant` 1, 2, ...) until
+--tasks are planned. All of them share the world's precedents.
+
 Nothing existing is overwritten.
 """
 import argparse, collections, hashlib, json, random, shutil, subprocess, sys
@@ -110,33 +114,36 @@ def new(n_worlds, n_tasks, seed, pair, teams=None):
             (config.worlds_dir() / wid).mkdir(parents=True)
             (config.worlds_dir() / wid / "world.json").write_text(json.dumps(w, indent=1) + "\n")
             worlds.append(w); group.append(w)
-        # Tasks: families that need 1..MAX_K conventions here; first the k and the family used least.
-        plan = []
-        for _t in range(n_tasks):
-            options = [(k_use[len(n)], fam_use[fid], rng.random(), fid) for fid, fam in fams.items()
-                       for n in [needs(fam, group[0]["conventions"])] if 1 <= len(n) <= MAX_K and fid not in [p[0] for p in plan]
-                       and {c["rule"] for c in n} not in [{c["rule"] for c in needs(fams[p[0]], group[0]["conventions"])} for p in plan]]
-            if not options:
-                break
-            fid = min(options)[3]
+        # Tasks. A world is the costly part, so it carries several tasks: every family that needs
+        # 1..MAX_K conventions here, and the same family again with another case (`variant`) until
+        # n_tasks are planned. Two families that need the same conventions count as one.
+        usable, seen = [], []
+        for fid, fam in fams.items():
+            n = {c["rule"] for c in needs(fam, group[0]["conventions"])}
+            if 1 <= len(n) <= MAX_K and n not in seen:
+                usable.append(fid); seen.append(n)
+        plan, times = [], collections.Counter()
+        for _t in range(n_tasks if usable else 0):
+            fid = min(usable, key=lambda f: (times[f], k_use[len(needs(fams[f], group[0]["conventions"]))], fam_use[f], rng.random()))
+            times[fid] += 1
             k = len(needs(fams[fid], group[0]["conventions"]))
-            plan.append((fid, "as_usual" if (len(specs) // len(letters) + len(plan)) % 2 == 0 else "none"))
+            plan.append((fid, "as_usual" if (len(specs) // len(letters) + len(plan)) % 2 == 0 else "none", times[fid]))
             fam_use[fid] += 1; k_use[k] += 1
         for w in group:
-            for i, (fid, hint) in enumerate(plan, 1):
+            for i, (fid, hint, variant) in enumerate(plan, 1):
                 tid = f"{w['id']}-t{i}"
                 mine = needs(fams[fid], w["conventions"])
                 spec = dict(id=tid, world=w["id"], team=w["team"], twin=(f"{w['twin']}-t{i}" if w["twin"] else None),
-                            family=fams[fid], k=len(mine), hint=hint, scopes=sorted({c["scope"] for c in mine}),
+                            family=fams[fid], variant=variant, k=len(mine), hint=hint, scopes=sorted({c["scope"] for c in mine}),
                             kinds=sorted({c["kind"] for c in mine}), rules=mine)
                 (config.tasks_dir() / tid).mkdir(parents=True)
                 (config.tasks_dir() / tid / "spec.json").write_text(json.dumps(spec, indent=1) + "\n")
                 specs.append(spec)
         number += 1
         print(f"world {' / '.join(w['id'] for w in group)} ({team}): " + ", ".join(f"{c['rule']}[{c['kind']}, {c['scope']}]" for c in group[0]["conventions"]))
-        for i, (fid, hint) in enumerate(plan, 1):
+        for i, (fid, hint, variant) in enumerate(plan, 1):
             n = needs(fams[fid], group[0]["conventions"])
-            print(f"  t{i}: {fid} k={len(n)} hint={hint}: {', '.join(c['rule'] for c in n)}")
+            print(f"  t{i}: {fid} (case {variant}) k={len(n)} hint={hint}: {', '.join(c['rule'] for c in n)}")
     record(dict(worlds=n_worlds, tasks=n_tasks, seed=seed, pair=pair, teams=teams))
 
 

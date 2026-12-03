@@ -47,6 +47,12 @@ run: the one line of `runs/CURRENT`.
     has `action`: a second step that follows the work. A `conditional` convention has
     `condition`. The two specs have the same rules with different values.
   - `hint`: `as_usual` or `none` (section 3).
+  - `variant`: 1, 2, 3, ... A world carries several tasks of the same family, written by
+    different agents at the same time, and they must not be the same case. Take the
+    variant as a number n: ask for the n-th of the team's named kinds of meeting or
+    mail in `bindings` (start again at the first when there are fewer), put the new
+    work into the n-th week after today, and choose other people and another
+    complication (what blocks the window, who must come) than variant 1 would.
 - For both worlds, `runs/<run>/worlds/<world>/world.json`, `patch.py` and
   `evidence.json`: the history. `evidence.json` has the `bindings` (the team's kinds
   of meeting or mail, the people and objects behind placeholders), the ways in which
