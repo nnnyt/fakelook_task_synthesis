@@ -342,6 +342,9 @@ def ways_problems(rule, probes):
     """A convention must be visible in more than one way of looking, because nobody knows how a
     solving agent will look. With a tool that lists a date range: a short look back and a long one."""
     out = []
+    for pr in probes:
+        if pr.get("min", 3) < 3:
+            out.append(f"{rule}: a probe has min {pr.get('min')}. An agent needs at least 3 precedents in one look to see a convention; when a look shows fewer, put more precedents where that look finds them")
     if len(probes) < 2:
         out.append(f"{rule}: give at least 2 probes: two different ways in which an agent might look for these items")
     spans = [d for p in probes for a in probe_calls(p)[:1] for d in [span_days(a)] if d is not None and not isinstance(p.get("arguments"), list) and not p.get("each")]

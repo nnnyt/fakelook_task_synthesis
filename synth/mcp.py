@@ -98,12 +98,23 @@ def items_of(text):
     try:
         data = json.loads(text)
     except ValueError:
-        cut = max(text.rfind("\n  },"), text.rfind("},{"), text.rfind("}, {"))
-        if not text.lstrip().startswith("[") or cut < 0:
-            return None
-        try:
-            data = json.loads(text[:cut + text[cut:].index("}") + 1] + "]")
-        except ValueError:
+        # A result that was cut off: keep everything up to the last complete item of its list,
+        # whether the list is the whole result or sits inside a wrapper object.
+        data = None
+        for mark in ("\n  },", "\n    },", "},{", "}, {"):      # the end of an item, at the depth of the list
+            cut = text.rfind(mark)
+            if cut < 0:
+                continue
+            head = text[:cut + text[cut:].index("}") + 1]
+            for tail in ("]", "]}", "]}}"):
+                try:
+                    data = json.loads(head + tail)
+                    break
+                except ValueError:
+                    pass
+            if data is not None:
+                break
+        if data is None:
             return None
     if isinstance(data, dict):          # one item (it has an id), or a wrapper object around the list
         lists = [v for v in data.values() if isinstance(v, list) and v and isinstance(v[0], dict)]

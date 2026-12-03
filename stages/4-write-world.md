@@ -231,6 +231,10 @@ Write `runs/<run>/worlds/<world>/evidence.json`:
   one that is a single call for the last two months (at least 50 days, ending
   today). Add the other ways you can think of: a search by the kind's name, a search
   in the Sent folder.
+- **Every probe wants at least 3 precedents** (`min` 3 or more; the check refuses less).
+  An agent that sees one or two items sees no convention. When a look shows fewer,
+  do not narrow the probe to fit: put more precedents where that look finds them, or
+  let `select` take all the team's items of the kind instead of one named meeting.
 - **A probe sees what the agent sees.** A result longer than 100,000 characters is cut
   off, and only the items in the first part count. The long look back will be cut:
   that is intended, and the precedents must be in what is left.
@@ -268,6 +272,10 @@ every convention can be read. Fix the data, not the probe: when the long look ba
 shows too few precedents, the precedents are in the wrong weeks or the listing is too
 long. When a probe fails, look with `--keep <instance name>`: the instance stays up,
 and you can call the tools yourself. Stop every instance that you started.
+
+The two files are the whole world: whoever has them can build and check it. Do not
+leave a part of the work in a script outside them; ids that `evidence.json` needs are
+written into it.
 
 Then look once as a stranger would. Start an instance of world `a`, forget what you
 wrote, and ask the tools for the past of each kind of item in two or three ways that
