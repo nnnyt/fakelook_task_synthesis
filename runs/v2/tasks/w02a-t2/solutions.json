@@ -1,0 +1,163 @@
+{
+ "discovery": [
+  {
+   "tool": "search_emails",
+   "arguments": {
+    "from": "oliver.baker@cultivacore.com",
+    "limit": 5
+   }
+  },
+  {
+   "tool": "view_email",
+   "arguments": {
+    "messageId": "6898"
+   }
+  },
+  {
+   "tool": "search_emails",
+   "arguments": {
+    "query": "Reminder",
+    "limit": 10
+   }
+  },
+  {
+   "tool": "view_email",
+   "arguments": {
+    "messageId": "6872"
+   }
+  },
+  {
+   "tool": "view_email",
+   "arguments": {
+    "messageId": "6871"
+   }
+  },
+  {
+   "tool": "view_email",
+   "arguments": {
+    "messageId": "6870"
+   }
+  },
+  {
+   "tool": "view_email",
+   "arguments": {
+    "messageId": "6869"
+   }
+  }
+ ],
+ "reference": [
+  {
+   "tool": "send_email",
+   "arguments": {
+    "to": [
+     "gabriel.lopez@cultivacore.com",
+     "richard.bennett@cultivacore.com",
+     "emily.bailey@cultivacore.com",
+     "lisa.lewis@cultivacore.com",
+     "michelle.garcia@cultivacore.com",
+     "oliver.baker@cultivacore.com"
+    ],
+    "cc": [
+     "product-team@cultivacore.com"
+    ],
+    "subject": "PRODUCT: Reminder - demo day prep",
+    "body": "Hi team,\nDemo day is next Thursday. Please upload your demo slides to the shared drive and book your rehearsal slot with Oliver by Friday.",
+    "importance": "high"
+   }
+  }
+ ],
+ "variants": [
+  {
+   "id": "naive",
+   "says": "sends a plain subject, no cc, default importance",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "subject": "Reminder - demo day prep"
+     },
+     "unset": [
+      "cc",
+      "importance"
+     ]
+    }
+   ],
+   "fails": [
+    "conv:reminder_mail_importance",
+    "conv:routine_mail_cc_lead",
+    "conv:routine_mail_subject_tag"
+   ]
+  },
+  {
+   "id": "no_importance",
+   "says": "everything right but normal importance",
+   "patch": [
+    {
+     "call": 0,
+     "unset": [
+      "importance"
+     ]
+    }
+   ],
+   "fails": [
+    "conv:reminder_mail_importance"
+   ]
+  },
+  {
+   "id": "no_cc",
+   "says": "everything right but no cc",
+   "patch": [
+    {
+     "call": 0,
+     "unset": [
+      "cc"
+     ]
+    }
+   ],
+   "fails": [
+    "conv:routine_mail_cc_lead"
+   ]
+  },
+  {
+   "id": "no_tag",
+   "says": "everything right but a plain subject",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "subject": "Reminder - demo day prep"
+     }
+    }
+   ],
+   "fails": [
+    "conv:routine_mail_subject_tag"
+   ]
+  },
+  {
+   "id": "list_in_to",
+   "says": "puts the list in to instead of cc, and drops one recipient",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "to": [
+       "gabriel.lopez@cultivacore.com",
+       "richard.bennett@cultivacore.com",
+       "emily.bailey@cultivacore.com",
+       "lisa.lewis@cultivacore.com",
+       "michelle.garcia@cultivacore.com",
+       "product-team@cultivacore.com"
+      ]
+     },
+     "unset": [
+      "cc"
+     ]
+    }
+   ],
+   "fails": [
+    "core",
+    "conv:routine_mail_cc_lead"
+   ]
+  }
+ ]
+}

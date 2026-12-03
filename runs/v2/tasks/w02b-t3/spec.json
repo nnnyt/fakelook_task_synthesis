@@ -99,8 +99,8 @@
    "rule": "meeting_announced_in_channel",
    "kind": "process",
    "scope": "team",
-   "value": "general",
-   "says": "In the Product team, for the regular meetings of a team (its sync, its review, its planning): the announcement goes to the team's general channel, bound as {general_channel_id}",
+   "value": "announcements",
+   "says": "In the Product team, for the regular meetings of a team (its sync, its review, its planning): the announcement goes to the team's announcements channel, a quiet channel kept for such notices, bound as {announcements_channel_id}",
    "applies_to": {
     "items": [
      "team_meeting"
@@ -115,7 +115,7 @@
    "tools": [
     "create_calendar_event"
    ],
-   "check": "exists (select 1 from channel_messages m where m.channelId = '{general_channel_id}' and m.bodyContent like '%{item_title}%')",
+   "check": "exists (select 1 from channel_messages m where m.channelId = '{announcements_channel_id}' and m.bodyContent like '%{item_title}%')",
    "leak": [
     "channel",
     "post it",
@@ -123,7 +123,7 @@
     "teams"
    ],
    "naive": "Creates the meeting and does nothing else.",
-   "evidence": "For past meetings of the team, channel_messages of the team's channel hold a post from the organizer around the time the event was created; its text names the meeting's title (get_channel_messages shows only the newest 50 messages, so older posts are out of reach; the connection is the title in the message).",
+   "evidence": "For past meetings of the team, channel_messages of the team's channel hold a post from the organizer around the time the event was created; its text names the meeting's title (get_channel_messages shows only the newest 50 messages, so older posts are out of reach; the connection is the title in the message). The channel must be a quiet one: a busy channel's newest 50 messages cover a day or less, so precedents there cannot be read.",
    "applies_when": "The request asks to set up the meeting only and does not mention the channel.",
    "action": {
     "function": "post_channel_message",

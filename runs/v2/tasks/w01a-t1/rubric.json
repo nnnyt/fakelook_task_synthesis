@@ -1,0 +1,27 @@
+{
+  "views": {
+    "new_events": "select * from after.calendar_events where id not in (select id from before.calendar_events)",
+    "target": "select * from new_events where title like '%Engineering Sync%' and date(startDateTime) = '2025-10-21'",
+    "new_mails": "select * from after.messages where id not in (select id from before.messages) and lower(from_address) = 'deborah.hamilton@cultivacore.com'",
+    "announce": "select * from new_mails where subject not like 'Meeting Invitation:%' and subject not like 'Confirmed:%'"
+  },
+  "core": [
+    {"id": "one_meeting", "says": "exactly one new event, and it is the Engineering Sync on 21 October",
+     "sql": "select (select count(*) from new_events) = 1 and (select count(*) from target) = 1"},
+    {"id": "in_window", "says": "30 minutes long, inside 13:00-15:00 UTC, not overlapping the 14:30-15:45 Go-to-Market review (event 637)",
+     "sql": "select count(*) = 1 from target where time(startDateTime) >= '13:00:00' and time(endDateTime) <= '14:30:00' and (julianday(endDateTime) - julianday(startDateTime)) * 1440 between 29.9 and 30.1"},
+    {"id": "attendees", "says": "exactly Deborah, Jackson Carter, Amelia Brown and Karen Robinson",
+     "sql": "select (select count(*) from after.calendar_attendees where eventId = (select id from target)) = 4 and (select count(*) from after.calendar_attendees where eventId = (select id from target) and lower(email) in ('deborah.hamilton@cultivacore.com', 'jackson.carter@cultivacore.com', 'amelia.brown@cultivacore.com', 'karen.robinson@cultivacore.com')) = 4"},
+    {"id": "one_announcement", "says": "exactly one agenda mail (apart from the invitation and any confirmation), sent to exactly Jackson, Amelia and Karen",
+     "sql": "select (select count(*) from announce) = 1 and (select count(*) from announce where lower(toRecipients) like '%jackson.carter@cultivacore.com%' and lower(toRecipients) like '%amelia.brown@cultivacore.com%' and lower(toRecipients) like '%karen.robinson@cultivacore.com%' and lower(toRecipients) not like '%dorothy.bell@%' and lower(toRecipients) not like '%donna.ford@%' and (length(toRecipients) - length(replace(toRecipients, '@', ''))) = 3) = 1"},
+    {"id": "agenda_content", "says": "the mail gives both agenda items: the release branch cut and the on-call rota",
+     "sql": "select count(*) = 1 from announce where lower(body_content) like '%release branch%' and lower(body_content) like '%on-call%'"}
+  ],
+  "conventions": [
+    {"id": "conv:meeting_start_offset", "rule": "meeting_start_offset", "says": "starts 10 minutes after the hour or half hour",
+     "sql": "select count(*) = 1 from target where strftime('%M', startDateTime) in ('10', '40')"},
+    {"id": "conv:meeting_confirmed_to_lead", "rule": "meeting_confirmed_to_lead", "says": "a mail 'Confirmed: Engineering Sync' went to Dorothy Bell, the team's assistant",
+     "sql": "select exists (select 1 from new_mails where subject like 'Confirmed: %Engineering Sync%' and toRecipients like '%dorothy.bell@cultivacore.com%')"}
+  ],
+  "allowed_changes": {"calendar_events": "insert", "calendar_attendees": "insert", "messages": "insert", "email_folders": "insert"}
+}

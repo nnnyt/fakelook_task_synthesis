@@ -86,9 +86,9 @@ def apply(w):
 
     # Marketing: a third team that follows meeting_confirmed_to_lead (on :00 / :30)
     mkt = [("2025-09-16 10:00", 45, "Room 4"), ("2025-09-24 15:30", 60, "Huddle Room"), ("2025-10-01 13:00", 45, "Training Room"),
-           ("2025-10-07 14:30", 60, "Room 4"), ("2025-10-09 11:00", 45, "Huddle Room")]
+           ("2025-10-06 14:30", 60, "Room 4"), ("2025-10-09 11:00", 45, "Huddle Room")]
     for i, (s, m, p) in enumerate(mkt):
-        meeting(w, "Marketing", MKT, "Marketing Campaign Review", s, m, 90 + i, p, n=3 + i % 3)
+        meeting(w, "Marketing", MKT, "Marketing Campaign Review", s, m, 90 + i, p, n=3)
 
     # ---- Engineering: routine_mail_filed (copy of each routine mail in the folder 'Engineering Updates') ----
     fid = w.q("select max(id)+1 n from folders")[0]["n"]

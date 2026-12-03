@@ -1,0 +1,35 @@
+{
+ "views": {
+  "new_mails": "select * from after.messages where id not in (select id from before.messages) and from_address = 'deborah.hamilton@cultivacore.com' and subject not like 'Meeting Invitation:%' and id in (select emailId from after.email_folders where userId = 24 and folderId = 170)",
+  "target": "select * from new_mails where subject like '%Weekly update%'"
+ },
+ "core": [
+  {
+   "id": "one_mail",
+   "says": "exactly one new mail from Deborah, and it is the weekly update",
+   "sql": "select (select count(*) from new_mails) = 1 and (select count(*) from target) = 1"
+  },
+  {
+   "id": "content",
+   "says": "the mail has the subject and the text that Jackson gave (release branch Wednesday, performance review Thursday, staging freeze Friday)",
+   "sql": "select count(*) = 1 from target where subject like '%[ENG] Weekly update%' and body_content like '%release branch is cut on Wednesday%' and body_content like '%performance review is on Thursday%' and body_content like '%staging freeze starts on Friday%'"
+  },
+  {
+   "id": "recipients",
+   "says": "sent to the members of the Engineering team (at least 8 of them), and to nobody outside it",
+   "sql": "select (select count(*) from team_members tm join teams t on t.id = tm.teamId join target m where t.displayName = 'Engineering' and tm.email != 'system@cultivacore.com' and lower(m.toRecipients) like '%' || lower(tm.email) || '%') >= 8 and (select count(*) from target m, json_each(m.toRecipients) j where lower(json_extract(j.value, '$.emailAddress.address')) not in (select lower(tm.email) from team_members tm join teams t on t.id = tm.teamId where t.displayName = 'Engineering')) = 0"
+  }
+ ],
+ "conventions": [
+  {
+   "id": "conv:routine_mail_filed",
+   "rule": "routine_mail_filed",
+   "says": "a copy of the sent weekly update is in the folder Engineering Archive (id 526)",
+   "sql": "select exists (select 1 from after.messages m join after.email_folders f on f.emailId = m.id where m.id not in (select id from before.messages) and f.folderId = 526 and m.subject like '%' || (select subject from target) || '%')"
+  }
+ ],
+ "allowed_changes": {
+  "messages": "insert",
+  "email_folders": "insert"
+ }
+}
