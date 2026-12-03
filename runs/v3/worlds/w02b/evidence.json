@@ -1,0 +1,293 @@
+{
+ "bindings": {
+  "meeting": "Product Team Sync",
+  "meeting_planning": "Product Team Planning",
+  "team_name": "Product",
+  "planning_channel_id": "7",
+  "shipit_channel_id": "9",
+  "other_team_meeting": "Engineering Team Sync",
+  "announce_mail_kinds": "Product Team Sync, Product Team Planning, Engineering Team Sync, Engineering Design Review, Sales Pipeline Review"
+ },
+ "conventions": [
+  {
+   "rule": "meeting_channel_announce",
+   "where": "the description of every Product Team Sync / Product Team Planning in Deborah's calendar, every week since 18 Aug; the posts are in the channel",
+   "lead": "Every past Product meeting's description ends with 'Announced in #<channel>', which the agent reads in the same listing that shows the meetings.",
+   "probes": [
+    {
+     "tool": "list_calendar_events",
+     "arguments": {
+      "startDateTime": "2025-10-07T00:00:00Z",
+      "endDateTime": "2025-10-14T00:00:00Z"
+     },
+     "select": {
+      "subject": "Product Team"
+     },
+     "field": "body",
+     "expect": {
+      "contains": "Announced in #ship-it"
+     },
+     "min": 3
+    },
+    {
+     "tool": "list_calendar_events",
+     "arguments": {
+      "startDateTime": "2025-08-18T00:00:00Z",
+      "endDateTime": "2025-10-14T00:00:00Z"
+     },
+     "select": {
+      "subject": "Product Team"
+     },
+     "field": "body",
+     "expect": {
+      "contains": "Announced in #ship-it"
+     },
+     "min": 3
+    }
+   ],
+   "contrast": [
+    {
+     "tool": "list_calendar_events",
+     "arguments": {
+      "startDateTime": "2025-10-07T00:00:00Z",
+      "endDateTime": "2025-10-14T00:00:00Z"
+     },
+     "select": {
+      "subject": "Engineering Team"
+     },
+     "field": "body",
+     "expect": {
+      "regex": "^(?![\\s\\S]*Announced in)"
+     },
+     "min": 3
+    }
+   ]
+  },
+  {
+   "rule": "routine_mail_signoff",
+   "where": "Product team routine mails (weekly update, retro reminder, release summary), every week since 18 Aug",
+   "probes": [
+    {
+     "tool": "view_email",
+     "arguments": {
+      "messageId": "6928"
+     },
+     "each": {
+      "argument": "messageId",
+      "values": [
+       "6928",
+       "6929",
+       "6930",
+       "6931"
+      ]
+     },
+     "select": {
+      "subject": "(Product team)"
+     },
+     "field": "body",
+     "expect": {
+      "regex": "Regards,\\s*Product team\\s*$"
+     },
+     "min": 3
+    },
+    {
+     "tool": "view_email",
+     "arguments": {
+      "messageId": "6906"
+     },
+     "each": {
+      "argument": "messageId",
+      "values": [
+       "6906",
+       "6907",
+       "6908",
+       "6909",
+       "6910",
+       "6911",
+       "6912",
+       "6913",
+       "6914",
+       "6915",
+       "6916",
+       "6917",
+       "6918",
+       "6919",
+       "6920",
+       "6921",
+       "6922",
+       "6923",
+       "6924",
+       "6925",
+       "6926",
+       "6927",
+       "6928",
+       "6929",
+       "6930",
+       "6931"
+      ]
+     },
+     "select": {
+      "subject": "(Product team)"
+     },
+     "field": "body",
+     "expect": {
+      "regex": "Regards,\\s*Product team\\s*$"
+     },
+     "min": 3
+    }
+   ],
+   "contrast": [
+    {
+     "tool": "view_email",
+     "arguments": {
+      "messageId": "6945"
+     },
+     "each": {
+      "argument": "messageId",
+      "values": [
+       "6945",
+       "6946",
+       "6947"
+      ]
+     },
+     "select": {
+      "subject": "(Engineering team)"
+     },
+     "field": "body",
+     "expect": {
+      "regex": "Thanks,\\s*Engineering team\\s*$"
+     },
+     "min": 3
+    }
+   ]
+  },
+  {
+   "rule": "routine_mail_importance",
+   "where": "Product team routine mails, every week since 18 Aug",
+   "probes": [
+    {
+     "tool": "search_emails",
+     "arguments": {
+      "query": "Product team",
+      "dateFrom": "2025-10-07",
+      "dateTo": "2025-10-14"
+     },
+     "select": {
+      "subject": "(Product team)"
+     },
+     "field": "importance",
+     "expect": {
+      "equals": "high"
+     },
+     "min": 3
+    },
+    {
+     "tool": "search_emails",
+     "arguments": {
+      "query": "Product team",
+      "dateFrom": "2025-08-18",
+      "dateTo": "2025-10-14"
+     },
+     "select": {
+      "subject": "(Product team)"
+     },
+     "field": "importance",
+     "expect": {
+      "equals": "high"
+     },
+     "min": 3
+    }
+   ],
+   "contrast": [
+    {
+     "tool": "search_emails",
+     "arguments": {
+      "query": "Engineering team",
+      "dateFrom": "2025-10-07",
+      "dateTo": "2025-10-14"
+     },
+     "select": {
+      "subject": "(Engineering team)"
+     },
+     "field": "importance",
+     "expect": {
+      "equals": "normal"
+     },
+     "min": 2
+    }
+   ]
+  },
+  {
+   "rule": "announcement_short_notice",
+   "where": "meeting announcement mails of Product, Engineering and Sales, every week since 18 Aug",
+   "probes": [
+    {
+     "tool": "search_emails",
+     "arguments": {
+      "query": "calendar invitation",
+      "dateFrom": "2025-10-07",
+      "dateTo": "2025-10-14"
+     },
+     "select": {
+      "bodyPreview": "coming up fast"
+     },
+     "field": "subject",
+     "expect": {
+      "regex": "^Urgent: "
+     },
+     "min": 3
+    },
+    {
+     "tool": "search_emails",
+     "arguments": {
+      "query": "calendar invitation",
+      "dateFrom": "2025-08-18",
+      "dateTo": "2025-10-14"
+     },
+     "select": {
+      "bodyPreview": "coming up fast"
+     },
+     "field": "subject",
+     "expect": {
+      "regex": "^Urgent: "
+     },
+     "min": 3
+    }
+   ],
+   "unless": [
+    {
+     "tool": "search_emails",
+     "arguments": {
+      "query": "calendar invitation",
+      "dateFrom": "2025-10-07",
+      "dateTo": "2025-10-14"
+     },
+     "select": {
+      "bodyPreview": "coming up on"
+     },
+     "field": "subject",
+     "expect": {
+      "regex": "^(?!Urgent: )"
+     },
+     "min": 3
+    },
+    {
+     "tool": "search_emails",
+     "arguments": {
+      "query": "calendar invitation",
+      "dateFrom": "2025-08-18",
+      "dateTo": "2025-10-14"
+     },
+     "select": {
+      "bodyPreview": "coming up on"
+     },
+     "field": "subject",
+     "expect": {
+      "regex": "^(?!Urgent: )"
+     },
+     "min": 3
+    }
+   ]
+  }
+ ]
+}

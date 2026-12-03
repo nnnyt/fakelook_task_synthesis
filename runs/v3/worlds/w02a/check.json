@@ -1,0 +1,66 @@
+{
+ "ok": true,
+ "digest": "af0120d989848813",
+ "problems": [],
+ "probes": [
+  "ok  meeting_channel_announce probes: list_calendar_events {\"startDateTime\": \"2025-10-07T00:00:00Z\", \"endDateTime\": \"2025-10-14T00:00:00Z\"} select {'subject': 'Product Team'}: 4 items (min 3), 4 with body as expected",
+  "ok  meeting_channel_announce probes: list_calendar_events {\"startDateTime\": \"2025-08-18T00:00:00Z\", \"endDateTime\": \"2025-10-14T00:00:00Z\"} select {'subject': 'Product Team'}: 4 items (min 3), 4 with body as expected [1 result(s) cut off at 100,000 characters; only the first part counts]",
+  "ok  meeting_channel_announce contrast: list_calendar_events {\"startDateTime\": \"2025-10-07T00:00:00Z\", \"endDateTime\": \"2025-10-14T00:00:00Z\"} select {'subject': 'Engineering Team'}: 3 items (min 3), 3 with body as expected",
+  "    meeting_channel_announce: 2 calls, 646,173 characters to read",
+  "ok  routine_mail_signoff probes: view_email {\"messageId\": \"6928\"} select {'subject': '(Product team)'}: 4 items (min 3), 4 with body as expected",
+  "ok  routine_mail_signoff probes: view_email {\"messageId\": \"6906\"} select {'subject': '(Product team)'}: 26 items (min 3), 26 with body as expected",
+  "ok  routine_mail_signoff contrast: view_email {\"messageId\": \"6945\"} select {'subject': '(Engineering team)'}: 3 items (min 3), 3 with body as expected",
+  "    routine_mail_signoff: 26 calls, 37,660 characters to read",
+  "ok  routine_mail_importance probes: search_emails {\"query\": \"Product team\", \"dateFrom\": \"2025-10-07\", \"dateTo\": \"2025-10-14\"} select {'subject': '(Product team)'}: 4 items (min 3), 4 with importance as expected",
+  "ok  routine_mail_importance probes: search_emails {\"query\": \"Product team\", \"dateFrom\": \"2025-08-18\", \"dateTo\": \"2025-10-14\"} select {'subject': '(Product team)'}: 23 items (min 3), 23 with importance as expected",
+  "ok  routine_mail_importance contrast: search_emails {\"query\": \"Engineering team\", \"dateFrom\": \"2025-10-07\", \"dateTo\": \"2025-10-14\"} select {'subject': '(Engineering team)'}: 2 items (min 2), 2 with importance as expected",
+  "    routine_mail_importance: 2 calls, 72,825 characters to read",
+  "ok  announcement_short_notice probes: search_emails {\"query\": \"calendar invitation\", \"dateFrom\": \"2025-10-07\", \"dateTo\": \"2025-10-14\"} select {'bodyPreview': 'coming up fast'}: 5 items (min 3), 5 with subject as expected",
+  "ok  announcement_short_notice probes: search_emails {\"query\": \"calendar invitation\", \"dateFrom\": \"2025-08-18\", \"dateTo\": \"2025-10-14\"} select {'bodyPreview': 'coming up fast'}: 23 items (min 3), 23 with subject as expected",
+  "ok  announcement_short_notice unless: search_emails {\"query\": \"calendar invitation\", \"dateFrom\": \"2025-10-07\", \"dateTo\": \"2025-10-14\"} select {'bodyPreview': 'coming up on'}: 5 items (min 3), 5 with subject as expected",
+  "ok  announcement_short_notice unless: search_emails {\"query\": \"calendar invitation\", \"dateFrom\": \"2025-08-18\", \"dateTo\": \"2025-10-14\"} select {'bodyPreview': 'coming up on'}: 22 items (min 3), 22 with subject as expected",
+  "    announcement_short_notice: 2 calls, 69,409 characters to read"
+ ],
+ "reads": {
+  "meeting_channel_announce": {
+   "list_calendar_events {\"endDateTime\": \"2025-10-14T00:00:00Z\", \"startDateTime\": \"2025-10-07T00:00:00Z\"}": 72454,
+   "list_calendar_events {\"endDateTime\": \"2025-10-14T00:00:00Z\", \"startDateTime\": \"2025-08-18T00:00:00Z\"}": 573719
+  },
+  "routine_mail_signoff": {
+   "view_email {\"messageId\": \"6928\"}": 1438,
+   "view_email {\"messageId\": \"6929\"}": 1403,
+   "view_email {\"messageId\": \"6930\"}": 1460,
+   "view_email {\"messageId\": \"6931\"}": 1430,
+   "view_email {\"messageId\": \"6906\"}": 1474,
+   "view_email {\"messageId\": \"6907\"}": 1494,
+   "view_email {\"messageId\": \"6908\"}": 1415,
+   "view_email {\"messageId\": \"6909\"}": 1476,
+   "view_email {\"messageId\": \"6910\"}": 1438,
+   "view_email {\"messageId\": \"6911\"}": 1403,
+   "view_email {\"messageId\": \"6912\"}": 1460,
+   "view_email {\"messageId\": \"6913\"}": 1444,
+   "view_email {\"messageId\": \"6914\"}": 1431,
+   "view_email {\"messageId\": \"6915\"}": 1474,
+   "view_email {\"messageId\": \"6916\"}": 1494,
+   "view_email {\"messageId\": \"6917\"}": 1415,
+   "view_email {\"messageId\": \"6918\"}": 1476,
+   "view_email {\"messageId\": \"6919\"}": 1438,
+   "view_email {\"messageId\": \"6920\"}": 1403,
+   "view_email {\"messageId\": \"6921\"}": 1460,
+   "view_email {\"messageId\": \"6922\"}": 1444,
+   "view_email {\"messageId\": \"6923\"}": 1431,
+   "view_email {\"messageId\": \"6924\"}": 1474,
+   "view_email {\"messageId\": \"6925\"}": 1494,
+   "view_email {\"messageId\": \"6926\"}": 1415,
+   "view_email {\"messageId\": \"6927\"}": 1476
+  },
+  "routine_mail_importance": {
+   "search_emails {\"dateFrom\": \"2025-10-07\", \"dateTo\": \"2025-10-14\", \"query\": \"Product team\"}": 11134,
+   "search_emails {\"dateFrom\": \"2025-08-18\", \"dateTo\": \"2025-10-14\", \"query\": \"Product team\"}": 61691
+  },
+  "announcement_short_notice": {
+   "search_emails {\"dateFrom\": \"2025-10-07\", \"dateTo\": \"2025-10-14\", \"query\": \"calendar invitation\"}": 12721,
+   "search_emails {\"dateFrom\": \"2025-08-18\", \"dateTo\": \"2025-10-14\", \"query\": \"calendar invitation\"}": 56688
+  }
+ }
+}
