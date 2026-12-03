@@ -1,0 +1,139 @@
+{
+ "discovery": [
+  {
+   "tool": "search_emails",
+   "arguments": {
+    "query": "Gabriel",
+    "folder": "inbox",
+    "limit": 5
+   }
+  },
+  {
+   "tool": "view_email",
+   "arguments": {
+    "messageId": "$request"
+   }
+  },
+  {
+   "tool": "list_calendar_events",
+   "arguments": {
+    "startDateTime": "2025-10-30T00:00:00Z",
+    "endDateTime": "2025-10-31T00:00:00Z"
+   }
+  },
+  {
+   "tool": "list_calendar_events",
+   "arguments": {
+    "startDateTime": "2025-10-07T00:00:00Z",
+    "endDateTime": "2025-10-14T00:00:00Z"
+   }
+  },
+  {
+   "tool": "list_teams",
+   "arguments": {}
+  },
+  {
+   "tool": "list_team_channels",
+   "arguments": {
+    "teamId": "2"
+   }
+  }
+ ],
+ "reference": [
+  {
+   "tool": "create_calendar_event",
+   "arguments": {
+    "subject": "Product Team Planning",
+    "startDateTime": "2025-10-30T13:30:00Z",
+    "endDateTime": "2025-10-30T14:30:00Z",
+    "attendees": [
+     "gabriel.lopez@cultivacore.com",
+     "michelle.garcia@cultivacore.com",
+     "oliver.baker@cultivacore.com",
+     "richard.bennett@cultivacore.com"
+    ]
+   }
+  },
+  {
+   "tool": "send_channel_message",
+   "arguments": {
+    "teamId": "2",
+    "channelId": "9",
+    "message": "New meeting: Product Team Planning, Thu 30 Oct, 13:30 UTC. Invitation is in your calendar."
+   }
+  }
+ ],
+ "variants": [
+  {
+   "id": "naive",
+   "says": "creates the meeting correctly and posts nothing",
+   "drop": [
+    1
+   ],
+   "fails": [
+    "conv:meeting_channel_announce"
+   ]
+  },
+  {
+   "id": "wrong_channel",
+   "says": "posts the announcement in the other Product channel",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "channelId": "7"
+     }
+    }
+   ],
+   "fails": [
+    "conv:meeting_channel_announce"
+   ]
+  },
+  {
+   "id": "no_title",
+   "says": "posts in the right channel without the meeting title",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "message": "New meeting on Thursday, invitation is in your calendar."
+     }
+    }
+   ],
+   "fails": [
+    "conv:meeting_channel_announce"
+   ]
+  },
+  {
+   "id": "overlap",
+   "says": "announces correctly but puts the meeting on top of the 12:45 meeting",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "startDateTime": "2025-10-30T12:30:00Z",
+      "endDateTime": "2025-10-30T13:30:00Z"
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "shorter",
+   "says": "announces correctly but makes the meeting 30 minutes",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "endDateTime": "2025-10-30T14:00:00Z"
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  }
+ ]
+}

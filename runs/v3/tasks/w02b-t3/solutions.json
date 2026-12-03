@@ -1,0 +1,177 @@
+{
+ "discovery": [
+  {
+   "tool": "search_emails",
+   "arguments": {
+    "query": "Product Team Sync",
+    "dateFrom": "2025-10-13",
+    "dateTo": "2025-10-14"
+   }
+  },
+  {
+   "tool": "view_email",
+   "arguments": {
+    "messageId": "$request"
+   }
+  },
+  {
+   "tool": "list_calendar_events",
+   "arguments": {
+    "startDateTime": "2025-10-15T00:00:00Z",
+    "endDateTime": "2025-10-16T00:00:00Z"
+   }
+  },
+  {
+   "tool": "list_calendar_events",
+   "arguments": {
+    "startDateTime": "2025-10-07T00:00:00Z",
+    "endDateTime": "2025-10-14T00:00:00Z"
+   }
+  },
+  {
+   "tool": "search_emails",
+   "arguments": {
+    "query": "calendar invitation",
+    "dateFrom": "2025-10-07",
+    "dateTo": "2025-10-14"
+   }
+  },
+  {
+   "tool": "list_teams",
+   "arguments": {}
+  },
+  {
+   "tool": "list_team_channels",
+   "arguments": {
+    "teamId": "2"
+   }
+  }
+ ],
+ "reference": [
+  {
+   "tool": "create_calendar_event",
+   "arguments": {
+    "subject": "Product Team Sync",
+    "startDateTime": "2025-10-15T15:30:00Z",
+    "endDateTime": "2025-10-15T16:15:00Z",
+    "attendees": [
+     "gabriel.lopez@cultivacore.com",
+     "richard.bennett@cultivacore.com",
+     "emily.bailey@cultivacore.com",
+     "lisa.lewis@cultivacore.com"
+    ],
+    "body": "Product Team Sync: status, blockers and decisions for the team.\nAnnounced in #ship-it",
+    "calendarId": "5"
+   }
+  },
+  {
+   "tool": "send_email",
+   "arguments": {
+    "to": [
+     "gabriel.lopez@cultivacore.com",
+     "richard.bennett@cultivacore.com",
+     "emily.bailey@cultivacore.com",
+     "lisa.lewis@cultivacore.com"
+    ],
+    "subject": "Urgent: Product Team Sync, Wed 15 Oct, 15:30 UTC",
+    "body": "Hi all,\n\nthe Product Team Sync is on Wed 15 Oct, 15:30 UTC. The agenda:\n1. Q4 roadmap status\n2. Blockers for the admin portal launch\n3. Demo prep for Friday\n\nBest,\nDeborah"
+   }
+  },
+  {
+   "tool": "send_channel_message",
+   "arguments": {
+    "teamId": "2",
+    "channelId": "9",
+    "message": "New meeting: Product Team Sync, Wed 15 Oct, 15:30 UTC. Invitation is in your calendar."
+   }
+  }
+ ],
+ "variants": [
+  {
+   "id": "naive",
+   "says": "does the meeting and the mail with a plain subject, no channel post",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "subject": "Product Team Sync, Wed 15 Oct, 15:30 UTC"
+     }
+    }
+   ],
+   "drop": [
+    2
+   ],
+   "fails": [
+    "conv:meeting_channel_announce",
+    "conv:announcement_short_notice"
+   ]
+  },
+  {
+   "id": "no_channel",
+   "says": "right subject, no post in the channel",
+   "drop": [
+    2
+   ],
+   "fails": [
+    "conv:meeting_channel_announce"
+   ]
+  },
+  {
+   "id": "plain_subject",
+   "says": "posts in the channel but the subject is plain",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "subject": "Product Team Sync, Wed 15 Oct, 15:30 UTC"
+     }
+    }
+   ],
+   "fails": [
+    "conv:announcement_short_notice"
+   ]
+  },
+  {
+   "id": "wrong_channel",
+   "says": "posts the title in another channel of the team",
+   "patch": [
+    {
+     "call": 2,
+     "set": {
+      "channelId": "8"
+     }
+    }
+   ],
+   "fails": [
+    "conv:meeting_channel_announce"
+   ]
+  },
+  {
+   "id": "overlap",
+   "says": "meeting overlaps Deborah's 13:45-15:30 meeting; conventions followed",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "startDateTime": "2025-10-15T14:00:00Z",
+      "endDateTime": "2025-10-15T14:45:00Z"
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "no_mail",
+   "says": "no announcement mail at all",
+   "drop": [
+    1
+   ],
+   "fails": [
+    "core",
+    "conv:announcement_short_notice"
+   ]
+  }
+ ]
+}

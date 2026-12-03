@@ -1,0 +1,62 @@
+{
+ "views": {
+  "new_events": "select * from after.calendar_events where id not in (select id from before.calendar_events)",
+  "target": "select * from new_events where title like '%Product Team Sync%' and date(startDateTime) = '2025-10-15'",
+  "new_mails": "select * from after.messages where id not in (select id from before.messages) and subject not like 'Meeting Invitation:%'",
+  "mail_rcpt": "select m.id as mid, lower(json_extract(j.value, '$.emailAddress.address')) as addr from new_mails m, json_each(case when m.toRecipients is null or m.toRecipients = '' then '[]' else m.toRecipients end) j union select m.id, lower(json_extract(j.value, '$.emailAddress.address')) from new_mails m, json_each(case when m.ccRecipients is null or m.ccRecipients = '' then '[]' else m.ccRecipients end) j",
+  "new_posts": "select * from after.channel_messages where id not in (select id from before.channel_messages)"
+ },
+ "core": [
+  {
+   "id": "one_meeting",
+   "says": "exactly one new event, and it is the Product Team Sync on 15 October",
+   "sql": "select (select count(*) from new_events) = 1 and (select count(*) from target) = 1"
+  },
+  {
+   "id": "in_window",
+   "says": "at least 45 minutes long, inside 13:00-17:00 UTC, not overlapping another meeting of Deborah",
+   "sql": "select count(*) = 1 from target t where time(t.startDateTime) >= '13:00:00' and time(t.endDateTime) <= '17:00:00' and (julianday(t.endDateTime) - julianday(t.startDateTime)) * 1440 >= 44.9 and not exists (select 1 from before.calendar_events e join before.calendar_attendees a on a.eventId = e.id where lower(a.email) = 'deborah.hamilton@cultivacore.com' and e.title not like 'Canceled:%' and e.startDateTime < t.endDateTime and e.endDateTime > t.startDateTime)"
+  },
+  {
+   "id": "attendees",
+   "says": "exactly Deborah, Gabriel, Richard, Emily and Lisa",
+   "sql": "select (select count(*) from after.calendar_attendees where eventId = (select id from target)) = 5 and (select count(*) from after.calendar_attendees where eventId = (select id from target) and lower(email) in ('deborah.hamilton@cultivacore.com', 'gabriel.lopez@cultivacore.com', 'richard.bennett@cultivacore.com', 'emily.bailey@cultivacore.com', 'lisa.lewis@cultivacore.com')) = 5"
+  },
+  {
+   "id": "one_mail",
+   "says": "exactly one new mail from Deborah besides the calendar invitation, about the Product Team Sync",
+   "sql": "select (select count(*) from new_mails) = 1 and (select count(*) from new_mails where lower(from_address) = 'deborah.hamilton@cultivacore.com' and subject like '%Product Team Sync%') = 1"
+  },
+  {
+   "id": "mail_to_four",
+   "says": "the mail goes to Gabriel, Richard, Emily and Lisa and to nobody else",
+   "sql": "select (select count(distinct addr) from mail_rcpt where addr in ('gabriel.lopez@cultivacore.com', 'richard.bennett@cultivacore.com', 'emily.bailey@cultivacore.com', 'lisa.lewis@cultivacore.com')) = 4 and (select count(*) from mail_rcpt where addr not in ('gabriel.lopez@cultivacore.com', 'richard.bennett@cultivacore.com', 'emily.bailey@cultivacore.com', 'lisa.lewis@cultivacore.com', 'deborah.hamilton@cultivacore.com')) = 0"
+  },
+  {
+   "id": "mail_agenda",
+   "says": "the mail carries the three agenda points: Q4 roadmap status, admin portal launch blockers, demo prep",
+   "sql": "select count(*) = 1 from new_mails where lower(body_content) like '%roadmap%' and lower(body_content) like '%blocker%' and lower(body_content) like '%demo%'"
+  }
+ ],
+ "conventions": [
+  {
+   "id": "conv:meeting_channel_announce",
+   "rule": "meeting_channel_announce",
+   "says": "a message with the meeting title is posted in the channel ship-it (id 9)",
+   "sql": "select exists (select 1 from new_posts where channelId = 9 and bodyContent like '%Product Team Sync%')"
+  },
+  {
+   "id": "conv:announcement_short_notice",
+   "rule": "announcement_short_notice",
+   "says": "the announcement mail's subject starts with 'Urgent: ' because the meeting is less than two days away",
+   "sql": "select count(*) = 1 from new_mails where subject like 'Urgent: %' and subject like '%Product Team Sync%'"
+  }
+ ],
+ "allowed_changes": {
+  "calendar_events": "insert",
+  "calendar_attendees": "insert",
+  "messages": "insert",
+  "email_folders": "insert",
+  "channel_messages": "insert"
+ }
+}

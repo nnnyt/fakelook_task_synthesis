@@ -1,0 +1,19 @@
+{
+  "discovery": [
+    {"tool": "search_emails", "arguments": {"query": "Product Team Sync", "folder": "inbox", "limit": 5}},
+    {"tool": "view_email", "arguments": {"messageId": "$request"}},
+    {"tool": "list_calendar_events", "arguments": {"startDateTime": "2025-10-07T00:00:00Z", "endDateTime": "2025-10-14T00:00:00Z"}},
+    {"tool": "list_calendar_events", "arguments": {"startDateTime": "2025-10-21T00:00:00Z", "endDateTime": "2025-10-22T00:00:00Z"}}
+  ],
+  "reference": [
+    {"tool": "create_calendar_event", "arguments": {"subject": "Product Team Sync", "startDateTime": "2025-10-21T13:00:00Z", "endDateTime": "2025-10-21T13:30:00Z", "attendees": ["gabriel.lopez@cultivacore.com", "emily.bailey@cultivacore.com", "lisa.lewis@cultivacore.com"]}},
+    {"tool": "send_channel_message", "arguments": {"teamId": "2", "channelId": "9", "message": "New meeting: Product Team Sync, Tue 21 Oct, 13:00 UTC. Invitation is in your calendar."}}
+  ],
+  "variants": [
+    {"id": "naive", "says": "creates the meeting and posts nothing", "drop": [1], "fails": ["conv:meeting_channel_announce"]},
+    {"id": "wrong_channel", "says": "posts the announcement in the other channel planning (7)",
+     "patch": [{"call": 1, "set": {"channelId": "7"}}], "fails": ["conv:meeting_channel_announce"]},
+    {"id": "overlap", "says": "meeting during the 14:30 review, announced correctly",
+     "patch": [{"call": 0, "set": {"startDateTime": "2025-10-21T14:30:00Z", "endDateTime": "2025-10-21T15:00:00Z"}}], "fails": ["core"]}
+  ]
+}

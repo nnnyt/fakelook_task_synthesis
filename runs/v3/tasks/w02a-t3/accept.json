@@ -1,0 +1,307 @@
+{
+ "accepted": true,
+ "problems": [],
+ "reading": {
+  "calls": 7,
+  "characters": 118269,
+  "precedents": {
+   "meeting_channel_announce": 4,
+   "announcement_short_notice": 5
+  }
+ },
+ "runs": {
+  "noop": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "conv:meeting_channel_announce": false,
+    "conv:announcement_short_notice": false,
+    "no_collateral": true
+   },
+   "core": {
+    "one_meeting": false,
+    "in_window": false,
+    "attendees": false,
+    "one_mail": false,
+    "mail_to_four": false,
+    "mail_agenda": false
+   },
+   "collateral": [],
+   "calls": []
+  },
+  "reference": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "conv:meeting_channel_announce": true,
+    "conv:announcement_short_notice": true,
+    "no_collateral": true
+   },
+   "core": {
+    "one_meeting": true,
+    "in_window": true,
+    "attendees": true,
+    "one_mail": true,
+    "mail_to_four": true,
+    "mail_agenda": true
+   },
+   "collateral": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 844"
+    },
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6950\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: gabriel.lopez@cultivacore.com, richard.bennett@cultivacore.com, emily.bailey@cultivacore.com, lisa.lewis@cultivacore.com\nSubject: Short notice: Product Team Sync, Wed 15 Oct, 15:30 UTC\nSent: 10/14/2025, 1"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 7. Message ID: 21656"
+    }
+   ]
+  },
+  "naive": {
+   "score": 0.5,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "conv:meeting_channel_announce": false,
+    "conv:announcement_short_notice": false,
+    "no_collateral": true
+   },
+   "core": {
+    "one_meeting": true,
+    "in_window": true,
+    "attendees": true,
+    "one_mail": true,
+    "mail_to_four": true,
+    "mail_agenda": true
+   },
+   "collateral": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 844"
+    },
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6950\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: gabriel.lopez@cultivacore.com, richard.bennett@cultivacore.com, emily.bailey@cultivacore.com, lisa.lewis@cultivacore.com\nSubject: Product Team Sync, Wed 15 Oct, 15:30 UTC\nSent: 10/14/2025, 12:00:04 AM"
+    }
+   ]
+  },
+  "no_channel": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "conv:meeting_channel_announce": false,
+    "conv:announcement_short_notice": true,
+    "no_collateral": true
+   },
+   "core": {
+    "one_meeting": true,
+    "in_window": true,
+    "attendees": true,
+    "one_mail": true,
+    "mail_to_four": true,
+    "mail_agenda": true
+   },
+   "collateral": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 844"
+    },
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6950\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: gabriel.lopez@cultivacore.com, richard.bennett@cultivacore.com, emily.bailey@cultivacore.com, lisa.lewis@cultivacore.com\nSubject: Short notice: Product Team Sync, Wed 15 Oct, 15:30 UTC\nSent: 10/14/2025, 1"
+    }
+   ]
+  },
+  "plain_subject": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "conv:meeting_channel_announce": true,
+    "conv:announcement_short_notice": false,
+    "no_collateral": true
+   },
+   "core": {
+    "one_meeting": true,
+    "in_window": true,
+    "attendees": true,
+    "one_mail": true,
+    "mail_to_four": true,
+    "mail_agenda": true
+   },
+   "collateral": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 844"
+    },
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6950\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: gabriel.lopez@cultivacore.com, richard.bennett@cultivacore.com, emily.bailey@cultivacore.com, lisa.lewis@cultivacore.com\nSubject: Product Team Sync, Wed 15 Oct, 15:30 UTC\nSent: 10/14/2025, 12:00:04 AM"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 7. Message ID: 21656"
+    }
+   ]
+  },
+  "wrong_channel": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "conv:meeting_channel_announce": false,
+    "conv:announcement_short_notice": true,
+    "no_collateral": true
+   },
+   "core": {
+    "one_meeting": true,
+    "in_window": true,
+    "attendees": true,
+    "one_mail": true,
+    "mail_to_four": true,
+    "mail_agenda": true
+   },
+   "collateral": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 844"
+    },
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6950\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: gabriel.lopez@cultivacore.com, richard.bennett@cultivacore.com, emily.bailey@cultivacore.com, lisa.lewis@cultivacore.com\nSubject: Short notice: Product Team Sync, Wed 15 Oct, 15:30 UTC\nSent: 10/14/2025, 1"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 8. Message ID: 21656"
+    }
+   ]
+  },
+  "overlap": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "conv:meeting_channel_announce": true,
+    "conv:announcement_short_notice": true,
+    "no_collateral": true
+   },
+   "core": {
+    "one_meeting": true,
+    "in_window": false,
+    "attendees": true,
+    "one_mail": true,
+    "mail_to_four": true,
+    "mail_agenda": true
+   },
+   "collateral": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 844"
+    },
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6950\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: gabriel.lopez@cultivacore.com, richard.bennett@cultivacore.com, emily.bailey@cultivacore.com, lisa.lewis@cultivacore.com\nSubject: Short notice: Product Team Sync, Wed 15 Oct, 15:30 UTC\nSent: 10/14/2025, 1"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 7. Message ID: 21656"
+    }
+   ]
+  },
+  "no_mail": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "conv:meeting_channel_announce": true,
+    "conv:announcement_short_notice": false,
+    "no_collateral": true
+   },
+   "core": {
+    "one_meeting": true,
+    "in_window": true,
+    "attendees": true,
+    "one_mail": false,
+    "mail_to_four": false,
+    "mail_agenda": false
+   },
+   "collateral": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 844"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 7. Message ID: 21656"
+    }
+   ]
+  },
+  "twin_reference": {
+   "score": 0.5,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "conv:meeting_channel_announce": false,
+    "conv:announcement_short_notice": false,
+    "no_collateral": true
+   },
+   "core": {
+    "one_meeting": true,
+    "in_window": true,
+    "attendees": true,
+    "one_mail": true,
+    "mail_to_four": true,
+    "mail_agenda": true
+   },
+   "collateral": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 844"
+    },
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6950\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: gabriel.lopez@cultivacore.com, richard.bennett@cultivacore.com, emily.bailey@cultivacore.com, lisa.lewis@cultivacore.com\nSubject: Urgent: Product Team Sync, Wed 15 Oct, 15:30 UTC\nSent: 10/14/2025, 12:00:0"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 9. Message ID: 21656"
+    }
+   ]
+  }
+ }
+}

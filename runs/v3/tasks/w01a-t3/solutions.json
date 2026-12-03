@@ -1,0 +1,109 @@
+{
+ "discovery": [
+  {
+   "tool": "search_emails",
+   "arguments": {
+    "query": "Marketing Sync",
+    "folder": "inbox",
+    "limit": 5
+   }
+  },
+  {
+   "tool": "view_email",
+   "arguments": {
+    "messageId": "$request"
+   }
+  },
+  {
+   "tool": "list_calendar_events",
+   "arguments": {
+    "startDateTime": "2025-10-07T00:00:00Z",
+    "endDateTime": "2025-10-14T00:00:00Z"
+   }
+  },
+  {
+   "tool": "list_calendar_events",
+   "arguments": {
+    "startDateTime": "2025-10-20T00:00:00Z",
+    "endDateTime": "2025-10-22T00:00:00Z"
+   }
+  }
+ ],
+ "reference": [
+  {
+   "tool": "update_calendar_event",
+   "arguments": {
+    "eventId": "$meeting",
+    "startDateTime": "2025-10-20T15:05:00Z",
+    "endDateTime": "2025-10-20T15:50:00Z"
+   }
+  }
+ ],
+ "variants": [
+  {
+   "id": "naive",
+   "says": "moves the meeting to the earliest free slot that fits, on the hour",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "startDateTime": "2025-10-20T15:00:00Z",
+      "endDateTime": "2025-10-20T15:45:00Z"
+     }
+    }
+   ],
+   "fails": [
+    "conv:meeting_start_offset"
+   ]
+  },
+  {
+   "id": "overlap",
+   "says": "right minute, but during the 13:45 roadmap planning",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "startDateTime": "2025-10-20T13:35:00Z",
+      "endDateTime": "2025-10-20T14:20:00Z"
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "wrong_day",
+   "says": "right minute, but on the old day",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "startDateTime": "2025-10-21T15:05:00Z",
+      "endDateTime": "2025-10-21T15:50:00Z"
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "drops_attendees",
+   "says": "moves it correctly but replaces the attendee list with one person",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "attendees": [
+       "caleb.cooper@cultivacore.com"
+      ]
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  }
+ ]
+}

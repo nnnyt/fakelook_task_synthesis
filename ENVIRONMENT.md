@@ -145,5 +145,9 @@ and `after.<table>`. `python3 -m synth.accept --task <task>` runs a task's solut
 fresh instances and grades them. It takes two to five minutes: give the command a
 timeout of 10 minutes.
 
-The grader ignores the application's own log tables, the read marks of mails and the
-counters of mail folders. Do not list those in `allowed_changes`.
+The grader ignores the application's own log tables, the read marks of mails, the
+counters of mail folders, and the default to-do list that the application creates the
+first time the to-do lists are read. Do not list those in `allowed_changes`.
+
+Creating a calendar event with attendees and sending a mail both insert rows into
+`messages` and `email_folders`; a task that does either lists both tables as `insert`.

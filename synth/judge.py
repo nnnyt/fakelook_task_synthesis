@@ -20,6 +20,10 @@ from . import config, dbdiff
 LOGS = {"calendar_event_changes", "calendar_changes", "activities", "search_history", "login_activities", "teams_presence"}
 # Columns that change when the agent only reads (opening a mail marks its conversation read),
 # and the folder counters that the application keeps itself.
+# Rows that the application creates by itself the first time an area is read: the to-do area has
+# no list in the base data and makes the default one when its lists are listed. A careful agent
+# that looks around must not fail "nothing else changed" for it.
+ON_FIRST_READ = {"todo_task_lists"}
 READ_STATE = {"messages": {"isRead", "lastModifiedDateTime"}, "email_folders": {"isRead"}, "folders": {"unreadItemCount", "totalItemCount", "childFolderCount"}}
 
 
@@ -58,6 +62,8 @@ def judge(task, before, after):
             continue
         if ch["change"] == "update" and set(ch["columns"]) <= READ_STATE.get(t, set()):
             continue
+        if t in ON_FIRST_READ and ch["change"] == "insert" and t not in allowed:
+            continue                      # the application made it when the agent only looked
         mode = allowed.get(t)
         if mode == "any" or (mode == "insert" and ch["change"] == "insert"):
             continue

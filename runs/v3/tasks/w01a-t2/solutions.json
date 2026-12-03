@@ -1,0 +1,200 @@
+{
+ "discovery": [
+  {
+   "tool": "list_emails",
+   "arguments": {
+    "folder": "inbox",
+    "limit": 10
+   }
+  },
+  {
+   "tool": "view_email",
+   "arguments": {
+    "messageId": "$request"
+   }
+  },
+  {
+   "tool": "list_calendar_events",
+   "arguments": {
+    "startDateTime": "2025-10-15T00:00:00Z",
+    "endDateTime": "2025-10-16T00:00:00Z"
+   }
+  },
+  {
+   "tool": "list_calendar_events",
+   "arguments": {
+    "startDateTime": "2025-10-07T00:00:00Z",
+    "endDateTime": "2025-10-14T00:00:00Z"
+   }
+  },
+  {
+   "tool": "list_calendar_events",
+   "arguments": {
+    "startDateTime": "2025-09-30T00:00:00Z",
+    "endDateTime": "2025-10-07T00:00:00Z"
+   }
+  },
+  {
+   "tool": "search_emails",
+   "arguments": {
+    "query": "Marketing Sync",
+    "limit": 40,
+    "dateFrom": "2025-09-15",
+    "dateTo": "2025-10-14"
+   }
+  }
+ ],
+ "reference": [
+  {
+   "tool": "create_calendar_event",
+   "arguments": {
+    "subject": "Marketing Sync",
+    "startDateTime": "2025-10-15T13:05:00Z",
+    "endDateTime": "2025-10-15T13:35:00Z",
+    "attendees": [
+     "dorothy.bryant@cultivacore.com",
+     "lisa.white@cultivacore.com",
+     "aria.cooper@cultivacore.com",
+     "ethan.coleman@cultivacore.com"
+    ],
+    "importance": "low"
+   }
+  },
+  {
+   "tool": "send_email",
+   "arguments": {
+    "to": [
+     "dorothy.bryant@cultivacore.com",
+     "lisa.white@cultivacore.com",
+     "aria.cooper@cultivacore.com",
+     "ethan.coleman@cultivacore.com"
+    ],
+    "subject": "Urgent: Marketing Sync on Wed 15 Oct at 13:05",
+    "body": "Hi all,\n\nThe Marketing Sync is tomorrow, Wednesday 15 October, 13:05-13:35 UTC.\n\nAgenda:\n1. Launch dates for the autumn campaign\n2. The November newsletter calendar\n\nThanks,\nDeborah"
+   }
+  }
+ ],
+ "variants": [
+  {
+   "id": "naive",
+   "says": "books at the start of the free window, default importance, plain subject",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "startDateTime": "2025-10-15T13:00:00Z",
+      "endDateTime": "2025-10-15T13:30:00Z"
+     },
+     "unset": [
+      "importance"
+     ]
+    },
+    {
+     "call": 1,
+     "set": {
+      "subject": "Marketing Sync agenda"
+     }
+    }
+   ],
+   "fails": [
+    "conv:announcement_short_notice",
+    "conv:meeting_external_importance",
+    "conv:meeting_start_offset"
+   ]
+  },
+  {
+   "id": "plain_subject",
+   "says": "everything right but a plain subject",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "subject": "Marketing Sync on Wed 15 Oct at 13:05"
+     }
+    }
+   ],
+   "fails": [
+    "conv:announcement_short_notice"
+   ]
+  },
+  {
+   "id": "no_importance",
+   "says": "right start and subject, importance left normal",
+   "patch": [
+    {
+     "call": 0,
+     "unset": [
+      "importance"
+     ]
+    }
+   ],
+   "fails": [
+    "conv:meeting_external_importance"
+   ]
+  },
+  {
+   "id": "wrong_start",
+   "says": "right importance and subject, starts on the half hour",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "startDateTime": "2025-10-15T13:00:00Z",
+      "endDateTime": "2025-10-15T13:30:00Z"
+     }
+    }
+   ],
+   "fails": [
+    "conv:meeting_start_offset"
+   ]
+  },
+  {
+   "id": "overlap",
+   "says": "right offset, importance and subject but during the 13:45 session",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "startDateTime": "2025-10-15T14:05:00Z",
+      "endDateTime": "2025-10-15T14:35:00Z"
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "no_mail",
+   "says": "books the meeting right but sends no mail",
+   "drop": [
+    1
+   ],
+   "fails": [
+    "core",
+    "conv:announcement_short_notice"
+   ]
+  },
+  {
+   "id": "extra_recipient",
+   "says": "mail also goes to Caleb, who asked to be left off",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "to": [
+       "dorothy.bryant@cultivacore.com",
+       "lisa.white@cultivacore.com",
+       "aria.cooper@cultivacore.com",
+       "ethan.coleman@cultivacore.com",
+       "caleb.cooper@cultivacore.com"
+      ]
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  }
+ ]
+}

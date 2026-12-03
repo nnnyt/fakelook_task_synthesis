@@ -1,0 +1,62 @@
+{
+ "feasible": false,
+ "attempts": [
+  {
+   "label": "opus",
+   "score": 0.8,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "conv:announcement_short_notice": true,
+    "conv:meeting_external_importance": false,
+    "conv:meeting_start_offset": true,
+    "no_collateral": true
+   },
+   "core": {
+    "one_meeting": true,
+    "in_window": true,
+    "no_conflict": true,
+    "attendees": true,
+    "one_mail": true
+   },
+   "why": {
+    "meeting_external_importance": {
+     "precedents_seen": 5,
+     "why": "saw_it",
+     "cut_off": true
+    }
+   },
+   "trace": "trials/01-opus.jsonl",
+   "characters_read": 461727
+  },
+  {
+   "label": "opus-2",
+   "score": 0.8,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "conv:announcement_short_notice": true,
+    "conv:meeting_external_importance": false,
+    "conv:meeting_start_offset": true,
+    "no_collateral": true
+   },
+   "core": {
+    "one_meeting": true,
+    "in_window": true,
+    "no_conflict": true,
+    "attendees": true,
+    "one_mail": true
+   },
+   "why": {
+    "meeting_external_importance": {
+     "precedents_seen": 25,
+     "why": "saw_it",
+     "cut_off": true
+    }
+   },
+   "trace": "trials/02-opus-2.jsonl",
+   "characters_read": 1516403
+  }
+ ],
+ "digest": "8787b438b1de6bfa"
+}

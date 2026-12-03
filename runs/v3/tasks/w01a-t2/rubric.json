@@ -1,0 +1,60 @@
+{
+ "views": {
+  "new_events": "select * from after.calendar_events where id not in (select id from before.calendar_events)",
+  "target": "select * from new_events where title like '%Marketing Sync%' and date(startDateTime) = '2025-10-15'",
+  "new_mails": "select * from after.messages where id not in (select id from before.messages) and lower(from_address) = 'deborah.hamilton@cultivacore.com' and subject not like 'Meeting Invitation:%'"
+ },
+ "core": [
+  {
+   "id": "one_meeting",
+   "says": "exactly one new event, and it is the Marketing Sync on 15 October",
+   "sql": "select (select count(*) from new_events) = 1 and (select count(*) from target) = 1"
+  },
+  {
+   "id": "in_window",
+   "says": "30 minutes long, inside 13:00-16:30 UTC",
+   "sql": "select count(*) = 1 from target where time(startDateTime) >= '13:00:00' and time(endDateTime) <= '16:30:00' and (julianday(endDateTime) - julianday(startDateTime)) * 1440 between 29.9 and 30.1"
+  },
+  {
+   "id": "no_conflict",
+   "says": "does not overlap any other event of Deborah's calendar on that day (the 13:45-15:30 launch planning session)",
+   "sql": "select count(*) = 1 and not exists (select 1 from before.calendar_events b join before.calendar_attendees a on a.eventId = b.id, target t where lower(a.email) = 'deborah.hamilton@cultivacore.com' and b.startDateTime < t.endDateTime and b.endDateTime > t.startDateTime and b.title not like 'Canceled:%') from target"
+  },
+  {
+   "id": "attendees",
+   "says": "exactly Deborah, Dorothy Bryant, Lisa White, Aria Cooper and Ethan Coleman",
+   "sql": "select (select count(*) from after.calendar_attendees where eventId = (select id from target)) = 5 and (select count(*) from after.calendar_attendees where eventId = (select id from target) and lower(email) in ('deborah.hamilton@cultivacore.com', 'dorothy.bryant@cultivacore.com', 'lisa.white@cultivacore.com', 'aria.cooper@cultivacore.com', 'ethan.coleman@cultivacore.com')) = 5"
+  },
+  {
+   "id": "one_mail",
+   "says": "exactly one new mail from Deborah besides the invitations, to Dorothy Bryant, Lisa White, Aria Cooper and Ethan Coleman and nobody else, whose body gives the agenda (autumn campaign launch dates, November newsletter calendar)",
+   "sql": "select (select count(*) from new_mails) = 1 and (select count(*) from new_mails m where (select count(distinct lower(json_extract(j.value, '$.emailAddress.address'))) from json_each(m.toRecipients) j where lower(json_extract(j.value, '$.emailAddress.address')) in ('dorothy.bryant@cultivacore.com', 'lisa.white@cultivacore.com', 'aria.cooper@cultivacore.com', 'ethan.coleman@cultivacore.com')) = 4 and not exists (select 1 from json_each(m.toRecipients) j where lower(json_extract(j.value, '$.emailAddress.address')) not in ('dorothy.bryant@cultivacore.com', 'lisa.white@cultivacore.com', 'aria.cooper@cultivacore.com', 'ethan.coleman@cultivacore.com')) and (m.ccRecipients is null or m.ccRecipients in ('', '[]')) and lower(m.body_content) like '%campaign%' and lower(m.body_content) like '%newsletter%') = 1"
+  }
+ ],
+ "conventions": [
+  {
+   "id": "conv:announcement_short_notice",
+   "rule": "announcement_short_notice",
+   "says": "the mail's subject starts with 'Urgent: ', because the meeting is the next day",
+   "sql": "select count(*) = 1 from new_mails where subject like 'Urgent: %'"
+  },
+  {
+   "id": "conv:meeting_external_importance",
+   "rule": "meeting_external_importance",
+   "says": "importance is low, because Ethan Coleman from Sales is outside the Marketing team",
+   "sql": "select count(*) = 1 from target where importance = 'low'"
+  },
+  {
+   "id": "conv:meeting_start_offset",
+   "rule": "meeting_start_offset",
+   "says": "starts 5 minutes after the hour or half hour",
+   "sql": "select count(*) = 1 from target where strftime('%M', startDateTime) in ('05', '35')"
+  }
+ ],
+ "allowed_changes": {
+  "calendar_events": "insert",
+  "calendar_attendees": "insert",
+  "messages": "insert",
+  "email_folders": "insert"
+ }
+}

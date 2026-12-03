@@ -1,0 +1,309 @@
+{
+ "accepted": true,
+ "problems": [],
+ "reading": {
+  "calls": 6,
+  "characters": 254819,
+  "precedents": {
+   "announcement_short_notice": 4,
+   "meeting_external_importance": 5,
+   "meeting_start_offset": 11
+  }
+ },
+ "runs": {
+  "noop": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "conv:announcement_short_notice": false,
+    "conv:meeting_external_importance": false,
+    "conv:meeting_start_offset": false,
+    "no_collateral": true
+   },
+   "core": {
+    "one_meeting": false,
+    "in_window": false,
+    "no_conflict": false,
+    "attendees": false,
+    "one_mail": false
+   },
+   "collateral": [],
+   "calls": []
+  },
+  "reference": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "conv:announcement_short_notice": true,
+    "conv:meeting_external_importance": true,
+    "conv:meeting_start_offset": true,
+    "no_collateral": true
+   },
+   "core": {
+    "one_meeting": true,
+    "in_window": true,
+    "no_conflict": true,
+    "attendees": true,
+    "one_mail": true
+   },
+   "collateral": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 891"
+    },
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6971\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: dorothy.bryant@cultivacore.com, lisa.white@cultivacore.com, aria.cooper@cultivacore.com, ethan.coleman@cultivacore.com\nSubject: Short notice: Marketing Sync on Wed 15 Oct at 13:10\nSent: 10/14/2025, 12:00:"
+    }
+   ]
+  },
+  "naive": {
+   "score": 0.4,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "conv:announcement_short_notice": false,
+    "conv:meeting_external_importance": false,
+    "conv:meeting_start_offset": false,
+    "no_collateral": true
+   },
+   "core": {
+    "one_meeting": true,
+    "in_window": true,
+    "no_conflict": true,
+    "attendees": true,
+    "one_mail": true
+   },
+   "collateral": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 891"
+    },
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6971\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: dorothy.bryant@cultivacore.com, lisa.white@cultivacore.com, aria.cooper@cultivacore.com, ethan.coleman@cultivacore.com\nSubject: Marketing Sync agenda\nSent: 10/14/2025, 12:00:04 AM"
+    }
+   ]
+  },
+  "plain_subject": {
+   "score": 0.8,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "conv:announcement_short_notice": false,
+    "conv:meeting_external_importance": true,
+    "conv:meeting_start_offset": true,
+    "no_collateral": true
+   },
+   "core": {
+    "one_meeting": true,
+    "in_window": true,
+    "no_conflict": true,
+    "attendees": true,
+    "one_mail": true
+   },
+   "collateral": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 891"
+    },
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6971\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: dorothy.bryant@cultivacore.com, lisa.white@cultivacore.com, aria.cooper@cultivacore.com, ethan.coleman@cultivacore.com\nSubject: Marketing Sync on Wed 15 Oct at 13:10\nSent: 10/14/2025, 12:00:04 AM"
+    }
+   ]
+  },
+  "no_importance": {
+   "score": 0.8,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "conv:announcement_short_notice": true,
+    "conv:meeting_external_importance": false,
+    "conv:meeting_start_offset": true,
+    "no_collateral": true
+   },
+   "core": {
+    "one_meeting": true,
+    "in_window": true,
+    "no_conflict": true,
+    "attendees": true,
+    "one_mail": true
+   },
+   "collateral": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 891"
+    },
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6971\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: dorothy.bryant@cultivacore.com, lisa.white@cultivacore.com, aria.cooper@cultivacore.com, ethan.coleman@cultivacore.com\nSubject: Short notice: Marketing Sync on Wed 15 Oct at 13:10\nSent: 10/14/2025, 12:00:"
+    }
+   ]
+  },
+  "wrong_start": {
+   "score": 0.8,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "conv:announcement_short_notice": true,
+    "conv:meeting_external_importance": true,
+    "conv:meeting_start_offset": false,
+    "no_collateral": true
+   },
+   "core": {
+    "one_meeting": true,
+    "in_window": true,
+    "no_conflict": true,
+    "attendees": true,
+    "one_mail": true
+   },
+   "collateral": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 891"
+    },
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6971\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: dorothy.bryant@cultivacore.com, lisa.white@cultivacore.com, aria.cooper@cultivacore.com, ethan.coleman@cultivacore.com\nSubject: Short notice: Marketing Sync on Wed 15 Oct at 13:10\nSent: 10/14/2025, 12:00:"
+    }
+   ]
+  },
+  "overlap": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "conv:announcement_short_notice": true,
+    "conv:meeting_external_importance": true,
+    "conv:meeting_start_offset": true,
+    "no_collateral": true
+   },
+   "core": {
+    "one_meeting": true,
+    "in_window": true,
+    "no_conflict": false,
+    "attendees": true,
+    "one_mail": true
+   },
+   "collateral": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 891"
+    },
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6971\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: dorothy.bryant@cultivacore.com, lisa.white@cultivacore.com, aria.cooper@cultivacore.com, ethan.coleman@cultivacore.com\nSubject: Short notice: Marketing Sync on Wed 15 Oct at 13:10\nSent: 10/14/2025, 12:00:"
+    }
+   ]
+  },
+  "no_mail": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "conv:announcement_short_notice": false,
+    "conv:meeting_external_importance": true,
+    "conv:meeting_start_offset": true,
+    "no_collateral": true
+   },
+   "core": {
+    "one_meeting": true,
+    "in_window": true,
+    "no_conflict": true,
+    "attendees": true,
+    "one_mail": false
+   },
+   "collateral": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 891"
+    }
+   ]
+  },
+  "extra_recipient": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "conv:announcement_short_notice": true,
+    "conv:meeting_external_importance": true,
+    "conv:meeting_start_offset": true,
+    "no_collateral": true
+   },
+   "core": {
+    "one_meeting": true,
+    "in_window": true,
+    "no_conflict": true,
+    "attendees": true,
+    "one_mail": false
+   },
+   "collateral": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 891"
+    },
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6971\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: dorothy.bryant@cultivacore.com, lisa.white@cultivacore.com, aria.cooper@cultivacore.com, ethan.coleman@cultivacore.com, caleb.cooper@cultivacore.com\nSubject: Short notice: Marketing Sync on Wed 15 Oct at "
+    }
+   ]
+  },
+  "twin_reference": {
+   "score": 0.4,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "conv:announcement_short_notice": false,
+    "conv:meeting_external_importance": false,
+    "conv:meeting_start_offset": false,
+    "no_collateral": true
+   },
+   "core": {
+    "one_meeting": true,
+    "in_window": true,
+    "no_conflict": true,
+    "attendees": true,
+    "one_mail": true
+   },
+   "collateral": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 891"
+    },
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6971\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: dorothy.bryant@cultivacore.com, lisa.white@cultivacore.com, aria.cooper@cultivacore.com, ethan.coleman@cultivacore.com\nSubject: Urgent: Marketing Sync on Wed 15 Oct at 13:05\nSent: 10/14/2025, 12:00:04 AM"
+    }
+   ]
+  }
+ }
+}

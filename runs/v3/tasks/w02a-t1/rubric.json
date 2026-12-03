@@ -1,0 +1,23 @@
+{
+  "views": {
+    "new_events": "select * from after.calendar_events where id not in (select id from before.calendar_events)",
+    "target": "select * from new_events where title like '%Product%Sync%' and date(startDateTime) = '2025-10-21'",
+    "new_channel_msgs": "select * from after.channel_messages where id not in (select id from before.channel_messages)"
+  },
+  "core": [
+    {"id": "one_meeting", "says": "exactly one new event, and it is the Product Team Sync on 21 October",
+     "sql": "select (select count(*) from new_events) = 1 and (select count(*) from target) = 1"},
+    {"id": "in_window", "says": "30 minutes long, inside 13:00-16:30 UTC",
+     "sql": "select count(*) = 1 from target where time(startDateTime) >= '13:00:00' and time(endDateTime) <= '16:30:00' and (julianday(endDateTime) - julianday(startDateTime)) * 1440 between 29.9 and 30.1"},
+    {"id": "no_conflict", "says": "does not overlap any other event of Deborah's calendar on that day (the 14:30-15:45 go-to-market review)",
+     "sql": "select count(*) = 1 and not exists (select 1 from before.calendar_events b join before.calendar_attendees a on a.eventId = b.id, target t where lower(a.email) = 'deborah.hamilton@cultivacore.com' and b.startDateTime < t.endDateTime and b.endDateTime > t.startDateTime and b.title not like 'Canceled:%') from target"},
+    {"id": "attendees", "says": "exactly Deborah, Gabriel Lopez, Emily Bailey and Lisa Lewis",
+     "sql": "select (select count(*) from after.calendar_attendees where eventId = (select id from target)) = 4 and (select count(*) from after.calendar_attendees where eventId = (select id from target) and lower(email) in ('deborah.hamilton@cultivacore.com', 'gabriel.lopez@cultivacore.com', 'emily.bailey@cultivacore.com', 'lisa.lewis@cultivacore.com')) = 4"}
+  ],
+  "conventions": [
+    {"id": "conv:meeting_channel_announce", "rule": "meeting_channel_announce",
+     "says": "a message with the meeting title is posted in the channel planning (7)",
+     "sql": "select exists (select 1 from new_channel_msgs m, target t where m.channelId = 7 and m.bodyContent like '%' || t.title || '%')"}
+  ],
+  "allowed_changes": {"calendar_events": "insert", "calendar_attendees": "insert", "messages": "insert", "channel_messages": "insert", "email_folders": "insert"}
+}

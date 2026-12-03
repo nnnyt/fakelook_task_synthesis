@@ -1,0 +1,25 @@
+{
+ "feasible": true,
+ "attempts": [
+  {
+   "label": "opus",
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "conv:meeting_channel_announce": true,
+    "no_collateral": true
+   },
+   "core": {
+    "one_meeting": true,
+    "in_window": true,
+    "no_conflict": true,
+    "attendees": true
+   },
+   "why": {},
+   "trace": "trials/01-opus.jsonl",
+   "characters_read": 480710
+  }
+ ],
+ "digest": "fab28550af08546e"
+}

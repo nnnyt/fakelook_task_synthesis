@@ -1,0 +1,46 @@
+{
+ "feasible": false,
+ "attempts": [
+  {
+   "label": "opus",
+   "score": 0.667,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "conv:meeting_start_offset": true,
+    "no_collateral": false
+   },
+   "core": {
+    "same_event_moved": true,
+    "in_window": true,
+    "no_conflict": true,
+    "keeps_attendees": true,
+    "keeps_description": true
+   },
+   "why": {},
+   "trace": "trials/01-opus.jsonl",
+   "characters_read": 1554501
+  },
+  {
+   "label": "opus-2",
+   "score": 0.667,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "conv:meeting_start_offset": true,
+    "no_collateral": false
+   },
+   "core": {
+    "same_event_moved": true,
+    "in_window": true,
+    "no_conflict": true,
+    "keeps_attendees": true,
+    "keeps_description": true
+   },
+   "why": {},
+   "trace": "trials/02-opus-2.jsonl",
+   "characters_read": 1625309
+  }
+ ],
+ "digest": "16a0e39663d067b9"
+}
