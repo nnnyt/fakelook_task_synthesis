@@ -1,11 +1,9 @@
 {
- "accepted": false,
- "problems": [
-  "discovery call 0 (search_emails): the agent cannot know from='jackson.carter@cultivacore.com' (not seen before: jackson.carter@cultivacore.com) at this point. A value must be in the instruction or in the result of an earlier call"
- ],
+ "accepted": true,
+ "problems": [],
  "reading": {
   "calls": 4,
-  "characters": 24048,
+  "characters": 24157,
   "precedents": {
    "routine_mail_filed": 11
   }

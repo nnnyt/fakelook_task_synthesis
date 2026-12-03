@@ -232,7 +232,9 @@ def build(world, task=None, out=None, quiet=False):
         if not p.exists():
             raise SystemExit(f"{p} does not exist")
         try:
-            load(p)(w)
+            made = load(p)(w)
+            if p.name == "setup.py":       # {"name": id} of the items the setup made; solutions say $name
+                (p.parent / "setup_ids.json").write_text(json.dumps(made if isinstance(made, dict) else {}, indent=1) + "\n")
         except Exception as e:
             raise SystemExit(f"{p.relative_to(config.REPO)} failed: {type(e).__name__}: {e}")
     log = w.log

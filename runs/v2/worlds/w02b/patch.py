@@ -32,7 +32,14 @@ def plus(day, hm, minutes):
 
 
 def apply(w):
-    # ---- the Product team's quiet announcements channel (carries meeting_announced_in_channel) ----
+    # ---- objects named by the values of the rules (all must exist, in the order of the rule's values) ----
+    # meeting_calendar_placement: team_calendar (the Product team's own calendar, stays empty), shared_work (5) and
+    # shared_team (4) exist already.
+    w.add_calendar("Product Team")
+    # meeting_announced_in_channel: the Product team's two quiet channels: meetings (id 46, no meeting
+    # announcements, unrelated posts) and announcements (id 47, carries the announcements of this world).
+    w.run("insert into channels (teamId, displayName, description, isFavoriteByDefault, membershipType, moderationMode, layout, createdDateTime) "
+          "values ((select id from teams where displayName='Product'), 'meetings', null, 0, 'standard', 'anyone', 'posts', '2025-04-01T09:00:00Z')")
     w.run("insert into channels (teamId, displayName, description, isFavoriteByDefault, membershipType, moderationMode, layout, createdDateTime) "
           "values ((select id from teams where displayName='Product'), 'announcements', null, 0, 'standard', 'anyone', 'posts', '2025-04-01T09:00:00Z')")
 
@@ -88,9 +95,9 @@ def apply(w):
     for d, hm, mins, org, att, room, topic in roadmap:
         meeting("Product Roadmap Session", d, hm, mins, org, att, room, topic, announce=True)
 
-    # A few ordinary chat posts in the same channel, so that it is not only announcements.
-    w.add_channel_message("Product", "announcements", GAB, "Please accept the invites so the room bookings hold.", "2025-09-26 08:40")
-    w.add_channel_message("Product", "announcements", LLEW, "Notes from last week are in the shared drive.", "2025-10-03 15:10")
+    # A few ordinary chat posts in the meetings channel (not announcements).
+    w.add_channel_message("Product", "meetings", GAB, "Please accept the invites so the room bookings hold.", "2025-09-26 08:40")
+    w.add_channel_message("Product", "meetings", LLEW, "Notes from last week are in the shared drive.", "2025-10-03 15:10")
 
     # ---- other teams: their own regular meetings follow the company conventions
     #      (Team Calendar, 60 for 90+ minutes) but are NOT announced in Product's announcements channel ----

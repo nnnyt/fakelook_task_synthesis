@@ -40,9 +40,12 @@ run: the one line of `runs/CURRENT`.
   the unexpected behaviour of their area.
 - When `spec.json` has a `twin` and `runs/<run>/tasks/<twin>/instruction.md` exists: the twin is
   the same request in a world with other values. (When it does not exist yet, you are
-  first: write all files; the twin will copy yours.) **Copy the twin's `instruction.md` and
-  `setup.py` unchanged**, and write only `rubric.json` and `solutions.json` for this
-  world (sections 4 and 6). The discovery path is usually the same. Start from the twin's two files: keep the core checks, and
+  first: write all files; the twin will copy yours.) **Copy the twin's `instruction.md`
+  unchanged, and its `setup.py` with one kind of change only**: an item of the team's
+  kind that `setup.py` makes (the meeting that has to move) follows this world's
+  conventions, not the twin's (section 3). The mail that asks for the work stays word
+  for word. Then write `rubric.json` and `solutions.json` for this world (sections 4
+  and 6). The discovery path is usually the same. Start from the twin's two files: keep the core checks, and
   replace every value of the twin's world (ids, addresses, texts, also in `says`) with
   the value of this world, taken from this world's `evidence.json` and `spec.json`.
   Check that the people and the blocking meeting of the twin's `setup.py` exist in
@@ -94,7 +97,10 @@ have seen enough.
 `runs/<run>/tasks/<task>/setup.py` has one function `apply(w)` (methods in `ENVIRONMENT.md`). It
 writes what this request needs and the world does not have: the mail that asks for the
 work, the upcoming meeting that has to move. Do not write precedents here; they belong
-to the world.
+to the world. An item of the team's kind that you make here is part of the team's
+history all the same: it must follow every convention of the world that is about its
+kind (take the values from `runs/<run>/worlds/<world>/world.json`), or the history
+contradicts itself. `apply` returns the ids of what it made, by name.
 
 `runs/<run>/tasks/<task>/instruction.md` is what Deborah says to her assistant: one to three
 sentences, in the first person, as a busy colleague would write. It gives the goal and
@@ -232,6 +238,12 @@ lead, or return that the world's precedents are out of reach.
   - Add a variant for any mistake that you think the rubric might grade wrongly.
 - A later call can use the id that an earlier call created: `$id0` is the id from the
   result of call 0.
+- Never write the id of an item that `setup.py` makes as a number. `apply(w)` returns
+  a dict of names (`return {"request": mail_id, "meeting": event_id}`), and the calls
+  of `discovery`, `reference` and the variants say `"$request"`, `"$meeting"`. Ids
+  differ between twin worlds, and the acceptance runs the twin's reference in this
+  world. In `rubric.json`, find such an item by what it is (its title and day in
+  `before`), not by its id.
 
 ## 7. Accept
 

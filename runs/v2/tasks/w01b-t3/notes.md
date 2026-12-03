@@ -1,0 +1,5 @@
+- **Situation**: twin's request copied unchanged (Donna's mail asks to move Engineering Sprint Planning from Mon 20 Oct to Thu 23 Oct, window 10:00-14:00 UTC). Event 853, mail 6910 in this world.
+- **Anchors**: event 648 (Deborah, 23 Oct 10:30-11:45) blocks the window start; valid starts 12:05 and 12:35.
+- **Correct state**: event 853 updated in place, 60 min, start :05/:35 in 11:45-14:00, attendees and description kept.
+- **Solver's view**: same path as the twin; about 223k characters in total.
+- **Doubts**: NOT ACCEPTED. The twin's setup.py places the meeting to move at 10:40, which is the twin world's :10/:40 pattern. In w01b (:05/:35) it shows up in the discovery listing as an Engineering meeting that does it differently (6 precedents vs 1 different). Also the twin's reference does not carry over (event id 848 vs 853 here).

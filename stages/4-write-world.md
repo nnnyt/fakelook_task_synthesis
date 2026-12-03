@@ -107,6 +107,15 @@ Kind:
   condition and have the value; at least 3 do not meet it and are done the ordinary
   way. Both sorts in the same two weeks.
 
+**A value that names an object** (a folder, a channel, a calendar): read the rule in
+`runs/<run>/rules/<rule>.json`. Every object that any value of the rule names must
+exist in this world, not only the one this world uses: the Engineering Archive folder
+and the Engineering Updates folder both exist, and the history shows which one the
+team files into. Otherwise the convention is "use the only folder there is", which
+needs no history, and the twin world would be the same world. Create these objects in
+the order of the rule's values, so that twins give them the same ids. The objects
+that this world does not use stay empty or hold unrelated items.
+
 The conventions of one world must not contradict each other on the same item.
 
 **What "the team's items" are.** The database has no team column on meetings or mails.

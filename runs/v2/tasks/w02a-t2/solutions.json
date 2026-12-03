@@ -3,7 +3,7 @@
   {
    "tool": "search_emails",
    "arguments": {
-    "from": "oliver.baker@cultivacore.com",
+    "query": "demo day prep",
     "limit": 5
    }
   },

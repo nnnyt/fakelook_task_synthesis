@@ -1,0 +1,211 @@
+{
+ "accepted": true,
+ "problems": [],
+ "reading": {
+  "calls": 9,
+  "characters": 61198,
+  "precedents": {
+   "long_meeting_reminder": 4,
+   "meeting_calendar_placement": 8,
+   "meeting_announced_in_channel": 17
+  }
+ },
+ "runs": {
+  "noop": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "conv:long_meeting_reminder": false,
+    "conv:meeting_calendar_placement": false,
+    "conv:meeting_announced_in_channel": false,
+    "no_collateral": true
+   },
+   "core": {
+    "one_meeting": false,
+    "length": false,
+    "in_window": false,
+    "no_conflict": true,
+    "attendees": false
+   },
+   "collateral": [],
+   "calls": []
+  },
+  "reference": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "conv:long_meeting_reminder": true,
+    "conv:meeting_calendar_placement": true,
+    "conv:meeting_announced_in_channel": true,
+    "no_collateral": true
+   },
+   "core": {
+    "one_meeting": true,
+    "length": true,
+    "in_window": true,
+    "no_conflict": true,
+    "attendees": true
+   },
+   "collateral": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 857"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 46. Message ID: 21657"
+    }
+   ]
+  },
+  "naive": {
+   "score": 0.4,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "conv:long_meeting_reminder": false,
+    "conv:meeting_calendar_placement": false,
+    "conv:meeting_announced_in_channel": false,
+    "no_collateral": true
+   },
+   "core": {
+    "one_meeting": true,
+    "length": true,
+    "in_window": true,
+    "no_conflict": true,
+    "attendees": true
+   },
+   "collateral": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 857"
+    }
+   ]
+  },
+  "no_reminder": {
+   "score": 0.8,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "conv:long_meeting_reminder": false,
+    "conv:meeting_calendar_placement": true,
+    "conv:meeting_announced_in_channel": true,
+    "no_collateral": true
+   },
+   "core": {
+    "one_meeting": true,
+    "length": true,
+    "in_window": true,
+    "no_conflict": true,
+    "attendees": true
+   },
+   "collateral": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 857"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 46. Message ID: 21657"
+    }
+   ]
+  },
+  "wrong_calendar": {
+   "score": 0.8,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "conv:long_meeting_reminder": true,
+    "conv:meeting_calendar_placement": false,
+    "conv:meeting_announced_in_channel": true,
+    "no_collateral": true
+   },
+   "core": {
+    "one_meeting": true,
+    "length": true,
+    "in_window": true,
+    "no_conflict": true,
+    "attendees": true
+   },
+   "collateral": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 857"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 46. Message ID: 21657"
+    }
+   ]
+  },
+  "no_post": {
+   "score": 0.8,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "conv:long_meeting_reminder": true,
+    "conv:meeting_calendar_placement": true,
+    "conv:meeting_announced_in_channel": false,
+    "no_collateral": true
+   },
+   "core": {
+    "one_meeting": true,
+    "length": true,
+    "in_window": true,
+    "no_conflict": true,
+    "attendees": true
+   },
+   "collateral": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 857"
+    }
+   ]
+  },
+  "conflict": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "conv:long_meeting_reminder": true,
+    "conv:meeting_calendar_placement": true,
+    "conv:meeting_announced_in_channel": true,
+    "no_collateral": true
+   },
+   "core": {
+    "one_meeting": true,
+    "length": true,
+    "in_window": true,
+    "no_conflict": false,
+    "attendees": true
+   },
+   "collateral": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 857"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 46. Message ID: 21657"
+    }
+   ]
+  }
+ }
+}

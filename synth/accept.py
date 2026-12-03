@@ -94,9 +94,15 @@ def calls_of(sols, solution):
     return ref + copy.deepcopy(v.get("add", []))
 
 
+def setup_ids(task):
+    """{"$name": "id"} for the items that the task's setup.py made in the world that was just built."""
+    path = config.tasks_dir() / task / "setup_ids.json"
+    return {f"${k}": str(v) for k, v in json.loads(path.read_text()).items()} if path.exists() else {}
+
+
 def substitute(value, ids):
     if isinstance(value, str):
-        for k, v in ids.items():
+        for k, v in sorted(ids.items(), key=lambda x: -len(x[0])):
             value = value.replace(k, v)
         return value
     if isinstance(value, list):
@@ -113,7 +119,7 @@ def run_solution(task, spec, sols, solution, name, keep=False):
     log = []
     try:
         client = mcp.Client(meta["mcp_url"])
-        ids = {}
+        ids = setup_ids(task)
         for i, call in enumerate(calls_of(sols, solution)):
             ok, text = client.call(call["tool"], substitute(call["arguments"], ids))
             m = re.search(r"\bID:?\s*\"?(\d+)", text, re.I) or re.search(r'"id":\s*"?(\d+)', text)
@@ -176,7 +182,7 @@ def discovery(task, spec, sols, instruction, name=None, keep=False):
     try:
         client = mcp.Client(meta["mcp_url"])
         schemas = {t["name"]: json.dumps(t).lower() for t in client.tools()}
-        for i, call in enumerate(path):
+        for i, call in enumerate(substitute(path, setup_ids(task))):
             if call["tool"] not in schemas:
                 problems.append(f"discovery call {i}: no tool named {call['tool']}")
                 continue

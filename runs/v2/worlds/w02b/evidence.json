@@ -12,7 +12,10 @@
   "mail_summary": "[PRODUCT] Summary",
   "lead_email": "gabriel.lopez@cultivacore.com",
   "shared_team_calendar_id": "4",
-  "announcements_channel_id": "46",
+  "announcements_channel_id": "47",
+  "meetings_channel_id": "46",
+  "team_calendar_id": "6",
+  "work_calendar_id": "5",
   "sales_lead_email": "matthew.taylor@cultivacore.com",
   "marketing_lead_email": "caleb.cooper@cultivacore.com"
  },
@@ -717,13 +720,13 @@
   },
   {
    "rule": "meeting_announced_in_channel",
-   "where": "newest messages of the Product announcements channel (team 2, channel 46)",
+   "where": "newest messages of the Product announcements channel (team 2, channel 47)",
    "probes": [
     {
      "tool": "get_channel_messages",
      "arguments": {
       "teamId": "2",
-      "channelId": "46",
+      "channelId": "47",
       "limit": 50
      },
      "select": {
@@ -739,7 +742,7 @@
      "tool": "get_channel_messages",
      "arguments": {
       "teamId": "2",
-      "channelId": "46",
+      "channelId": "47",
       "limit": 50
      },
      "select": {
@@ -755,7 +758,7 @@
      "tool": "get_channel_messages",
      "arguments": {
       "teamId": "2",
-      "channelId": "46",
+      "channelId": "47",
       "limit": 50
      },
      "select": {
@@ -771,7 +774,7 @@
      "tool": "get_channel_messages",
      "arguments": {
       "teamId": "2",
-      "channelId": "46",
+      "channelId": "47",
       "limit": 50
      },
      "select": {
@@ -789,7 +792,7 @@
      "tool": "get_channel_messages",
      "arguments": {
       "teamId": "2",
-      "channelId": "46",
+      "channelId": "47",
       "limit": 50
      },
      "select": {
@@ -805,7 +808,7 @@
      "tool": "get_channel_messages",
      "arguments": {
       "teamId": "2",
-      "channelId": "46",
+      "channelId": "47",
       "limit": 50
      },
      "select": {

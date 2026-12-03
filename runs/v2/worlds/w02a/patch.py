@@ -35,6 +35,15 @@ def apply(w):
     w.run("insert into channels (teamId, displayName, description, isFavoriteByDefault, membershipType, moderationMode, layout, createdDateTime) "
           "values ((select id from teams where displayName='Product'), 'meetings', null, 0, 'standard', 'anyone', 'posts', '2025-04-01T09:00:00Z')")
 
+    # Second quiet channel of the rule meeting_announced_in_channel (value "announcements"): exists, holds no
+    # meeting announcements. Created after "meetings" so that it gets id 47.
+    w.run("insert into channels (teamId, displayName, description, isFavoriteByDefault, membershipType, moderationMode, layout, createdDateTime) "
+          "values ((select id from teams where displayName='Product'), 'announcements', null, 0, 'standard', 'anyone', 'posts', '2025-04-01T09:05:00Z')")
+    # Objects of the rule meeting_calendar_placement: the shared Work Calendar (5, used here) and the shared
+    # Team Calendar (4) exist in the base data and stay empty of Product meetings; the Product team's own
+    # calendar is created here (id 6), empty.
+    w.add_calendar("Product Team", color="#00b050", owner="shared")
+
     def meeting(kind, day, hm, minutes, organizer, attendees, room, topic, announce=False, team="Product"):
         """One regular meeting on the shared Work Calendar. Reminder: 1440 when it lasts 90 minutes or more
         (long_meeting_reminder), else the default 15. Placement: calendar 5 (meeting_calendar_placement).
@@ -90,6 +99,10 @@ def apply(w):
     # A few ordinary chat posts in the same channel, so that it is not only announcements.
     w.add_channel_message("Product", "meetings", GAB, "Please accept the invites so the room bookings hold.", "2025-09-26 08:40")
     w.add_channel_message("Product", "meetings", LLEW, "Notes from last week are in the shared drive.", "2025-10-03 15:10")
+    # unrelated posts in the announcements channel (no meeting announcements)
+    w.add_channel_message("Product", "announcements", "deborah.hamilton@cultivacore.com", "Welcome to the Product announcements channel. Company news that concerns us lands here.", "2025-09-12 09:00")
+    w.add_channel_message("Product", "announcements", "gabriel.lopez@cultivacore.com", "The Q3 customer survey results are published in the shared drive.", "2025-09-30 14:20")
+    w.add_channel_message("Product", "announcements", "lisa.lewis@cultivacore.com", "Reminder that the office closes early on Friday for the all-hands social.", "2025-10-08 16:05")
 
     # ---- other teams: their own regular meetings follow the company conventions
     #      (Work Calendar, 1440 for 90+ minutes) but are NOT announced in Product's meetings channel ----

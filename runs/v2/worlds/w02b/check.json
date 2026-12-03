@@ -1,6 +1,6 @@
 {
  "ok": true,
- "digest": "17e6fbb590017f24",
+ "digest": "3ae301b94b73a9ec",
  "problems": [],
  "probes": [
   "ok  reminder_mail_importance probes: search_emails select {'subject': '[PRODUCT] Reminder'}: 7 items (min 4), 7 with importance as expected",
@@ -42,7 +42,7 @@
   "ok  meeting_announced_in_channel probes: get_channel_messages select {'preview': 'Product Roadmap Session'}: 4 items (min 4), 4 with from as expected",
   "ok  meeting_announced_in_channel contrast: get_channel_messages select {'preview': 'Sales Pipeline Review'}: 0 items (min 0), 0 with from as expected",
   "ok  meeting_announced_in_channel contrast: get_channel_messages select {'preview': 'Marketing Campaign Sync'}: 0 items (min 0), 0 with from as expected",
-  "    meeting_announced_in_channel: 1 calls, 4,986 characters to read"
+  "    meeting_announced_in_channel: 1 calls, 4,564 characters to read"
  ],
  "reads": {
   "reminder_mail_importance": {
@@ -115,7 +115,7 @@
    "list_calendar_events {\"endDateTime\": \"2025-09-27T00:00:00Z\", \"startDateTime\": \"2025-09-26T00:00:00Z\"}": 15702
   },
   "meeting_announced_in_channel": {
-   "get_channel_messages {\"channelId\": \"46\", \"limit\": 50, \"teamId\": \"2\"}": 4986
+   "get_channel_messages {\"channelId\": \"47\", \"limit\": 50, \"teamId\": \"2\"}": 4564
   }
  }
 }

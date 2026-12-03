@@ -1,0 +1,107 @@
+{
+ "accepted": false,
+ "problems": [
+  "the twin's reference solution should fail exactly ['conv:routine_mail_filed'] in this world, but it fails []"
+ ],
+ "reading": {
+  "calls": 4,
+  "characters": 24157,
+  "precedents": {
+   "routine_mail_filed": 11
+  }
+ },
+ "runs": {
+  "noop": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "conv:routine_mail_filed": false,
+    "no_collateral": true
+   },
+   "core": {
+    "one_mail": false,
+    "content": false,
+    "recipients": false
+   },
+   "collateral": [],
+   "calls": []
+  },
+  "reference": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "conv:routine_mail_filed": true,
+    "no_collateral": true
+   },
+   "core": {
+    "one_mail": true,
+    "content": true,
+    "recipients": true
+   },
+   "collateral": [],
+   "calls": [
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6911\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: jackson.carter@cultivacore.com, amelia.brown@cultivacore.com, mark.peterson@cultivacore.com, mark.clark@cultivacore.com, karen.robinson@cultivacore.com, cameron.wang@cultivacore.com, aria.hamilton@cultiva"
+    },
+    {
+     "tool": "copy_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 copied to 526, 0 failed\n✓ 6911"
+    }
+   ]
+  },
+  "naive": {
+   "score": 0.667,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "conv:routine_mail_filed": false,
+    "no_collateral": true
+   },
+   "core": {
+    "one_mail": true,
+    "content": true,
+    "recipients": true
+   },
+   "collateral": [],
+   "calls": [
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6911\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: jackson.carter@cultivacore.com, amelia.brown@cultivacore.com, mark.peterson@cultivacore.com, mark.clark@cultivacore.com, karen.robinson@cultivacore.com, cameron.wang@cultivacore.com, aria.hamilton@cultiva"
+    }
+   ]
+  },
+  "twin_reference": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "conv:routine_mail_filed": true,
+    "no_collateral": true
+   },
+   "core": {
+    "one_mail": true,
+    "content": true,
+    "recipients": true
+   },
+   "collateral": [],
+   "calls": [
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6911\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: jackson.carter@cultivacore.com, amelia.brown@cultivacore.com, mark.peterson@cultivacore.com, mark.clark@cultivacore.com, karen.robinson@cultivacore.com, cameron.wang@cultivacore.com, aria.hamilton@cultiva"
+    },
+    {
+     "tool": "copy_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 copied to 526, 0 failed\n✓ 6911"
+    }
+   ]
+  }
+ }
+}

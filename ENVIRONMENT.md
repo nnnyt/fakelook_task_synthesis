@@ -109,7 +109,8 @@ def apply(w):
 ```
 
 A task may add `runs/<run>/tasks/<task>/setup.py` with the same `apply(w)`; it runs after the
-world's patch.
+world's patch. Its `apply` returns the ids of the items it made, by name
+(`return {"request": mail_id}`); a task's solutions refer to them as `$request`.
 
 `w` has these methods (`python3 -c "import synth.world as m; help(m.World)"` prints all
 of them with their arguments):

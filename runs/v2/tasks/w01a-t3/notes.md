@@ -1,0 +1,5 @@
+- **Situation**: Donna Ford's mail of 2025-10-13 asks Deborah to move Engineering Sprint Planning (Mon 2025-10-20, 10:40-11:40, event 848, written by setup.py) to Thu 2025-10-23, anywhere between 10:00 and 14:00 UTC.
+- **Anchors**: event 848 (the meeting, 4 Engineering attendees + Deborah, description); event 648 (Deborah, 2025-10-23 10:30-11:45) blocks the start of the window, so valid starts are 12:10 and 12:40 only; mail 6912.
+- **Correct state**: event 848 updated in place to 23 Oct, 60 min, start :10 or :40 inside 11:45-14:00, attendees and description untouched, no new event.
+- **Solver's view**: lead is "Donna's mail" + "Engineering Sprint Planning" -> search_emails "Sprint Planning", view_email 6912, list events of the two past weeks (7 Engineering precedents, all :10/:40; Product meetings contrast at :00/:30). Discovery reads about 215k characters in total (each result under the cut-off).
+- **Doubts**: the instruction says "the usual setup for our meetings" (hint as_usual). No twin files existed yet; w01b-t3 should copy instruction.md/setup.py and swap values. Past-week listings are large (about 65k each).
