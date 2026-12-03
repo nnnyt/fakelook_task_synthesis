@@ -122,9 +122,12 @@ def feedback(task):
     for i, x in enumerate(state["attempts"], 1):
         failed = [k for k, ok in x["leaves"].items() if not ok]
         lines += [f"## Attempt {i} ({x['label']}): score {x['score']}, failed {failed or 'nothing'}", ""]
-        for c in x.get("core") or []:
-            if not c.get("ok", True):
-                lines.append(f"- core check failed: {c.get('id')}: {c.get('says')}")
+        for cid, ok in (x.get("core") or {}).items():
+            if not ok:
+                lines.append(f"- core check failed: {cid}")
+        if not x["leaves"].get("no_collateral", True):
+            lines.append("- no_collateral failed: it changed something that the rubric's allowed_changes does not list; "
+                         "its writing calls below show what. Ask whether a careful assistant would do that here")
         for rule, v in (x.get("why") or {}).items():
             lines.append(f"- {rule}: {v['precedents_seen']} precedents were in the results it got ({v['why']})" + ("; a result of the tool that holds them was cut off" if v.get("cut_off") else ""))
         lines += ["", "Its calls, in order (tool, arguments, characters returned):", ""]
