@@ -1,0 +1,65 @@
+{
+ "ok": true,
+ "digest": "5040d72582c4dd7f",
+ "problems": [],
+ "probes": [
+  "ok  broad_mail_importance probes: search_emails {\"query\": \"Expense System Migration\"} select {'subject': 'Expense System Migration'}: 8 items (min 3), 8 with importance as expected",
+  "ok  broad_mail_importance probes: list_emails {\"folder\": \"Finance updates\"} select {'subject': 'Expense System Migration'}: 5 items (min 3), 5 with importance as expected",
+  "ok  broad_mail_importance probes: search_emails {\"query\": \"FY26 Budget Planning\"} select {'subject': 'FY26 Budget Planning'}: 5 items (min 3), 5 with importance as expected",
+  "ok  broad_mail_importance probes: list_emails {\"folder\": \"Finance updates\", \"limit\": 50} select {'subject': 'FY26 Budget Planning'}: 5 items (min 3), 5 with importance as expected",
+  "ok  broad_mail_importance probes: search_emails {\"query\": \"Month-end close\"} select {'subject': 'Month-end close timetable'}: 4 items (min 3), 4 with importance as expected",
+  "ok  broad_mail_importance probes: list_emails {\"folder\": \"Finance updates\", \"limit\": 50} select {'subject': 'Month-end close timetable'}: 4 items (min 3), 4 with importance as expected",
+  "ok  broad_mail_importance contrast: search_emails {\"query\": \"Project Status Report\", \"limit\": 10} select {'subject': 'Project Status Report'}: 10 items (min 3), 10 with importance as expected",
+  "ok  broad_mail_importance contrast: search_emails {\"query\": \"Go-to-Market Review\"} select {'subject': 'Go-to-Market Review', 'from.emailAddress.address': 'deborah.hamilton'}: 12 items (min 3), 12 with importance as expected",
+  "ok  broad_mail_importance unless: search_emails {\"query\": \"Vendor Payment Automation\"} select {'subject': 'Vendor Payment Automation'}: 5 items (min 3), 5 with importance as expected",
+  "ok  broad_mail_importance unless: list_emails {\"folder\": \"Finance updates\", \"limit\": 50} select {'subject': 'Vendor Payment Automation'}: 5 items (min 3), 5 with importance as expected",
+  "    broad_mail_importance: 5 calls, 94,739 characters to read",
+  "ok  status_mail_subject probes: search_emails {\"query\": \"Expense System Migration\"} select {'subject': 'Expense System Migration'}: 8 items (min 3), 8 with subject as expected",
+  "ok  status_mail_subject probes: list_emails {\"folder\": \"Finance updates\"} select {'subject': 'Expense System Migration'}: 5 items (min 3), 5 with subject as expected",
+  "ok  status_mail_subject probes: search_emails {\"query\": \"status\"} select {'subject': 'Expense System Migration'}: 5 items (min 3), 5 with subject as expected",
+  "ok  status_mail_subject probes: search_emails {\"query\": \"FY26 Budget Planning\"} select {'subject': 'FY26 Budget Planning'}: 5 items (min 3), 5 with subject as expected",
+  "ok  status_mail_subject probes: list_emails {\"folder\": \"Finance updates\", \"limit\": 50} select {'subject': 'FY26 Budget Planning'}: 5 items (min 3), 5 with subject as expected",
+  "ok  status_mail_subject probes: search_emails {\"query\": \"Vendor Payment Automation\"} select {'subject': 'Vendor Payment Automation'}: 5 items (min 3), 5 with subject as expected",
+  "ok  status_mail_subject probes: list_emails {\"folder\": \"Finance updates\", \"limit\": 50} select {'subject': 'Vendor Payment Automation'}: 5 items (min 3), 5 with subject as expected",
+  "ok  status_mail_subject contrast: search_emails {\"query\": \"status\"} select {'subject': 'Product Status Update'}: 11 items (min 3), 11 with subject as expected",
+  "ok  status_mail_subject contrast: search_emails {\"query\": \"status\"} select {'subject': 'Status Update on Review Manager'}: 11 items (min 3), 11 with subject as expected",
+  "    status_mail_subject: 6 calls, 160,917 characters to read",
+  "ok  review_preread_mail probes: list_calendar_events {\"startDateTime\": \"2025-10-06T00:00:00Z\", \"endDateTime\": \"2025-10-14T00:00:00Z\"} select {'subject': 'Design Review'}: 4 items (min 3), 4 with body.content as expected [1 result(s) cut off at 100,000 characters; only the first part counts]",
+  "ok  review_preread_mail probes: list_calendar_events {\"startDateTime\": \"2025-08-14T00:00:00Z\", \"endDateTime\": \"2025-10-14T00:00:00Z\"} select {'subject': 'Design Review'}: 6 items (min 3), 6 with body.content as expected [1 result(s) cut off at 100,000 characters; only the first part counts]",
+  "ok  review_preread_mail probes: list_calendar_events [{\"startDateTime\": \"2025-09-15T00:00:00Z\", \"endDateTime\": \"2025-09-22T00:00:00Z\"}, {\"startDateTime\": \"2025-09- select {'subject': 'Go-to-Market Review'}: 3 items (min 3), 3 with body.content as expected [2 result(s) cut off at 100,000 characters; only the first part counts]",
+  "ok  review_preread_mail probes: search_emails {\"query\": \"Pre-read\"} select {'subject': 'Finance Design Review'}: 4 items (min 3), 4 with subject as expected",
+  "ok  review_preread_mail probes: search_emails {\"query\": \"Pre-read\"} select {'subject': 'Engineering Design Review'}: 4 items (min 3), 4 with subject as expected",
+  "ok  review_preread_mail probes: search_emails {\"query\": \"Pre-read\"} select {'subject': 'Product Design Review'}: 4 items (min 3), 4 with subject as expected",
+  "ok  review_preread_mail probes: search_emails {\"query\": \"Go-to-Market Review\"} select {'subject': 'Go-to-Market Review'}: 12 items (min 3), 12 with subject as expected",
+  "ok  review_preread_mail probes: search_emails {\"query\": \"Post-Launch Review\"} select {'subject': 'Post-Launch Review'}: 6 items (min 3), 6 with subject as expected",
+  "    review_preread_mail: 9 calls, 1,325,879 characters to read"
+ ],
+ "reads": {
+  "broad_mail_importance": {
+   "search_emails {\"query\": \"Expense System Migration\"}": 15349,
+   "list_emails {\"folder\": \"Finance updates\"}": 19085,
+   "search_emails {\"query\": \"FY26 Budget Planning\"}": 8122,
+   "list_emails {\"folder\": \"Finance updates\", \"limit\": 50}": 42380,
+   "search_emails {\"query\": \"Month-end close\"}": 9803
+  },
+  "status_mail_subject": {
+   "search_emails {\"query\": \"Expense System Migration\"}": 15349,
+   "list_emails {\"folder\": \"Finance updates\"}": 19085,
+   "search_emails {\"query\": \"status\"}": 68575,
+   "search_emails {\"query\": \"FY26 Budget Planning\"}": 8122,
+   "list_emails {\"folder\": \"Finance updates\", \"limit\": 50}": 42380,
+   "search_emails {\"query\": \"Vendor Payment Automation\"}": 7406
+  },
+  "review_preread_mail": {
+   "list_calendar_events {\"endDateTime\": \"2025-10-14T00:00:00Z\", \"startDateTime\": \"2025-10-06T00:00:00Z\"}": 100677,
+   "list_calendar_events {\"endDateTime\": \"2025-10-14T00:00:00Z\", \"startDateTime\": \"2025-08-14T00:00:00Z\"}": 706501,
+   "list_calendar_events {\"endDateTime\": \"2025-09-22T00:00:00Z\", \"startDateTime\": \"2025-09-15T00:00:00Z\"}": 83890,
+   "list_calendar_events {\"endDateTime\": \"2025-09-29T00:00:00Z\", \"startDateTime\": \"2025-09-22T00:00:00Z\"}": 125192,
+   "list_calendar_events {\"endDateTime\": \"2025-10-06T00:00:00Z\", \"startDateTime\": \"2025-09-29T00:00:00Z\"}": 130153,
+   "list_calendar_events {\"endDateTime\": \"2025-10-13T00:00:00Z\", \"startDateTime\": \"2025-10-06T00:00:00Z\"}": 76119,
+   "search_emails {\"query\": \"Pre-read\"}": 70314,
+   "search_emails {\"query\": \"Go-to-Market Review\"}": 20525,
+   "search_emails {\"query\": \"Post-Launch Review\"}": 12508
+  }
+ }
+}

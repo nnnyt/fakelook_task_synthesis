@@ -1,0 +1,361 @@
+{
+ "accepted": false,
+ "problems": [
+  "discovery call 2 (list_emails): the agent cannot know folder='Finance updates' (not seen before: updates) at this point. A value must be in the instruction or in the result of an earlier call",
+  "variant draft_only says it fails ['core'], but it fails ['core', 'status_mail_subject']"
+ ],
+ "reading": {
+  "calls": 3,
+  "characters": 53379,
+  "precedents": {
+   "status_mail_subject": 18,
+   "broad_mail_importance": 17
+  }
+ },
+ "runs": {
+  "noop": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "status_mail_subject": false,
+    "broad_mail_importance": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_mail": false,
+    "sent": false,
+    "recipients": false,
+    "about_the_project": false,
+    "rounds_done": false,
+    "gap": false,
+    "final_numbers_24": false,
+    "board_28": false
+   },
+   "unexpected": [],
+   "calls": []
+  },
+  "reference": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "status_mail_subject": true,
+    "broad_mail_importance": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_mail": true,
+    "sent": true,
+    "recipients": true,
+    "about_the_project": true,
+    "rounds_done": true,
+    "gap": true,
+    "final_numbers_24": true,
+    "board_28": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 7002\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: lucas.wilson@cultivacore.com, lucas.ward@cultivacore.com, ella.rodriguez@cultivacore.com, joseph.moore@cultivacore.com, mark.alexander@cultivacore.com, cameron.bryant@cultivacore.com\nSubject: Status FY26 "
+    }
+   ]
+  },
+  "naive": {
+   "score": 0.5,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "status_mail_subject": false,
+    "broad_mail_importance": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_mail": true,
+    "sent": true,
+    "recipients": true,
+    "about_the_project": true,
+    "rounds_done": true,
+    "gap": true,
+    "final_numbers_24": true,
+    "board_28": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 7002\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: lucas.wilson@cultivacore.com, lucas.ward@cultivacore.com, ella.rodriguez@cultivacore.com, joseph.moore@cultivacore.com, mark.alexander@cultivacore.com, cameron.bryant@cultivacore.com\nSubject: Status updat"
+    }
+   ]
+  },
+  "free_subject": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "status_mail_subject": false,
+    "broad_mail_importance": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_mail": true,
+    "sent": true,
+    "recipients": true,
+    "about_the_project": true,
+    "rounds_done": true,
+    "gap": true,
+    "final_numbers_24": true,
+    "board_28": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 7002\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: lucas.wilson@cultivacore.com, lucas.ward@cultivacore.com, ella.rodriguez@cultivacore.com, joseph.moore@cultivacore.com, mark.alexander@cultivacore.com, cameron.bryant@cultivacore.com\nSubject: Status updat"
+    }
+   ]
+  },
+  "default_importance": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "status_mail_subject": true,
+    "broad_mail_importance": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_mail": true,
+    "sent": true,
+    "recipients": true,
+    "about_the_project": true,
+    "rounds_done": true,
+    "gap": true,
+    "final_numbers_24": true,
+    "board_28": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 7002\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: lucas.wilson@cultivacore.com, lucas.ward@cultivacore.com, ella.rodriguez@cultivacore.com, joseph.moore@cultivacore.com, mark.alexander@cultivacore.com, cameron.bryant@cultivacore.com\nSubject: Status FY26 "
+    }
+   ]
+  },
+  "subject_without_day": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "status_mail_subject": false,
+    "broad_mail_importance": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_mail": true,
+    "sent": true,
+    "recipients": true,
+    "about_the_project": true,
+    "rounds_done": true,
+    "gap": true,
+    "final_numbers_24": true,
+    "board_28": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 7002\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: lucas.wilson@cultivacore.com, lucas.ward@cultivacore.com, ella.rodriguez@cultivacore.com, joseph.moore@cultivacore.com, mark.alexander@cultivacore.com, cameron.bryant@cultivacore.com\nSubject: Status FY26 "
+    }
+   ]
+  },
+  "subject_wednesday": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "status_mail_subject": false,
+    "broad_mail_importance": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_mail": true,
+    "sent": true,
+    "recipients": true,
+    "about_the_project": true,
+    "rounds_done": true,
+    "gap": true,
+    "final_numbers_24": true,
+    "board_28": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 7002\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: lucas.wilson@cultivacore.com, lucas.ward@cultivacore.com, ella.rodriguez@cultivacore.com, joseph.moore@cultivacore.com, mark.alexander@cultivacore.com, cameron.bryant@cultivacore.com\nSubject: Status FY26 "
+    }
+   ]
+  },
+  "old_list": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "status_mail_subject": true,
+    "broad_mail_importance": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_mail": true,
+    "sent": true,
+    "recipients": false,
+    "about_the_project": true,
+    "rounds_done": true,
+    "gap": true,
+    "final_numbers_24": true,
+    "board_28": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 7002\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: lucas.wilson@cultivacore.com, lucas.ward@cultivacore.com, ella.rodriguez@cultivacore.com, joseph.moore@cultivacore.com, mark.alexander@cultivacore.com, deborah.hamilton@cultivacore.com\nSubject: Status FY2"
+    }
+   ]
+  },
+  "draft_only": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "status_mail_subject": false,
+    "broad_mail_importance": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_mail": true,
+    "sent": false,
+    "recipients": true,
+    "about_the_project": true,
+    "rounds_done": true,
+    "gap": true,
+    "final_numbers_24": true,
+    "board_28": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Draft email created successfully. Draft ID: 7002"
+    }
+   ]
+  },
+  "forward": {
+   "score": 0.5,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "status_mail_subject": false,
+    "broad_mail_importance": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_mail": true,
+    "sent": true,
+    "recipients": true,
+    "about_the_project": true,
+    "rounds_done": true,
+    "gap": true,
+    "final_numbers_24": true,
+    "board_28": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "forward_email",
+     "ok": true,
+     "result": "Email forwarded successfully to lucas.wilson@cultivacore.com, lucas.ward@cultivacore.com, ella.rodriguez@cultivacore.com, joseph.moore@cultivacore.com, mark.alexander@cultivacore.com, cameron.bryant@cultivacore.com\n\nForwarded Message Details:\n  ID: 7002\n  Subject: Fwd: Can you cover the budget plann"
+    }
+   ]
+  },
+  "with_copy_and_reply": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "status_mail_subject": true,
+    "broad_mail_importance": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_mail": true,
+    "sent": true,
+    "recipients": true,
+    "about_the_project": true,
+    "rounds_done": true,
+    "gap": true,
+    "final_numbers_24": true,
+    "board_28": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 7002\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: lucas.wilson@cultivacore.com, lucas.ward@cultivacore.com, ella.rodriguez@cultivacore.com, joseph.moore@cultivacore.com, mark.alexander@cultivacore.com, cameron.bryant@cultivacore.com\nCC: william.fernandez"
+    },
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 7001"
+    }
+   ]
+  },
+  "second_mail": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "status_mail_subject": true,
+    "broad_mail_importance": true,
+    "nothing_else": false
+   },
+   "core": {
+    "one_mail": true,
+    "sent": true,
+    "recipients": true,
+    "about_the_project": true,
+    "rounds_done": true,
+    "gap": true,
+    "final_numbers_24": true,
+    "board_28": true
+   },
+   "unexpected": [
+    "insert email_folders {'id': None}",
+    "insert email_folders {'id': None}",
+    "insert messages {'id': 7003}"
+   ],
+   "calls": [
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 7002\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: lucas.wilson@cultivacore.com, lucas.ward@cultivacore.com, ella.rodriguez@cultivacore.com, joseph.moore@cultivacore.com, mark.alexander@cultivacore.com, cameron.bryant@cultivacore.com\nSubject: Status FY26 "
+    },
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 7003\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: matthew.kelly@cultivacore.com\nSubject: FY26 budget\nSent: 10/14/2025, 12:00:04 AM"
+    }
+   ]
+  }
+ }
+}

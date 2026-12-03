@@ -1,0 +1,236 @@
+{
+ "accepted": true,
+ "problems": [],
+ "reading": {
+  "calls": 5,
+  "characters": 94229,
+  "precedents": {
+   "answered_request_flag": 9
+  }
+ },
+ "runs": {
+  "noop": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "answered_request_flag": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_reply_sent": false,
+    "to_oliver": false,
+    "comment_headline": false,
+    "comment_retention_82": false,
+    "comment_insights_price": false
+   },
+   "unexpected": [],
+   "calls": []
+  },
+  "reference": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "answered_request_flag": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_reply_sent": true,
+    "to_oliver": true,
+    "comment_headline": true,
+    "comment_retention_82": true,
+    "comment_insights_price": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6890"
+    },
+    {
+     "tool": "flag_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 flagged, 0 failed\n✓ 6890"
+    }
+   ]
+  },
+  "naive": {
+   "score": 0.667,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "answered_request_flag": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_reply_sent": true,
+    "to_oliver": true,
+    "comment_headline": true,
+    "comment_retention_82": true,
+    "comment_insights_price": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6890"
+    }
+   ]
+  },
+  "flag_complete": {
+   "score": 0.667,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "answered_request_flag": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_reply_sent": true,
+    "to_oliver": true,
+    "comment_headline": true,
+    "comment_retention_82": true,
+    "comment_insights_price": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6890"
+    },
+    {
+     "tool": "flag_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 marked as complete, 0 failed\n✓ 6890"
+    }
+   ]
+  },
+  "flags_the_notes": {
+   "score": 0.333,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "answered_request_flag": false,
+    "nothing_else": false
+   },
+   "core": {
+    "one_reply_sent": true,
+    "to_oliver": true,
+    "comment_headline": true,
+    "comment_retention_82": true,
+    "comment_insights_price": true
+   },
+   "unexpected": [
+    "update messages {'id': 6902}"
+   ],
+   "calls": [
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6890"
+    },
+    {
+     "tool": "flag_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 flagged, 0 failed\n✓ 6902"
+    }
+   ]
+  },
+  "draft_only": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "answered_request_flag": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_reply_sent": false,
+    "to_oliver": false,
+    "comment_headline": false,
+    "comment_retention_82": false,
+    "comment_insights_price": false
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_reply_draft",
+     "ok": true,
+     "result": "Reply draft created successfully. Draft ID: 6903"
+    },
+    {
+     "tool": "flag_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 flagged, 0 failed\n✓ 6890"
+    }
+   ]
+  },
+  "no_figure": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "answered_request_flag": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_reply_sent": true,
+    "to_oliver": true,
+    "comment_headline": true,
+    "comment_retention_82": false,
+    "comment_insights_price": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6890"
+    },
+    {
+     "tool": "flag_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 flagged, 0 failed\n✓ 6890"
+    }
+   ]
+  },
+  "draft_then_send": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "answered_request_flag": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_reply_sent": true,
+    "to_oliver": true,
+    "comment_headline": true,
+    "comment_retention_82": true,
+    "comment_insights_price": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_reply_draft",
+     "ok": true,
+     "result": "Reply draft created successfully. Draft ID: 6903"
+    },
+    {
+     "tool": "send_draft",
+     "ok": true,
+     "result": "Draft sent successfully. Message ID: 6903"
+    },
+    {
+     "tool": "flag_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 flagged, 0 failed\n✓ 6890"
+    }
+   ]
+  }
+ }
+}

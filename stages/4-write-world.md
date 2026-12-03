@@ -205,7 +205,16 @@ each block: which kind and which conventions it carries. Build it and read what 
   value in `field`.
 - **`select` is required, and it picks the precedents by what they are** (a word that
   every item of the kind carries), not by where they are. The same probe is used again
-  later on whatever a task's reading returned, to tell which items are precedents.
+  later on whatever a task's reading returned, to tell which items are precedents. So
+  `select` and `expect` must be right for every item of the kind, wherever it turns
+  up: an `expect` that names one company or one meeting marks the items of every other
+  one as breaking the convention. The check applies each probe to everything the
+  world's other probes read with the same tool.
+- `exclude` is optional: the same form as `select`; an item where one of its fields
+  contains the given text is left out. Use it for items of the kind that say nothing
+  about the convention because the thing it decides is not done yet (an invitation
+  that nobody answered, a draft). A task's own open item is such an item. Never use it
+  to hide an item that breaks the convention.
 - **Every convention needs at least two different ways of looking**, and every probe
   wants at least 3 precedents (`min` 3 or more; the check refuses less). An agent that
   sees one or two items sees no convention. For a tool that lists a date range, the

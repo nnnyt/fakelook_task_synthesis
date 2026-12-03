@@ -1,0 +1,37 @@
+{
+ "ok": true,
+ "digest": "68f9d9928094148f",
+ "problems": [],
+ "probes": [
+  "ok  answered_request_flag probes: list_emails {\"folder\": \"inbox\"} select {'subject': '\"Please ', 'isRead': 'true'}: 3 items (min 3), 3 with flag.flagStatus as expected",
+  "ok  answered_request_flag probes: list_emails {\"folder\": \"inbox\", \"limit\": 50} select {'subject': '\"Please ', 'isRead': 'true'}: 3 items (min 3), 3 with flag.flagStatus as expected",
+  "ok  answered_request_flag probes: search_emails {\"query\": \"Please approve\"} select {'subject': '\"Please approve', 'isRead': 'true'}: 8 items (min 5), 8 with flag.flagStatus as expected",
+  "ok  answered_request_flag probes: search_emails {\"query\": \"Please review\"} select {'subject': '\"Please review', 'isRead': 'true'}: 8 items (min 5), 8 with flag.flagStatus as expected",
+  "ok  answered_request_flag probes: search_emails {\"query\": \"review\", \"folder\": \"inbox\"} select {'subject': '\"Please ', 'isRead': 'true'}: 3 items (min 3), 3 with flag.flagStatus as expected",
+  "ok  answered_request_flag probes: search_emails {\"query\": \"approve\", \"dateFrom\": \"2025-10-07\", \"dateTo\": \"2025-10-14\"} select {'subject': '\"Please ', 'isRead': 'true'}: 3 items (min 3), 3 with flag.flagStatus as expected",
+  "ok  answered_request_flag probes: search_emails {\"query\": \"review\", \"dateFrom\": \"2025-08-14\", \"dateTo\": \"2025-10-14\"} select {'subject': '\"Please ', 'isRead': 'true'}: 3 items (min 3), 3 with flag.flagStatus as expected",
+  "    answered_request_flag: 7 calls, 248,211 characters to read",
+  "ok  new_external_contact_reported probes: list_contacts {} select {'department': 'External', 'categories': '[]'}: 4 items (min 3), 4 with personalNotes as expected",
+  "ok  new_external_contact_reported probes: list_contacts {\"count\": 250} select {'department': 'External', 'categories': '[]'}: 4 items (min 3), 4 with personalNotes as expected [1 result(s) cut off at 100,000 characters; only the first part counts]",
+  "ok  new_external_contact_reported probes: search_emails {\"query\": \"New contact\"} select {'subject': '\"New contact: '}: 7 items (min 5), 7 with toRecipients.emailAddress.address as expected",
+  "ok  new_external_contact_reported probes: search_emails {\"to\": \"lucas.wilson@cultivacore.com\", \"folder\": \"sent\"} select {'subject': '\"New contact: '}: 7 items (min 3), 7 with toRecipients.emailAddress.address as expected",
+  "    new_external_contact_reported: 4 calls, 415,263 characters to read"
+ ],
+ "reads": {
+  "answered_request_flag": {
+   "list_emails {\"folder\": \"inbox\"}": 9427,
+   "list_emails {\"folder\": \"inbox\", \"limit\": 50}": 51347,
+   "search_emails {\"query\": \"Please approve\"}": 15351,
+   "search_emails {\"query\": \"Please review\"}": 62354,
+   "search_emails {\"folder\": \"inbox\", \"query\": \"review\"}": 51323,
+   "search_emails {\"dateFrom\": \"2025-10-07\", \"dateTo\": \"2025-10-14\", \"query\": \"approve\"}": 8408,
+   "search_emails {\"dateFrom\": \"2025-08-14\", \"dateTo\": \"2025-10-14\", \"query\": \"review\"}": 50001
+  },
+  "new_external_contact_reported": {
+   "list_contacts {}": 57575,
+   "list_contacts {\"count\": 250}": 300680,
+   "search_emails {\"query\": \"New contact\"}": 5892,
+   "search_emails {\"folder\": \"sent\", \"to\": \"lucas.wilson@cultivacore.com\"}": 51116
+  }
+ }
+}

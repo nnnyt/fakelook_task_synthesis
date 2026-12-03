@@ -1,0 +1,395 @@
+{
+ "accepted": false,
+ "problems": [
+  "variant second_event says it fails ['core', 'nothing_else'], but it fails ['core', 'nothing_else', 'review_preread_mail']"
+ ],
+ "reading": {
+  "calls": 6,
+  "characters": 198365,
+  "precedents": {
+   "review_preread_mail": 31
+  }
+ },
+ "runs": {
+  "noop": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "review_preread_mail": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_review": false,
+    "about_saved_filters": false,
+    "in_free_window": false,
+    "45_minutes": false,
+    "attendees": false
+   },
+   "unexpected": [],
+   "calls": []
+  },
+  "reference": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "review_preread_mail": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_review": true,
+    "about_saved_filters": true,
+    "in_free_window": true,
+    "45_minutes": true,
+    "attendees": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 854"
+    },
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 7003\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: emily.bailey@cultivacore.com, lisa.white@cultivacore.com, mark.peterson@cultivacore.com, isaac.white@cultivacore.com\nSubject: Pre-read: Post-Launch Review of Saved Filters Launch\nSent: 10/14/2025, 12:00:0"
+    }
+   ]
+  },
+  "naive": {
+   "score": 0.667,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "review_preread_mail": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_review": true,
+    "about_saved_filters": true,
+    "in_free_window": true,
+    "45_minutes": true,
+    "attendees": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 854"
+    }
+   ]
+  },
+  "tells_requester_only": {
+   "score": 0.667,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "review_preread_mail": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_review": true,
+    "about_saved_filters": true,
+    "in_free_window": true,
+    "45_minutes": true,
+    "attendees": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 854"
+    },
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 7001"
+    }
+   ]
+  },
+  "draft_only": {
+   "score": 0.667,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "review_preread_mail": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_review": true,
+    "about_saved_filters": true,
+    "in_free_window": true,
+    "45_minutes": true,
+    "attendees": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 854"
+    },
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Draft email created successfully. Draft ID: 7003"
+    }
+   ]
+  },
+  "not_everyone": {
+   "score": 0.667,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "review_preread_mail": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_review": true,
+    "about_saved_filters": true,
+    "in_free_window": true,
+    "45_minutes": true,
+    "attendees": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 854"
+    },
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 7003\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: emily.bailey@cultivacore.com\nSubject: Pre-read: Post-Launch Review of Saved Filters Launch\nSent: 10/14/2025, 12:00:04 AM"
+    }
+   ]
+  },
+  "others_in_cc": {
+   "score": 0.667,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "review_preread_mail": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_review": true,
+    "about_saved_filters": true,
+    "in_free_window": true,
+    "45_minutes": true,
+    "attendees": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 854"
+    },
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 7003\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: emily.bailey@cultivacore.com\nCC: lisa.white@cultivacore.com, mark.peterson@cultivacore.com, isaac.white@cultivacore.com\nSubject: Pre-read: Post-Launch Review of Saved Filters Launch\nSent: 10/14/2025, 12:0"
+    }
+   ]
+  },
+  "other_subject": {
+   "score": 0.667,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "review_preread_mail": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_review": true,
+    "about_saved_filters": true,
+    "in_free_window": true,
+    "45_minutes": true,
+    "attendees": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 854"
+    },
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 7003\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: emily.bailey@cultivacore.com, lisa.white@cultivacore.com, mark.peterson@cultivacore.com, isaac.white@cultivacore.com\nSubject: Reading for the Post-Launch Review of Saved Filters Launch\nSent: 10/14/2025, 1"
+    }
+   ]
+  },
+  "start_of_window_clash": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "review_preread_mail": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_review": true,
+    "about_saved_filters": true,
+    "in_free_window": false,
+    "45_minutes": true,
+    "attendees": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 854"
+    },
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 7003\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: emily.bailey@cultivacore.com, lisa.white@cultivacore.com, mark.peterson@cultivacore.com, isaac.white@cultivacore.com\nSubject: Pre-read: Post-Launch Review of Saved Filters Launch\nSent: 10/14/2025, 12:00:0"
+    }
+   ]
+  },
+  "one_hour": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "review_preread_mail": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_review": true,
+    "about_saved_filters": true,
+    "in_free_window": true,
+    "45_minutes": false,
+    "attendees": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 854"
+    },
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 7003\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: emily.bailey@cultivacore.com, lisa.white@cultivacore.com, mark.peterson@cultivacore.com, isaac.white@cultivacore.com\nSubject: Pre-read: Post-Launch Review of Saved Filters Launch\nSent: 10/14/2025, 12:00:0"
+    }
+   ]
+  },
+  "one_person_missing": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "review_preread_mail": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_review": true,
+    "about_saved_filters": true,
+    "in_free_window": true,
+    "45_minutes": true,
+    "attendees": false
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 854"
+    },
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 7003\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: emily.bailey@cultivacore.com, lisa.white@cultivacore.com, mark.peterson@cultivacore.com\nSubject: Pre-read: Post-Launch Review of Saved Filters Launch\nSent: 10/14/2025, 12:00:03 AM"
+    }
+   ]
+  },
+  "second_event": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "review_preread_mail": false,
+    "nothing_else": false
+   },
+   "core": {
+    "one_review": false,
+    "about_saved_filters": false,
+    "in_free_window": false,
+    "45_minutes": false,
+    "attendees": false
+   },
+   "unexpected": [
+    "insert calendar_attendees {'id': 3942}",
+    "insert calendar_attendees {'id': 3943}",
+    "insert calendar_attendees {'id': 3944}",
+    "insert calendar_attendees {'id': 3945}",
+    "insert calendar_attendees {'id': 3946}",
+    "insert calendar_attendees {'id': 3947}",
+    "insert calendar_events {'id': 854}",
+    "insert calendar_events {'id': 855}"
+   ],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 854"
+    },
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 7003\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: emily.bailey@cultivacore.com, lisa.white@cultivacore.com, mark.peterson@cultivacore.com, isaac.white@cultivacore.com\nSubject: Pre-read: Post-Launch Review of Saved Filters Launch\nSent: 10/14/2025, 12:00:0"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 855"
+    }
+   ]
+  },
+  "latest_slot_and_reply": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "review_preread_mail": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_review": true,
+    "about_saved_filters": true,
+    "in_free_window": true,
+    "45_minutes": true,
+    "attendees": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 854"
+    },
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 7003\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: emily.bailey@cultivacore.com, lisa.white@cultivacore.com, mark.peterson@cultivacore.com, isaac.white@cultivacore.com\nSubject: Pre-read: Post-Launch Review: Saved Filters\nSent: 10/14/2025, 12:00:09 AM"
+    },
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 7001"
+    }
+   ]
+  }
+ }
+}

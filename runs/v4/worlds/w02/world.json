@@ -1,0 +1,76 @@
+{
+ "id": "w02",
+ "team": "Operations",
+ "rules": "v1",
+ "conventions": [
+  {
+   "rule": "external_contact_display_name",
+   "area": "contacts",
+   "kind": "value",
+   "scope": "company",
+   "value": "company_suffix",
+   "says": "In every team, for the contact card of a person who works at an outside company (a customer, vendor or partner): the cards with department 'External': the display name of an outside contact is 'Given Surname (Company)' ({given_name}, {surname} and {company} are the given name, the surname and the company name of the person the task adds, the company name spelled as on the cards of her colleagues there)",
+   "applies_to": {
+    "kind": "the contact card of a person who works at an outside company (a customer, vendor or partner): the cards with department 'External'",
+    "not": "the cards of CultivaCore colleagues, and the employee cards without a department that carry another company's name; their display name stays 'Given Surname'"
+   },
+   "functions": [
+    "add_contact"
+   ],
+   "parameters": [
+    "displayName"
+   ],
+   "check": "displayName = '{given_name} {surname} ({company})'",
+   "leak": [
+    "(listed|shown|filed|titled) (as|under)",
+    "\\w+ \\w+ \\([^)]*(inc|llc|ltd|co|corp|group|studio|firm|agency|solutions|partners)\\b[^)]*\\)",
+    "company (name )?(behind|after|in) the name",
+    "display(ed)? name",
+    "family name first",
+    "in (brackets|parentheses)",
+    "last name first",
+    "sort(ed|s)? by (sur|last )name",
+    "surname first"
+   ],
+   "naive": "Writes displayName as the plain name of the request, 'Given Surname', as create_contact suggests.",
+   "evidence": "contacts.displayName of every card with department 'External' has the form of the value, across all outside companies, job titles and surnames, while givenName and surname hold the plain parts; the cards of CultivaCore colleagues keep 'Given Surname'. An agent sees it with list_contacts search=<the company of the new person> (4 to 11 cards in full, under 20,000 characters) or with list_contacts without arguments (the first 50 cards mix colleagues and outside people); get_contact and search_people return displayName too. The cards must differ in company and surname so that the form is not taken for a property of one company.",
+   "applies_when": "The request names the person, the company and how to reach her, in running text, and does not say how the card is to be titled."
+  },
+  {
+   "rule": "optional_invitation_response",
+   "area": "calendar",
+   "kind": "conditional",
+   "scope": "user",
+   "value": "tentative",
+   "says": "In Deborah Hamilton's own work, for invitations to the logged-in user that she has not answered yet (her attendee row has the status needsAction), from any organizer and on any of her calendars: when she is invited as an optional attendee, an invitation where she is optional is answered with tentative (tentatively_accept_meeting); the check is on her own attendee row of the event, {me_email} being the logged-in user's address",
+   "applies_to": {
+    "kind": "invitations to the logged-in user that she has not answered yet (her attendee row has the status needsAction), from any organizer and on any of her calendars",
+    "not": "meetings she organizes herself; invitations she has answered already; requests that say which answer to give"
+   },
+   "functions": [
+    "respond_to_invitation"
+   ],
+   "parameters": [
+    "eventId"
+   ],
+   "check": "email = '{me_email}' and type = 'optional' and status = 'tentative'",
+   "leak": [
+    "\\bdeclin",
+    "\\bmaybe\\b",
+    "\\boptional",
+    "\\brequired\\b",
+    "say no",
+    "tentativ",
+    "turn (it|them) down"
+   ],
+   "naive": "Accepts every open invitation with accept_meeting, whatever her attendee type is.",
+   "evidence": "Both halves, in list_calendar_events, which returns for every event the attendees with type and status.response: on the events of the last weeks that others organized, her own row (calendar_attendees.email = her address) has the value's status wherever its type is 'optional' and 'accepted' wherever it is 'required'. The optional ones must vary in organizer, calendar, weekday, title and size, and required ones of the same organizers and kinds must stand next to them, so that the answer follows the type and nothing else. A week of the calendar is one result; ten or more optional invitations in the last four weeks make the pattern plain. The base data gives her 459 required rows and only 3 optional ones (one accepted, two needsAction), so the world adds the optional history and changes the accepted one; no base row is declined.",
+   "applies_when": "The request asks to answer one or several open invitations (\"go through the invitations for next week that I have not answered\") and does not say which answer each one gets.",
+   "condition": {
+    "says": "when she is invited as an optional attendee",
+    "holds_when": "the type of her own attendee row of the event is 'optional'",
+    "else": "invitations where she is a required attendee are answered the ordinary way: accepted"
+   }
+  }
+ ]
+}

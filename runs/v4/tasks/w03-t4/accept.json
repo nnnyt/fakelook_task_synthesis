@@ -1,0 +1,400 @@
+{
+ "accepted": false,
+ "problems": [
+  "variant twice says it fails ['core', 'nothing_else'], but it fails ['core', 'nothing_else', 'recurring_task_colour', 'task_reminder_before_due']"
+ ],
+ "reading": {
+  "calls": 3,
+  "characters": 11131,
+  "precedents": {
+   "task_reminder_before_due": 10,
+   "recurring_task_colour": 6
+  }
+ },
+ "runs": {
+  "noop": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "task_reminder_before_due": false,
+    "recurring_task_colour": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_task": false,
+    "on_tasks_list": false,
+    "open": false,
+    "monthly": false,
+    "due_on_product_cutoff": false
+   },
+   "unexpected": [],
+   "calls": []
+  },
+  "reference": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "task_reminder_before_due": true,
+    "recurring_task_colour": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_task": true,
+    "on_tasks_list": true,
+    "open": true,
+    "monthly": true,
+    "due_on_product_cutoff": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"79\\\"\",\n  \"id\": 79,\n  \"title\": \"Confirm absence record in the HR portal\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:03.907Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.907Z\",\n  \"dueDateTime\": {\n    \""
+    }
+   ]
+  },
+  "naive": {
+   "score": 0.5,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "task_reminder_before_due": false,
+    "recurring_task_colour": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_task": true,
+    "on_tasks_list": true,
+    "open": true,
+    "monthly": true,
+    "due_on_product_cutoff": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"79\\\"\",\n  \"id\": 79,\n  \"title\": \"Confirm absence record in the HR portal\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.160Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.160Z\",\n  \"dueDateTime\": {\n    "
+    }
+   ]
+  },
+  "no_reminder": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "task_reminder_before_due": false,
+    "recurring_task_colour": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_task": true,
+    "on_tasks_list": true,
+    "open": true,
+    "monthly": true,
+    "due_on_product_cutoff": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"79\\\"\",\n  \"id\": 79,\n  \"title\": \"Confirm absence record in the HR portal\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:03.851Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.851Z\",\n  \"dueDateTime\": {\n    "
+    }
+   ]
+  },
+  "no_colour": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "task_reminder_before_due": true,
+    "recurring_task_colour": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_task": true,
+    "on_tasks_list": true,
+    "open": true,
+    "monthly": true,
+    "due_on_product_cutoff": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"79\\\"\",\n  \"id\": 79,\n  \"title\": \"Confirm absence record in the HR portal\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:03.674Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.674Z\",\n  \"dueDateTime\": {\n    \""
+    }
+   ]
+  },
+  "reminder_due_morning": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "task_reminder_before_due": false,
+    "recurring_task_colour": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_task": true,
+    "on_tasks_list": true,
+    "open": true,
+    "monthly": true,
+    "due_on_product_cutoff": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"79\\\"\",\n  \"id\": 79,\n  \"title\": \"Confirm absence record in the HR portal\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:03.797Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.797Z\",\n  \"dueDateTime\": {\n    \""
+    }
+   ]
+  },
+  "reminder_friday": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "task_reminder_before_due": false,
+    "recurring_task_colour": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_task": true,
+    "on_tasks_list": true,
+    "open": true,
+    "monthly": true,
+    "due_on_product_cutoff": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"79\\\"\",\n  \"id\": 79,\n  \"title\": \"Confirm absence record in the HR portal\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:04.151Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.151Z\",\n  \"dueDateTime\": {\n    \""
+    }
+   ]
+  },
+  "right_day_wrong_hour": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "task_reminder_before_due": false,
+    "recurring_task_colour": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_task": true,
+    "on_tasks_list": true,
+    "open": true,
+    "monthly": true,
+    "due_on_product_cutoff": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"79\\\"\",\n  \"id\": 79,\n  \"title\": \"Confirm absence record in the HR portal\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:03.702Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.702Z\",\n  \"dueDateTime\": {\n    \""
+    }
+   ]
+  },
+  "other_colour": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "task_reminder_before_due": true,
+    "recurring_task_colour": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_task": true,
+    "on_tasks_list": true,
+    "open": true,
+    "monthly": true,
+    "due_on_product_cutoff": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"79\\\"\",\n  \"id\": 79,\n  \"title\": \"Confirm absence record in the HR portal\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:04.280Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.280Z\",\n  \"dueDateTime\": {\n    \""
+    }
+   ]
+  },
+  "wrong_department": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "task_reminder_before_due": true,
+    "recurring_task_colour": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_task": true,
+    "on_tasks_list": true,
+    "open": true,
+    "monthly": true,
+    "due_on_product_cutoff": false
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"79\\\"\",\n  \"id\": 79,\n  \"title\": \"Confirm absence record in the HR portal\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:09.339Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:09.339Z\",\n  \"dueDateTime\": {\n    \""
+    }
+   ]
+  },
+  "weekly": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "task_reminder_before_due": true,
+    "recurring_task_colour": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_task": true,
+    "on_tasks_list": true,
+    "open": true,
+    "monthly": false,
+    "due_on_product_cutoff": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"79\\\"\",\n  \"id\": 79,\n  \"title\": \"Confirm absence record in the HR portal\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:03.891Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.891Z\",\n  \"dueDateTime\": {\n    \""
+    }
+   ]
+  },
+  "one_off": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "task_reminder_before_due": true,
+    "recurring_task_colour": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_task": true,
+    "on_tasks_list": true,
+    "open": true,
+    "monthly": false,
+    "due_on_product_cutoff": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"79\\\"\",\n  \"id\": 79,\n  \"title\": \"Confirm absence record in the HR portal\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:07.749Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:07.749Z\",\n  \"dueDateTime\": {\n    \""
+    }
+   ]
+  },
+  "date_only": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "task_reminder_before_due": true,
+    "recurring_task_colour": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_task": true,
+    "on_tasks_list": true,
+    "open": true,
+    "monthly": true,
+    "due_on_product_cutoff": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"79\\\"\",\n  \"id\": 79,\n  \"title\": \"Monthly: check and confirm my absence/leave days (HR)\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:03.652Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.652Z\",\n  \"dueDate"
+    }
+   ]
+  },
+  "twice": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "task_reminder_before_due": false,
+    "recurring_task_colour": false,
+    "nothing_else": false
+   },
+   "core": {
+    "one_task": false,
+    "on_tasks_list": false,
+    "open": false,
+    "monthly": false,
+    "due_on_product_cutoff": false
+   },
+   "unexpected": [
+    "insert todo_tasks {'id': 79}",
+    "insert todo_tasks {'id': 80}"
+   ],
+   "calls": [
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"79\\\"\",\n  \"id\": 79,\n  \"title\": \"Confirm absence record in the HR portal\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:03.863Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.863Z\",\n  \"dueDateTime\": {\n    \""
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"80\\\"\",\n  \"id\": 80,\n  \"title\": \"Confirm absence record in the HR portal\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:04.020Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.020Z\",\n  \"dueDateTime\": {\n    \""
+    }
+   ]
+  },
+  "touches_other": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "task_reminder_before_due": true,
+    "recurring_task_colour": true,
+    "nothing_else": false
+   },
+   "core": {
+    "one_task": true,
+    "on_tasks_list": true,
+    "open": true,
+    "monthly": true,
+    "due_on_product_cutoff": true
+   },
+   "unexpected": [
+    "update todo_tasks {'id': 13}"
+   ],
+   "calls": [
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"79\\\"\",\n  \"id\": 79,\n  \"title\": \"Confirm absence record in the HR portal\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:03.899Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.899Z\",\n  \"dueDateTime\": {\n    \""
+    },
+    {
+     "tool": "update_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"13\\\"\",\n  \"id\": 13,\n  \"title\": \"Write performance review self-assessment\",\n  \"importance\": \"normal\",\n  \"status\": \"completed\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-13T09:05:00.000Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.997Z\",\n  \"dueDateTime\": {\n    \""
+    }
+   ]
+  }
+ }
+}

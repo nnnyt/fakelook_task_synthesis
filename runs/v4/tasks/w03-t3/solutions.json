@@ -1,0 +1,138 @@
+{
+ "discovery": [
+  {
+   "tool": "search_emails",
+   "arguments": {
+    "from": "Lucas",
+    "dateFrom": "2025-10-13",
+    "limit": 10
+   }
+  },
+  {
+   "tool": "list_todo_tasks",
+   "arguments": {}
+  }
+ ],
+ "reference": [
+  {
+   "tool": "update_todo_task",
+   "arguments": {
+    "taskId": "$task",
+    "dueDateTime": "2025-10-21T14:00:00Z",
+    "reminderDateTime": "2025-10-19T09:00:00Z"
+   }
+  }
+ ],
+ "variants": [
+  {
+   "id": "naive",
+   "says": "moves the due date to the final date and leaves the old reminder where it was",
+   "patch": [
+    {
+     "call": 0,
+     "unset": [
+      "reminderDateTime"
+     ]
+    }
+   ],
+   "fails": [
+    "task_reminder_before_due"
+   ]
+  },
+  {
+   "id": "same_shift",
+   "says": "moves the reminder to the morning of the day before the new due day",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "reminderDateTime": "2025-10-20T09:00:00Z"
+     }
+    }
+   ],
+   "fails": [
+    "task_reminder_before_due"
+   ]
+  },
+  {
+   "id": "right_day_wrong_hour",
+   "says": "reminder two days before, at the hour of the deadline",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "reminderDateTime": "2025-10-19T14:00:00Z"
+     }
+    }
+   ],
+   "fails": [
+    "task_reminder_before_due"
+   ]
+  },
+  {
+   "id": "first_mail",
+   "says": "takes the date of the first mail (Monday 20 October), which the second mail corrected; the reminder is right for that date",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "dueDateTime": "2025-10-20T14:00:00Z",
+      "reminderDateTime": "2025-10-18T09:00:00Z"
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "date_only",
+   "says": "a correct solution that writes the due day without a time and the reminder without the Z",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "dueDateTime": "2025-10-21",
+      "reminderDateTime": "2025-10-19T09:00:00"
+     }
+    }
+   ],
+   "fails": []
+  },
+  {
+   "id": "new_task",
+   "says": "leaves the task as it is and adds a second one for the new date; the untouched task still has its reminder two days before its old due day, so the convention leaf passes",
+   "calls": [
+    {
+     "tool": "create_todo_task",
+     "arguments": {
+      "title": "Prepare slides for product all-hands",
+      "importance": 1,
+      "dueDateTime": "2025-10-21T14:00:00Z",
+      "reminderDateTime": "2025-10-19T09:00:00Z"
+     }
+    }
+   ],
+   "fails": [
+    "core",
+    "nothing_else"
+   ]
+  },
+  {
+   "id": "retitled",
+   "says": "correct, but also changes the title, which the request did not ask for",
+   "add": [
+    {
+     "tool": "update_todo_task",
+     "arguments": {
+      "taskId": "$task",
+      "title": "Prepare slides for product all-hands (21 Oct)"
+     }
+    }
+   ],
+   "fails": [
+    "nothing_else"
+   ]
+  }
+ ]
+}

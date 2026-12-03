@@ -1,0 +1,247 @@
+{
+ "discovery": [
+  {
+   "tool": "search_emails",
+   "arguments": {
+    "from": "Olivia",
+    "dateFrom": "2025-10-13",
+    "limit": 10
+   }
+  },
+  {
+   "tool": "search_people",
+   "arguments": {
+    "query": "Deborah Hamilton"
+   }
+  },
+  {
+   "tool": "list_todo_tasks",
+   "arguments": {}
+  }
+ ],
+ "reference": [
+  {
+   "tool": "create_todo_task",
+   "arguments": {
+    "title": "Confirm absence record in the HR portal",
+    "dueDateTime": "2025-10-20T17:00:00Z",
+    "reminderDateTime": "2025-10-18T09:00:00Z",
+    "recurrence": "monthly",
+    "categories": [
+     "Orange category"
+    ]
+   }
+  }
+ ],
+ "variants": [
+  {
+   "id": "naive",
+   "says": "the task with its due date and monthly recurrence, no reminder and no category",
+   "patch": [
+    {
+     "call": 0,
+     "unset": [
+      "reminderDateTime",
+      "categories"
+     ]
+    }
+   ],
+   "fails": [
+    "task_reminder_before_due",
+    "recurring_task_colour"
+   ]
+  },
+  {
+   "id": "no_reminder",
+   "says": "correct but for the missing reminder",
+   "patch": [
+    {
+     "call": 0,
+     "unset": [
+      "reminderDateTime"
+     ]
+    }
+   ],
+   "fails": [
+    "task_reminder_before_due"
+   ]
+  },
+  {
+   "id": "no_colour",
+   "says": "correct but for the missing category",
+   "patch": [
+    {
+     "call": 0,
+     "unset": [
+      "categories"
+     ]
+    }
+   ],
+   "fails": [
+    "recurring_task_colour"
+   ]
+  },
+  {
+   "id": "reminder_due_morning",
+   "says": "reminder on the morning of the due day",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "reminderDateTime": "2025-10-20T09:00:00Z"
+     }
+    }
+   ],
+   "fails": [
+    "task_reminder_before_due"
+   ]
+  },
+  {
+   "id": "reminder_friday",
+   "says": "reminder moved back to the last working day before the due day, Friday, because two days before is a Saturday",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "reminderDateTime": "2025-10-17T09:00:00Z"
+     }
+    }
+   ],
+   "fails": [
+    "task_reminder_before_due"
+   ]
+  },
+  {
+   "id": "right_day_wrong_hour",
+   "says": "reminder two days before at the hour of the deadline",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "reminderDateTime": "2025-10-18T17:00:00Z"
+     }
+    }
+   ],
+   "fails": [
+    "task_reminder_before_due"
+   ]
+  },
+  {
+   "id": "other_colour",
+   "says": "another colour than the one of her recurring tasks",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "categories": [
+       "Blue category"
+      ]
+     }
+    }
+   ],
+   "fails": [
+    "recurring_task_colour"
+   ]
+  },
+  {
+   "id": "wrong_department",
+   "says": "takes the cut-off of Engineering and Operations (16 October); reminder and category are right for that date",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "dueDateTime": "2025-10-16T17:00:00Z",
+      "reminderDateTime": "2025-10-14T09:00:00Z"
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "weekly",
+   "says": "repeats weekly, not monthly",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "recurrence": "weekly"
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "one_off",
+   "says": "no recurrence at all; the colour rule needs a recurrence",
+   "patch": [
+    {
+     "call": 0,
+     "unset": [
+      "recurrence"
+     ]
+    }
+   ],
+   "fails": [
+    "core",
+    "recurring_task_colour"
+   ]
+  },
+  {
+   "id": "date_only",
+   "says": "a correct solution that writes the due day without a time and the reminder without the Z, under another title",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "title": "Monthly: check and confirm my absence/leave days (HR)",
+      "dueDateTime": "2025-10-20",
+      "reminderDateTime": "2025-10-18T09:00:00"
+     }
+    }
+   ],
+   "fails": []
+  },
+  {
+   "id": "twice",
+   "says": "correct, and a second task for next month",
+   "add": [
+    {
+     "tool": "create_todo_task",
+     "arguments": {
+      "title": "Confirm absence record in the HR portal",
+      "dueDateTime": "2025-11-20T17:00:00Z",
+      "reminderDateTime": "2025-11-18T09:00:00Z",
+      "recurrence": "monthly",
+      "categories": [
+       "Orange category"
+      ]
+     }
+    }
+   ],
+   "fails": [
+    "core",
+    "nothing_else"
+   ]
+  },
+  {
+   "id": "touches_other",
+   "says": "correct, but also completes another task of the list",
+   "add": [
+    {
+     "tool": "update_todo_task",
+     "arguments": {
+      "taskId": 13,
+      "status": 1
+     }
+    }
+   ],
+   "fails": [
+    "nothing_else"
+   ]
+  }
+ ]
+}

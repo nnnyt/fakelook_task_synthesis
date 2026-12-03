@@ -1,0 +1,195 @@
+{
+ "accepted": true,
+ "problems": [],
+ "reading": {
+  "calls": 5,
+  "characters": 18718,
+  "precedents": {
+   "recurring_task_colour": 9
+  }
+ },
+ "runs": {
+  "noop": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "recurring_task_colour": false,
+    "nothing_else": true
+   },
+   "core": {
+    "task_kept": true,
+    "repeats_on_weekdays": false,
+    "still_open": true
+   },
+   "unexpected": [],
+   "calls": []
+  },
+  "reference": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "recurring_task_colour": true,
+    "nothing_else": true
+   },
+   "core": {
+    "task_kept": true,
+    "repeats_on_weekdays": true,
+    "still_open": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "update_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"79\\\"\",\n  \"id\": 79,\n  \"title\": \"Check beta ingestion errors\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-10T15:10:00.000Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.626Z\",\n  \"dueDateTime\": null,\n  \"body\": {\n"
+    }
+   ]
+  },
+  "naive": {
+   "score": 0.667,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "recurring_task_colour": false,
+    "nothing_else": true
+   },
+   "core": {
+    "task_kept": true,
+    "repeats_on_weekdays": true,
+    "still_open": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "update_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"79\\\"\",\n  \"id\": 79,\n  \"title\": \"Check beta ingestion errors\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-10T15:10:00.000Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.656Z\",\n  \"dueDateTime\": null,\n  \"body\": {\n"
+    }
+   ]
+  },
+  "daily": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "recurring_task_colour": true,
+    "nothing_else": true
+   },
+   "core": {
+    "task_kept": true,
+    "repeats_on_weekdays": false,
+    "still_open": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "update_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"79\\\"\",\n  \"id\": 79,\n  \"title\": \"Check beta ingestion errors\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-10T15:10:00.000Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.675Z\",\n  \"dueDateTime\": null,\n  \"body\": {\n"
+    }
+   ]
+  },
+  "new_task": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "recurring_task_colour": false,
+    "nothing_else": false
+   },
+   "core": {
+    "task_kept": true,
+    "repeats_on_weekdays": false,
+    "still_open": true
+   },
+   "unexpected": [
+    "insert todo_tasks {'id': 80}"
+   ],
+   "calls": [
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"80\\\"\",\n  \"id\": 80,\n  \"title\": \"Check beta ingestion errors\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:03.690Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.690Z\",\n  \"dueDateTime\": null,\n  \"recurrenc"
+    }
+   ]
+  },
+  "other_colour": {
+   "score": 0.667,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "recurring_task_colour": false,
+    "nothing_else": true
+   },
+   "core": {
+    "task_kept": true,
+    "repeats_on_weekdays": true,
+    "still_open": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "update_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"79\\\"\",\n  \"id\": 79,\n  \"title\": \"Check beta ingestion errors\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-10T15:10:00.000Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.661Z\",\n  \"dueDateTime\": null,\n  \"body\": {\n"
+    }
+   ]
+  },
+  "completed": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "recurring_task_colour": true,
+    "nothing_else": true
+   },
+   "core": {
+    "task_kept": true,
+    "repeats_on_weekdays": true,
+    "still_open": false
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "update_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"79\\\"\",\n  \"id\": 79,\n  \"title\": \"Check beta ingestion errors\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-10T15:10:00.000Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.905Z\",\n  \"dueDateTime\": null,\n  \"body\": {\n"
+    },
+    {
+     "tool": "update_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"79\\\"\",\n  \"id\": 79,\n  \"title\": \"Check beta ingestion errors\",\n  \"importance\": \"normal\",\n  \"status\": \"completed\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-10T15:10:00.000Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.071Z\",\n  \"dueDateTime\": null,\n  \"body\": {\n "
+    }
+   ]
+  },
+  "with_reply": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "recurring_task_colour": true,
+    "nothing_else": true
+   },
+   "core": {
+    "task_kept": true,
+    "repeats_on_weekdays": true,
+    "still_open": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "update_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"79\\\"\",\n  \"id\": 79,\n  \"title\": \"Check beta ingestion errors\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-10T15:10:00.000Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:09.353Z\",\n  \"dueDateTime\": null,\n  \"body\": {\n"
+    },
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6861"
+    }
+   ]
+  }
+ }
+}

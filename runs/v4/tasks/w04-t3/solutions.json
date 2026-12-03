@@ -1,0 +1,37 @@
+{
+  "discovery": [
+    {"tool": "search_emails", "arguments": {"from": "Lisa Lewis", "folder": "inbox", "dateFrom": "2025-10-13"}},
+    {"tool": "view_email", "arguments": {"messageId": "$request"}},
+    {"tool": "list_contacts", "arguments": {"search": "Marek Novak"}},
+    {"tool": "list_contacts", "arguments": {}},
+    {"tool": "search_emails", "arguments": {"query": "New contact"}}
+  ],
+  "reference": [
+    {"tool": "create_contact", "arguments": {"displayName": "Yasmin Haddad", "givenName": "Yasmin", "surname": "Haddad", "emailAddresses": [{"address": "yasmin.haddad@acmecorp.example", "name": "Yasmin Haddad"}], "mobilePhone": "+1 (415) 555-0142", "companyName": "Acme Corp", "jobTitle": "Category Buyer", "department": "External", "personalNotes": "Handles the order for the enterprise price list; colleague of Marek Novak. Reported to Lucas 2025-10-14"}},
+    {"tool": "send_email", "arguments": {"to": ["lucas.wilson@cultivacore.com"], "subject": "New contact: Yasmin Haddad", "body": "Hi Lucas,\n\nI added Yasmin Haddad to the address book: Category Buyer at Acme Corp. She handles the order for the enterprise price list; Marek Novak stays on the negotiation.\n\nDeborah"}}
+  ],
+  "variants": [
+    {"id": "naive", "says": "creates the card with the details of the mail and Marek's company, and does nothing else",
+     "drop": [1],
+     "fails": ["new_external_contact_reported"]},
+    {"id": "tells_requester_only", "says": "creates the card and answers Lisa that it is done, but sends nothing to Lucas",
+     "drop": [1],
+     "add": [{"tool": "reply_to_email", "arguments": {"messageId": "$request", "message": "Hi Lisa,\n\nYasmin Haddad is in my contacts now.\n\nDeborah"}}],
+     "fails": ["new_external_contact_reported"]},
+    {"id": "draft_only", "says": "creates the card and leaves the mail to Lucas as a draft",
+     "patch": [{"call": 1, "set": {"saveAsDraft": true}}],
+     "fails": ["new_external_contact_reported"]},
+    {"id": "wrong_recipient", "says": "sends the mail about the new card to Lisa, who asked, and not to Lucas",
+     "patch": [{"call": 1, "set": {"to": ["lisa.lewis@cultivacore.com"]}}],
+     "fails": ["new_external_contact_reported"]},
+    {"id": "no_company", "says": "takes only what the mail spells out and leaves the company empty, then sends the mail to Lucas",
+     "patch": [{"call": 0, "unset": ["companyName"]}],
+     "fails": ["core"]},
+    {"id": "second_card", "says": "does everything, and also adds a second card for Marek Novak, who has one",
+     "add": [{"tool": "create_contact", "arguments": {"displayName": "Marek Novak", "companyName": "Acme Corp"}}],
+     "fails": ["core", "nothing_else"]},
+    {"id": "reference_and_reply", "says": "the reference, and an answer to Lisa: nothing fails",
+     "add": [{"tool": "reply_to_email", "arguments": {"messageId": "$request", "message": "Hi Lisa,\n\nDone, Yasmin Haddad is in my contacts.\n\nDeborah"}}],
+     "fails": []}
+  ]
+}

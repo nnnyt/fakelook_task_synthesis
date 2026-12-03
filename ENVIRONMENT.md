@@ -115,5 +115,6 @@ and `after`. The grader of a task is code, `runs/<run>/tasks/<task>/verify.py`.
 `python3 -m synth.grade --help` describes what it gets and what it returns.
 
 `python3 -m synth.accept --task <task>` runs a task's solutions through the tools on
-fresh instances and grades them. It takes two to five minutes: give the command a
-timeout of 10 minutes.
+fresh instances and grades them. It takes two to five minutes, and three times that
+when other agents use the machine: run it in the background and wait for it; do not
+put a time limit on it.

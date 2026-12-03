@@ -1,0 +1,85 @@
+{
+  "bindings": {
+    "period_prefix": "Q4-25",
+    "default_list": "Tasks",
+    "standing_lists": ["Tasks", "Reading", "Errands", "Someday"],
+    "running_project_lists": ["Q3-25 Mobile onboarding revamp", "Q3-25 Northwind rollout", "Q4-25 Usage analytics beta"],
+    "finished_project_lists": ["Q4-24 Annual roadmap planning", "Q1-25 Pricing page redesign", "Q2-25 Partner portal launch", "Q2-25 Billing migration"],
+    "colour": "Orange category"
+  },
+  "kinds": [
+    {"name": "project list",
+     "is": "a to-do list that Deborah Hamilton opens for one project (a launch, a migration, a customer rollout, a beta), such as 'Q3-25 Northwind rollout'",
+     "conventions": ["project_list_name_prefix"]},
+    {"name": "one-off task with a due date",
+     "is": "a task with a deadline that is done once, on her default list 'Tasks' or on one of her running project lists, such as 'Prepare slides for product all-hands'",
+     "conventions": ["task_reminder_before_due"]},
+    {"name": "recurring task with a due date",
+     "is": "a weekly or monthly routine with a next due date, on 'Tasks' or on a running project list, such as 'Send weekly product update to leadership' or 'Send Northwind status mail'",
+     "conventions": ["task_reminder_before_due", "recurring_task_colour"]},
+    {"name": "recurring task without a due date",
+     "is": "a daily, weekday or weekly routine with no deadline, on 'Tasks' or on a running project list, such as 'Clear the feature-request inbox' or 'Check rollout error log'",
+     "conventions": ["recurring_task_colour"]}
+  ],
+  "conventions": [
+    {
+      "rule": "task_reminder_before_due",
+      "where": "every task with a due date on any of her eleven to-do lists: 47 tasks, from December 2024 to November 2025, done and open, one-off and recurring; the due day and the reminder stand side by side in list_todo_tasks and in the smart lists",
+      "probes": [
+        {"tool": "list_todo_tasks", "arguments": {},
+         "select": {"dueDateTime.timeZone": "UTC"},
+         "field": "reminderDateTime.dateTime", "expect": {"regex": "^\\d{4}-\\d\\d-\\d\\dT09:00:00Z$"}, "min": 8},
+        {"tool": "list_todo_tasks", "arguments": [{"listId": 9}, {"listId": 10}, {"listId": 11}],
+         "select": {"dueDateTime.timeZone": "UTC"},
+         "field": "reminderDateTime.dateTime", "expect": {"regex": "^\\d{4}-\\d\\d-\\d\\dT09:00:00Z$"}, "min": 15},
+        {"tool": "list_todo_tasks", "arguments": {"listId": 11, "sortBy": "dueDateTime", "sortDirection": "desc"},
+         "select": {"dueDateTime.timeZone": "UTC"},
+         "field": "reminderDateTime.dateTime", "expect": {"regex": "^\\d{4}-\\d\\d-\\d\\dT09:00:00Z$"}, "min": 5},
+        {"tool": "list_todo_smart_list_tasks", "arguments": {"smartListType": "important"},
+         "select": {"dueDateTime.timeZone": "UTC"},
+         "field": "reminderDateTime.dateTime", "expect": {"regex": "^\\d{4}-\\d\\d-\\d\\dT09:00:00Z$"}, "min": 5},
+        {"tool": "list_todo_smart_list_tasks", "arguments": {"smartListType": "planned"},
+         "select": {"tasks.dueDateTime.timeZone": "UTC"},
+         "field": "tasks.reminderDateTime.dateTime", "expect": {"regex": "^\\[(\"\\d{4}-\\d\\d-\\d\\dT09:00:00Z\"(, )?)+\\]$"}, "min": 4}
+      ]
+    },
+    {
+      "rule": "recurring_task_colour",
+      "where": "the 16 tasks with a recurrence on 'Tasks', 'Errands' and the three running project lists (daily, weekdays, weekly, monthly; with and without due date; normal and important), next to one-off tasks of the same lists that have no category",
+      "probes": [
+        {"tool": "list_todo_tasks", "arguments": {},
+         "select": {"recurrence": "RRULE"},
+         "field": "categories", "expect": {"equals": ["Orange category"]}, "min": 6},
+        {"tool": "list_todo_tasks", "arguments": {"listId": 10},
+         "select": {"recurrence": "RRULE"},
+         "field": "categories", "expect": {"equals": ["Orange category"]}, "min": 4},
+        {"tool": "list_todo_tasks", "arguments": {"listId": 11, "status": 0},
+         "select": {"recurrence": "RRULE"},
+         "field": "categories", "expect": {"equals": ["Orange category"]}, "min": 3},
+        {"tool": "list_todo_smart_list_tasks", "arguments": {"smartListType": "important"},
+         "select": {"recurrence": "RRULE"},
+         "field": "categories", "expect": {"equals": ["Orange category"]}, "min": 4}
+      ],
+      "unless": [
+        {"tool": "list_todo_tasks", "arguments": {},
+         "select": {"status": "completed"},
+         "field": "categories", "expect": {"equals": null}, "min": 4},
+        {"tool": "list_todo_tasks", "arguments": [{"listId": 9}, {"listId": 10}, {"listId": 11}],
+         "select": {"status": "completed"},
+         "field": "categories", "expect": {"equals": null}, "min": 9}
+      ]
+    },
+    {
+      "rule": "project_list_name_prefix",
+      "where": "the names of her seven project lists in list_todo_lists (Q4-24, Q1-25, Q2-25 twice, Q3-25 twice, Q4-25), between four standing lists with plain names; the tasks of each project list begin in the quarter of its prefix",
+      "probes": [
+        {"tool": "list_todo_lists", "arguments": {},
+         "select": {"displayName": "Q"},
+         "field": "displayName", "expect": {"regex": "^Q[1-4]-\\d\\d \\S"}, "min": 7},
+        {"tool": "list_todo_lists", "arguments": {"limit": 100},
+         "select": {"displayName": "Q"},
+         "field": "displayName", "expect": {"regex": "^Q[1-4]-\\d\\d \\S"}, "min": 7}
+      ]
+    }
+  ]
+}

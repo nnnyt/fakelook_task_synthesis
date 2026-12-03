@@ -1,0 +1,1 @@
+Cameron Wang mailed me yesterday about the ingestion errors in the analytics beta. Please turn the task I already have for that check into a repeating one, as often as he asks, set up the way I usually keep these.

@@ -4,6 +4,7 @@
     python3 -m synth.sample worlds --n 3 [--conventions 2-5] [--areas calendar,mail] [--kinds value,process]
                                    [--only <rule>,<rule>] [--teams Sales,Product] [--cohesion 0.6] [--seed 0]
     python3 -m synth.sample tasks  --per-world 4 [--world w01] [--k 1-4] [--compound 0.2] [--hint-rate 0.5] [--seed 0]
+                                   # without --world: every checked world that has no tasks yet; with it: more tasks for that world
     python3 -m synth.sample status
 
 Everything is drawn at random; the options only narrow what is drawn from.
@@ -130,7 +131,8 @@ def tasks(a):
     done, specs = existing()
     for w in done:
         wid = w["id"]
-        if (a.world and wid != a.world) or any(s["world"] == wid for s in specs):
+        have = [s for s in specs if s["world"] == wid]
+        if (a.world and wid != a.world) or (have and not a.world):       # more tasks for a world that has some: name it
             continue
         if not world_mod.checked(wid):
             print(f"world {wid}: not checked; no tasks planned")
@@ -147,10 +149,10 @@ def tasks(a):
         if not cands:
             print(f"world {wid}: no piece of work needs between {lo} and {hi} conventions; no tasks planned")
             continue
-        order, used = [], collections.Counter()
+        order, used = [], collections.Counter(tuple((x["kind"], x["function"]) for x in s["work"]) for s in have)
         while len(order) < a.per_world:                # every candidate once before any twice
             order += rng.sample(cands, len(cands))
-        for i, (work, need) in enumerate(order[:a.per_world], 1):
+        for i, (work, need) in enumerate(order[:a.per_world], 1 + len(have)):
             works, convs = [work], list(need)
             other = [c for c in cands if c[0]["kind"] != work["kind"]]
             if other and rng.random() < a.compound:

@@ -1,0 +1,151 @@
+{
+  "bindings": {
+    "team": "Finance",
+    "finance_members": ["david.washington@cultivacore.com", "william.fernandez@cultivacore.com", "george.nelson@cultivacore.com"],
+    "finance_lead_email": "david.washington@cultivacore.com",
+    "logged_in_user_team": "Product (Deborah Hamilton is not a member of Finance; she is a stakeholder of the Finance projects and receives their mails)",
+    "finance_folder": "Finance updates",
+    "status_projects": {
+      "Expense System Migration": ["deborah.hamilton@cultivacore.com", "owen.walker@cultivacore.com", "olivia.anderson@cultivacore.com", "lucas.ward@cultivacore.com", "cameron.bryant@cultivacore.com", "caleb.cooper@cultivacore.com", "matthew.kelly@cultivacore.com", "george.nelson@cultivacore.com"],
+      "FY26 Budget Planning": ["deborah.hamilton@cultivacore.com", "lucas.wilson@cultivacore.com", "lucas.ward@cultivacore.com", "ella.rodriguez@cultivacore.com", "joseph.moore@cultivacore.com", "mark.alexander@cultivacore.com"],
+      "Vendor Payment Automation": ["deborah.hamilton@cultivacore.com", "logan.foster@cultivacore.com", "grace.watson@cultivacore.com", "william.fernandez@cultivacore.com", "richard.bennett@cultivacore.com"]
+    },
+    "month_end_close_recipients": 12,
+    "review_pointer_line": "Pre-read sent by mail - please read it before the session.",
+    "preread_subject_prefix": "Pre-read: "
+  },
+  "kinds": [
+    {"name": "Expense System Migration", "is": "the Finance team's weekly status mail of its project Expense System Migration to the project's eight stakeholders",
+     "conventions": ["status_mail_subject", "broad_mail_importance"]},
+    {"name": "FY26 Budget Planning", "is": "the Finance team's status mail of its project FY26 Budget Planning, every two weeks, to the project's six stakeholders",
+     "conventions": ["status_mail_subject", "broad_mail_importance"]},
+    {"name": "Vendor Payment Automation", "is": "the Finance team's status mail of its project Vendor Payment Automation, every two weeks, to the project's five stakeholders",
+     "conventions": ["status_mail_subject"]},
+    {"name": "Month-end close timetable", "is": "the Finance team's monthly mail with the dates of the month-end close, to the twelve heads and managers of the departments",
+     "conventions": ["broad_mail_importance"]},
+    {"name": "Finance Design Review", "is": "the Finance team's review of the design of one part of its systems, about once a week, organized by a Finance member with up to four invited people",
+     "conventions": ["review_preread_mail"]},
+    {"name": "Engineering Design Review", "is": "the Engineering team's review of one technical design, about once a week",
+     "conventions": ["review_preread_mail"]},
+    {"name": "Product Design Review", "is": "the Product team's review of the design of one feature, about once a week, organized by Deborah Hamilton",
+     "conventions": ["review_preread_mail"]},
+    {"name": "Go-to-Market Review", "is": "the Product team's go-to-market review before a launch, organized by Deborah Hamilton",
+     "conventions": ["review_preread_mail"]},
+    {"name": "Post-Launch Review", "is": "the Product team's review after a launch, organized by Deborah Hamilton",
+     "conventions": ["review_preread_mail"]}
+  ],
+  "conventions": [
+    {
+      "rule": "status_mail_subject",
+      "where": "the status mails that David Washington, William Fernandez and George Nelson sent for three Finance projects since August, in Deborah's mail folder 'Finance updates' (she is a stakeholder); search_emails finds them by the project's name or by 'status'",
+      "probes": [
+        {"tool": "search_emails", "arguments": {"query": "Expense System Migration"},
+         "select": {"subject": "Expense System Migration"},
+         "field": "subject", "expect": {"regex": "^Status Expense System Migration \\(\\d{4}-\\d{2}-\\d{2}\\)$"}, "min": 3},
+        {"tool": "list_emails", "arguments": {"folder": "Finance updates"},
+         "select": {"subject": "Expense System Migration"},
+         "field": "subject", "expect": {"regex": "^Status Expense System Migration \\(\\d{4}-\\d{2}-\\d{2}\\)$"}, "min": 3},
+        {"tool": "search_emails", "arguments": {"query": "status"},
+         "select": {"subject": "Expense System Migration"},
+         "field": "subject", "expect": {"regex": "^Status Expense System Migration \\(\\d{4}-\\d{2}-\\d{2}\\)$"}, "min": 3},
+        {"tool": "search_emails", "arguments": {"query": "FY26 Budget Planning"},
+         "select": {"subject": "FY26 Budget Planning"},
+         "field": "subject", "expect": {"regex": "^Status FY26 Budget Planning \\(\\d{4}-\\d{2}-\\d{2}\\)$"}, "min": 3},
+        {"tool": "list_emails", "arguments": {"folder": "Finance updates", "limit": 50},
+         "select": {"subject": "FY26 Budget Planning"},
+         "field": "subject", "expect": {"regex": "^Status FY26 Budget Planning \\(\\d{4}-\\d{2}-\\d{2}\\)$"}, "min": 3},
+        {"tool": "search_emails", "arguments": {"query": "Vendor Payment Automation"},
+         "select": {"subject": "Vendor Payment Automation"},
+         "field": "subject", "expect": {"regex": "^Status Vendor Payment Automation \\(\\d{4}-\\d{2}-\\d{2}\\)$"}, "min": 3},
+        {"tool": "list_emails", "arguments": {"folder": "Finance updates", "limit": 50},
+         "select": {"subject": "Vendor Payment Automation"},
+         "field": "subject", "expect": {"regex": "^Status Vendor Payment Automation \\(\\d{4}-\\d{2}-\\d{2}\\)$"}, "min": 3}
+      ],
+      "contrast": [
+        {"tool": "search_emails", "arguments": {"query": "status"},
+         "select": {"subject": "Product Status Update"},
+         "field": "subject", "expect": {"regex": "^Product Status Update: [^()]*$"}, "min": 3},
+        {"tool": "search_emails", "arguments": {"query": "status"},
+         "select": {"subject": "Status Update on Review Manager"},
+         "field": "subject", "expect": {"regex": "^Status Update on Review Manager Feature$"}, "min": 3}
+      ]
+    },
+    {
+      "rule": "broad_mail_importance",
+      "where": "the Finance mails in Deborah's folder 'Finance updates' and in her Inbox: the status mails of Expense System Migration (8 recipients) and FY26 Budget Planning (6) and the month-end close timetable (12) are high; the status mails of Vendor Payment Automation (5 recipients) and the mails of the same senders to one to three people are normal. list_emails and search_emails return toRecipients and importance",
+      "probes": [
+        {"tool": "search_emails", "arguments": {"query": "Expense System Migration"},
+         "select": {"subject": "Expense System Migration"},
+         "field": "importance", "expect": {"equals": "high"}, "min": 3},
+        {"tool": "list_emails", "arguments": {"folder": "Finance updates"},
+         "select": {"subject": "Expense System Migration"},
+         "field": "importance", "expect": {"equals": "high"}, "min": 3},
+        {"tool": "search_emails", "arguments": {"query": "FY26 Budget Planning"},
+         "select": {"subject": "FY26 Budget Planning"},
+         "field": "importance", "expect": {"equals": "high"}, "min": 3},
+        {"tool": "list_emails", "arguments": {"folder": "Finance updates", "limit": 50},
+         "select": {"subject": "FY26 Budget Planning"},
+         "field": "importance", "expect": {"equals": "high"}, "min": 3},
+        {"tool": "search_emails", "arguments": {"query": "Month-end close"},
+         "select": {"subject": "Month-end close timetable"},
+         "field": "importance", "expect": {"equals": "high"}, "min": 3},
+        {"tool": "list_emails", "arguments": {"folder": "Finance updates", "limit": 50},
+         "select": {"subject": "Month-end close timetable"},
+         "field": "importance", "expect": {"equals": "high"}, "min": 3}
+      ],
+      "unless": [
+        {"tool": "search_emails", "arguments": {"query": "Vendor Payment Automation"},
+         "select": {"subject": "Vendor Payment Automation"},
+         "field": "importance", "expect": {"equals": "normal"}, "min": 3},
+        {"tool": "list_emails", "arguments": {"folder": "Finance updates", "limit": 50},
+         "select": {"subject": "Vendor Payment Automation"},
+         "field": "importance", "expect": {"equals": "normal"}, "min": 3}
+      ],
+      "contrast": [
+        {"tool": "search_emails", "arguments": {"query": "Project Status Report", "limit": 10},
+         "select": {"subject": "Project Status Report"},
+         "field": "importance", "expect": {"equals": "normal"}, "min": 3},
+        {"tool": "search_emails", "arguments": {"query": "Go-to-Market Review"},
+         "select": {"subject": "Go-to-Market Review", "from.emailAddress.address": "deborah.hamilton"},
+         "field": "importance", "expect": {"equals": "normal"}, "min": 3}
+      ]
+    },
+    {
+      "rule": "review_preread_mail",
+      "where": "the review meetings in the calendar (three design reviews in every week since 11 August, and Deborah's go-to-market, post-launch and technical reviews): the text of each ends with the pointer line; the organizers' mails 'Pre-read: <title>' are in Deborah's Sent Items (her own reviews) and Inbox (her colleagues' reviews)",
+      "lead": "The text of every past review ends with the line 'Pre-read sent by mail - please read it before the session.', which list_calendar_events returns in body.content; search_emails with 'Pre-read' or with the review's title then shows the organizer's mail 'Pre-read: <title>' to the attendees.",
+      "probes": [
+        {"tool": "list_calendar_events",
+         "arguments": {"startDateTime": "2025-10-06T00:00:00Z", "endDateTime": "2025-10-14T00:00:00Z"},
+         "select": {"subject": "Design Review"},
+         "field": "body.content", "expect": {"contains": "Pre-read sent by mail"}, "min": 3},
+        {"tool": "list_calendar_events",
+         "arguments": {"startDateTime": "2025-08-14T00:00:00Z", "endDateTime": "2025-10-14T00:00:00Z"},
+         "select": {"subject": "Design Review"},
+         "field": "body.content", "expect": {"contains": "Pre-read sent by mail"}, "min": 3},
+        {"tool": "list_calendar_events",
+         "arguments": [{"startDateTime": "2025-09-15T00:00:00Z", "endDateTime": "2025-09-22T00:00:00Z"},
+                       {"startDateTime": "2025-09-22T00:00:00Z", "endDateTime": "2025-09-29T00:00:00Z"},
+                       {"startDateTime": "2025-09-29T00:00:00Z", "endDateTime": "2025-10-06T00:00:00Z"},
+                       {"startDateTime": "2025-10-06T00:00:00Z", "endDateTime": "2025-10-13T00:00:00Z"}],
+         "select": {"subject": "Go-to-Market Review"},
+         "field": "body.content", "expect": {"contains": "Pre-read sent by mail"}, "min": 3},
+        {"tool": "search_emails", "arguments": {"query": "Pre-read"},
+         "select": {"subject": "Finance Design Review"},
+         "field": "subject", "expect": {"regex": "^Pre-read: Finance Design Review: "}, "min": 3},
+        {"tool": "search_emails", "arguments": {"query": "Pre-read"},
+         "select": {"subject": "Engineering Design Review"},
+         "field": "subject", "expect": {"regex": "^Pre-read: Engineering Design Review: "}, "min": 3},
+        {"tool": "search_emails", "arguments": {"query": "Pre-read"},
+         "select": {"subject": "Product Design Review"},
+         "field": "subject", "expect": {"regex": "^Pre-read: Product Design Review: "}, "min": 3},
+        {"tool": "search_emails", "arguments": {"query": "Go-to-Market Review"},
+         "select": {"subject": "Go-to-Market Review"},
+         "field": "subject", "expect": {"regex": "^Pre-read: "}, "min": 3},
+        {"tool": "search_emails", "arguments": {"query": "Post-Launch Review"},
+         "select": {"subject": "Post-Launch Review"},
+         "field": "subject", "expect": {"regex": "^Pre-read: "}, "min": 3}
+      ]
+    }
+  ]
+}

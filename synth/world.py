@@ -242,13 +242,14 @@ def probe_calls(probe):
 
 
 def evaluate(probe, items):
-    """Applies a probe's `select`, `field` and `expect` to items that some calls returned.
+    """Applies a probe's `select`, `exclude`, `field` and `expect` to items that some calls returned.
     Returns (chosen, good): the items the probe is about, and those with the expected value."""
-    chosen = [i for i in items if all(holds(dig(i, f), {"contains": v}) for f, v in probe.get("select", {}).items())]
+    chosen = [i for i in items if all(holds(dig(i, f), {"contains": v}) for f, v in probe.get("select", {}).items())
+              and not any(holds(dig(i, f), {"contains": v}) for f, v in probe.get("exclude", {}).items())]
     return chosen, [i for i in chosen if holds(dig(i, probe["field"]), probe["expect"])]
 
 
-def run_probe(client, probe, reads=None):
+def run_probe(client, probe, reads=None, pool=None):
     """Returns (ok, message). A probe reads items with one or a few tool calls, keeps those that match
     `select`, and wants at least `min` of them, all with the expected value in `field`.
     `reads` collects {call: characters returned}: what an agent has to read to see this evidence."""
@@ -268,6 +269,8 @@ def run_probe(client, probe, reads=None):
         if data is None:
             return False, f"{probe['tool']} did not return JSON items: {text[:120]}"
         items += data
+    if pool is not None:
+        pool.setdefault(probe["tool"], []).extend(items)
     chosen, good = evaluate(probe, items)
     need = probe.get("min", 3)
     label = (f"{probe['tool']} {json.dumps(probe.get('arguments', {}))[:110]} select {probe.get('select', {})}: {len(chosen)} items (min {need}), "
@@ -350,7 +353,7 @@ def check(world, keep=None):
     name = keep or f"wcheck-{world}"
     env.down(name, quiet=True)
     env.up(name, seed, quiet=True)
-    problems, lines, reads = [], [], {}
+    problems, lines, reads, pool = [], [], {}, {}
     try:
         client = mcp.Client(env.info(name)["mcp_url"])
         by_rule = {c["rule"]: c for c in ev.get("conventions", [])}
@@ -369,13 +372,28 @@ def check(world, keep=None):
             for kind in ("probes", "contrast", "unless"):
                 for probe in entry.get(kind, []):
                     try:
-                        ok, msg = run_probe(client, probe, mine if kind == "probes" else None)
+                        ok, msg = run_probe(client, probe, mine if kind == "probes" else None, pool)
                     except (ValueError, KeyError) as e:
                         ok, msg = False, f"bad probe: {e}"
                     lines.append(f"{'ok ' if ok else 'BAD'} {conv['rule']} {kind}: {msg}")
                     if not ok:
                         problems.append(f"{conv['rule']} {kind}: {msg}")
             lines.append(f"    {conv['rule']}: {len(mine)} calls, {sum(mine.values()):,} characters to read")
+        # A probe is used again on whatever a task's reading returns, to tell which items are
+        # precedents. So it must say the same on the items that the other probes of this world
+        # read with the same tool: whatever its `select` picks there must meet its `expect`.
+        for conv in spec["conventions"]:
+            for n, probe in enumerate(by_rule.get(conv["rule"], {}).get("probes", [])):
+                try:
+                    chosen, good = evaluate(probe, pool.get(probe["tool"], []))
+                except (ValueError, KeyError):
+                    continue
+                bad = {json.dumps(i, sort_keys=True, default=str) for i in chosen if i not in good}
+                if bad:
+                    example = json.loads(sorted(bad)[0])
+                    problems.append(f"{conv['rule']} probe {n}: among everything this world's probes read with {probe['tool']}, its select picks {len(bad)} items that do not meet its expect, "
+                                    f"for example {json.dumps(dig(example, probe['field']), ensure_ascii=False)[:120]}. A task's reading will meet such items, and they will count as items that break the convention. "
+                                    "Make `select` pick only items the convention is about, and `expect` what holds for every one of them (not the name of one company or one meeting)")
     finally:
         if not keep:
             env.down(name, quiet=True)

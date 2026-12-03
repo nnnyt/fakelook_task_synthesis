@@ -261,7 +261,7 @@ or reject the spec (section 1).
 ```bash
 python3 -m synth.accept --task <task> --only discovery           # run the discovery path alone
 python3 -m synth.accept --task <task> --only reference --keep    # run one solution, keep its instance try-<task>
-python3 -m synth.accept --task <task>                            # the whole acceptance (timeout 10 minutes)
+python3 -m synth.accept --task <task>                            # the whole acceptance; run it in the background, without a time limit
 ```
 
 The whole acceptance checks that the instruction hints at nothing, that the discovery

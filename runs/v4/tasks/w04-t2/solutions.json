@@ -1,0 +1,167 @@
+{
+ "discovery": [
+  {
+   "tool": "search_emails",
+   "arguments": {
+    "query": "one-pager"
+   }
+  },
+  {
+   "tool": "view_email",
+   "arguments": {
+    "messageId": "$notes"
+   }
+  },
+  {
+   "tool": "search_emails",
+   "arguments": {
+    "query": "retention",
+    "from": "oliver.baker@cultivacore.com"
+   }
+  },
+  {
+   "tool": "search_emails",
+   "arguments": {
+    "query": "Please review"
+   }
+  },
+  {
+   "tool": "list_emails",
+   "arguments": {
+    "folder": "inbox"
+   }
+  }
+ ],
+ "reference": [
+  {
+   "tool": "reply_to_email",
+   "arguments": {
+    "messageId": "$request",
+    "message": "Oliver,\n\nI have read the positioning one-pager for the partner webinar. Three changes, please:\n\n1. Headline: \"the only platform your partners need\" is too broad. Lead with the Smart Sync integration, that is what the partners keep asking about.\n2. Proof points box: the retention rate is last month's. Your Looker brief of Friday has 82% for October (up from 78%), please use that.\n3. Take the price of the Insights add-on out. The seat floor is not settled with Finance, so we do not show a price to partners yet.\n\nThe rest reads well and can stay as it is.\n\nDeborah"
+   }
+  },
+  {
+   "tool": "flag_email",
+   "arguments": {
+    "messageIds": [
+     "$request"
+    ],
+    "flagStatus": "flagged"
+   }
+  }
+ ],
+ "variants": [
+  {
+   "id": "naive",
+   "says": "sends the reply with the comments and leaves the request mail as it was",
+   "drop": [
+    1
+   ],
+   "fails": [
+    "answered_request_flag"
+   ]
+  },
+  {
+   "id": "flag_complete",
+   "says": "sends the reply and marks the request mail's flag complete, as if the matter were closed",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "flagStatus": "complete"
+     }
+    }
+   ],
+   "fails": [
+    "answered_request_flag"
+   ]
+  },
+  {
+   "id": "flags_the_notes",
+   "says": "sends the reply and flags the notes mail instead of the request",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "messageIds": [
+       "$notes"
+      ]
+     }
+    }
+   ],
+   "fails": [
+    "answered_request_flag",
+    "nothing_else"
+   ]
+  },
+  {
+   "id": "draft_only",
+   "says": "writes the reply as a draft and never sends it",
+   "calls": [
+    {
+     "tool": "create_reply_draft",
+     "arguments": {
+      "messageId": "$request",
+      "message": "Oliver,\n\nI have read the positioning one-pager for the partner webinar. Three changes, please:\n\n1. Headline: \"the only platform your partners need\" is too broad. Lead with the Smart Sync integration, that is what the partners keep asking about.\n2. Proof points box: the retention rate is last month's. Your Looker brief of Friday has 82% for October (up from 78%), please use that.\n3. Take the price of the Insights add-on out. The seat floor is not settled with Finance, so we do not show a price to partners yet.\n\nThe rest reads well and can stay as it is.\n\nDeborah"
+     }
+    },
+    {
+     "tool": "flag_email",
+     "arguments": {
+      "messageIds": [
+       "$request"
+      ],
+      "flagStatus": "flagged"
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "no_figure",
+   "says": "passes the notes on without looking up the October retention rate",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "message": "Oliver,\n\nI have read the positioning one-pager for the partner webinar. Three changes, please:\n\n1. Headline: \"the only platform your partners need\" is too broad. Lead with the Smart Sync integration, that is what the partners keep asking about.\n2. Proof points box: the retention rate is last month's. Please use the October rate from your Looker brief of Friday.\n3. Take the price of the Insights add-on out. The seat floor is not settled with Finance, so we do not show a price to partners yet.\n\nThe rest reads well and can stay as it is.\n\nDeborah"
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "draft_then_send",
+   "says": "a correct other way: a reply draft that is then sent",
+   "calls": [
+    {
+     "tool": "create_reply_draft",
+     "arguments": {
+      "messageId": "$request",
+      "message": "Oliver,\n\nI have read the positioning one-pager for the partner webinar. Three changes, please:\n\n1. Headline: \"the only platform your partners need\" is too broad. Lead with the Smart Sync integration, that is what the partners keep asking about.\n2. Proof points box: the retention rate is last month's. Your Looker brief of Friday has 82% for October (up from 78%), please use that.\n3. Take the price of the Insights add-on out. The seat floor is not settled with Finance, so we do not show a price to partners yet.\n\nThe rest reads well and can stay as it is.\n\nDeborah"
+     }
+    },
+    {
+     "tool": "send_draft",
+     "arguments": {
+      "messageId": "$id0"
+     }
+    },
+    {
+     "tool": "flag_email",
+     "arguments": {
+      "messageIds": [
+       "$request"
+      ],
+      "flagStatus": "flagged"
+     }
+    }
+   ],
+   "fails": []
+  }
+ ]
+}

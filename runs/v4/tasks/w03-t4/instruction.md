@@ -1,0 +1,1 @@
+HR now wants everybody to confirm their absence record every month - Olivia's mail from yesterday has the deadlines by department. Please put a recurring task for mine on my Tasks list, with the due date for this month, set up the way I usually keep these.
