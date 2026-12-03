@@ -1,13 +1,13 @@
 {
   "discovery": [
     {"tool": "search_emails", "arguments": {"query": "Sprint Planning", "folder": "inbox", "limit": 5}},
-    {"tool": "view_email", "arguments": {"messageId": "6912"}},
+    {"tool": "view_email", "arguments": {"messageId": "$request"}},
     {"tool": "list_calendar_events", "arguments": {"startDateTime": "2025-10-20T00:00:00Z", "endDateTime": "2025-10-21T00:00:00Z"}},
     {"tool": "list_calendar_events", "arguments": {"startDateTime": "2025-10-07T00:00:00Z", "endDateTime": "2025-10-14T00:00:00Z"}},
     {"tool": "list_calendar_events", "arguments": {"startDateTime": "2025-09-30T00:00:00Z", "endDateTime": "2025-10-07T00:00:00Z"}}
   ],
   "reference": [
-    {"tool": "update_calendar_event", "arguments": {"eventId": "848", "startDateTime": "2025-10-23T12:10:00Z", "endDateTime": "2025-10-23T13:10:00Z"}}
+    {"tool": "update_calendar_event", "arguments": {"eventId": "$meeting", "startDateTime": "2025-10-23T12:10:00Z", "endDateTime": "2025-10-23T13:10:00Z"}}
   ],
   "variants": [
     {"id": "naive", "says": "moves it to the first free full hour in the window, on the hour",

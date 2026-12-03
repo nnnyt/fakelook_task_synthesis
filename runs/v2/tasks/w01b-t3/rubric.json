@@ -1,6 +1,6 @@
 {
  "views": {
-  "orig": "select * from before.calendar_events where title = 'Engineering Sprint Planning' and startDateTime like '2025-10-20T10:40%'",
+  "orig": "select * from before.calendar_events where title = 'Engineering Sprint Planning' and date(startDateTime) = '2025-10-20'",
   "target": "select * from after.calendar_events where id in (select id from orig)",
   "new_events": "select * from after.calendar_events where id not in (select id from before.calendar_events)"
  },

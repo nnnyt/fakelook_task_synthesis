@@ -101,6 +101,9 @@ def apply(w):
         mid = w.add_mail(ME, s, b, t, to=pick(ENG, 70 + i, 6), folder="Sent Items")
         w.run("insert into email_folders (userId, emailId, folderId, isRead) values (24, ?, ?, 1)", mid, fid)
     w.run("update folders set totalItemCount = ? where id = ?", len(mails), fid)
+    # routine_mail_filed: the other object the rule names, an empty folder 'Engineering Updates' (id 527), no filed mails
+    w.run("insert into folders (id, displayName, parentFolderId, childFolderCount, unreadItemCount, totalItemCount, isHidden, userId) "
+          "values (?, 'Engineering Updates', null, 0, 0, 0, 0, 24)", fid + 1)
 
     # ---- Product: routine mails of another team, sent only, no copy in a folder (contrast) ----
     pm = [

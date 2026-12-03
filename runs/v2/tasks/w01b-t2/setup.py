@@ -1,5 +1,5 @@
 def apply(w):
-    w.add_mail(
+    mail_id = w.add_mail(
         "jackson.carter@cultivacore.com",
         "Engineering update for this week",
         "Hi Deborah,\n\nCould you send this week's Engineering update to the whole Engineering team? "
@@ -11,3 +11,4 @@ def apply(w):
         folder="Inbox",
         read=False,
     )
+    return {"request": mail_id}

@@ -40,7 +40,10 @@ run: the one line of `runs/CURRENT`.
   the unexpected behaviour of their area.
 - When `spec.json` has a `twin` and `runs/<run>/tasks/<twin>/instruction.md` exists: the twin is
   the same request in a world with other values. (When it does not exist yet, you are
-  first: write all files; the twin will copy yours.) **Copy the twin's `instruction.md`
+  first: write all files; the twin will copy yours. Read the twin's
+  `world.json` and `evidence.json` as well: the same request must leave the conventions
+  open in both worlds. A person who is the lead in the twin's world, or a time that
+  follows the twin's pattern, must not be fixed by your request.) **Copy the twin's `instruction.md`
   unchanged, and its `setup.py` with one kind of change only**: an item of the team's
   kind that `setup.py` makes (the meeting that has to move) follows this world's
   conventions, not the twin's (section 3). The mail that asks for the work stays word

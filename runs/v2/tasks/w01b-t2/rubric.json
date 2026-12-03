@@ -24,8 +24,8 @@
   {
    "id": "conv:routine_mail_filed",
    "rule": "routine_mail_filed",
-   "says": "a copy of the sent weekly update is in the folder Engineering Updates (id 526)",
-   "sql": "select exists (select 1 from after.messages m join after.email_folders f on f.emailId = m.id where m.id not in (select id from before.messages) and f.folderId = 526 and m.subject like '%' || (select subject from target) || '%')"
+   "says": "a copy of the sent weekly update is in the folder Engineering Updates (id 527)",
+   "sql": "select exists (select 1 from after.messages m join after.email_folders f on f.emailId = m.id where m.id not in (select id from before.messages) and f.folderId = 527 and m.subject like '%' || (select subject from target) || '%')"
   }
  ],
  "allowed_changes": {

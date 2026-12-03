@@ -1,6 +1,6 @@
 {
  "ok": true,
- "digest": "a75e4e03b12097b3",
+ "digest": "0fb3cf31f007cfc5",
  "problems": [],
  "probes": [
   "ok  reminder_mail_importance probes: search_emails select {'subject': 'PRODUCT: Reminder'}: 7 items (min 4), 7 with importance as expected",

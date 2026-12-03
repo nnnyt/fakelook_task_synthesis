@@ -11,7 +11,7 @@
   {
    "tool": "view_email",
    "arguments": {
-    "messageId": "6910"
+    "messageId": "$request"
    }
   },
   {
@@ -60,7 +60,7 @@
     "messageIds": [
      "$id0"
     ],
-    "destinationId": "526"
+    "destinationId": "527"
    }
   }
  ],

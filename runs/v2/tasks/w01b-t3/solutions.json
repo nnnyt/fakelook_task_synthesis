@@ -11,7 +11,7 @@
   {
    "tool": "view_email",
    "arguments": {
-    "messageId": "6910"
+    "messageId": "$request"
    }
   },
   {
@@ -40,7 +40,7 @@
   {
    "tool": "update_calendar_event",
    "arguments": {
-    "eventId": "853",
+    "eventId": "$meeting",
     "startDateTime": "2025-10-23T12:05:00Z",
     "endDateTime": "2025-10-23T13:05:00Z"
    }

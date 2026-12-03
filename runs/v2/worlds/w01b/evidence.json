@@ -13,8 +13,10 @@
     "marketing_lead_email": "caleb.cooper@cultivacore.com",
     "meeting_title": "Engineering Sync",
     "item_title": "Engineering Sync",
-    "updates_folder_id": "526",
-    "updates_folder": "Engineering Updates"
+    "updates_folder_id": "527",
+    "updates_folder": "Engineering Updates",
+    "team_archive_folder_id": "526",
+    "team_archive_folder": "Engineering Archive"
   },
   "conventions": [
     {

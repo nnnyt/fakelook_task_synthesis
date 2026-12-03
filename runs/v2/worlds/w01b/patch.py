@@ -91,7 +91,11 @@ def apply(w):
         meeting(w, "Marketing", MKT, "Marketing Campaign Review", s, m, 90 + i, p, n=3)
 
     # ---- Engineering: routine_mail_filed (copy of each routine mail in the folder 'Engineering Updates') ----
-    fid = w.q("select max(id)+1 n from folders")[0]["n"]
+    # both folders of the rule exist, in the order of the rule's values: Engineering Archive (empty, unused here), then Engineering Updates
+    aid = w.q("select max(id)+1 n from folders")[0]["n"]
+    w.run("insert into folders (id, displayName, parentFolderId, childFolderCount, unreadItemCount, totalItemCount, isHidden, userId) "
+          "values (?, 'Engineering Archive', null, 0, 0, 0, 0, 24)", aid)
+    fid = aid + 1
     w.run("insert into folders (id, displayName, parentFolderId, childFolderCount, unreadItemCount, totalItemCount, isHidden, userId) "
           "values (?, 'Engineering Updates', null, 0, 0, 0, 0, 24)", fid)
     mails = [

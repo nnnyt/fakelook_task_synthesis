@@ -12,7 +12,8 @@
     "team_archive_folder": "Engineering Archive",
     "mail_subject": "[ENG] Weekly update",
     "item_subject": "[ENG] Weekly update",
-    "other_team_mail": "[PRD] Weekly update"
+    "other_team_mail": "[PRD] Weekly update",
+    "updates_folder_id": "527"
   },
   "conventions": [
     {
