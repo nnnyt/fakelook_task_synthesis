@@ -1,0 +1,51 @@
+{
+  "id": "project_list_name_prefix",
+  "area": "todo",
+  "kind": "value",
+  "statement": "A to-do list that she opens for a project is named with the period in which the project started in front of the project's name, so that the lists read in order of age and the finished ones are easy to find and retire.",
+  "applies_to": {
+    "kind": "a to-do list of the logged-in user that holds the tasks of one project or initiative (a launch, a migration, a customer rollout)",
+    "not": "her standing lists that belong to no project (the default list 'Tasks', lists such as 'Errands', 'Reading', 'Someday'): they have a plain name"
+  },
+  "functions": [
+    "make_list",
+    "rename_list"
+  ],
+  "parameters": [
+    "displayName"
+  ],
+  "scopes": [
+    "user"
+  ],
+  "applies_when": "The request names the project the list is for (or the project's new name, for a rename) and does not give the literal name of the list.",
+  "naive": "Names the list with the project's name alone, as the request says it; on a rename, replaces the whole name with the new project name and loses the prefix.",
+  "evidence": "todo_task_lists of the user: every project list has displayName = <period prefix> + space + <project name>, with different periods and different projects (at least five lists over three or more periods), and the prefix agrees with the time the list was started; the standing lists have no prefix, which shows that the prefix belongs to projects. list_todo_lists returns all names in one small result (185 characters a list). For a new list the period is that of the application's date, 2025-10-14; for a rename the list keeps the prefix it has.",
+  "values": [
+    {
+      "id": "quarter",
+      "says": "the name starts with the quarter and two-digit year, as in 'Q4-25 Onboarding revamp'; {period_prefix} is the prefix the list must carry ('Q4-25' for a list opened now, the list's old prefix on a rename)",
+      "check": "displayName glob 'Q[1-4]-[0-9][0-9] ?*' and displayName like '{period_prefix} %'",
+      "leak": [
+        "quarter",
+        "\\bQ[1-4]\\b",
+        "prefix",
+        "start(s|ing)? with",
+        "20\\d\\d-\\d\\d(?!-?\\d)",
+        "year and month"
+      ]
+    },
+    {
+      "id": "year_month",
+      "says": "the name starts with the year and month, as in '2025-10 Onboarding revamp'; {period_prefix} is the prefix the list must carry ('2025-10' for a list opened now, the list's old prefix on a rename)",
+      "check": "displayName glob '20[0-9][0-9]-[01][0-9] ?*' and displayName like '{period_prefix} %'",
+      "leak": [
+        "quarter",
+        "\\bQ[1-4]\\b",
+        "prefix",
+        "start(s|ing)? with",
+        "20\\d\\d-\\d\\d(?!-?\\d)",
+        "year and month"
+      ]
+    }
+  ]
+}

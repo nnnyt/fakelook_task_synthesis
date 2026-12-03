@@ -1,0 +1,59 @@
+{
+  "id": "task_reminder_before_due",
+  "area": "todo",
+  "kind": "value",
+  "statement": "Every task of hers that has a due date also has a reminder at a fixed distance before it, always at the same time of day, so that a deadline never comes up unannounced and she has working time left to act on it.",
+  "applies_to": {
+    "kind": "every task with a due date on any of the logged-in user's to-do lists",
+    "not": "tasks without a due date (they have no reminder), and tasks that were created already completed"
+  },
+  "functions": [
+    "add_task",
+    "change_task"
+  ],
+  "parameters": [
+    "reminderDateTime"
+  ],
+  "scopes": [
+    "user"
+  ],
+  "applies_when": "The request gives a new task its due date, or moves the due date of an existing task, and says nothing about being reminded. A change that does not touch the due date (completing, retitling) does not put the rule at stake.",
+  "naive": "Creates the task with the due date and no reminder (reminderDateTime null, isReminderOn 0); when a due date is moved, leaves the old reminder where it was.",
+  "evidence": "todo_tasks of the user: every task with dueDateTime has reminderDateTime at the same distance from the due day and at the same time of day, while the due days, due times of day, lists, titles and importance vary; tasks without dueDateTime have no reminderDateTime. list_todo_tasks (one call per list, default 50 newest) returns dueDateTime and reminderDateTime side by side for every task; list_todo_smart_list_tasks 'planned' shows the same across all lists in one call. get_todo_list does not return the reminder. The world should give the tasks due times in the afternoon or date-only, so that a reminder on the due day lies before the due time.",
+  "values": [
+    {
+      "id": "eve_1600",
+      "says": "the reminder is on the calendar day before the due day at 16:00",
+      "check": "reminderDateTime is not null and date(reminderDateTime) = date(dueDateTime, '-1 day') and strftime('%H:%M', reminderDateTime) = '16:00'",
+      "leak": [
+        "remind",
+        "day before",
+        "16:00",
+        "\\b4 ?p\\.?m"
+      ]
+    },
+    {
+      "id": "same_day_0800",
+      "says": "the reminder is on the due day itself at 08:00",
+      "check": "reminderDateTime is not null and date(reminderDateTime) = date(dueDateTime) and strftime('%H:%M', reminderDateTime) = '08:00'",
+      "leak": [
+        "remind",
+        "that morning",
+        "0?8:00",
+        "\\b8 ?a\\.?m"
+      ]
+    },
+    {
+      "id": "two_days_0900",
+      "says": "the reminder is two calendar days before the due day at 09:00",
+      "check": "reminderDateTime is not null and date(reminderDateTime) = date(dueDateTime, '-2 days') and strftime('%H:%M', reminderDateTime) = '09:00'",
+      "leak": [
+        "remind",
+        "two days",
+        "2 days",
+        "0?9:00",
+        "\\b9 ?a\\.?m"
+      ]
+    }
+  ]
+}

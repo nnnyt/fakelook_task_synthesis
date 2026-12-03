@@ -1,0 +1,59 @@
+{
+  "id": "announcement_subject_label",
+  "area": "teams",
+  "kind": "value",
+  "statement": "An announcement in a channel carries a subject line that begins with a fixed label, so that people who scan a busy channel can tell announcements from chatter and see at once whether it concerns them.",
+  "applies_to": {
+    "kind": "announcements to a whole team or to the company: first-level channel posts (not replies) by a person that tell of a decision, a date, a change or something people must do, in any channel of the scope",
+    "not": "replies in a thread, ordinary chat and questions, the System Bot's posts in the System Announcements channels (they have plain subjects without a label), chat messages"
+  },
+  "functions": [
+    "post_channel_message"
+  ],
+  "parameters": [
+    "subject"
+  ],
+  "scopes": [
+    "team",
+    "company"
+  ],
+  "teams": [
+    "Product",
+    "All Company"
+  ],
+  "applies_when": "The request says what to announce and in which channel or to which team, and says nothing of a subject, a headline or a label.",
+  "naive": "Posts the text without a subject (channel_messages.subject stays NULL), or with a plain subject of its own wording.",
+  "evidence": "Past announcements of the kind, in the scope: channel_messages.subject is set and begins with the label of the value; what follows the label, the sender, the day and the channel vary. Replies and chat in the same channels have subject NULL, and the System Bot's subjects have no label. get_channel_messages returns subject for each of the newest 50 messages of a channel, so the announcements must be among the newest 50 of the channel the task posts in (All Company/Announcements and wins reach back months; in the busy Product channels the precedents must be of the last days before 2025-10-14).",
+  "values": [
+    {
+      "id": "team_tag",
+      "says": "the subject begins with the posting team's tag in square brackets and a space, then the topic; {team_tag} is the tag the world gives the team, in capitals (for example PRODUCT)",
+      "check": "subject like '[{team_tag}] %' and replyToId is null",
+      "leak": [
+        "subject",
+        "headline",
+        "\\btitle",
+        "\\btag\\b",
+        "label",
+        "prefix",
+        "\\[\\w+\\]",
+        "bracket"
+      ]
+    },
+    {
+      "id": "fyi_action",
+      "says": "the subject begins with 'ACTION | ' when the announcement asks people to do something and with 'FYI | ' when it only informs, then the topic",
+      "check": "(subject like 'ACTION | %' or subject like 'FYI | %') and replyToId is null",
+      "leak": [
+        "subject",
+        "headline",
+        "\\bFYI\\b",
+        "ACTION \\|",
+        "label",
+        "prefix",
+        "for your information",
+        "action required"
+      ]
+    }
+  ]
+}

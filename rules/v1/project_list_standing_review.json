@@ -1,0 +1,60 @@
+{
+  "id": "project_list_standing_review",
+  "area": "todo",
+  "kind": "process",
+  "statement": "When she opens a to-do list for a project, she at once puts a standing recurring check-in task on it, so that no project list sits unlooked-at while its tasks go stale.",
+  "applies_to": {
+    "kind": "a new to-do list of the logged-in user that holds the tasks of one project or initiative",
+    "not": "her standing lists that belong to no project (the default list 'Tasks', 'Errands', 'Reading'): they have no check-in task; renaming a list"
+  },
+  "functions": [
+    "make_list"
+  ],
+  "parameters": [],
+  "action": {
+    "function": "add_task",
+    "parameters": [
+      "listId",
+      "title",
+      "recurrence"
+    ]
+  },
+  "scopes": [
+    "user"
+  ],
+  "applies_when": "The request asks for a list for a project, with or without first tasks of the project, and does not speak of a review, check-in or recurring task.",
+  "naive": "Creates the list, adds the tasks the request names if any, and does nothing else.",
+  "evidence": "Every past project list of the user holds one open task with the same title and the same recurrence, created at the same time as the list (it is the oldest task of the list), next to project tasks that differ from list to list; the standing lists hold no such task. The lead: asked for a new project list, an agent looks at the lists she has (list_todo_lists) and opens one or two of the same kind; get_todo_list returns every task of a list in short form with its title, so the same title on each project list is met at once, and list_todo_tasks on the list (sortBy createdDateTime asc) shows its recurrence as an RRULE. Keep the project lists short (under 30 tasks), so the task is not lost among them.",
+  "values": [
+    {
+      "id": "weekly_review",
+      "says": "the new list gets a task titled 'Weekly review' with recurrence weekly; {item_title} is the name of the new list",
+      "check": "exists (select 1 from todo_tasks t join todo_task_lists l on l.id = t.listId where l.displayName like '%{item_title}%' and t.title like 'Weekly review%' and t.recurrence like '%FREQ=WEEKLY%' and t.recurrence not like '%BYDAY%')",
+      "leak": [
+        "review",
+        "check-?in",
+        "recurr",
+        "every week",
+        "weekly",
+        "monthly",
+        "status report",
+        "standing task"
+      ]
+    },
+    {
+      "id": "monthly_status",
+      "says": "the new list gets a task titled 'Monthly status report' with recurrence monthly; {item_title} is the name of the new list",
+      "check": "exists (select 1 from todo_tasks t join todo_task_lists l on l.id = t.listId where l.displayName like '%{item_title}%' and t.title like 'Monthly status report%' and t.recurrence like '%FREQ=MONTHLY%')",
+      "leak": [
+        "review",
+        "check-?in",
+        "recurr",
+        "every month",
+        "weekly",
+        "monthly",
+        "status report",
+        "standing task"
+      ]
+    }
+  ]
+}

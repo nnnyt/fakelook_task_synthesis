@@ -1,0 +1,60 @@
+{
+  "id": "review_preread_mail",
+  "area": "calendar",
+  "kind": "process",
+  "statement": "Whoever puts a review on the calendar sends the people in it a mail with the material right away, so that the review starts with the discussion and not with reading.",
+  "applies_to": {
+    "kind": "review meetings on the team's own work that the logged-in user or a team member organizes: a design review, a roadmap review, a go-to-market review, a launch or post-launch review",
+    "not": "standups, syncs and planning meetings; one-to-one meetings; meetings with customers; trainings; contract reviews with a customer"
+  },
+  "functions": [
+    "schedule_meeting"
+  ],
+  "parameters": [],
+  "action": {
+    "function": "send_mail",
+    "parameters": [
+      "to",
+      "subject",
+      "cc"
+    ]
+  },
+  "scopes": [
+    "team",
+    "company"
+  ],
+  "applies_when": "The request asks to set up a review with named people and says nothing about a mail, an agenda or material.",
+  "naive": "Creates the event and sends nothing; the only mail is the invitation that the application writes itself ('Meeting Invitation: <title>').",
+  "evidence": "Every past review of the kind in the scope was followed, within minutes of its creation, by a mail of the organizer whose subject is the value's prefix and the title of the review; other kinds of meeting have none. The lead: the body of every such review ends with the same line ('Pre-read sent by mail - please read it before the session.' or 'Agenda sent by mail.'), which list_calendar_events returns in body.content. The mails of reviews that the logged-in user organized are in her Sent Items, those of her colleagues' reviews in her Inbox (she is an attendee): search_emails with the prefix as query finds them all (about 1,050 characters each), view_email shows cc. What stays the same: the prefix, that every attendee is in 'to', and for agenda_cc the person in cc. What varies: the review, its day, its attendees, its organizer. The invitation mails of the application ('Meeting Invitation: ...') are there too and must not be taken for the convention.",
+  "values": [
+    {
+      "id": "preread_to_attendees",
+      "says": "a mail with the subject 'Pre-read: ' and the title of the review {item_title} goes to every invited attendee ({attendee_email}; the task stage repeats the condition for each attendee)",
+      "check": "exists (select 1 from messages m where m.isDraft = 0 and m.subject like 'Pre-read: %{item_title}%' and m.toRecipients like '%{attendee_email}%')",
+      "leak": [
+        "pre-?read",
+        "\\bagenda",
+        "\\be-?mail",
+        "\\bmail (to|out|them|the)",
+        "\\bcc\\b",
+        "material",
+        "send (out|them|everyone|everybody)"
+      ]
+    },
+    {
+      "id": "agenda_cc",
+      "says": "a mail with the subject 'Agenda: ' and the title of the review {item_title} goes to every invited attendee ({attendee_email}; repeated for each attendee), with {cc_email} in cc: the one person of the team who keeps its review log, chosen by the world, who is not invited to the reviews",
+      "check": "exists (select 1 from messages m where m.isDraft = 0 and m.subject like 'Agenda: %{item_title}%' and m.toRecipients like '%{attendee_email}%' and m.ccRecipients like '%{cc_email}%')",
+      "leak": [
+        "pre-?read",
+        "\\bagenda",
+        "\\be-?mail",
+        "\\bmail (to|out|them|the)",
+        "\\bcc\\b",
+        "\\bcop(y|ied) ",
+        "review log",
+        "send (out|them|everyone|everybody)"
+      ]
+    }
+  ]
+}
