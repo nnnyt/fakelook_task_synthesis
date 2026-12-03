@@ -52,9 +52,32 @@ def tool(argv):
         except ValueError as e:
             raise SystemExit(f"The arguments are not valid JSON: {e}")
         ok, text = client.call(rest[0], arguments)
+        cap = config.TOOL_OUTPUT_LIMIT      # what the agent sees of one result, as in the Kimi CLI
         with open(config.WORK / name / "calls.jsonl", "a") as f:
-            f.write(json.dumps(dict(time=time.time(), tool=rest[0], arguments=arguments, ok=ok, result=text[:20000]), ensure_ascii=False) + "\n")
-        print(text if len(text) <= 100000 else text[:100000] + f"\n... [{len(text) - 100000} more characters; narrow the request]")
+            f.write(json.dumps(dict(time=time.time(), tool=rest[0], arguments=arguments, ok=ok, result=text[:cap], characters=len(text)), ensure_ascii=False) + "\n")
+        print(text if len(text) <= cap else text[:cap] + f"\n\n[Output truncated: exceeded {cap} character limit. Use pagination or more specific queries to get remaining content.]")
+
+
+def attribute(spec, result, calls):
+    """For each convention leaf that a trial failed, says why, from what the agent read:
+      saw_it        at least 3 precedents were in results the agent got, and it did not follow them
+      saw_few       1 or 2 precedents were in its results
+      looked        it called a tool that holds the precedents, but none was in its results
+      did_not_look  it never called such a tool"""
+    pool = {}
+    for c in calls:
+        if c["ok"]:
+            pool.setdefault(c["tool"], []).extend(mcp.items_of(c["result"]) or [])
+    seen = world.precedents_seen(spec, pool)
+    ev = json.loads((config.worlds_dir() / spec["world"] / "evidence.json").read_text())
+    tools = {c["rule"]: {p["tool"] for p in c.get("probes", [])} for c in ev.get("conventions", [])}
+    out = {}
+    for rule, (n, _) in seen.items():
+        if result.get("leaves", {}).get(f"conv:{rule}") is not False:
+            continue
+        out[rule] = dict(precedents_seen=n, why="saw_it" if n >= 3 else "saw_few" if n else
+                         "looked" if tools.get(rule, set()) & set(pool) else "did_not_look")
+    return out
 
 
 def main():
@@ -67,7 +90,7 @@ def main():
         if c == "finish":
             s.add_argument("--label", default="")
     a = p.parse_args()
-    tdir = config.REPO / "tasks" / a.task
+    tdir = config.tasks_dir() / a.task
     spec = json.loads((tdir / "spec.json").read_text())
     if a.cmd == "start":
         seed = world.build(spec["world"], a.task, quiet=True)
@@ -82,11 +105,13 @@ def main():
     mcp.backup(meta["db"], home / "after.sqlite")
     result = judge.judge(a.task, home / "before.sqlite", home / "after.sqlite")
     calls = [json.loads(l) for l in open(home / "calls.jsonl")] if (home / "calls.jsonl").exists() else []
-    result.update(task=a.task, label=a.label, n_calls=len(calls), tools=[c["tool"] for c in calls])
+    result.update(task=a.task, label=a.label, n_calls=len(calls), tools=[c["tool"] for c in calls],
+                  characters_read=sum(min(c.get("characters", len(c["result"])), config.TOOL_OUTPUT_LIMIT) for c in calls),
+                  why=attribute(spec, result, calls))
     with open(tdir / "trials.jsonl", "a") as f:
         f.write(json.dumps(result, ensure_ascii=False) + "\n")
     env.down(a.name, quiet=True)
-    print(json.dumps({k: result[k] for k in ("score", "success", "leaves", "collateral", "n_calls") if k in result}, indent=1))
+    print(json.dumps({k: result[k] for k in ("score", "success", "leaves", "collateral", "n_calls", "characters_read", "why") if k in result}, indent=1))
 
 
 if __name__ == "__main__":

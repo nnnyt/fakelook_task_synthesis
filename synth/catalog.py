@@ -58,6 +58,13 @@ def check(area, tools, calls=None, max_calls=80):
     left = [f"{f.get('id')}.{p.get('name')}" for f in cat.get("functions", []) for p in f.get("parameters", []) if p.get("status") == "not-probed"]
     if left and calls is not None and calls < max_calls:
         errors.append(f"{len(left)} parameters are not-probed, but you used only {calls} of {max_calls} calls. Probe them: {', '.join(left)}")
+    reading = {r.get("tool"): r for r in cat.get("reading", [])}
+    for t in sorted({t for f in cat.get("functions", []) for t in f.get("read_with", [])}):
+        r = reading.get(t)
+        if not r:
+            errors.append(f"reading: no entry for the read tool {t} (what it finds items by, and how large its results are)")
+        elif not (r.get("finds_by") and isinstance(r.get("item_chars"), (int, float)) and r.get("typical") and "not_returned" in r and "limit" in r):
+            errors.append(f"reading {t}: needs finds_by, limit, item_chars (a number), typical and not_returned")
     for s in cat.get("skipped", []):
         seen.add(s.get("tool"))
         if not s.get("why"):
@@ -84,6 +91,11 @@ def merge():
             lines.append("")
             for n in f.get("notes", []):
                 lines.append(f"- {n}")
+            lines.append("")
+        if cat.get("reading"):
+            lines += ["### What reading costs", "", "| read tool | finds items by | limit | one item | measured | fields it leaves out | note |", "| --- | --- | --- | --- | --- | --- | --- |"]
+            for r in cat["reading"]:
+                lines.append(f"| `{r['tool']}` | {', '.join(r['finds_by'])} | {r['limit']} | {r['item_chars']:,} chars | {r['typical']} | {', '.join(r['not_returned']) or '-'} | {r.get('note', '')} |")
             lines.append("")
         if cat.get("behaviours"):
             lines += ["### Unexpected behaviour", ""] + [f"- {b}" for b in cat["behaviours"]] + [""]

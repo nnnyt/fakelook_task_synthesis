@@ -117,7 +117,24 @@ data has a value that the tool does not offer, say so. For a
 parameter with free text or a time, describe the pattern in one sentence instead (for
 example "start minutes: 00 in 348 events, 30 in 218, 15 in 122, 45 in 119").
 
-## 5. Write the catalog
+## 5. Measure what reading costs
+
+A solving agent learns a convention by reading past items, and one tool result is cut
+off for it after 100,000 characters. So later stages must know what each read tool of
+the area costs. For every read tool that you put under `read_with`:
+
+1. Call it the way an agent would look for past items of one kind (the meetings of the
+   last week, the mails with a word in the subject). `synth.mcp call` prints the size of
+   the whole result and the number of items.
+2. Note by what the tool can find items (a text query, a date range, a sender, a
+   folder, only an id), whether it has a limit or pages, and how a larger request grows
+   (try a range or a limit four times as large).
+3. Note the verified fields that this tool does **not** return although the item has
+   them (a list of mails without the cc line): an agent must open each item to see them.
+
+These calls count toward `max_calls`; five to eight are enough for an area.
+
+## 6. Write the catalog
 
 Write `envs/fakelook/catalog/<area>.json` in this form:
 
@@ -150,6 +167,17 @@ Write `envs/fakelook/catalog/<area>.json` in this form:
       "notes": ["each attendee has a type (required/optional) in calendar_attendees.type, but no tool sets it"]
     }
   ],
+  "reading": [
+    {
+      "tool": "list_calendar_events",
+      "finds_by": ["a date range", "calendar ids"],
+      "limit": "none; returns every event in the range, in full",
+      "item_chars": 5000,
+      "typical": "one week: 12 events, 65,000 characters; four weeks: 55 events, 320,000 characters",
+      "not_returned": [],
+      "note": "no text search: the meetings of one kind are found only by listing weeks"
+    }
+  ],
   "skipped": [{"tool": "get_calendar_colors", "why": "returns a fixed list"}],
   "behaviours": ["update_calendar_event with only a new start keeps the old end, so the event can end before it starts"]
 }
@@ -166,12 +194,15 @@ Write `envs/fakelook/catalog/<area>.json` in this form:
     only what you saw.
   - `read` and `db`: required for `verified`. `note`: required for `write-only` and
     `unusable`, it says what went wrong.
+- `reading`: one entry for every tool in a `read_with` list. `item_chars`: the size of
+  one item in this tool's result, a number. `typical`: the calls you made, with items
+  and characters. `not_returned`: verified fields that this tool leaves out.
 - `skipped`: every tool of the area that is in no `tools` list and no `read_with` list,
   with the reason.
 - `behaviours`: everything the application did that a reader of the tool descriptions
   would not expect. For each one, say what you did and what happened.
 
-## 6. Check and stop
+## 7. Check and stop
 
 1. `python3 -m synth.catalog check --name <name> --area <area> --max-calls <max_calls>`
    Fix every problem that it prints, and run it again until it prints none. When a
@@ -179,7 +210,7 @@ Write `envs/fakelook/catalog/<area>.json` in this form:
    from the tool description.
 2. `python3 -m synth.env down --name <name>`
 
-Return: the number of functions, the number of parameters of each status, and the
-behaviours that you found.
+Return: the number of functions, the number of parameters of each status, what
+reading costs in this area, and the behaviours that you found.
 
 Write only what happened.

@@ -6,5 +6,9 @@
  ],
  "says": "A colleague's mail asks Deborah to set up a meeting of a team and to tell the people about it by mail (for example to send the agenda). The request names what the announcement must say, not how the team writes such mails.",
  "goal": "exactly one new calendar event as in schedule_from_request, and exactly one new mail from Deborah to the right people that says what was asked",
- "keep": "nothing else changes"
+ "keep": "nothing else changes",
+ "items": {
+  "schedule_meeting": "team_meeting",
+  "send_new_mail": "meeting_announcement"
+ }
 }

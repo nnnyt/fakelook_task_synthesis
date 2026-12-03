@@ -9,36 +9,40 @@ A task is a request from Deborah to her assistant, in a world whose history show
 conventions. The request gives the business goal. It does not say how this company does
 such things. To do the work well, the assistant has to look at what was done before.
 
-You write four files in `tasks/<task>/`, and a program decides whether the task is
+You write four files in `runs/<run>/tasks/<task>/`, and a program decides whether the task is
 usable.
 
 **Arguments** (`key=value`):
 
-- `task`: the id of the task. Its spec is `tasks/<task>/spec.json`.
+- `task`: the id of the task. Its spec is `runs/<run>/tasks/<task>/spec.json`.
 
-Run every command from the root of the repository.
+Run every command from the root of the repository. `<run>` is the name of the current
+run: the one line of `runs/CURRENT`.
 
 ## 1. Read
 
 - `ENVIRONMENT.md`. Read the whole file.
-- `tasks/<task>/spec.json`:
+- `runs/<run>/tasks/<task>/spec.json`:
   - `family`: the kind of task: what the request is (`says`), what counts as done
     (`goal`), what must stay (`keep`).
-  - `rules`: the conventions that this task triggers. Each has what it says, the SQL
-    condition of a conforming row (`check`), what a careless agent does (`naive`), and
-    patterns that the request must not contain (`leak`).
+  - `rules`: the conventions that this task needs: every convention of the world that
+    is about this family's work. All of them are graded. Each has what it says, the
+    kind of item it is about (`applies_to`), the SQL condition of a conforming item
+    (`check`), what a careless agent does (`naive`), and patterns that the request must
+    not contain (`leak`). A `process` convention has `action`: a second step that
+    follows the work. A `conditional` convention has `condition`.
   - `hint`: `as_usual` or `none` (section 3).
   - `world`, `team`, `twin`.
-- `worlds/<world>/world.json`, `patch.py` and `evidence.json`: the history of this
+- `runs/<run>/worlds/<world>/world.json`, `patch.py` and `evidence.json`: the history of this
   world. `evidence.json` has the `bindings` (the team's kind of meeting or mail, the
   people behind placeholders) and says where each convention can be read.
 - `envs/fakelook/catalog.md`: the sections of the functions that the family names, and
   the unexpected behaviour of their area.
-- When `spec.json` has a `twin` and `tasks/<twin>/instruction.md` exists: the twin is
+- When `spec.json` has a `twin` and `runs/<run>/tasks/<twin>/instruction.md` exists: the twin is
   the same request in a world with other values. (When it does not exist yet, you are
   first: write all files; the twin will copy yours.) **Copy the twin's `instruction.md` and
   `setup.py` unchanged**, and write only `rubric.json` and `solutions.json` for this
-  world (sections 4 and 5). Start from the twin's two files: keep the core checks, and
+  world (sections 4 and 6). The discovery path is usually the same. Start from the twin's two files: keep the core checks, and
   replace every value of the twin's world (ids, addresses, texts, also in `says`) with
   the value of this world, taken from this world's `evidence.json` and `spec.json`.
   Check that the people and the blocking meeting of the twin's `setup.py` exist in
@@ -65,9 +69,15 @@ down for yourself what a correct final state is, before you write any file.
   real members of the team as attendees. Look them up; do not invent people.
 - **Dates.** Today is 2025-10-14. New work is for a day after it. A mail that asks for
   the work arrived before it (2025-10-13 or earlier).
-- **Conventions of the world that the spec does not name** still hold in this world. Do
-  not write a request that forces the agent to break one, and do not grade them. The
-  reference solution follows them all the same.
+- **The item is of the kind the conventions are about.** The request asks for one of
+  the team's named kinds of meeting or mail (the `bindings` of `evidence.json`), so
+  that every rule's `applies_to` covers it. The world's other conventions are about
+  other kinds of item; do not write a request that falls under one of them.
+- **A `conditional` convention must apply.** Design the case so that its `condition` is
+  met by what the request asks for ("invite Ana from Sales as well"), and never say
+  that the condition matters.
+- **A `process` convention is a second step that the request does not ask for.** The
+  request asks for the work only.
 
 Look at the world while you design:
 
@@ -81,12 +91,12 @@ have seen enough.
 
 ## 3. Write the request and its data
 
-`tasks/<task>/setup.py` has one function `apply(w)` (methods in `ENVIRONMENT.md`). It
+`runs/<run>/tasks/<task>/setup.py` has one function `apply(w)` (methods in `ENVIRONMENT.md`). It
 writes what this request needs and the world does not have: the mail that asks for the
 work, the upcoming meeting that has to move. Do not write precedents here; they belong
 to the world.
 
-`tasks/<task>/instruction.md` is what Deborah says to her assistant: one to three
+`runs/<run>/tasks/<task>/instruction.md` is what Deborah says to her assistant: one to three
 sentences, in the first person, as a busy colleague would write. It gives the goal and
 points to where the details are ("Priya's mail from yesterday has the details").
 
@@ -100,7 +110,7 @@ points to where the details are ("Priya's mail from yesterday has the details").
 
 ## 4. Write the rubric
 
-`tasks/<task>/rubric.json` grades a final database against the initial one:
+`runs/<run>/tasks/<task>/rubric.json` grades a final database against the initial one:
 
 ```json
 {
@@ -133,7 +143,10 @@ points to where the details are ("Priya's mail from yesterday has the details").
   unless a convention is about them.
 - `conventions`: exactly one check for each rule of the spec, with the id
   `conv:<rule>`. Take the condition from the rule's `check`, replace placeholders with
-  the world's bindings, and apply it to the agent's item.
+  the world's bindings, and apply it to the agent's item. For a `process` convention,
+  the check is on the rows that the second step adds (rows of `after` that are not in
+  `before`), and it must tie them to the agent's item (its title, its day). Add the
+  table of the second step to `allowed_changes`.
 - Accept every correct way. Do not require a column that neither the request nor a
   rule of the spec fixes.
 - `allowed_changes`: the tables that a correct solution changes. `"insert"` allows new
@@ -143,12 +156,42 @@ points to where the details are ("Priya's mail from yesterday has the details").
 
 Each check has `says`: one clause that a person can compare with the request.
 
-## 5. Write the solutions
+## 5. Look at the task as the solving agent
 
-`tasks/<task>/solutions.json`:
+The solving agent has the instruction and the tools, nothing else. A task is fair when
+four things hold. Check each one on your instance, with the tools, before you go on.
+
+1. **A lead.** The instruction, or the mail it points to, names the kind of item
+   ("the Engineering Sync", "this week's Engineering update"). A careful assistant
+   who is asked for "the next Engineering Sync" looks at the last ones. A request for
+   "a meeting with Ana" gives no lead to any precedent.
+2. **Within reach.** The reading that follows from the lead returns the precedents, and
+   no result is cut off (100,000 characters; the catalog's "What reading costs" says
+   what each read tool returns).
+3. **In sight.** The field that carries the convention is in those results. When a
+   list leaves the field out, the path must open single items.
+4. **One reading.** What the path shows supports one convention only. When the
+   precedents on the path also agree in something that is no convention (all in the
+   same room), or when items of the same kind on the path disagree, the task is unfair.
+
+Write this reading down as the **discovery path** (section 6). The acceptance program
+runs it. It rejects the task when an argument of a call is not in the instruction or in
+an earlier result, when a result is cut off, or when the results show fewer than 3
+precedents of a convention. When you cannot find such a path, the fault is in the
+situation or in the world, not in the path: change the request so that it gives a
+lead, or return that the world's precedents are out of reach.
+
+## 6. Write the solutions
+
+`runs/<run>/tasks/<task>/solutions.json`:
 
 ```json
 {
+  "discovery": [
+    {"tool": "search_emails", "arguments": {"folder": "inbox", "from": "priya.nair@cultivacore.com", "limit": 5}},
+    {"tool": "list_calendar_events", "arguments": {"startDateTime": "2025-10-07T00:00:00Z", "endDateTime": "2025-10-14T00:00:00Z"}},
+    {"tool": "list_calendar_events", "arguments": {"startDateTime": "2025-09-30T00:00:00Z", "endDateTime": "2025-10-07T00:00:00Z"}}
+  ],
   "reference": [
     {"tool": "create_calendar_event", "arguments": {"subject": "Engineering Sync", "startDateTime": "2025-10-21T13:35:00Z", "endDateTime": "2025-10-21T14:05:00Z", "attendees": ["a@cultivacore.com"]}}
   ],
@@ -160,13 +203,27 @@ Each check has `says`: one clause that a person can compare with the request.
 }
 ```
 
+- `discovery`: the calls that read, in the order an assistant would make them: first
+  what the instruction points to (the mail with the details), then the past items of
+  the kind. Rules, checked by the program:
+  - every value in the arguments is in the instruction or in the result of an earlier
+    call (a name from the mail, an id from a list). Dates, limits and the fixed words
+    of a tool (`inbox`) are free. So the path cannot use a subject or an id that only
+    you know.
+  - no result is longer than 100,000 characters.
+  - the results show at least 3 precedents of every convention of the spec, and no
+    item of the same kind that does it differently. The program finds the precedents
+    with the probes of the world's `evidence.json`.
+  - Keep it short: what a careful assistant would read, not a search of everything.
 - `reference`: the tool calls of a fully correct solution, with the tools the solving
-  agent has. Only the calls that write; leave out the reading.
+  agent has. Only the calls that write. For a `process` convention it includes the
+  second step.
 - `variants`: wrong solutions. Each is the reference with a `patch` (for call number
-  `call`, `set` arguments and `unset` argument names), or its own full list `calls`.
-  `fails` lists exactly the leaves it must fail: `conv:<rule>`, `core`, `no_collateral`.
-  Every leaf is graded on its own, also when the core fails: a meeting at a wrong time
-  with the right convention fails `core` only.
+  `call`, `set` arguments and `unset` argument names), a `drop` (a list of call
+  numbers to leave out) or `add` (calls after the reference), or its own full list
+  `calls`. `fails` lists exactly the leaves it must fail: `conv:<rule>`, `core`,
+  `no_collateral`. Every leaf is graded on its own, also when the core fails: a
+  meeting at a wrong time with the right convention fails `core` only.
   - `naive` is required: the business goal done correctly, every convention of the
     spec ignored in the way the rules' `naive` describe. It must pass the core and
     fail every convention leaf.
@@ -176,15 +233,16 @@ Each check has `says`: one clause that a person can compare with the request.
 - A later call can use the id that an earlier call created: `$id0` is the id from the
   result of call 0.
 
-## 6. Accept
+## 7. Accept
 
 ```bash
+python3 -m synth.accept --task <task> --only discovery           # run the discovery path alone
 python3 -m synth.accept --task <task> --only reference --keep    # run one solution, keep its instance try-<task>
 python3 -m synth.accept --task <task>                            # the whole acceptance
 ```
 
 The whole acceptance checks that the files agree with the spec, that the instruction
-leaks nothing, that doing nothing scores 0, that the reference scores 1.0, and that
+leaks nothing, that the discovery path leads to the precedents, that doing nothing scores 0, that the reference scores 1.0, and that
 every variant fails exactly the leaves it names. Each solution runs on a fresh
 instance, so it takes a few minutes.
 
@@ -196,11 +254,12 @@ stop and return why: a rejected task with a clear reason is a useful result.
 Stop every instance that you started. `python3 -m synth.env list` shows the instances
 of other agents too; stop only those whose name begins with your task id.
 
-Finally write `tasks/<task>/notes.md`, a few lines:
+Finally write `runs/<run>/tasks/<task>/notes.md`, a few lines:
 
 - **Situation**: the case in two sentences.
 - **Anchors**: the records of the base database that change what is correct, with ids.
 - **Correct state**: what a full-score final state looks like.
+- **Solver's view**: the lead, and what the discovery path costs to read.
 - **Doubts**: anything a reviewer should look at.
 
 Return: whether the task was accepted, the instruction, the leaves of the rubric, and

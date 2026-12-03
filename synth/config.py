@@ -17,3 +17,28 @@ APP_ENV = {
     "LOGGED_IN_EMAIL": "deborah.hamilton@cultivacore.com", "LOGGED_IN_USER_ID": "24",
     "SNAPSHOT_INTERVAL_MINUTES": "0",
 }
+
+# What one generation run produces lives in runs/<run>/: worlds/, tasks/, a copy of the rules
+# it used, run.json. The run that the programs work on is named in runs/CURRENT (or SYNTH_RUN).
+RUNS = REPO / "runs"
+
+
+def run_name():
+    return os.environ.get("SYNTH_RUN") or (RUNS / "CURRENT").read_text().strip()
+
+
+def run_dir():
+    return RUNS / run_name()
+
+
+def worlds_dir():
+    return run_dir() / "worlds"
+
+
+def tasks_dir():
+    return run_dir() / "tasks"
+
+
+# One tool result longer than this is cut off for a solving agent. It is the stock limit of the
+# Kimi CLI that runs the isolated trials (MCP_MAX_OUTPUT_CHARS); synth.solve cuts at the same place.
+TOOL_OUTPUT_LIMIT = int(os.environ.get("SYNTH_TOOL_OUTPUT_LIMIT", 100_000))

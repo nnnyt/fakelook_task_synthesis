@@ -26,34 +26,89 @@ def load():
 
 
 def families():
-    return {p.stem: json.loads(p.read_text()) for p in sorted((config.REPO / "families").glob("*.json"))}
+    return {p.stem: json.loads(p.read_text()) for p in sorted((config.REPO / "families").glob("[a-z]*.json"))}
+
+
+def items():
+    """The kinds of item a task can be about: {id: description}."""
+    return json.loads((config.REPO / "families" / "_items.json").read_text())
+
+
+def applies(rule, family):
+    """True when a task of this family needs the rule: the family does one of the rule's functions
+    on a kind of item that the rule is about."""
+    kinds = set(rule["applies_to"]["items"])
+    return any(family.get("items", {}).get(fn) in kinds for fn in rule["functions"] if fn in family["functions"])
+
+
+def slots(rule):
+    """What the rule decides: (function, parameter) pairs. Two conventions of one world may not share one."""
+    out = {(fn, p) for fn in rule["functions"] for p in rule.get("parameters", [])}
+    if rule.get("action"):
+        out.add(("action", rule["action"]["function"]))
+    return out
+
+
+KINDS = {"value", "process", "conditional"}
+
+
+def verified(cat, fn, params, e, what):
+    if fn not in cat:
+        e.append(f"{what}: function {fn!r} is not in the catalog")
+        return
+    status = {p["name"]: p["status"] for p in cat[fn]["parameters"]}
+    for prm in params:
+        if status.get(prm) != "verified":
+            e.append(f"{what}: parameter {prm!r} of {fn} is {status.get(prm, 'not in the catalog')}; a rule needs verified parameters")
 
 
 def check_rule(rid, rule, cat):
     e = []
     if rule.get("id") != rid:
         e.append(f"'id' must be {rid!r}, the name of the file")
+    kind = rule.get("kind")
+    if kind not in KINDS:
+        e.append(f"'kind' must be one of {sorted(KINDS)}")
     for key in ("statement", "naive", "evidence", "applies_when"):
         if not isinstance(rule.get(key), str) or len(rule.get(key, "")) < 15:
             e.append(f"'{key}' is missing or too short to be useful")
+    at = rule.get("applies_to") or {}
+    known = items()
+    if not at.get("items") or set(at.get("items", [])) - set(known):
+        e.append(f"'applies_to.items' must name one or more of {sorted(known)} (families/_items.json)")
+    for key in ("kind", "not"):
+        if not isinstance(at.get(key), str) or len(at.get(key, "")) < 10:
+            e.append(f"'applies_to.{key}' is missing: say in words which items the convention is about" + (" and which it is not about" if key == "not" else ""))
     params = rule.get("parameters") or []
-    if not params:
-        e.append("'parameters' must name at least one parameter")
     fns = rule.get("functions") or []
     if not fns:
         e.append("'functions' is empty")
     for fn in fns:
-        if fn not in cat:
-            e.append(f"function {fn!r} is not in the catalog")
-            continue
-        status = {p["name"]: p["status"] for p in cat[fn]["parameters"]}
-        for prm in params:
-            if status.get(prm) != "verified":
-                e.append(f"parameter {prm!r} of {fn} is {status.get(prm, 'not in the catalog')}; a rule needs verified parameters")
+        verified(cat, fn, params, e, "functions")
+    action = rule.get("action")
+    if kind == "process":
+        if not (isinstance(action, dict) and action.get("function") and action.get("parameters")):
+            e.append("a process rule needs 'action': {function, parameters}: the extra step that the convention asks for")
+        else:
+            verified(cat, action["function"], action["parameters"], e, "action")
+            if action["function"] in fns:
+                e.append("'action.function' is the step that follows; it must differ from the functions that trigger the rule")
+    else:
+        if action:
+            e.append("only a process rule has 'action'")
+        if not params:
+            e.append("'parameters' must name at least one parameter")
+    cond = rule.get("condition")
+    if kind == "conditional":
+        if not (isinstance(cond, dict) and all(isinstance(cond.get(k), str) and len(cond[k]) >= 10 for k in ("says", "holds_when", "else"))):
+            e.append("a conditional rule needs 'condition': {says, holds_when, else}")
+    elif cond:
+        e.append("only a conditional rule has 'condition'")
+    if "applies_to" in rule and at.get("items") and not set(at["items"]) - set(known):
+        if not any(applies(rule, f) for f in families().values() if fns):
+            e.append("no task family does one of its functions on one of its items (see families/*.json)")
     if not set(rule.get("scopes", [])) or set(rule.get("scopes", [])) - SCOPES:
         e.append(f"'scopes' must be a non-empty subset of {sorted(SCOPES)}")
-    if not any(set(fns) & set(f["functions"]) for f in families().values()):
-        e.append("no task family uses any of its functions (see families/*.json)")
     values = rule.get("values") or []
     if len(values) < 2:
         e.append("give at least 2 values: two companies that do it differently, both unlike the naive way")
@@ -92,7 +147,8 @@ def main():
         raise SystemExit(f"a rule file is not valid JSON: {x}")
     if a.cmd == "list":
         for rid, r in rules.items():
-            print(f"{rid}: {', '.join(r['functions'])} / {', '.join(r['parameters'])} / {', '.join(v['id'] for v in r['values'])} / {', '.join(r['scopes'])}")
+            print(f"{rid} [{r['kind']}]: {', '.join(r['functions'])} / {', '.join(r.get('parameters', []))}{' -> ' + r['action']['function'] if r.get('action') else ''} / "
+                  f"{', '.join(r['applies_to']['items'])} / {', '.join(v['id'] for v in r['values'])} / {', '.join(r['scopes'])}")
         return
     total = 0
     for rid, r in rules.items():

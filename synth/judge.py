@@ -25,7 +25,7 @@ READ_STATE = {"messages": {"isRead", "lastModifiedDateTime"}, "email_folders": {
 
 def judge(task, before, after):
     try:
-        rubric = json.loads((config.REPO / "tasks" / task / "rubric.json").read_text())
+        rubric = json.loads((config.tasks_dir() / task / "rubric.json").read_text())
     except (OSError, ValueError) as e:
         return dict(score=None, error=f"rubric.json: {e}")
     db = sqlite3.connect("file::memory:", uri=True)

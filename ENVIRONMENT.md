@@ -37,8 +37,9 @@ python3 -m synth.mcp call  --name <instance> create_calendar_event '{...}' --dif
 
 - In the tool list, `name?` is an optional parameter, and `=value` is the default that
   the tool declares.
-- `call` prints `OK` or `TOOL ERROR`, then the text that the tool returned. Long text is
-  cut; `--max <chars>` shows more.
+- `call` prints `OK` or `TOOL ERROR` with the size of the result (`[65,801 characters,
+  12 items]`), then the text that the tool returned. Long text is cut on your screen;
+  `--max <chars>` shows more. The size is always that of the whole result.
 - `call --diff` also prints the database rows that the call inserted (`+`), updated (`~`)
   or deleted (`-`). Use it for every call that writes. A long value in a diff line is cut
   at 160 characters; read the database when you need all of it.
@@ -63,6 +64,11 @@ mails. Deborah's folders are the rows of `folders` with userId 24.
   Calendar, Work Calendar) that she does not attend come back only when the calendar id
   is given.
 - `list_calendar_events` without dates returns only the next 7 days.
+- A solving agent sees at most 100,000 characters of one tool result; the rest is cut
+  off. The calendar has no search: events are found only by listing a date range, in
+  full, oldest first. One week is about 65,000 characters, so a listing of a month
+  shows the agent its first ten days only. The catalog has the sizes for every read
+  tool ("What reading costs").
 - The application stamps what it writes with its own date (2025-10-14), not with the
   date of the machine.
 - Ids of existing items start at 1. An id in a tool argument is a string (`"1"`).
@@ -80,10 +86,17 @@ mails. Deborah's folders are the rows of `folders` with userId 24.
   organizer's own row. With a new `startDateTime` it needs the new `endDateTime` too.
 - `get_calendar_event` does not return `responseRequested`; `list_calendar_events` does.
 
+## Runs
+
+Everything that one generation run produces is in `runs/<run>/`: `worlds/`, `tasks/`,
+a copy of the rules it used, and `run.json`. The current run is named in `runs/CURRENT`;
+every program works on it. `python3 -m synth.sample status` prints the run and where
+each world and task stands.
+
 ## Worlds
 
 A **world** is the base database plus precedents that carry a set of conventions. It is
-written as a patch, `worlds/<world>/patch.py`, that runs on a copy of the base database
+written as a patch, `runs/<run>/worlds/<world>/patch.py`, that runs on a copy of the base database
 before an instance starts:
 
 ```python
@@ -95,7 +108,7 @@ def apply(w):
     w.add_mail("donna.ford@cultivacore.com", "[ENG] Weekly update", "Hi all, ...", "2025-10-06 09:12")
 ```
 
-A task may add `tasks/<task>/setup.py` with the same `apply(w)`; it runs after the
+A task may add `runs/<run>/tasks/<task>/setup.py` with the same `apply(w)`; it runs after the
 world's patch.
 
 `w` has these methods (`python3 -c "import synth.world as m; help(m.World)"` prints all
@@ -126,7 +139,7 @@ python3 -m synth.world check --world <world>                     # build, start,
 ## Grading
 
 A task is graded from two snapshots of the database: `before` (the instance's baseline)
-and `after`. `tasks/<task>/rubric.json` holds SQL checks over the tables `before.<table>`
+and `after`. `runs/<run>/tasks/<task>/rubric.json` holds SQL checks over the tables `before.<table>`
 and `after.<table>`. `python3 -m synth.accept --task <task>` runs a task's solutions on
 fresh instances and grades them. It takes two to five minutes: give the command a
 timeout of 10 minutes.

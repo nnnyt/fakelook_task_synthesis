@@ -92,6 +92,30 @@ def summary(schema):
     return ", ".join(parts)
 
 
+def items_of(text):
+    """The list of items in a tool result, or None. A result is a JSON list, an object that wraps
+    one list, or one item. A result that was cut off is repaired up to its last complete item."""
+    try:
+        data = json.loads(text)
+    except ValueError:
+        cut = max(text.rfind("\n  },"), text.rfind("},{"), text.rfind("}, {"))
+        if not text.lstrip().startswith("[") or cut < 0:
+            return None
+        try:
+            data = json.loads(text[:cut + text[cut:].index("}") + 1] + "]")
+        except ValueError:
+            return None
+    if isinstance(data, dict):          # one item (it has an id), or a wrapper object around the list
+        lists = [v for v in data.values() if isinstance(v, list) and v and isinstance(v[0], dict)]
+        data = lists[0] if "id" not in data and len(lists) == 1 else [data]
+    return data if isinstance(data, list) else None
+
+
+def count_items(text):
+    items = items_of(text)
+    return f", {len(items)} items" if items is not None and len(items) != 1 else ""
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -128,7 +152,7 @@ def main():
         changes = dbdiff.diff(home / "before.sqlite", home / "after.sqlite")
     with open(home / "calls.jsonl", "a") as f:
         f.write(json.dumps(dict(time=time.time(), tool=a.tool, arguments=arguments, ok=ok, result=text[:20000], changes=changes), ensure_ascii=False) + "\n")
-    print("OK" if ok else "TOOL ERROR")
+    print(("OK" if ok else "TOOL ERROR") + f" [{len(text):,} characters{count_items(text)}]")
     print(text if len(text) <= a.max else text[:a.max] + f"\n… [{len(text) - a.max} more characters; pass --max {len(text)} to see all]")
     if a.diff:
         print(dbdiff.render(changes))

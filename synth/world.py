@@ -220,9 +220,9 @@ def load(path):
 
 def build(world, task=None, out=None, quiet=False):
     """Returns the path of the built seed database."""
-    patches = [config.REPO / "worlds" / world / "patch.py"]
-    if task and (config.REPO / "tasks" / task / "setup.py").exists():
-        patches.append(config.REPO / "tasks" / task / "setup.py")
+    patches = [config.worlds_dir() / world / "patch.py"]
+    if task and (config.tasks_dir() / task / "setup.py").exists():
+        patches.append(config.tasks_dir() / task / "setup.py")
     # A fresh file for every build: several agents build the same world at the same time.
     out = out or config.WORK / "_seeds" / f"{world}{'__' + task if task else ''}-{os.getpid()}.db"
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -268,26 +268,41 @@ def holds(value, expect):
     raise ValueError("expect needs equals, regex or contains")
 
 
-def run_probe(client, probe):
-    """Returns (ok, message). A probe reads items with one tool call, keeps those that match `select`,
-    and wants at least `min` of them, all with the expected value in `field`."""
+def probe_calls(probe):
     each = probe.get("each")            # {"argument": "emailId", "values": [...]}: one call per value
-    calls = [{**probe.get("arguments", {}), each["argument"]: v} for v in each["values"]] if each else [probe.get("arguments", {})]
+    base = probe.get("arguments", {})   # one object, or a list of objects: one call for each
+    return [{**base, each["argument"]: v} for v in each["values"]] if each else base if isinstance(base, list) else [base]
+
+
+def evaluate(probe, items):
+    """Applies a probe's `select`, `field` and `expect` to items that some calls returned.
+    Returns (chosen, good): the items the probe is about, and those with the expected value."""
+    chosen = [i for i in items if all(holds(dig(i, f), {"contains": v}) for f, v in probe.get("select", {}).items())]
+    return chosen, [i for i in chosen if holds(dig(i, probe["field"]), probe["expect"])]
+
+
+def run_probe(client, probe, reads=None):
+    """Returns (ok, message). A probe reads items with one or a few tool calls, keeps those that match
+    `select`, and wants at least `min` of them, all with the expected value in `field`.
+    `reads` collects {call: characters returned}: what an agent has to read to see this evidence."""
+    if not probe.get("select"):
+        return False, f"{probe.get('tool')}: the probe has no 'select'. It must pick the precedents by what they are (a word of the subject), because the same probe is later applied to whatever a solving agent reads"
     items = []
-    for arguments in calls:
+    for arguments in probe_calls(probe):
         ok, text = client.call(probe["tool"], arguments)
         if not ok:
             return False, f"{probe['tool']} failed: {text[:200]}"
-        try:
-            data = json.loads(text)
-        except ValueError:
-            return False, f"{probe['tool']} did not return JSON: {text[:120]}"
-        if isinstance(data, dict):          # one item (it has an id), or a wrapper object around the list
-            lists = [v for v in data.values() if isinstance(v, list) and v and isinstance(v[0], dict)]
-            data = lists[0] if "id" not in data and len(lists) == 1 else [data]
+        if reads is not None:
+            reads[probe["tool"] + " " + json.dumps(arguments, sort_keys=True)] = len(text)
+        if len(text) > config.TOOL_OUTPUT_LIMIT:
+            return False, (f"{probe['tool']} {json.dumps(arguments)} returns {len(text):,} characters; a solving agent sees only the "
+                           f"first {config.TOOL_OUTPUT_LIMIT:,}. Narrow the call (a shorter date range, a query, a smaller limit) "
+                           f"or use several calls: 'arguments' may be a list")
+        data = mcp.items_of(text)
+        if data is None:
+            return False, f"{probe['tool']} did not return JSON items: {text[:120]}"
         items += data
-    chosen = [i for i in items if all(holds(dig(i, f), {"contains": v}) for f, v in probe.get("select", {}).items())]
-    good = [i for i in chosen if holds(dig(i, probe["field"]), probe["expect"])]
+    chosen, good = evaluate(probe, items)
     need = probe.get("min", 3)
     label = f"{probe['tool']} select {probe.get('select', {})}: {len(chosen)} items (min {need}), {len(good)} with {probe['field']} as expected"
     if len(chosen) < need:
@@ -298,8 +313,25 @@ def run_probe(client, probe):
     return True, label
 
 
+def precedents_seen(spec, pool):
+    """For each convention of a task spec: (precedents, counter-examples) among the items that some
+    reading returned. `pool` is {tool: [items]}. A convention's probes of evidence.json say which
+    items are its precedents (`select`) and what they must show (`field`, `expect`)."""
+    ev = json.loads((config.worlds_dir() / spec["world"] / "evidence.json").read_text())
+    by_rule = {c["rule"]: c for c in ev.get("conventions", [])}
+    out = {}
+    for r in spec["rules"]:
+        good_ids, bad = set(), 0
+        for probe in by_rule.get(r["rule"], {}).get("probes", []):
+            chosen, good = evaluate(probe, pool.get(probe["tool"], []))
+            good_ids |= {json.dumps(i.get("id", i), sort_keys=True, default=str) for i in good}
+            bad += len(chosen) - len(good)
+        out[r["rule"]] = (len(good_ids), bad)
+    return out
+
+
 def check(world, keep=None):
-    wdir = config.REPO / "worlds" / world
+    wdir = config.worlds_dir() / world
     spec = json.loads((wdir / "world.json").read_text())
     try:
         ev = json.loads((wdir / "evidence.json").read_text())
@@ -309,7 +341,7 @@ def check(world, keep=None):
     name = keep or f"wcheck-{world}"
     env.down(name, quiet=True)
     env.up(name, seed, quiet=True)
-    problems, lines = [], []
+    problems, lines, reads = [], [], {}
     try:
         client = mcp.Client(env.info(name)["mcp_url"])
         by_rule = {c["rule"]: c for c in ev.get("conventions", [])}
@@ -319,21 +351,25 @@ def check(world, keep=None):
                 problems.append(f"{conv['rule']}: evidence.json has no probes for it")
                 continue
             if conv["scope"] != "company" and not entry.get("contrast"):
-                problems.append(f"{conv['rule']}: its scope is {conv['scope']}, so it needs a contrast probe: items outside the scope that do it differently")
-            for kind in ("probes", "contrast"):
+                problems.append(f"{conv['rule']}: its scope is {conv['scope']}, so it needs a contrast probe: items of the same kind outside the scope that do it differently")
+            if conv.get("condition") and not entry.get("unless"):
+                problems.append(f"{conv['rule']}: it is conditional, so it needs an 'unless' probe: items of the same kind in the scope that do not meet the condition and are done the ordinary way")
+            mine = reads[conv["rule"]] = {}
+            for kind in ("probes", "contrast", "unless"):
                 for probe in entry.get(kind, []):
                     try:
-                        ok, msg = run_probe(client, probe)
+                        ok, msg = run_probe(client, probe, mine if kind == "probes" else None)
                     except (ValueError, KeyError) as e:
                         ok, msg = False, f"bad probe: {e}"
                     lines.append(f"{'ok ' if ok else 'BAD'} {conv['rule']} {kind}: {msg}")
                     if not ok:
                         problems.append(f"{conv['rule']} {kind}: {msg}")
+            lines.append(f"    {conv['rule']}: {len(mine)} calls, {sum(mine.values()):,} characters to read")
     finally:
         if not keep:
             env.down(name, quiet=True)
     digest = hashlib.sha256((wdir / "patch.py").read_bytes() + (wdir / "evidence.json").read_bytes()).hexdigest()[:16]
-    (wdir / "check.json").write_text(json.dumps(dict(ok=not problems, digest=digest, problems=problems, probes=lines), indent=1))
+    (wdir / "check.json").write_text(json.dumps(dict(ok=not problems, digest=digest, problems=problems, probes=lines, reads=reads), indent=1))
     print("\n".join(lines))
     if problems:
         print(f"\n{len(problems)} problems:\n" + "\n".join("- " + p for p in problems))
@@ -343,7 +379,7 @@ def check(world, keep=None):
 
 def checked(world):
     """True when the world's last check passed and its files did not change since."""
-    wdir = config.REPO / "worlds" / world
+    wdir = config.worlds_dir() / world
     try:
         c = json.loads((wdir / "check.json").read_text())
         digest = hashlib.sha256((wdir / "patch.py").read_bytes() + (wdir / "evidence.json").read_bytes()).hexdigest()[:16]

@@ -5,7 +5,9 @@
 Checks, in order:
   1. the files exist and agree with spec.json;
   2. the instruction does not give a convention away;
-  3. the task's world passed `synth.world check` (every convention is readable through the tools);
+  3. the task's world passed `synth.world check` (every convention is readable through the tools),
+     and the task's discovery path - reading that starts from the request alone - shows at least
+     3 precedents of every convention without a result that is cut off;
   4. doing nothing scores 0;
   5. the reference solution scores 1.0 with every leaf passed;
   6. the `naive` variant (the job done without looking at precedents) passes the core and fails
@@ -23,7 +25,7 @@ from . import config, env, judge, mcp, world
 
 
 def load_task(task):
-    tdir = config.REPO / "tasks" / task
+    tdir = config.tasks_dir() / task
     problems, files = [], {}
     for name in ("spec.json", "rubric.json", "solutions.json"):
         try:
@@ -130,6 +132,81 @@ def run_solution(task, spec, sols, solution, name, keep=False):
     return result
 
 
+DATE = re.compile(r"^\d{4}-\d{2}-\d{2}")
+
+
+def unanchored(arguments, seen, schema):
+    """The argument values that an agent could not know at this point: not in the request, not in
+    an earlier result. Dates, numbers that are no ids, and words of the tool's own schema are free."""
+    out = []
+
+    def walk(key, value):
+        if isinstance(value, dict):
+            for k, v in value.items():
+                walk(k, v)
+        elif isinstance(value, list):
+            for v in value:
+                walk(key, v)
+        elif isinstance(value, bool) or value is None:
+            return
+        elif re.search(r"id(s)?$", key, re.I):
+            if not re.search(rf"(?<![\w]){re.escape(str(value))}(?![\w])", seen):
+                out.append(f"{key}={value!r}")
+        elif isinstance(value, str) and not DATE.match(value) and value.lower() not in schema:
+            words = re.findall(r"[a-z0-9@._-]{3,}", value.lower())
+            missing = [w for w in words if w not in seen and w not in schema]
+            if missing:
+                out.append(f"{key}={value!r} (not seen before: {', '.join(missing)})")
+    walk("", arguments)
+    return out
+
+
+def discovery(task, spec, sols, instruction, name=None, keep=False):
+    """Runs the task's discovery path: the reading that a solving agent would do, starting from the
+    request. Every argument must come from the request or an earlier result; no result may be cut
+    off; and the results must show at least 3 precedents of every convention, all alike."""
+    problems, pool, seen, sizes = [], {}, instruction.lower(), []
+    path = sols.get("discovery") or []
+    if not path:
+        return ["solutions.json has no 'discovery': the reading that leads from the request to the precedents"], {}
+    name = name or f"acc-{task}-disc"[:40]
+    seed = world.build(spec["world"], task, quiet=True)
+    env.down(name, quiet=True)
+    meta = env.up(name, seed, quiet=True)
+    try:
+        client = mcp.Client(meta["mcp_url"])
+        schemas = {t["name"]: json.dumps(t).lower() for t in client.tools()}
+        for i, call in enumerate(path):
+            if call["tool"] not in schemas:
+                problems.append(f"discovery call {i}: no tool named {call['tool']}")
+                continue
+            loose = unanchored(call.get("arguments", {}), seen, schemas[call["tool"]])
+            if loose:
+                problems.append(f"discovery call {i} ({call['tool']}): the agent cannot know {'; '.join(loose)} at this point. "
+                                "A value must be in the instruction or in the result of an earlier call")
+            ok, text = client.call(call["tool"], call.get("arguments", {}))
+            sizes.append(len(text))
+            if not ok:
+                problems.append(f"discovery call {i} ({call['tool']}) failed: {text[:160]}")
+                continue
+            if len(text) > config.TOOL_OUTPUT_LIMIT:
+                problems.append(f"discovery call {i} ({call['tool']}) returns {len(text):,} characters; the agent sees the first {config.TOOL_OUTPUT_LIMIT:,}. Narrow the call")
+                text = text[:config.TOOL_OUTPUT_LIMIT]
+            seen += "\n" + text.lower()
+            pool.setdefault(call["tool"], []).extend(mcp.items_of(text) or [])
+    finally:
+        if not keep:
+            env.down(name, quiet=True)
+    counts = world.precedents_seen(spec, pool)
+    for rule, (n, other) in counts.items():
+        if other:
+            problems.append(f"discovery: for {rule} the path shows {n} precedents and {other} items of the same kind that do it differently; the agent cannot tell which is the convention")
+        elif n < 3:
+            problems.append(f"discovery: the path shows {n} precedents of {rule}; an agent needs at least 3 to see a convention. "
+                            "Add the reading that a careful assistant would do (and see worlds/<world>/evidence.json for where the precedents are)")
+    return problems, dict(calls=len(path), characters=sum(sizes), precedents={r: n for r, (n, _) in counts.items()})
+
+
 def accept(task, only=None, keep=False):
     tdir, files, problems = load_task(task)
     if problems:
@@ -139,11 +216,17 @@ def accept(task, only=None, keep=False):
     if not world.checked(spec["world"]):
         problems.append(f"world {spec['world']} has not passed `python3 -m synth.world check --world {spec['world']}` since its files last changed")
     runs = {}
+    if only == "discovery":
+        found, reading = discovery(task, spec, sols, files["instruction.md"], f"try-{task}", keep)
+        print(json.dumps(reading, indent=1))
+        return dict(accepted=None, problems=problems + found, runs={})
     if only:
         runs[only] = run_solution(task, spec, sols, only, f"try-{task}", keep)
         return dict(accepted=None, problems=problems, runs=runs)
     if problems:
         return dict(accepted=False, problems=problems)
+    found, reading = discovery(task, spec, sols, files["instruction.md"])
+    problems += found
     conv = {f"conv:{r['rule']}" for r in spec["rules"]}
     plan = ["noop", "reference"] + [v["id"] for v in sols.get("variants", [])]
     for sol in plan:
@@ -170,7 +253,7 @@ def accept(task, only=None, keep=False):
     # The twin's reference solution is right in the twin's world. Here, where the same rules have
     # other values, it must still do the job and fail every convention whose value differs.
     twin = spec.get("twin")
-    tdir2 = config.REPO / "tasks" / str(twin)
+    tdir2 = config.tasks_dir() / str(twin)
     if twin and (tdir2 / "solutions.json").exists():
         other = json.loads((tdir2 / "spec.json").read_text())
         theirs = {r["rule"]: r["value"] for r in other["rules"]}
@@ -185,7 +268,7 @@ def accept(task, only=None, keep=False):
             refused = any(not c["ok"] for c in r["calls"])
             if failed != want and not (refused and set(want) <= set(failed)):
                 problems.append(f"the twin's reference solution should fail exactly {want} in this world, but it fails {failed}")
-    return dict(accepted=not problems, problems=problems, runs=runs)
+    return dict(accepted=not problems, problems=problems, reading=reading, runs=runs)
 
 
 def main():
@@ -194,7 +277,7 @@ def main():
     a = p.parse_args()
     out = accept(a.task, a.only, a.keep)
     if not a.only:
-        (config.REPO / "tasks" / a.task / "accept.json").write_text(json.dumps(out, indent=1, ensure_ascii=False))
+        (config.tasks_dir() / a.task / "accept.json").write_text(json.dumps(out, indent=1, ensure_ascii=False))
     for sol, r in out.get("runs", {}).items():
         if r["score"] is None:
             print(f"{sol}: judge error: {r['error']}")
@@ -203,6 +286,8 @@ def main():
             print(f"{sol}: score {r['score']}" + (f", fails {failed}" if failed else "") + (f", collateral {r['collateral']}" if r["collateral"] else ""))
             if a.only:
                 print(json.dumps(dict(core=r["core"], calls=r["calls"]), indent=1, ensure_ascii=False))
+    if out.get("reading"):
+        print(f"discovery: {out['reading']['calls']} calls, {out['reading']['characters']:,} characters, precedents seen {out['reading']['precedents']}")
     if out["problems"]:
         print(f"\n{len(out['problems'])} problems:\n" + "\n".join("- " + x for x in out["problems"]))
     if out["accepted"]:
