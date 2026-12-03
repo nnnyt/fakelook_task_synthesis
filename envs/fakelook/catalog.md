@@ -1,310 +1,319 @@
 # Fakelook function catalog
 
 Written by `python3 -m synth.catalog merge` from `catalog/*.json`. Do not edit.
-91 of 99 parameters are verified (writable, readable through the tools, and visible in the database).
+110 of 125 parameters are verified (writable, readable through the tools, and visible in the database).
 
 ## calendar
 
 ### schedule_meeting
 
-Create a calendar event, optionally recurring, and invite people to it. Tools: `create_calendar_event`. Read with: `get_calendar_event`, `list_calendar_events`.
+Create a calendar event (also in a shared calendar), optionally with attendees and a recurrence, and invite people. Tools: `create_calendar_event`. Read with: `get_calendar_event`, `list_calendar_events`.
 
 | parameter | type | default | status | read as | stored in | note |
 | --- | --- | --- | --- | --- | --- | --- |
 | `subject` | string |  | verified | get_calendar_event: subject | calendar_events.title |  |
-| `startDateTime` | string |  | verified | get_calendar_event: startDateTime | calendar_events.startDateTime | stored with .000Z when isAllDay=true |
-| `endDateTime` | string |  | verified | get_calendar_event: endDateTime | calendar_events.endDateTime |  |
-| `calendarId` | string/number |  | verified | get_calendar_event: calendarId | calendar_events.calendarId | omitted: stored 1 (Deborah's own calendar) |
-| `location` | string |  | verified | get_calendar_event: location | calendar_events.location |  |
-| `body` | string |  | verified | get_calendar_event: body | calendar_events.description | stored as plain text in both description and bodyHtml; existing events have <p>..</p> html |
-| `attendees` | array of email strings |  | verified | get_calendar_event: attendees | calendar_attendees.email | attendee name stored as the email, not the person's name; type always required and no tool sets it |
-| `isAllDay` | boolean | false | verified | get_calendar_event: isAllDay | calendar_events.isAllDay |  |
-| `isInPersonMeeting` | boolean | false | verified | get_calendar_event: isOnlineMeeting | calendar_events.isOnlineMeeting | the declared default false stored isOnlineMeeting=1 (online); true stores 0. get has no isInPersonMeeting field, it returns isOnlineMeeting (inverted); onlineMeetingUrl and provider stayed null |
-| `importance` | string | "normal" | verified | get_calendar_event: importance | calendar_events.importance | also wrote low on a create (event 828), diff importance=low |
-| `showAs` | string | "busy" | verified | get_calendar_event: showAs | calendar_events.showAs | workingElsewhere not written; existing data has value opaque which is not a declared choice |
-| `reminderMinutesBeforeStart` | number | 15 | verified | get_calendar_event: reminderMinutesBeforeStart | calendar_events.reminderMinutes | read name differs from the db column |
-| `responseRequested` | boolean | false | verified | list_calendar_events: responseRequested | calendar_events.responseRequested | readable only through list_calendar_events |
-| `allowForwarding` | boolean | false | verified | get_calendar_event: allowForwarding | calendar_events.isAllowForwarding | read name differs from the db column |
-| `categories` | array of strings |  | verified | get_calendar_event: categories | calendar_events.categories | stored as JSON text in calendar_events.categories; event_categories table is not written |
-| `isRecurring` | boolean | false | verified | get_calendar_event: isRecurring | calendar_events.isRecurring | isRecurring=false with recurrenceType given wrote no recurrence_rules row |
-| `recurrenceType` | string | "daily" | verified | get_calendar_event: recurrence.pattern.type | recurrence_rules.pattern | monthly/yearly are stored as absoluteMonthly/absoluteYearly with dayOfMonth (and month); recurrence data is in recurrence_rules.pattern JSON, not in calendar_events |
-| `recurrenceInterval` | integer | 1 | verified | get_calendar_event: recurrence.pattern.interval | recurrence_rules.pattern |  |
-| `recurrenceDaysOfWeek` | array |  | verified | get_calendar_event: recurrence.pattern.daysOfWeek | recurrence_rules.pattern | event 827 starts Tuesday but the weekly rule was monday+wednesday; the first listed occurrence in list_calendar_events was 2025-10-22 (827_2025-10-22), the start day itself was not listed |
-| `recurrenceEndDate` | string |  | verified | get_calendar_event: recurrence.range.endDate | recurrence_rules.range | range.startDate was the event date on create and today (2025-10-14) on update |
-
-- the organizer is stored as JSON in calendar_events.organizer; get returns it as organizer for created events, but null for seed events
-- attendee type (required/optional) and per-attendee status exist but no create tool sets type
-- isInPersonMeeting declared default false stores isOnlineMeeting=1; onlineMeetingUrl stays null
-- sensitivity is 'normal' in all events and not a parameter
-
-### edit_meeting
-
-Change an existing calendar event: time, place, people, flags, move to another calendar, change recurrence. Tools: `update_calendar_event`. Read with: `get_calendar_event`, `list_calendar_events`.
-
-| parameter | type | default | status | read as | stored in | note |
-| --- | --- | --- | --- | --- | --- | --- |
-| `eventId` | string/number |  | verified | get_calendar_event: id | calendar_events.id |  |
-| `subject` | string |  | verified | get_calendar_event: subject | calendar_events.title |  |
-| `startDateTime` | string |  | verified | get_calendar_event: start.dateTime | calendar_events.startDateTime | must be given together with endDateTime; with only a later start the tool fails with 'End time must be after start time' |
-| `endDateTime` | string |  | verified | get_calendar_event: endDateTime | calendar_events.endDateTime |  |
+| `startDateTime` | string (ISO) |  | verified | get_calendar_event: startDateTime | calendar_events.startDateTime | on update a new start without a new end fails: 'End time must be after start time' when the old end is earlier |
+| `endDateTime` | string (ISO) |  | verified | get_calendar_event: endDateTime | calendar_events.endDateTime |  |
 | `calendarId` | string/number |  | verified | get_calendar_event: calendarId | calendar_events.calendarId |  |
-| `location` | string |  | verified | get_calendar_event: location | calendar_events.location |  |
-| `body` | string |  | verified | get_calendar_event: body | calendar_events.description | stored as plain text in both description and bodyHtml; existing events have <p>..</p> html |
-| `attendees` | array of email strings |  | verified | get_calendar_event: attendees | calendar_attendees.email | attendee name stored as the email, not the person's name; type always required and no tool sets it; the list is replaced and the organizer is dropped; no mail was written on update |
-| `isAllDay` | boolean |  | not-probed |  |  |  |
-| `isInPersonMeeting` | boolean |  | verified | get_calendar_event: isOnlineMeeting | calendar_events.isOnlineMeeting | stored inverted in isOnlineMeeting; update with true changed 1->0 |
-| `importance` | string |  | verified | get_calendar_event: importance | calendar_events.importance | also wrote low on a create (event 828), diff importance=low |
-| `showAs` | string |  | verified | get_calendar_event: showAs | calendar_events.showAs | workingElsewhere not written; existing data has value opaque which is not a declared choice |
-| `reminderMinutesBeforeStart` | number |  | verified | get_calendar_event: reminderMinutesBeforeStart | calendar_events.reminderMinutes | read name differs from the db column |
-| `responseRequested` | boolean |  | verified | list_calendar_events: responseRequested | calendar_events.responseRequested | readable only through list_calendar_events |
-| `allowForwarding` | boolean |  | verified | get_calendar_event: allowForwarding | calendar_events.isAllowForwarding | read name differs from the db column |
-| `categories` | array of strings |  | verified | get_calendar_event: categories | calendar_events.categories | stored as JSON text in calendar_events.categories; event_categories table is not written |
-| `isRecurring` | boolean |  | verified | get_calendar_event: isRecurring | calendar_events.isRecurring | the recurrence_rules startDate was today 2025-10-14, not the event date |
-| `recurrenceType` | string |  | verified | get_calendar_event: recurrence.pattern.type | recurrence_rules.pattern | monthly/yearly are stored as absoluteMonthly/absoluteYearly with dayOfMonth (and month); recurrence data is in recurrence_rules.pattern JSON, not in calendar_events |
-| `recurrenceInterval` | integer |  | verified | get_calendar_event: recurrence.pattern.interval | recurrence_rules.pattern |  |
-| `recurrenceDaysOfWeek` | array |  | not-probed |  |  |  |
-| `recurrenceEndDate` | string |  | verified | get_calendar_event: recurrence.range.endDate | recurrence_rules.range | range.startDate was the event date on create and today (2025-10-14) on update |
+| `location` | string |  | verified | get_calendar_event: location | calendar_events.location | a plain string is stored where existing rows hold a JSON displayName object |
+| `body` | string |  | verified | get_calendar_event: body | calendar_events.description |  |
+| `attendees` | array of email strings |  | verified | get_calendar_event: attendees[].emailAddress.address | calendar_attendees.email | creating with attendees writes an invitation mail; creating also adds Deborah as accepted organizer |
+| `isAllDay` | boolean | false | verified | get_calendar_event: isAllDay | calendar_events.isAllDay |  |
+| `isInPersonMeeting` | boolean | false | verified | get_calendar_event: isOnlineMeeting | calendar_events.isOnlineMeeting | stored inverted under another name: isInPersonMeeting=true gives isOnlineMeeting=0, not given gives 1 |
+| `importance` | string | "normal" | verified | get_calendar_event: importance | calendar_events.importance |  |
+| `showAs` | string | "busy" | verified | get_calendar_event: showAs | calendar_events.showAs |  |
+| `reminderMinutesBeforeStart` | number | 15 | verified | get_calendar_event: reminderMinutesBeforeStart | calendar_events.reminderMinutes |  |
+| `responseRequested` | boolean | false | verified | list_calendar_events: responseRequested | calendar_events.responseRequested | only list_calendar_events returns it |
+| `allowForwarding` | boolean | false | verified | get_calendar_event: allowForwarding | calendar_events.isAllowForwarding |  |
+| `categories` | array of strings |  | verified | get_calendar_event: categories | calendar_events.categories |  |
+| `isRecurring` | boolean | false | verified | get_calendar_event: isRecurring | calendar_events.isRecurring | recurrence rule start date is today (2025-10-14) on update, the event start date on create; list_calendar_events expands a series into instances (id 827_2025-10-21) with isRecurring=false |
+| `recurrenceType` | string | "daily" | verified | get_calendar_event: recurrence.pattern.type | recurrence_rules.pattern (json: type) | monthly and yearly are stored as absoluteMonthly / absoluteYearly; dayOfMonth and month are stored but get does not return them |
+| `recurrenceInterval` | integer | 1 | verified | get_calendar_event: recurrence.pattern.interval | recurrence_rules.pattern (json: interval) |  |
+| `recurrenceDaysOfWeek` | array of day names |  | verified | get_calendar_event: recurrence.pattern.daysOfWeek | recurrence_rules.pattern (json: daysOfWeek) | only used for weekly; daily/monthly rules store no days |
+| `recurrenceEndDate` | string (YYYY-MM-DD) |  | verified | get_calendar_event: recurrence.range.endDate | recurrence_rules.range (json: endDate) |  |
 
-- the same row (calendar_events id 826) was updated, not a new one
+- each attendee has a type (required/optional) in calendar_attendees.type but no tool sets it: 2115 optional vs 1715 required in the data
+- calendar_events.sensitivity, allowNewTimeProposals, hideAttendees, onlineMeetingUrl, onlineMeetingProvider have no parameter; existing: allowNewTimeProposals=1 in 812 of 825
+- a recurring series cannot get a number of occurrences, the two existing series use numbered ranges
+
+### change_meeting
+
+Change an existing calendar event: fields, time, attendees, calendar (move) or recurrence. Same row is updated. Tools: `update_calendar_event`. Read with: `get_calendar_event`, `list_calendar_events`.
+
+| parameter | type | default | status | read as | stored in | note |
+| --- | --- | --- | --- | --- | --- | --- |
+| `eventId` | string/number |  | unusable |  |  | identifies the item; carries no convention |
+| `subject` | string |  | verified | get_calendar_event: subject | calendar_events.title |  |
+| `startDateTime` | string (ISO) |  | verified | get_calendar_event: startDateTime | calendar_events.startDateTime | on update a new start without a new end fails: 'End time must be after start time' when the old end is earlier |
+| `endDateTime` | string (ISO) |  | verified | get_calendar_event: endDateTime | calendar_events.endDateTime |  |
+| `calendarId` | string/number |  | verified | get_calendar_event: calendarId | calendar_events.calendarId |  |
+| `location` | string |  | verified | get_calendar_event: location | calendar_events.location | a plain string is stored where existing rows hold a JSON displayName object |
+| `body` | string |  | verified | get_calendar_event: body | calendar_events.description |  |
+| `attendees` | array of email strings |  | verified | get_calendar_event: attendees[].emailAddress.address | calendar_attendees.email | update replaces the whole list and deletes Deborah's own row (diff: - calendar_attendees id=3835); no invitation mail on update |
+| `isAllDay` | boolean |  | verified | get_calendar_event: isAllDay | calendar_events.isAllDay |  |
+| `isInPersonMeeting` | boolean |  | verified | get_calendar_event: isOnlineMeeting | calendar_events.isOnlineMeeting | stored inverted under another name: isInPersonMeeting=true gives isOnlineMeeting=0, not given gives 1 |
+| `importance` | string |  | verified | get_calendar_event: importance | calendar_events.importance |  |
+| `showAs` | string |  | verified | get_calendar_event: showAs | calendar_events.showAs |  |
+| `reminderMinutesBeforeStart` | number |  | verified | get_calendar_event: reminderMinutesBeforeStart | calendar_events.reminderMinutes |  |
+| `responseRequested` | boolean |  | verified | list_calendar_events: responseRequested | calendar_events.responseRequested | only list_calendar_events returns it |
+| `allowForwarding` | boolean |  | verified | get_calendar_event: allowForwarding | calendar_events.isAllowForwarding |  |
+| `categories` | array of strings |  | verified | get_calendar_event: categories | calendar_events.categories |  |
+| `isRecurring` | boolean |  | verified | get_calendar_event: isRecurring | calendar_events.isRecurring | recurrence rule start date is today (2025-10-14) on update, the event start date on create; list_calendar_events expands a series into instances (id 827_2025-10-21) with isRecurring=false |
+| `recurrenceType` | string |  | verified | get_calendar_event: recurrence.pattern.type | recurrence_rules.pattern (json: type) | monthly and yearly are stored as absoluteMonthly / absoluteYearly; dayOfMonth and month are stored but get does not return them |
+| `recurrenceInterval` | integer |  | verified | get_calendar_event: recurrence.pattern.interval | recurrence_rules.pattern (json: interval) |  |
+| `recurrenceDaysOfWeek` | array of day names |  | verified | get_calendar_event: recurrence.pattern.daysOfWeek | recurrence_rules.pattern (json: daysOfWeek) | only used for weekly; daily/monthly rules store no days |
+| `recurrenceEndDate` | string (YYYY-MM-DD) |  | verified | get_calendar_event: recurrence.range.endDate | recurrence_rules.range (json: endDate) |  |
+
 
 ### cancel_meeting
 
-Cancel an event: it stays, with 'Canceled:' prefixed, and attendees are notified. Tools: `cancel_calendar_event`. Read with: `get_calendar_event`.
+Cancel a calendar event: row is kept, title gets prefix 'Canceled: ', showAs becomes free, cancellation mails are written. Tools: `cancel_calendar_event`. Read with: `get_calendar_event`, `list_calendar_events`.
 
 | parameter | type | default | status | read as | stored in | note |
 | --- | --- | --- | --- | --- | --- | --- |
-| `eventId` | string/number |  | verified | get_calendar_event: id | calendar_events.id |  |
-| `comment` | string |  | write-only |  | calendar_event_changes.comment | not returned by get_calendar_event; the cancellation mail body may contain it (not checked) |
-| `sendCancellation` | boolean |  | unusable |  |  | false did not stop the cancellation mails; no read tool returns the flag |
+| `eventId` | string/number |  | unusable |  |  | identifies the item; carries no convention |
+| `comment` | string |  | write-only |  |  | stored only in calendar_event_changes, which no tool reads |
+| `sendCancellation` | boolean |  | unusable |  |  | the flag changes nothing in the database |
 
-
-### delete_event
-
-Delete a calendar event completely. Tools: `delete_calendar_event`. Read with: `get_calendar_event`.
-
-| parameter | type | default | status | read as | stored in | note |
-| --- | --- | --- | --- | --- | --- | --- |
-| `eventId` | string/number |  | verified | get_calendar_event: id | calendar_events.id |  |
-
-- probed on an event whose only attendee was Deborah; no mail was written; not probed with other attendees
 
 ### respond_to_invitation
 
-Accept, decline or tentatively accept a meeting that Deborah is invited to. Tools: `accept_meeting`, `decline_meeting`, `tentatively_accept_meeting`. Read with: `get_calendar_event`.
+Answer an invitation as Deborah: accept_meeting sets her status accepted, decline_meeting declined, tentatively_accept_meeting tentative. Tools: `accept_meeting`, `decline_meeting`, `tentatively_accept_meeting`. Read with: `get_calendar_event`.
 
 | parameter | type | default | status | read as | stored in | note |
 | --- | --- | --- | --- | --- | --- | --- |
-| `eventId` | string/number |  | verified | get_calendar_event: id | calendar_events.id |  |
+| `eventId` | string/number |  | unusable |  |  | the only parameter; the choice of tool is the convention carrier, no value to write. On own event (827) accept returns ErrorCalendarOrganizerCannotRespond |
 
-- accept/decline/tentative are three tools with only eventId: they set calendar_attendees.status (accepted/declined/tentative) and responseDateTime; verified on events 192, 197, 199 with get_calendar_event attendees[].status.response not re-read
-- calendar_attendees has comment and proposedNewTime columns that no tool sets
+- no comment or proposed new time can be given although calendar_attendees has comment and proposedNewTime columns
+
+### delete_meeting
+
+Delete a calendar event and its attendee rows. Tools: `delete_calendar_event`. Read with: `get_calendar_event`.
+
+| parameter | type | default | status | read as | stored in | note |
+| --- | --- | --- | --- | --- | --- | --- |
+| `eventId` | string/number |  | unusable |  |  | identifies the item; carries no convention |
+
 
 ### create_calendar
 
-Create a new calendar. Tools: `create_calendar`. Read with: `get_calendar`, `list_calendars`.
+Create a personal calendar. Tools: `create_calendar`. Read with: `get_calendar`, `list_calendars`.
 
 | parameter | type | default | status | read as | stored in | note |
 | --- | --- | --- | --- | --- | --- | --- |
 | `name` | string |  | verified | get_calendar: name | calendars.name |  |
-| `color` | string |  | verified | get_calendar: color | calendars.color | db holds the hex value, the tools use the colour name |
+| `color` | string |  | verified | get_calendar: color | calendars.color | tool returns a color name for known hex values |
 
-- isDefault 0, canEdit 1, owner Deborah are fixed
+- calendars.isHidden, showAllEvents have no parameter
 
-### edit_calendar
+### change_calendar
 
-Rename or recolour a calendar. Tools: `update_calendar`. Read with: `get_calendar`, `list_calendars`.
+Rename or recolor a calendar. Tools: `update_calendar`. Read with: `get_calendar`, `list_calendars`.
 
 | parameter | type | default | status | read as | stored in | note |
 | --- | --- | --- | --- | --- | --- | --- |
-| `calendarId` | string/number |  | verified | get_calendar: id | calendars.id |  |
+| `calendarId` | string/number |  | unusable |  |  | identifies the item; carries no convention |
 | `name` | string |  | verified | get_calendar: name | calendars.name |  |
-| `color` | string |  | verified | get_calendar: color | calendars.color | hex in db |
+| `color` | string |  | verified | get_calendar: color | calendars.color |  |
 
 
 ### delete_calendar
 
-Delete a calendar. Tools: `delete_calendar`. Read with: `list_calendars`.
+Delete a calendar and all its events. Tools: `delete_calendar`. Read with: `list_calendars`.
 
 | parameter | type | default | status | read as | stored in | note |
 | --- | --- | --- | --- | --- | --- | --- |
-| `calendarId` | string/number |  | verified | list_calendars: id | calendars.id |  |
+| `calendarId` | string/number |  | unusable |  |  | identifies the item; carries no convention |
 
-- calendar with events not probed
+
+### What reading costs
+
+| read tool | finds items by | limit | one item | measured | fields it leaves out | note |
+| --- | --- | --- | --- | --- | --- | --- |
+| `get_calendar_event` | an event id only | one event | 7,759 chars | event 1 (about 50 attendees): 7,759 characters; event with 1 attendee: 1,279; with 3 attendees: 2,128 | responseRequested, recurrence.pattern.dayOfMonth and month (stored, not returned) | returns recurrence, which the list does not; does not return responseRequested, which the list does |
+| `list_calendar_events` | a date range, calendar ids | none; returns every event in the range in full; a series is expanded into one instance per date | 5,000 chars | 1 day (2025-10-06): 2 items, 8,164 chars; one week (10-06..10-13): 13 items, 64,066; four weeks (09-15..10-13): 68 items, 369,301; no dates (next 7 days): 11 items, 62,768; one week with calendarIds 1,4,5: 25 items, 99,243; 1 day with one calendar and 3 events: 15,945 | recurrence (pattern, range) | no text search; items of one kind found only by listing days or weeks, oldest first; 100,000 characters cut off after about 20 events |
+| `list_calendars` | nothing: returns all calendars | none | 210 chars | 5 calendars: 1,044 characters | - | returns color as a name |
+| `get_calendar` | a calendar id only | one calendar | 259 chars | one calendar: 259 characters | - |  |
 
 ### Unexpected behaviour
 
-- create_calendar_event with isInPersonMeeting omitted (declared default false) stored isOnlineMeeting=1 but onlineMeetingUrl null; isInPersonMeeting=true stored 0
-- update_calendar_event with attendees replaced the whole list and deleted the organizer's own attendee row; no update mail was written
-- update_calendar_event with only a later startDateTime failed with 'End time must be after start time' instead of keeping or shifting the end
-- update_calendar_event set the recurrence startDate to the app date 2025-10-14, create set it to the event date
-- a weekly recurring event created with daysOfWeek [monday,wednesday] on a Tuesday start did not list the Tuesday start day in list_calendar_events; occurrence ids look like 827_2025-10-22
-- cancel_calendar_event with sendCancellation=false still wrote cancellation mails; subject double-prefixed 'Canceled: Canceled: ...'; the second cancel kept showAs, the first changed showAs tentative->free
-- cancel_calendar_event renames the event (title prefix 'Canceled: ') and keeps the row, isCancelled=true in get
-- delete_calendar_event also removed the earlier calendar_event_changes rows of the event
-- attendees from create are stored with name equal to the email address
-- get_calendar_event does not return responseRequested; list_calendar_events does
-- list_calendar_events calendarIds must be strings; numbers fail validation
-- colours: tools use names (orange), the database stores hex (#f07c47)
-- all-day events written as ...T00:00:00Z are stored and returned as ...T00:00:00.000Z
-- existing data: reminderMinutes is 15 and isAllowForwarding is 0 in all 825 events, categories empty in all, so no company convention is visible in these columns
+- create_calendar_event with only required parameters stores isOnlineMeeting=1, although isInPersonMeeting declares default false and no online meeting URL exists; responseRequested stores 0 (the tool declares false) while 818 of 825 existing events have 1
+- create_calendar_event with an attendee list always adds Deborah as organizer (accepted) and stores each attendee's name as the email address
+- attendees that are no user (nobody@nowhere.com) are accepted without error
+- update_calendar_event with only startDateTime fails when the old end is earlier than the new start ('End time must be after start time'), nothing written
+- update_calendar_event with attendees replaces the whole list and deletes Deborah's organizer row; it writes no invitation mail
+- update_calendar_event with isRecurring=true writes a recurrence rule starting today (2025-10-14) instead of the event's start date; isRecurring=false deletes the rule
+- monthly and yearly recurrences are stored as absoluteMonthly/absoluteYearly with dayOfMonth/month taken from the start; get_calendar_event does not return those two
+- cancel_calendar_event keeps the row, prefixes the title 'Canceled: ', sets showAs=free; the mail subjects get the prefix twice ('Canceled: Canceled: <title>'); a second cancel writes another change row and mails but no second prefix
+- cancel_calendar_event sendCancellation=false still writes the cancellation mails to the attendees; the comment is not in any mail
+- get_calendar_event returns isCancelled=true after a cancel although calendar_events has no such column
+- list_calendar_events returns responseRequested, get_calendar_event does not; list returns location as an object, get as a plain string for a value written by the tools
+- list_calendar_events expands a recurring event into instances with ids like 827_2025-10-21 and isRecurring=false
+- accept_meeting on an event Deborah organizes fails with ErrorCalendarOrganizerCannotRespond; the three response tools write a mail only into Deborah's own folder
+- update_calendar renamed the read-only system calendar Birthdays (canEdit=false) without error
+- delete_calendar on a calendar with events deletes the events too; the default calendar cannot be deleted
+- category names that are not in get_calendar_categories are rejected on create and update; calendar ids that do not exist are rejected
 
 ## mail
 
-### send_new_mail
+### send_mail
 
-Compose a new mail and send it to people, or save it as a draft instead of sending. Tools: `send_email`. Read with: `view_email`, `search_emails`, `get_email_mime`, `list_emails`, `get_conversation_messages`.
+Compose a new mail and send it, or save it as a draft. Tools: `send_email`. Read with: `view_email`, `list_emails`, `search_emails`.
 
 | parameter | type | default | status | read as | stored in | note |
 | --- | --- | --- | --- | --- | --- | --- |
-| `to` | array of string |  | verified | view_email: toRecipients | messages.toRecipients |  |
+| `to` | array of string |  | verified | view_email: toRecipients | messages.toRecipients | an address that is not a user (nobody.here@cultivacore.com) was accepted and stored; no delivery row for it |
 | `subject` | string |  | verified | view_email: subject | messages.subject |  |
-| `body` | string |  | verified | view_email: body | messages.body_content |  |
-| `cc` | array of string |  | verified | view_email: ccRecipients | messages.ccRecipients |  |
-| `bcc` | array of string |  | verified | view_email: bccRecipients | messages.bccRecipients |  |
-| `saveAsDraft` | boolean | false | verified | search_emails: isDraft | messages.isDraft | view_email does not return isDraft; search_emails returns it |
+| `body` | string |  | verified | view_email: body | messages.body_content | the tool stores plain text as body_contentType=text; replies and forwards are stored as html |
+| `cc` | array of string |  | verified | view_email: ccRecipients | messages.ccRecipients | not returned by list_emails or search_emails; get_email_mime shows it as Cc header |
+| `bcc` | array of string |  | verified | view_email: bccRecipients | messages.bccRecipients | not returned by list_emails or search_emails; get_email_mime does not show it |
+| `saveAsDraft` | boolean | false | verified | search_emails: isDraft | messages.isDraft |  |
 | `importance` | string | "normal" | verified | view_email: importance | messages.importance |  |
 
-- messages has isDeliveryReceiptRequested and isReadReceiptRequested (0 on sent mail) but no tool sets them
-- messages.inferenceClassification is always 'focused' for new mail; no tool sets it
-- messages.replyTo exists; no tool sets it
+- a draft lives in folder 171 of Deborah and has no sent/received time
 
 ### reply_to_mail
 
-Reply and send at once, to the sender only or to all recipients of a mail (reply_to_email with replyAll). Tools: `reply_to_email`. Read with: `view_email`, `search_emails`, `get_conversation_messages`.
+Reply (or reply to all) to an existing mail and send at once. Tools: `reply_to_email`. Read with: `view_email`, `list_emails`, `search_emails`, `get_conversation_messages`.
 
 | parameter | type | default | status | read as | stored in | note |
 | --- | --- | --- | --- | --- | --- | --- |
-| `messageId` | string|number |  | verified | get_conversation_messages: conversationId | messages.conversationId |  |
-| `message` | string |  | verified | view_email: body | messages.body_content |  |
-| `cc` | array of string |  | verified | view_email: ccRecipients | messages.ccRecipients |  |
-| `bcc` | array of string |  | verified | view_email: bccRecipients | messages.bccRecipients |  |
-| `replyAll` | boolean | false | verified | view_email: toRecipients | messages.toRecipients | replyAll is not stored; it shows only through toRecipients |
+| `messageId` | string|number |  | verified | get_conversation_messages: conversationId | messages.conversationId | an id that does not exist: ItemNotFound, nothing written |
+| `message` | string |  | verified | get_conversation_messages: body | messages.body_content |  |
+| `cc` | array of string |  | verified | view_email: ccRecipients | messages.ccRecipients | not returned by list_emails, search_emails, get_conversation_messages |
+| `bcc` | array of string |  | verified | view_email: bccRecipients | messages.bccRecipients | not returned by list_emails, search_emails, get_conversation_messages |
+| `replyAll` | boolean | false | verified | view_email: toRecipients | messages.toRecipients |  |
 
 
-### draft_reply
+### save_reply_draft
 
-Prepare a reply (create_reply_draft) or a reply-all (create_reply_all_draft) and keep it in Drafts without sending; send_saved_draft sends it. Tools: `create_reply_draft`, `create_reply_all_draft`. Read with: `view_email`, `search_emails`, `get_conversation_messages`.
+Create a draft reply or reply-all without sending it. Tools: `create_reply_draft`, `create_reply_all_draft`. Read with: `view_email`, `list_emails`, `search_emails`, `get_conversation_messages`.
 
 | parameter | type | default | status | read as | stored in | note |
 | --- | --- | --- | --- | --- | --- | --- |
-| `messageId` | string|number |  | verified | get_conversation_messages: conversationId | messages.conversationId |  |
+| `messageId` | string|number |  | verified | search_emails: conversationId | messages.conversationId | create_reply_all_draft and create_reply_draft differ only in recipients: on 6803 both gave the sender only |
+| `message` | string |  | verified | get_conversation_messages: body | messages.body_content |  |
+| `cc` | array of string |  | verified | view_email: ccRecipients | messages.ccRecipients | not returned by list_emails or search_emails |
+| `bcc` | array of string |  | verified | view_email: bccRecipients | messages.bccRecipients | not probed on create_reply_all_draft |
+
+
+### save_forward_draft
+
+Create a draft that forwards a mail, without sending. Tools: `create_forward_draft`. Read with: `view_email`, `list_emails`, `search_emails`.
+
+| parameter | type | default | status | read as | stored in | note |
+| --- | --- | --- | --- | --- | --- | --- |
+| `messageId` | string|number |  | verified | search_emails: conversationId | messages.conversationId |  |
 | `message` | string |  | verified | view_email: body | messages.body_content |  |
-| `cc` | array of string |  | verified | view_email: ccRecipients | messages.ccRecipients |  |
-| `bcc` | array of string |  | verified | view_email: bccRecipients | messages.bccRecipients |  |
+| `toRecipients` | array of string |  | verified | view_email: toRecipients | messages.toRecipients |  |
+| `cc` | array of string |  | unusable |  |  | the tool accepts cc but drops it; create_reply_draft stores it |
+| `bcc` | array of string |  | unusable |  |  | the tool accepts bcc but drops it |
 
 
 ### forward_mail
 
-Forward a mail to other people and send it at once (forward_email), or keep the forward as a draft (create_forward_draft). Tools: `forward_email`, `create_forward_draft`. Read with: `view_email`, `search_emails`, `get_conversation_messages`.
+Forward an existing mail to other people and send at once. Tools: `forward_email`. Read with: `view_email`, `list_emails`, `search_emails`.
 
 | parameter | type | default | status | read as | stored in | note |
 | --- | --- | --- | --- | --- | --- | --- |
-| `messageId` | string|number |  | verified | view_email: subject | messages.subject |  |
+| `messageId` | string|number |  | verified | search_emails: conversationId | messages.conversationId |  |
 | `message` | string |  | verified | view_email: body | messages.body_content |  |
 | `toRecipients` | array of string |  | verified | view_email: toRecipients | messages.toRecipients |  |
-| `cc` | array of string |  | unusable | view_email: ccRecipients |  | only create_forward_draft has this parameter; the application accepts it and drops it. forward_email has no cc parameter. |
-| `bcc` | array of string |  | unusable | view_email: bccRecipients |  | only create_forward_draft has this parameter; the application drops it |
 
+- forward_email has no cc or bcc parameter
 
 ### send_saved_draft
 
-Send a draft that was saved earlier. Tools: `send_draft`. Read with: `search_emails`, `view_email`.
+Send a draft that was saved earlier. Tools: `send_draft`. Read with: `view_email`, `list_emails`, `search_emails`.
 
 | parameter | type | default | status | read as | stored in | note |
 | --- | --- | --- | --- | --- | --- | --- |
-| `messageId` | string|number |  | verified | search_emails: folderId | messages.parentFolderId |  |
+| `messageId` | string|number |  | verified | view_email: sentDateTime | messages.isDraft |  |
 
 
-### attach_file_to_draft
+### mark_mail_read
 
-Add a file to a draft mail. Tools: `add_email_attachment`. Read with: `list_email_attachments`, `get_email_attachment`.
-
-| parameter | type | default | status | read as | stored in | note |
-| --- | --- | --- | --- | --- | --- | --- |
-| `messageId` | string|number |  | verified | list_email_attachments: id | attachments.sourceId |  |
-| `name` | string |  | verified | list_email_attachments: name | attachments.name |  |
-| `textContent` | string |  | verified | get_email_attachment: contentBytes | attachments.filePath | the attachments.content column stays empty; the content is in a file named in filePath |
-| `htmlContent` | string |  | verified | get_email_attachment: contentBytes | attachments.filePath |  |
-| `contentBytes` | string (base64) |  | verified | get_email_attachment: contentBytes | attachments.filePath |  |
-| `contentType` | string |  | verified | list_email_attachments: contentType | attachments.contentType |  |
-| `isInline` | boolean |  | verified | list_email_attachments: isInline | attachments.isInline |  |
-
-
-### set_read_state
-
-Mark mails read or unread. Tools: `mark_email_read`. Read with: `view_email`, `list_emails`, `search_emails`.
+Mark mails read or unread. Tools: `mark_email_read`. Read with: `list_emails`, `view_email`.
 
 | parameter | type | default | status | read as | stored in | note |
 | --- | --- | --- | --- | --- | --- | --- |
-| `messageIds` | array of string|number |  | verified | view_email: isRead | email_folders.emailId |  |
-| `isRead` | boolean |  | verified | view_email: isRead | email_folders.isRead |  |
+| `messageIds` | array |  | verified | list_emails: isRead | email_folders.isRead |  |
+| `isRead` | boolean |  | verified | list_emails: isRead | email_folders.isRead | the grader ignores read marks |
 
-- view_email has markAsRead (default false), a read tool that writes: with true it also marks the whole conversation read
 
-### flag_mail_for_follow_up
+### flag_mail
 
-Flag a mail for follow-up, mark the follow-up complete, or remove the flag. Tools: `flag_email`. Read with: `view_email`, `list_emails`, `search_emails`.
+Flag a mail for follow-up, clear the flag or mark it complete. Tools: `flag_email`. Read with: `view_email`, `list_emails`, `get_conversation_messages`.
 
 | parameter | type | default | status | read as | stored in | note |
 | --- | --- | --- | --- | --- | --- | --- |
-| `messageIds` | array of string|number |  | verified | view_email: flag.flagStatus | messages.flagStatus |  |
+| `messageIds` | array |  | verified | view_email: id | messages.id |  |
 | `flagStatus` | string |  | verified | view_email: flag.flagStatus | messages.flagStatus |  |
 
-- messages has no flag due date or start date column; no tool sets one
+
+### move_mail
+
+Move mails to another folder (system or custom). Tools: `move_email`. Read with: `list_emails`, `search_emails`.
+
+| parameter | type | default | status | read as | stored in | note |
+| --- | --- | --- | --- | --- | --- | --- |
+| `messageIds` | array |  | verified | list_emails: id | email_folders.emailId |  |
+| `destinationFolder` | string |  | verified | list_emails: folder (the request argument) | email_folders.folderId | the folder is the argument of the read tool, not a field of the item; search_emails returns folderId |
+
+- the tool description restricts moves by source folder; only Inbox -> custom folder was tried
+
+### copy_mail
+
+Copy mails into another folder. Tools: `copy_email`. Read with: `list_emails`.
+
+| parameter | type | default | status | read as | stored in | note |
+| --- | --- | --- | --- | --- | --- | --- |
+| `messageIds` | array |  | verified | list_emails: id | messages.id |  |
+| `destinationId` | string|number |  | verified | list_emails: folder (the request argument) | email_folders.folderId |  |
+
+
+### archive_mail
+
+Move mails to the Archive folder. Tools: `archive_email`. Read with: `list_emails`.
+
+| parameter | type | default | status | read as | stored in | note |
+| --- | --- | --- | --- | --- | --- | --- |
+| `messageIds` | array |  | verified | list_emails: id | email_folders.folderId |  |
+
 
 ### delete_mail
 
-Delete mails: first call moves them to Deleted Items, a call on a mail already there deletes it for good. Tools: `delete_email`. Read with: `search_emails`, `list_emails`.
+Delete mails (first to Deleted Items, then for good). Tools: `delete_email`. Read with: `list_emails`.
 
 | parameter | type | default | status | read as | stored in | note |
 | --- | --- | --- | --- | --- | --- | --- |
-| `messageIds` | array of string|number |  | verified | search_emails: folderId | email_folders.folderId |  |
-
-
-### move_mail_to_folder
-
-File mails in a folder: move to any folder (move_email) or archive (archive_email). Tools: `move_email`, `archive_email`. Read with: `search_emails`, `list_emails`.
-
-| parameter | type | default | status | read as | stored in | note |
-| --- | --- | --- | --- | --- | --- | --- |
-| `messageIds` | array of string|number |  | verified | search_emails: folderId | email_folders.folderId | seed messages.parentFolderId is NULL for 5816 of 6806 rows; the grader must use email_folders.folderId |
-| `destinationFolder` | string |  | verified | search_emails: folderId | email_folders.folderId |  |
-
-
-### copy_mail_to_folder
-
-Put a copy of a mail in another folder. Tools: `copy_email`. Read with: `search_emails`, `list_emails`.
-
-| parameter | type | default | status | read as | stored in | note |
-| --- | --- | --- | --- | --- | --- | --- |
-| `messageIds` | array of string|number |  | verified | search_emails: id | messages.id |  |
-| `destinationId` | string|number |  | verified | search_emails: folderId | email_folders.folderId |  |
+| `messageIds` | array |  | verified | list_emails: id | email_folders.folderId |  |
 
 
 ### create_mail_folder
 
-Create a custom mail folder, top level or inside another folder. Tools: `create_mail_folder`. Read with: `list_mail_folders`.
+Create a custom mail folder, top level or under another folder. Tools: `create_mail_folder`. Read with: `list_mail_folders`.
 
 | parameter | type | default | status | read as | stored in | note |
 | --- | --- | --- | --- | --- | --- | --- |
 | `displayName` | string |  | verified | list_mail_folders: displayName | folders.displayName |  |
-| `parentFolderId` | string|number |  | write-only |  | folders.parentFolderId | only the create response shows the parent; list_mail_folders has no parent field, and there is no get-folder tool |
+| `parentFolderId` | string|number |  | write-only |  | folders.parentFolderId | no read tool returns the parent; id 99999 gives 'InternalServerError: Failed to create folder' |
 
 
 ### create_mail_category
 
-Create a mail category (a coloured label). Tools: `create_email_category`. Read with: `list_email_categories`, `get_email_category`.
+Create a mail category. Tools: `create_email_category`. Read with: `list_email_categories`, `get_email_category`.
 
 | parameter | type | default | status | read as | stored in | note |
 | --- | --- | --- | --- | --- | --- | --- |
 | `displayName` | string |  | verified | get_email_category: displayName | categories.displayName |  |
-| `color` | string |  | verified | get_email_category: color | categories.color |  |
+| `color` | string |  | verified | get_email_category: color | categories.color | the database holds a hex, the tools show presetN |
 
-- no tool puts a category on a mail: messages.categories (JSON text, e.g. ["Project","Status","Update"] on 100 mails) and message_categories (0 rows) cannot be written, so a category convention cannot be followed
+- no tool puts a category on a mail; mails carry names in messages.categories (e.g. ["Project","Status","Update"] on 100 mails) that are not rows of categories
 
-### change_mail_category
+### edit_mail_category
 
-Rename a mail category or change its colour. Tools: `update_email_category`. Read with: `get_email_category`, `list_email_categories`.
+Rename a mail category or change its color. Tools: `update_email_category`. Read with: `get_email_category`.
 
 | parameter | type | default | status | read as | stored in | note |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -315,41 +324,159 @@ Rename a mail category or change its colour. Tools: `update_email_category`. Rea
 
 ### delete_mail_category
 
-Delete a mail category. Tools: `delete_email_category`. Read with: `get_email_category`, `list_email_categories`.
+Delete a mail category. Tools: `delete_email_category`. Read with: `list_email_categories`.
 
 | parameter | type | default | status | read as | stored in | note |
 | --- | --- | --- | --- | --- | --- | --- |
-| `categoryId` | number |  | verified | get_email_category: id | categories.id |  |
+| `categoryId` | number |  | verified | list_email_categories: id | categories.id |  |
 
 
-### turn_flagged_mail_into_task
+### attach_file_to_draft
 
-Create a to-do task from a mail. Tools: `create_task_from_email`. Read with: `get_todo_task`.
+Add an attachment to a draft mail. Tools: `add_email_attachment`. Read with: `list_email_attachments`, `view_email`.
 
 | parameter | type | default | status | read as | stored in | note |
 | --- | --- | --- | --- | --- | --- | --- |
-| `emailId` | string|number |  | write-only |  | task_linked_resources.externalId | get_todo_task returns title and body copied from the mail but not the link to the mail |
+| `messageId` | string|number |  | verified | list_email_attachments: id | attachments.sourceId |  |
+| `name` | string |  | verified | list_email_attachments: name | attachments.name |  |
+| `textContent` | string |  | verified | list_email_attachments: size | attachments.size | content not read back |
+| `htmlContent` | string |  | not-probed |  |  |  |
+| `contentBytes` | string |  | not-probed |  |  |  |
+| `contentType` | string |  | verified | list_email_attachments: contentType | attachments.contentType |  |
+| `isInline` | boolean |  | verified | list_email_attachments: isInline | attachments.isInline |  |
 
-- the tool description says 'from a flagged email' but an unflagged mail works
+
+### create_task_from_email
+
+Turn a mail into a to-do task. Tools: `create_task_from_email`. Read with: `view_email`.
+
+| parameter | type | default | status | read as | stored in | note |
+| --- | --- | --- | --- | --- | --- | --- |
+| `emailId` | string|number |  | write-only |  | task_linked_resources.externalId | no mail-area read tool shows the link; the task is read through the todo area (not explored) |
+
+
+### What reading costs
+
+| read tool | finds items by | limit | one item | measured | fields it leaves out | note |
+| --- | --- | --- | --- | --- | --- | --- |
+| `list_emails` | a folder (name), offset | limit max 100 (160 and 2000 are rejected by the schema); offset pages; newest first | 1,000 chars | limit 10: 10 items 10,245 chars; limit 40: 40 items 42,101; sent limit 40: 39,762; limit 100 sent: 101,443; limit 100 inbox at offset 200: 108,535 (over the 100,000 cut); growth is linear | ccRecipients, bccRecipients, body | no text search, a page of 100 is already over the cut-off |
+| `search_emails` | a text query, folder, from, to, dateFrom/dateTo, readStatus, hasAttachments | default 50; asked 200 and 400: 100 items only | 990 chars | 'Looker' default: 50 items 49,382; limit 200: 100 items 98,918; limit 400: 100 items; from emily.bailey with a month range: 18 items 18,519 | ccRecipients, bccRecipients, body | the cc filter returned nothing in 4 tries (even for mails with cc: sent folder, and an existing mail with cc); the to filter finds existing mails but not those written by the tools (their toRecipients have no name); no offset |
+| `get_conversation_messages` | a conversationId | limit/offset pages | 1,870 chars | conversation 6800: 10 items 18,683; limit 2 returns body, parentFolderId, total | ccRecipients, bccRecipients | returns the body in full |
+| `view_email` | an id | one item | 899 chars | 6862: 899 chars; mail 1 (74 recipients, long body): 11,624 | - | item size is 899 for a short mail and 11,624 for mail 1 (74 recipients, long body); returns ccRecipients and bccRecipients, the only reader of bcc |
+| `list_mail_folders` | nothing | none | 110 chars | 7 system folders 746 chars; with my two folders 9 | parentFolderId |  |
+| `list_email_categories` | nothing | none | 80 chars | 56 built-in categories 4,404 chars; my created ones appear after them | - |  |
+| `get_email_category` | a category id | one item | 70 chars | 70 chars | - |  |
+| `list_email_attachments` | a message id | one item per attachment | 206 chars | one attachment 206 chars | - |  |
 
 ### Unexpected behaviour
 
-- move_email description says Inbox can move only to deleted or archive; moving an inbox mail to 'junk' succeeded (email_folders 169->173)
-- move_email to 'sent' (from Sent Items) reported 'moved to sent' success but the diff showed no change
-- move_email from Drafts to archive was rejected with 'Allowed destinations: Deleted Items'
-- move_email to an unknown folder was rejected (InvalidDestination); copy_email to an unknown folder failed with InternalServerError; create_mail_folder with an unknown parent was rejected (BadRequest)
-- mark_email_read on one mail changed the read state of all mails in its conversation (messages 6801, 6802 and email_folders of 6800 changed when 6803 was marked read); view_email with markAsRead=true did the same for conversation 4410/4411/4412
-- messages.isRead and email_folders.isRead are two columns; in the baseline they disagree on 1053 of 1306 inbox rows; mark_email_read(false) changed both columns, mark_email_read(true) changed email_folders for the mail and messages for other mails of the conversation
-- seed messages have messages.parentFolderId NULL (5816 of 6806); the folder of a mail is in email_folders.folderId; move/archive/delete/copy also set messages.parentFolderId
-- an email_folders row exists for Deborah and one for each recipient of a sent mail: all share one messages row. email_folders for Deborah also holds rows with folderId 519 and 520 (another user's folders) in the baseline
-- create_forward_draft accepted cc and bcc and stored neither (ccRecipients and bccRecipients were empty on the saved draft)
-- send_email stores body_contentType='text' even for an HTML body; reply and forward store 'html' with a quoted header block
-- reply_to_email on a mail that Deborah sent herself (4416) put Deborah in toRecipients
-- create_task_from_email works on an unflagged mail and flags it; a second call returns the same task; flag_email notFlagged on the mail then deleted the task
-- flag_email has no due or start date; messages has no such column
-- add_email_attachment on a mail that is not a draft failed with InternalServerError
-- category colour is stored as hex ('#FF0000' for preset0, '#FF1493' for preset7, '#808080' for preset12) and returned as a preset name
-- list_email_categories lists categories with negative ids that are not in the categories table; update_email_category on one is rejected
-- send_email accepted an address outside the company (example.org); the mail was stored and sent with no error
-- the application time is 2025-10-14T00:00; sent/receivedDateTime of new mail is 2025-10-14T00:0x:xx
+- send_email, reply and forward stores toRecipients/ccRecipients/bccRecipients without names ({emailAddress:{address}}), existing mails have names; the to filter of search_emails then misses the new mails (search 'to donna.ford' in sent found 24 old mails, not 6862)
+- search_emails cc filter returned 'No emails found' every time, also for a sent mail with cc james.henderson and for an existing mail with cc
+- search_emails limit above 100 is cut to 100 items; list_emails rejects limit above 100
+- create_forward_draft accepts cc and bcc but stores neither; create_reply_draft stores both
+- reply_to_email with replyAll true on a mail with 74 recipients addressed 74; without replyAll 1 recipient
+- copy_email writes a new messages row (a new id) with the original's fields; the id is not the original's
+- archive_email on 4416 worked on a mail in Sent Items: it moves from any folder
+- delete_email first moves to Deleted Items; deleting again removes the email_folders row but not the messages row
+- mark_email_read on 4415 marked 4416 (same conversation) read as well
+- create_task_from_email also flags the mail (flagStatus=flagged) and creates the to-do list 'Tasks'
+- a bcc is visible to the sender through view_email but not through list/search
+- sent mails get body_contentType text while replies and forwards are html with the quoted original
+- create_mail_folder with a parent that does not exist: InternalServerError, nothing written; move_email with an unknown folder: InvalidDestination, nothing written
+- update_email_category/create colors are stored as hex in categories.color while the tools show presetN; no tool assigns a category to a mail
+- sending to an address that is no user is accepted (no delivery row, no bounce)
+
+## teams
+
+### create_channel
+
+Create a channel in a team; also creates a folder for it in the team's drive. Tools: `create_channel`. Read with: `get_channel`, `list_team_channels`.
+
+| parameter | type | default | status | read as | stored in | note |
+| --- | --- | --- | --- | --- | --- | --- |
+| `teamId` | string/number |  | verified | list_teams: id | channels.teamId | identifies where the item goes; not a convention |
+| `displayName` | string |  | verified | get_channel: displayName | channels.displayName | duplicate name in one team is rejected |
+| `description` | string |  | verified | get_channel: description | channels.description | the application fills a description when none is given, unlike existing data which mostly has none |
+| `membershipType` | string | "standard" | verified | get_channel: membershipType | channels.membershipType | private channel still appears in Deborah's list_team_channels |
+
+- channels.isFavoriteByDefault (18 of 45 are 1) is stored 0 and no tool sets it; get_channel returns it
+- channels.moderationMode and layout are always anyone/posts; no tool sets them
+- get_team returns visibility, which no tool sets
+
+### post_channel_message
+
+Post a new top-level message in a channel, optionally with a subject. Tools: `send_channel_message`. Read with: `get_channel_message`, `get_channel_messages`.
+
+| parameter | type | default | status | read as | stored in | note |
+| --- | --- | --- | --- | --- | --- | --- |
+| `teamId` | string/number |  | verified | list_teams: id | channels.teamId | identifies where the item goes; not a convention |
+| `channelId` | string/number |  | verified | get_channel_messages: (listed under the channel) | channel_messages.channelId | identifies where the item goes; channel 1 (team 1) is Forbidden |
+| `message` | string |  | verified | get_channel_message: body.content | channel_messages.bodyContent | also shown cut to about 100 characters as preview in get_channel_messages |
+| `subject` | string |  | verified | get_channel_message: subject | channel_messages.subject | the application stores messageType='message' for every message sent, also with a subject; existing subject messages have 'regular' |
+| `replyToId` | string/number |  | unusable |  |  | not part of posting a new message; probed in reply_in_thread |
+
+- channel_messages.importance (high in 67 of 21,637 messages) is returned by get_channel_message but no tool sets it; every sent message is normal
+- bodyContentType html (187 existing messages) can only be set by update_channel_message
+
+### reply_in_thread
+
+Reply to an existing channel message; it is posted as a threaded reply of that message. Tools: `send_channel_message`. Read with: `get_channel_message`, `get_channel_messages`.
+
+| parameter | type | default | status | read as | stored in | note |
+| --- | --- | --- | --- | --- | --- | --- |
+| `teamId` | string/number |  | verified | list_teams: id | channels.teamId | identifies where the item goes; not a convention |
+| `channelId` | string/number |  | verified | get_channel_messages: (listed under the channel) | channel_messages.channelId | replyToId from another channel (7): InternalServerError 'Failed to create message', nothing written |
+| `message` | string |  | verified | get_channel_message: body.content | channel_messages.bodyContent |  |
+| `subject` | string |  | verified | get_channel_message: subject | channel_messages.subject |  |
+| `replyToId` | string/number |  | verified | get_channel_message: replyToId | channel_messages.replyToId | reply to a reply is not probed; existing replyToId points to a thread root |
+
+
+### edit_channel_message
+
+Change the text of an existing channel message the user wrote. Tools: `update_channel_message`. Read with: `get_channel_message`, `get_channel_messages`.
+
+| parameter | type | default | status | read as | stored in | note |
+| --- | --- | --- | --- | --- | --- | --- |
+| `teamId` | string/number |  | verified | list_teams: id | channels.teamId | identifies where the item goes; not a convention |
+| `channelId` | string/number |  | verified | get_channel_message: id | channel_messages.channelId | identifies the item |
+| `messageId` | string/number |  | verified | get_channel_message: id | channel_messages.id | identifies the item; only own messages |
+| `content` | string |  | verified | get_channel_message: body.content | channel_messages.bodyContent | lastModifiedDateTime changes (null -> time) |
+| `contentType` | string | "text" | verified | get_channel_message: body.contentType | channel_messages.bodyContentType | omitting it resets an html message to text |
+
+
+### delete_channel_message
+
+Soft-delete a channel message: the row stays, deletedDateTime is set. Tools: `delete_channel_message`. Read with: `get_channel_message`, `get_channel_messages`.
+
+| parameter | type | default | status | read as | stored in | note |
+| --- | --- | --- | --- | --- | --- | --- |
+| `teamId` | string/number |  | verified | list_teams: id | channels.teamId | identifies where the item goes; not a convention |
+| `channelId` | string/number |  | verified | get_channel_message: id | channel_messages.channelId | identifies the item |
+| `messageId` | string/number |  | verified | get_channel_message: id | channel_messages.deletedDateTime | identifies the item; the effect (deletedDateTime) is visible only as the item disappearing; updating a deleted message: 'Message not found' |
+
+
+### What reading costs
+
+| read tool | finds items by | limit | one item | measured | fields it leaves out | note |
+| --- | --- | --- | --- | --- | --- | --- |
+| `get_channel_messages` | team id and channel id only | limit default 20, maximum 50 (limit 200 and 1000 rejected by validation); no offset or paging, newest first, so only the newest 50 messages of a channel can be seen | 260 chars | default: 20 items, 5,195 characters; limit 50: 50 items, 13,215 characters (about 260 characters per item, body cut to about 100 characters) | body.contentType, importance, lastModifiedDateTime, mentions, attachments, full body text | no text search; includes replies in the same flat list with replyToId; channel 6 of team 2 has 2,668 messages |
+| `get_channel_message` | team id, channel id and message id | one item | 380 chars | one message: 338 to 399 characters | channelId, teamId | returns the full body, contentType, importance |
+| `get_channel` | team id and channel id | one item | 276 chars | one channel: 253 to 276 characters | - | the only tool that returns membershipType and isFavoriteByDefault |
+| `list_team_channels` | team id | none; every channel of the team | 90 chars | team 2: 5 channels, 438 characters; 8 channels, 741 characters | membershipType | returns id, displayName, description only |
+
+### Unexpected behaviour
+
+- get_team, list_team_channels, get_channel, get_channel_messages and send on teams other than 2 and 9 return 'Forbidden: Access denied'; create_channel on teams 1 and 999 returns OK with the text 'Access denied...' and writes nothing (an OK result, not a tool error)
+- create_channel without description stores '<displayName> channel'; existing channels mostly have none (35 of 45)
+- create_channel with an existing name in the team fails with Conflict; nothing written
+- create_channel also inserts a drive folder (drive_items) and links it in channels.filesFolderId
+- send_channel_message with a replyToId that does not exist, or that is in another channel, fails with a generic InternalServerError 'Failed to create message'
+- send_channel_message always stores messageType 'message' and importance 'normal', and bodyContentType 'text', even if the message contains HTML; existing subject messages are messageType 'regular'
+- a reply writes an activities row for the author of the replied message and a followed_threads row for Deborah
+- update_channel_message without contentType sets bodyContentType back to text (an html message became text); with content only the same row is changed and lastModifiedDateTime is set
+- update_channel_message on another user's message: 'You can only edit your own messages' (OK result, no write)
+- delete_channel_message is a soft delete (deletedDateTime); a deleted message is 'not found' to get_channel_message, update and the list
+- get_channel_messages shows at most 50 items and has no offset, so older messages of a busy channel cannot be reached by it
+- private channel created by Deborah appears in her list_team_channels
+- get_channel_messages previews cut message text to about 100 characters
 

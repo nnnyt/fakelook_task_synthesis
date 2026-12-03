@@ -1,12 +1,9 @@
 {
  "id": "send_team_mail",
- "functions": [
-  "send_new_mail"
- ],
+ "work": {
+  "send_email": "team_routine_mail"
+ },
  "says": "A colleague's mail asks Deborah to send a routine mail for a team this time (a weekly update, a reminder, a summary) and gives the content. The team has sent such mails before.",
  "goal": "exactly one new mail from Deborah with the given content to the right people",
- "keep": "nothing else changes",
- "items": {
-  "send_new_mail": "team_routine_mail"
- }
+ "keep": "nothing else changes"
 }

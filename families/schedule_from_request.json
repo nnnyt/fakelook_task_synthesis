@@ -1,12 +1,9 @@
 {
  "id": "schedule_from_request",
- "functions": [
-  "schedule_meeting"
- ],
+ "work": {
+  "create_calendar_event": "team_meeting"
+ },
  "says": "A colleague's mail asks Deborah to set up the next meeting of a team. The mail gives the day, a time window that is wider than the meeting, the length and the people. Deborah's calendar already has something in part of that window.",
  "goal": "exactly one new calendar event for that meeting: on the day, inside the window, of the given length, free of conflicts with Deborah's calendar, with exactly the named people",
- "keep": "nothing else changes",
- "items": {
-  "schedule_meeting": "team_meeting"
- }
+ "keep": "nothing else changes"
 }

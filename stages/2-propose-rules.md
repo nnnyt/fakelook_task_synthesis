@@ -29,8 +29,9 @@ Run every command from the root of the repository.
   behaviour: they say what does not work.
 - `families/*.json`: the kinds of task that later stages write, and
   `families/_items.json`: the kinds of item a task can be about (a team's regular
-  meeting, a team's routine mail, ...). A rule is useful only when some family does
-  one of its functions on one of its items.
+  meeting, a team's routine mail, ...). A family's `work` says which tool it uses
+  on which kind of item. A rule is useful only when some family uses a tool of one of
+  the rule's functions on one of the rule's items.
 - `python3 -m synth.rules list`: the rules that exist. Do not write a second rule for
   the same parameters.
 
@@ -125,6 +126,9 @@ Write each rule to `rules/<id>.json`. A `value` rule:
   with theirs) and/or `company` (every team does it with its items of this kind). A
   world picks one scope and one value for each rule it uses, and never two rules that
   fix the same parameter.
+- `teams`: optional. Give it only when the convention needs something that Deborah's
+  account has for some teams only (the catalog says which teams' channels she can
+  read and write): the names of the teams where it can be used.
 - `applies_when`: what the request must leave open for the rule to matter.
 - `naive`: what an agent does that does not look at the history.
 - `evidence`: how past items show the convention: the table and column, what stays the

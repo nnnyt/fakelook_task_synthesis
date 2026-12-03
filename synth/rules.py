@@ -34,11 +34,20 @@ def items():
     return json.loads((config.REPO / "families" / "_items.json").read_text())
 
 
-def applies(rule, family):
+def tools_of(rule, cat=None):
+    """The write tools behind a rule's functions. A family names its work by tool, because tool
+    names are the environment's; function ids are chosen by the stage that explores it."""
+    if "tools" in rule:
+        return rule["tools"]
+    cat = cat or catalog()
+    return sorted({t for fn in rule["functions"] for t in cat.get(fn, {}).get("tools", [])})
+
+
+def applies(rule, family, cat=None):
     """True when a task of this family needs the rule: the family does one of the rule's functions
-    on a kind of item that the rule is about."""
+    on a kind of item that the rule is about. `family["work"]` is {tool: kind of item}."""
     kinds = set(rule["applies_to"]["items"])
-    return any(family.get("items", {}).get(fn) in kinds for fn in rule["functions"] if fn in family["functions"])
+    return any(family["work"].get(t) in kinds for t in tools_of(rule, cat))
 
 
 def slots(rule):
@@ -98,6 +107,8 @@ def check_rule(rid, rule, cat):
             e.append("only a process rule has 'action'")
         if not params:
             e.append("'parameters' must name at least one parameter")
+    if "teams" in rule and not (isinstance(rule["teams"], list) and rule["teams"]):
+        e.append("'teams', when given, is a non-empty list of team names")
     cond = rule.get("condition")
     if kind == "conditional":
         if not (isinstance(cond, dict) and all(isinstance(cond.get(k), str) and len(cond[k]) >= 10 for k in ("says", "holds_when", "else"))):
@@ -105,7 +116,7 @@ def check_rule(rid, rule, cat):
     elif cond:
         e.append("only a conditional rule has 'condition'")
     if "applies_to" in rule and at.get("items") and not set(at["items"]) - set(known):
-        if not any(applies(rule, f) for f in families().values() if fns):
+        if not any(applies(rule, f, cat) for f in families().values() if fns):
             e.append("no task family does one of its functions on one of its items (see families/*.json)")
     if not set(rule.get("scopes", [])) or set(rule.get("scopes", [])) - SCOPES:
         e.append(f"'scopes' must be a non-empty subset of {sorted(SCOPES)}")

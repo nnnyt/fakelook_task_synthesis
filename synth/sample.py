@@ -57,7 +57,7 @@ def convention(rule, value, scope, team):
     where = "every team" if scope == "company" else f"the {team} team"
     says = f"In {where}, for {rule['applies_to']['kind']}: " + (rule["condition"]["says"] + ", " if rule.get("condition") else "") + value["says"]
     c = dict(rule=rule["id"], kind=rule["kind"], scope=scope, value=value["id"], says=says, applies_to=rule["applies_to"],
-             parameters=rule.get("parameters", []), functions=rule["functions"], check=value["check"], leak=value["leak"],
+             parameters=rule.get("parameters", []), functions=rule["functions"], tools=rules_mod.tools_of(rule), check=value["check"], leak=value["leak"],
              naive=rule["naive"], evidence=rule["evidence"], applies_when=rule["applies_when"])
     for key in ("action", "condition"):
         if rule.get(key):
@@ -93,7 +93,7 @@ def new(n_worlds, n_tasks, seed, pair):
                 if have >= target[kind]:
                     break
                 over = any(sum(k2 in c["applies_to"]["items"] for c in chosen) >= target[k2] for k2 in r["applies_to"]["items"])
-                if r in chosen or kind not in r["applies_to"]["items"] or over or rules_mod.slots(r) & taken:
+                if r in chosen or kind not in r["applies_to"]["items"] or over or rules_mod.slots(r) & taken or team not in r.get("teams", [team]):
                     continue                  # two conventions on one parameter would contradict
                 chosen.append(r); taken |= rules_mod.slots(r); rule_use[rid] += 1
         letters = "ab" if pair else "a"

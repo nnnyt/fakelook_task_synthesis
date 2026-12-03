@@ -1,12 +1,9 @@
 {
  "id": "reschedule_meeting",
- "functions": [
-  "edit_meeting"
- ],
+ "work": {
+  "update_calendar_event": "team_meeting"
+ },
  "says": "An upcoming meeting of a team is on Deborah's calendar; setup.py writes it, with attendees and a description. A colleague's mail asks to move it to another day and gives a window there. The request is about the move only, so what the team does at every such meeting still applies.",
  "goal": "the same event row is moved into the new window and keeps its length, its attendees and its description; no second event is created",
- "keep": "the event's id, attendees and description",
- "items": {
-  "edit_meeting": "team_meeting"
- }
+ "keep": "the event's id, attendees and description"
 }

@@ -1,0 +1,553 @@
+{
+ "area": "teams",
+ "functions": [
+  {
+   "id": "create_channel",
+   "summary": "Create a channel in a team; also creates a folder for it in the team's drive.",
+   "tools": [
+    "create_channel"
+   ],
+   "object": "team channel",
+   "read_with": [
+    "get_channel",
+    "list_team_channels"
+   ],
+   "parameters": [
+    {
+     "name": "teamId",
+     "type": "string/number",
+     "status": "verified",
+     "probe": "wrote 2; diff shows the row in team 2; read tools list the item under team 2. Team 1 and 999: 'Access denied' text (OK, no write); only teams 2 and 9 are visible to Deborah",
+     "read": {
+      "tool": "list_teams",
+      "field": "id"
+     },
+     "db": {
+      "table": "channels",
+      "column": "teamId"
+     },
+     "existing": "8 teams in the data, 2 visible to Deborah (Product=2, All Company=9)",
+     "note": "identifies where the item goes; not a convention"
+    },
+    {
+     "name": "displayName",
+     "type": "string",
+     "status": "verified",
+     "probe": "wrote PROBE-teams-01; diff channels.displayName=PROBE-teams-01; get_channel returns displayName. Max 50 chars (schema). Same name again in the team: Conflict error, nothing written",
+     "read": {
+      "tool": "get_channel",
+      "field": "displayName"
+     },
+     "db": {
+      "table": "channels",
+      "column": "displayName"
+     },
+     "existing": "free text; names in 45 channels, e.g. General, planning, projects, ship-it",
+     "note": "duplicate name in one team is rejected"
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "stored_default": "<displayName> channel",
+     "status": "verified",
+     "probe": "not given: stored '<displayName> channel' (PROBE-teams-01 channel); wrote 'PROBE desc 02': stored as given; both returned by get_channel and list_team_channels",
+     "read": {
+      "tool": "get_channel",
+      "field": "description"
+     },
+     "db": {
+      "table": "channels",
+      "column": "description"
+     },
+     "existing": "null in 35 of 45 channels, text in 10; no existing channel has the generated '<name> channel' form",
+     "note": "the application fills a description when none is given, unlike existing data which mostly has none"
+    },
+    {
+     "name": "membershipType",
+     "type": "string",
+     "choices": [
+      "standard",
+      "private",
+      "shared"
+     ],
+     "default": "standard",
+     "stored_default": "standard",
+     "status": "verified",
+     "probe": "wrote private and shared; diff shows channels.membershipType=private/shared; get_channel returns membershipType (list_team_channels does not)",
+     "read": {
+      "tool": "get_channel",
+      "field": "membershipType"
+     },
+     "db": {
+      "table": "channels",
+      "column": "membershipType"
+     },
+     "existing": "standard in 45 of 45 channels; private and shared never occur",
+     "note": "private channel still appears in Deborah's list_team_channels"
+    }
+   ],
+   "side_effects": [
+    "writes one row to drive_items: a folder named like the channel in the team's drive (parentId=7, driveId=2), channels.filesFolderId points to it"
+   ],
+   "notes": [
+    "channels.isFavoriteByDefault (18 of 45 are 1) is stored 0 and no tool sets it; get_channel returns it",
+    "channels.moderationMode and layout are always anyone/posts; no tool sets them",
+    "get_team returns visibility, which no tool sets"
+   ]
+  },
+  {
+   "id": "post_channel_message",
+   "summary": "Post a new top-level message in a channel, optionally with a subject.",
+   "tools": [
+    "send_channel_message"
+   ],
+   "object": "channel message",
+   "read_with": [
+    "get_channel_message",
+    "get_channel_messages"
+   ],
+   "parameters": [
+    {
+     "name": "teamId",
+     "type": "string/number",
+     "status": "verified",
+     "probe": "wrote 2; diff shows the row in team 2; read tools list the item under team 2. Team 1 and 999: 'Access denied' text (OK, no write); only teams 2 and 9 are visible to Deborah",
+     "read": {
+      "tool": "list_teams",
+      "field": "id"
+     },
+     "db": {
+      "table": "channels",
+      "column": "teamId"
+     },
+     "existing": "8 teams in the data, 2 visible to Deborah (Product=2, All Company=9)",
+     "note": "identifies where the item goes; not a convention"
+    },
+    {
+     "name": "channelId",
+     "type": "string/number",
+     "status": "verified",
+     "probe": "wrote 6; diff channel_messages.channelId=6; get_channel_messages on channel 6 lists it. Channel of another team (7 with team given wrongly): 'Team ID does not match' / generic InternalServerError, nothing written",
+     "read": {
+      "tool": "get_channel_messages",
+      "field": "(listed under the channel)"
+     },
+     "db": {
+      "table": "channel_messages",
+      "column": "channelId"
+     },
+     "note": "identifies where the item goes; channel 1 (team 1) is Forbidden"
+    },
+    {
+     "name": "message",
+     "type": "string",
+     "status": "verified",
+     "probe": "wrote PROBE-teams-msg-01; diff bodyContent=PROBE-teams-msg-01, bodyContentType=text; get_channel_message body.content equal. HTML in the text is stored unchanged with contentType text",
+     "read": {
+      "tool": "get_channel_message",
+      "field": "body.content"
+     },
+     "db": {
+      "table": "channel_messages",
+      "column": "bodyContent"
+     },
+     "existing": "free text, 21,450 text and 187 html; most under 200 characters",
+     "note": "also shown cut to about 100 characters as preview in get_channel_messages"
+    },
+    {
+     "name": "subject",
+     "type": "string",
+     "stored_default": null,
+     "status": "verified",
+     "probe": "wrote PROBE-subject-02; diff subject=PROBE-subject-02; get_channel_message returns subject, get_channel_messages too. Not given: null",
+     "read": {
+      "tool": "get_channel_message",
+      "field": "subject"
+     },
+     "db": {
+      "table": "channel_messages",
+      "column": "subject"
+     },
+     "existing": "null in 21,521 messages, set in 116 (those have messageType 'regular'); the 116 subjects are announcement titles like 'Upcoming Marketing Strategy Meeting'",
+     "note": "the application stores messageType='message' for every message sent, also with a subject; existing subject messages have 'regular'"
+    },
+    {
+     "name": "replyToId",
+     "type": "string/number",
+     "status": "unusable",
+     "probe": "not given in this function: stored null, a top-level message",
+     "note": "not part of posting a new message; probed in reply_in_thread"
+    }
+   ],
+   "side_effects": [],
+   "notes": [
+    "channel_messages.importance (high in 67 of 21,637 messages) is returned by get_channel_message but no tool sets it; every sent message is normal",
+    "bodyContentType html (187 existing messages) can only be set by update_channel_message"
+   ]
+  },
+  {
+   "id": "reply_in_thread",
+   "summary": "Reply to an existing channel message; it is posted as a threaded reply of that message.",
+   "tools": [
+    "send_channel_message"
+   ],
+   "object": "channel message (reply)",
+   "read_with": [
+    "get_channel_message",
+    "get_channel_messages"
+   ],
+   "parameters": [
+    {
+     "name": "teamId",
+     "type": "string/number",
+     "status": "verified",
+     "probe": "wrote 2; diff shows the row in team 2; read tools list the item under team 2. Team 1 and 999: 'Access denied' text (OK, no write); only teams 2 and 9 are visible to Deborah",
+     "read": {
+      "tool": "list_teams",
+      "field": "id"
+     },
+     "db": {
+      "table": "channels",
+      "column": "teamId"
+     },
+     "existing": "8 teams in the data, 2 visible to Deborah (Product=2, All Company=9)",
+     "note": "identifies where the item goes; not a convention"
+    },
+    {
+     "name": "channelId",
+     "type": "string/number",
+     "status": "verified",
+     "probe": "wrote 6 with replyToId 17734; diff channelId=6; listed in channel 6",
+     "read": {
+      "tool": "get_channel_messages",
+      "field": "(listed under the channel)"
+     },
+     "db": {
+      "table": "channel_messages",
+      "column": "channelId"
+     },
+     "note": "replyToId from another channel (7): InternalServerError 'Failed to create message', nothing written"
+    },
+    {
+     "name": "message",
+     "type": "string",
+     "status": "verified",
+     "probe": "wrote PROBE-teams-reply-03; diff bodyContent equal; get_channel_message body.content equal",
+     "read": {
+      "tool": "get_channel_message",
+      "field": "body.content"
+     },
+     "db": {
+      "table": "channel_messages",
+      "column": "bodyContent"
+     },
+     "existing": "see post_channel_message",
+     "note": ""
+    },
+    {
+     "name": "subject",
+     "type": "string",
+     "status": "verified",
+     "probe": "wrote PROBE-subject-09 with replyToId 17734; diff subject=PROBE-subject-09; get_channel_message returns subject",
+     "read": {
+      "tool": "get_channel_message",
+      "field": "subject"
+     },
+     "db": {
+      "table": "channel_messages",
+      "column": "subject"
+     },
+     "existing": "replies: see post_channel_message",
+     "note": ""
+    },
+    {
+     "name": "replyToId",
+     "type": "string/number",
+     "status": "verified",
+     "probe": "wrote 17734; diff replyToId=17734; get_channel_message and get_channel_messages return replyToId=17734. Non-existing id 99999: InternalServerError 'Failed to create message', nothing written",
+     "read": {
+      "tool": "get_channel_message",
+      "field": "replyToId"
+     },
+     "db": {
+      "table": "channel_messages",
+      "column": "replyToId"
+     },
+     "existing": "null in 3,519 messages (top-level), set in 18,118 replies",
+     "note": "reply to a reply is not probed; existing replyToId points to a thread root"
+    }
+   ],
+   "side_effects": [
+    "writes one row to activities: replyToChannel notification for the author of the replied message (here System Bot)",
+    "writes one row to followed_threads: Deborah follows the thread (userId=24, messageId=root)"
+   ],
+   "notes": []
+  },
+  {
+   "id": "edit_channel_message",
+   "summary": "Change the text of an existing channel message the user wrote.",
+   "tools": [
+    "update_channel_message"
+   ],
+   "object": "channel message",
+   "read_with": [
+    "get_channel_message",
+    "get_channel_messages"
+   ],
+   "parameters": [
+    {
+     "name": "teamId",
+     "type": "string/number",
+     "status": "verified",
+     "probe": "wrote 2; diff shows the row in team 2; read tools list the item under team 2. Team 1 and 999: 'Access denied' text (OK, no write); only teams 2 and 9 are visible to Deborah",
+     "read": {
+      "tool": "list_teams",
+      "field": "id"
+     },
+     "db": {
+      "table": "channels",
+      "column": "teamId"
+     },
+     "existing": "8 teams in the data, 2 visible to Deborah (Product=2, All Company=9)",
+     "note": "identifies where the item goes; not a convention"
+    },
+    {
+     "name": "channelId",
+     "type": "string/number",
+     "status": "verified",
+     "probe": "wrote 6; same row 21638 updated (~ in diff, no new row)",
+     "read": {
+      "tool": "get_channel_message",
+      "field": "id"
+     },
+     "db": {
+      "table": "channel_messages",
+      "column": "channelId"
+     },
+     "note": "identifies the item"
+    },
+    {
+     "name": "messageId",
+     "type": "string/number",
+     "status": "verified",
+     "probe": "wrote 21638 (own message); diff shows '~ channel_messages id 21638', no new row; deleted id 21640: 'Message not found'; id 17734 of System Bot: 'You can only edit your own messages'",
+     "read": {
+      "tool": "get_channel_message",
+      "field": "id"
+     },
+     "db": {
+      "table": "channel_messages",
+      "column": "id"
+     },
+     "note": "identifies the item; only own messages"
+    },
+    {
+     "name": "content",
+     "type": "string",
+     "status": "verified",
+     "probe": "wrote PROBE-teams-upd-05 <i>x</i>; diff bodyContent changed, lastModifiedDateTime set; get_channel_message body.content equal",
+     "read": {
+      "tool": "get_channel_message",
+      "field": "body.content"
+     },
+     "db": {
+      "table": "channel_messages",
+      "column": "bodyContent"
+     },
+     "existing": "see post_channel_message",
+     "note": "lastModifiedDateTime changes (null -> time)"
+    },
+    {
+     "name": "contentType",
+     "type": "string",
+     "choices": [
+      "text",
+      "html"
+     ],
+     "default": "text",
+     "stored_default": "text",
+     "status": "verified",
+     "probe": "wrote html; diff bodyContentType text -> html; get_channel_message body.contentType=html. Update without contentType set it back from html to text",
+     "read": {
+      "tool": "get_channel_message",
+      "field": "body.contentType"
+     },
+     "db": {
+      "table": "channel_messages",
+      "column": "bodyContentType"
+     },
+     "existing": "text in 21,450 messages, html in 187",
+     "note": "omitting it resets an html message to text"
+    }
+   ],
+   "side_effects": [],
+   "notes": []
+  },
+  {
+   "id": "delete_channel_message",
+   "summary": "Soft-delete a channel message: the row stays, deletedDateTime is set.",
+   "tools": [
+    "delete_channel_message"
+   ],
+   "object": "channel message",
+   "read_with": [
+    "get_channel_message",
+    "get_channel_messages"
+   ],
+   "parameters": [
+    {
+     "name": "teamId",
+     "type": "string/number",
+     "status": "verified",
+     "probe": "wrote 2; diff shows the row in team 2; read tools list the item under team 2. Team 1 and 999: 'Access denied' text (OK, no write); only teams 2 and 9 are visible to Deborah",
+     "read": {
+      "tool": "list_teams",
+      "field": "id"
+     },
+     "db": {
+      "table": "channels",
+      "column": "teamId"
+     },
+     "existing": "8 teams in the data, 2 visible to Deborah (Product=2, All Company=9)",
+     "note": "identifies where the item goes; not a convention"
+    },
+    {
+     "name": "channelId",
+     "type": "string/number",
+     "status": "verified",
+     "probe": "wrote 6; same row updated",
+     "read": {
+      "tool": "get_channel_message",
+      "field": "id"
+     },
+     "db": {
+      "table": "channel_messages",
+      "column": "channelId"
+     },
+     "note": "identifies the item"
+    },
+    {
+     "name": "messageId",
+     "type": "string/number",
+     "status": "verified",
+     "probe": "wrote 21640 (own reply); diff '~ channel_messages id 21640: deletedDateTime null -> time', no row removed; get_channel_message then says 'Message not found' and get_channel_messages no longer lists it",
+     "read": {
+      "tool": "get_channel_message",
+      "field": "id"
+     },
+     "db": {
+      "table": "channel_messages",
+      "column": "deletedDateTime"
+     },
+     "existing": "deletedDateTime null in all 21,637 messages",
+     "note": "identifies the item; the effect (deletedDateTime) is visible only as the item disappearing; updating a deleted message: 'Message not found'"
+    }
+   ],
+   "side_effects": [],
+   "notes": []
+  }
+ ],
+ "reading": [
+  {
+   "tool": "get_channel_messages",
+   "finds_by": [
+    "team id and channel id only"
+   ],
+   "limit": "limit default 20, maximum 50 (limit 200 and 1000 rejected by validation); no offset or paging, newest first, so only the newest 50 messages of a channel can be seen",
+   "item_chars": 260,
+   "typical": "default: 20 items, 5,195 characters; limit 50: 50 items, 13,215 characters (about 260 characters per item, body cut to about 100 characters)",
+   "not_returned": [
+    "body.contentType",
+    "importance",
+    "lastModifiedDateTime",
+    "mentions",
+    "attachments",
+    "full body text"
+   ],
+   "note": "no text search; includes replies in the same flat list with replyToId; channel 6 of team 2 has 2,668 messages"
+  },
+  {
+   "tool": "get_channel_message",
+   "finds_by": [
+    "team id, channel id and message id"
+   ],
+   "limit": "one item",
+   "item_chars": 380,
+   "typical": "one message: 338 to 399 characters",
+   "not_returned": [
+    "channelId",
+    "teamId"
+   ],
+   "note": "returns the full body, contentType, importance"
+  },
+  {
+   "tool": "get_channel",
+   "finds_by": [
+    "team id and channel id"
+   ],
+   "limit": "one item",
+   "item_chars": 276,
+   "typical": "one channel: 253 to 276 characters",
+   "not_returned": [],
+   "note": "the only tool that returns membershipType and isFavoriteByDefault"
+  },
+  {
+   "tool": "list_team_channels",
+   "finds_by": [
+    "team id"
+   ],
+   "limit": "none; every channel of the team",
+   "item_chars": 90,
+   "typical": "team 2: 5 channels, 438 characters; 8 channels, 741 characters",
+   "not_returned": [
+    "membershipType"
+   ],
+   "note": "returns id, displayName, description only"
+  }
+ ],
+ "skipped": [
+  {
+   "tool": "list_teams",
+   "why": "read tool for team ids only; returns the 2 teams Deborah can see (2 and 9)"
+  },
+  {
+   "tool": "get_team",
+   "why": "no write tool of this area changes a team"
+  },
+  {
+   "tool": "list_team_members",
+   "why": "no write tool of this area changes team members"
+  },
+  {
+   "tool": "search_chat_messages",
+   "why": "searches chats (direct and group), which no tool writes; 826 hits for 'product', 20 items 7,205 characters by default"
+  },
+  {
+   "tool": "list_user_chats",
+   "why": "chats have no write tool"
+  },
+  {
+   "tool": "get_chat_messages",
+   "why": "chats have no write tool"
+  },
+  {
+   "tool": "get_chat_details",
+   "why": "chats have no write tool"
+  }
+ ],
+ "behaviours": [
+  "get_team, list_team_channels, get_channel, get_channel_messages and send on teams other than 2 and 9 return 'Forbidden: Access denied'; create_channel on teams 1 and 999 returns OK with the text 'Access denied...' and writes nothing (an OK result, not a tool error)",
+  "create_channel without description stores '<displayName> channel'; existing channels mostly have none (35 of 45)",
+  "create_channel with an existing name in the team fails with Conflict; nothing written",
+  "create_channel also inserts a drive folder (drive_items) and links it in channels.filesFolderId",
+  "send_channel_message with a replyToId that does not exist, or that is in another channel, fails with a generic InternalServerError 'Failed to create message'",
+  "send_channel_message always stores messageType 'message' and importance 'normal', and bodyContentType 'text', even if the message contains HTML; existing subject messages are messageType 'regular'",
+  "a reply writes an activities row for the author of the replied message and a followed_threads row for Deborah",
+  "update_channel_message without contentType sets bodyContentType back to text (an html message became text); with content only the same row is changed and lastModifiedDateTime is set",
+  "update_channel_message on another user's message: 'You can only edit your own messages' (OK result, no write)",
+  "delete_channel_message is a soft delete (deletedDateTime); a deleted message is 'not found' to get_channel_message, update and the list",
+  "get_channel_messages shows at most 50 items and has no offset, so older messages of a busy channel cannot be reached by it",
+  "private channel created by Deborah appears in her list_team_channels",
+  "get_channel_messages previews cut message text to about 100 characters"
+ ]
+}
