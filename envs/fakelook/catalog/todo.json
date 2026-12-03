@@ -1,0 +1,959 @@
+{
+  "area": "todo",
+  "functions": [
+    {
+      "id": "make_list",
+      "summary": "Create a new, empty to-do list.",
+      "tools": [
+        "create_todo_list"
+      ],
+      "object": "to-do list",
+      "read_with": [
+        "list_todo_lists",
+        "get_todo_list"
+      ],
+      "parameters": [
+        {
+          "name": "displayName",
+          "type": "string",
+          "status": "verified",
+          "probe": "wrote 'PROBE-todo-01'; diff shows todo_task_lists.displayName; list_todo_lists and get_todo_list return displayName",
+          "read": {
+            "tool": "list_todo_lists",
+            "field": "displayName"
+          },
+          "db": {
+            "table": "todo_task_lists",
+            "column": "displayName"
+          },
+          "existing": "none: the base database has no to-do lists, tasks or steps for any user",
+          "note": ""
+        }
+      ],
+      "side_effects": [],
+      "notes": [
+        "the list is stored with userId = the logged-in user, isOwner=1, isShared=0 and wellknownListName null (read as 'none'); no tool sets isShared, isOwner or wellknownListName"
+      ]
+    },
+    {
+      "id": "rename_list",
+      "summary": "Give a to-do list another name.",
+      "tools": [
+        "update_todo_list"
+      ],
+      "object": "to-do list",
+      "read_with": [
+        "list_todo_lists",
+        "get_todo_list"
+      ],
+      "parameters": [
+        {
+          "name": "listId",
+          "type": "string/number",
+          "status": "verified",
+          "probe": "listId=2; diff shows todo_task_lists {'id': 2} updated, the same row; list_todo_lists returns id=2. 999 -> 'The specified task list was not found'",
+          "read": {
+            "tool": "list_todo_lists",
+            "field": "id"
+          },
+          "db": {
+            "table": "todo_task_lists",
+            "column": "id"
+          },
+          "existing": "none: the base database has no to-do lists, tasks or steps for any user",
+          "note": "selects the list"
+        },
+        {
+          "name": "displayName",
+          "type": "string",
+          "status": "verified",
+          "probe": "wrote 'PROBE-todo-11'; diff shows displayName 'PROBE-todo-01' -> 'PROBE-todo-11' and lastModifiedDateTime; list_todo_lists returns the new name",
+          "read": {
+            "tool": "list_todo_lists",
+            "field": "displayName"
+          },
+          "db": {
+            "table": "todo_task_lists",
+            "column": "displayName"
+          },
+          "existing": "none: the base database has no to-do lists, tasks or steps for any user",
+          "note": ""
+        }
+      ],
+      "side_effects": [],
+      "notes": [
+        "lastModifiedDateTime of a list is stored but no tool returns it"
+      ]
+    },
+    {
+      "id": "delete_list",
+      "summary": "Delete a to-do list with everything in it.",
+      "tools": [
+        "delete_todo_list"
+      ],
+      "object": "to-do list",
+      "read_with": [
+        "list_todo_lists"
+      ],
+      "parameters": [
+        {
+          "name": "listId",
+          "type": "string/number",
+          "status": "verified",
+          "probe": "listId=2; diff shows todo_task_lists {'id': 2} deleted and its tasks 4 and 5 deleted; list_todo_lists no longer returns id 2. 999 -> not found. The default list (1) -> 'Forbidden: Cannot delete system task lists'",
+          "read": {
+            "tool": "list_todo_lists",
+            "field": "id"
+          },
+          "db": {
+            "table": "todo_task_lists",
+            "column": "id"
+          },
+          "existing": "none: the base database has no to-do lists, tasks or steps for any user",
+          "note": "selects the list"
+        }
+      ],
+      "side_effects": [
+        "deletes every task of the list (todo_tasks) and their steps"
+      ],
+      "notes": []
+    },
+    {
+      "id": "add_task",
+      "summary": "Put a task on a to-do list, with due time, reminder, importance, recurrence and categories.",
+      "tools": [
+        "create_todo_task"
+      ],
+      "object": "to-do task",
+      "read_with": [
+        "get_todo_task",
+        "list_todo_tasks",
+        "get_todo_list",
+        "list_todo_smart_list_tasks"
+      ],
+      "parameters": [
+        {
+          "name": "listId",
+          "type": "string/number",
+          "stored_default": "the id of the user's default list 'Tasks'",
+          "status": "verified",
+          "probe": "wrote 2 (a list made with create_todo_list); diff shows todo_tasks.listId=2; get_todo_list 2 and list_todo_tasks listId=2 return the task, get_todo_task without listId does not find it. Left out: listId=1, the default list. 999 -> 'The specified task list was not found'",
+          "read": {
+            "tool": "list_todo_tasks",
+            "field": "listId"
+          },
+          "db": {
+            "table": "todo_tasks",
+            "column": "listId"
+          },
+          "existing": "none: the base database has no to-do lists, tasks or steps for any user",
+          "note": "a task result does not carry the list id as a field: the list is known from the listId of the call that returned it (and from '@odata.context' in get_todo_task). A string '2' works like the number"
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "status": "verified",
+          "probe": "wrote 'PROBE-todo-03'; diff shows todo_tasks.title; get_todo_task returns title",
+          "read": {
+            "tool": "get_todo_task",
+            "field": "title"
+          },
+          "db": {
+            "table": "todo_tasks",
+            "column": "title"
+          },
+          "existing": "none: the base database has no to-do lists, tasks or steps for any user",
+          "note": ""
+        },
+        {
+          "name": "body",
+          "type": "string",
+          "stored_default": null,
+          "status": "verified",
+          "probe": "wrote 'PROBE-todo-03 body'; diff shows todo_tasks.body; get_todo_task returns body.content",
+          "read": {
+            "tool": "get_todo_task",
+            "field": "body.content"
+          },
+          "db": {
+            "table": "todo_tasks",
+            "column": "body"
+          },
+          "existing": "none: the base database has no to-do lists, tasks or steps for any user",
+          "note": "bodyContentType is always 'text'; the body field is left out when there is none"
+        },
+        {
+          "name": "importance",
+          "type": "integer",
+          "choices": [
+            0,
+            1
+          ],
+          "stored_default": 0,
+          "status": "verified",
+          "probe": "wrote 1; diff shows todo_tasks.importance=1; get_todo_task returns importance='high'",
+          "read": {
+            "tool": "get_todo_task",
+            "field": "importance"
+          },
+          "db": {
+            "table": "todo_tasks",
+            "column": "importance"
+          },
+          "existing": "none: the base database has no to-do lists, tasks or steps for any user",
+          "note": "0 is read as 'normal', 1 as 'high'"
+        },
+        {
+          "name": "status",
+          "type": "integer",
+          "choices": [
+            0,
+            1
+          ],
+          "stored_default": 0,
+          "status": "verified",
+          "probe": "wrote 1; diff shows status=1 and completedDateTime = the time of the call; get_todo_task returns status='completed'",
+          "read": {
+            "tool": "get_todo_task",
+            "field": "status"
+          },
+          "db": {
+            "table": "todo_tasks",
+            "column": "status"
+          },
+          "existing": "none: the base database has no to-do lists, tasks or steps for any user",
+          "note": "0 is read as 'notStarted', 1 as 'completed'"
+        },
+        {
+          "name": "dueDateTime",
+          "type": "string",
+          "stored_default": null,
+          "status": "verified",
+          "probe": "wrote '2025-10-20T09:00:00Z'; diff shows todo_tasks.dueDateTime; get_todo_task returns dueDateTime.dateTime with timeZone 'UTC'. Also stored as given: '2025-10-14' and '2025-10-15T23:30:00+02:00'",
+          "read": {
+            "tool": "get_todo_task",
+            "field": "dueDateTime.dateTime"
+          },
+          "db": {
+            "table": "todo_tasks",
+            "column": "dueDateTime"
+          },
+          "existing": "none: the base database has no to-do lists, tasks or steps for any user",
+          "note": "the string is not checked or normalised; without a due time the field is null"
+        },
+        {
+          "name": "reminderDateTime",
+          "type": "string",
+          "stored_default": null,
+          "status": "verified",
+          "probe": "wrote '2025-10-19T15:45:00Z'; diff shows reminderDateTime and isReminderOn=1; get_todo_task returns reminderDateTime.dateTime and isReminderOn=true. 'not a date' was stored as given too",
+          "read": {
+            "tool": "get_todo_task",
+            "field": "reminderDateTime.dateTime"
+          },
+          "db": {
+            "table": "todo_tasks",
+            "column": "reminderDateTime"
+          },
+          "existing": "none: the base database has no to-do lists, tasks or steps for any user",
+          "note": "sets isReminderOn; the string is not checked"
+        },
+        {
+          "name": "recurrence",
+          "type": "string",
+          "choices": [
+            "daily",
+            "weekdays",
+            "weekly",
+            "monthly",
+            "yearly"
+          ],
+          "stored_default": null,
+          "status": "verified",
+          "probe": "wrote 'weekly'; diff shows todo_tasks.recurrence='\"RRULE:FREQ=WEEKLY\"'; get_todo_task returns recurrence='RRULE:FREQ=WEEKLY'. daily, monthly, yearly probed too",
+          "read": {
+            "tool": "get_todo_task",
+            "field": "recurrence"
+          },
+          "db": {
+            "table": "todo_tasks",
+            "column": "recurrence"
+          },
+          "existing": "none: the base database has no to-do lists, tasks or steps for any user",
+          "note": "stored as a JSON string holding an RRULE and returned as the RRULE, not as the word: daily='RRULE:FREQ=DAILY', weekdays='RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR', weekly='RRULE:FREQ=WEEKLY', monthly='RRULE:FREQ=MONTHLY', yearly='RRULE:FREQ=YEARLY'. It is only a label: completing a recurring task made no next task"
+        },
+        {
+          "name": "categories",
+          "type": "array",
+          "choices": [
+            "Blue category",
+            "Green category",
+            "Orange category",
+            "Purple category",
+            "Red category",
+            "Yellow category",
+            "myDay:YYYY-MM-DD"
+          ],
+          "stored_default": null,
+          "status": "verified",
+          "probe": "wrote ['Purple category','myDay:2025-10-14']; diff shows todo_tasks.categories='[\"Purple category\",\"myDay:2025-10-14\"]'; get_todo_task returns the list. ['PROBE-cat'] -> 'InternalServerError: Failed to create task', no task made",
+          "read": {
+            "tool": "get_todo_task",
+            "field": "categories"
+          },
+          "db": {
+            "table": "todo_tasks",
+            "column": "categories"
+          },
+          "existing": "none: the base database has no to-do lists, tasks or steps for any user",
+          "note": "stored as a JSON array in one text column. Only the six colour names and 'myDay:YYYY-MM-DD' are accepted; any other name fails the whole call with 'InternalServerError'. The field is left out of a result when the column is null"
+        }
+      ],
+      "side_effects": [
+        "without listId, when the user has no default list yet: writes one row to todo_task_lists (displayName 'Tasks', wellknownListName 'defaultList')"
+      ],
+      "notes": [
+        "createdDateTime and lastModifiedDateTime are set by the application and returned by get_todo_task and list_todo_tasks; no tool sets them",
+        "completedDateTime is set by the application when status becomes 1; a task created with status=1 gets the time of creation",
+        "task_linked_resources (a link from a task to a mail) exists as a table, is empty, and no todo tool writes or returns it"
+      ]
+    },
+    {
+      "id": "change_task",
+      "summary": "Change a task: complete or reopen it, retitle it, set due time, reminder, importance, recurrence or categories.",
+      "tools": [
+        "update_todo_task"
+      ],
+      "object": "to-do task",
+      "read_with": [
+        "get_todo_task",
+        "list_todo_tasks",
+        "get_todo_list",
+        "list_todo_smart_list_tasks"
+      ],
+      "parameters": [
+        {
+          "name": "listId",
+          "type": "string/number",
+          "status": "unusable",
+          "probe": "task 1 was in list 1: listId=2 -> 'The specified task was not found'; listId=999 -> 'The specified task list was not found'; no listId -> the default list; no diff ever showed todo_tasks.listId changing",
+          "note": "only says where the task is: it must be the list that holds the task (the default list when left out). No tool moves a task to another list"
+        },
+        {
+          "name": "taskId",
+          "type": "string/number",
+          "status": "verified",
+          "probe": "taskId=1; diff shows todo_tasks {'id': 1} updated, the same row; get_todo_task returns id=1; taskId=999 -> 'The specified task was not found'",
+          "read": {
+            "tool": "get_todo_task",
+            "field": "id"
+          },
+          "db": {
+            "table": "todo_tasks",
+            "column": "id"
+          },
+          "existing": "none: the base database has no to-do lists, tasks or steps for any user",
+          "note": "selects the task"
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "status": "verified",
+          "probe": "wrote 'PROBE-todo-06' on task 1; diff shows todo_tasks.title 'PROBE-todo-02' -> 'PROBE-todo-06'; get_todo_task returns title='PROBE-todo-06'",
+          "read": {
+            "tool": "get_todo_task",
+            "field": "title"
+          },
+          "db": {
+            "table": "todo_tasks",
+            "column": "title"
+          },
+          "existing": "none: the base database has no to-do lists, tasks or steps for any user",
+          "note": ""
+        },
+        {
+          "name": "body",
+          "type": "string",
+          "status": "verified",
+          "probe": "wrote 'PROBE-todo-06 body'; diff shows todo_tasks.body null -> that text; get_todo_task returns body.content",
+          "read": {
+            "tool": "get_todo_task",
+            "field": "body.content"
+          },
+          "db": {
+            "table": "todo_tasks",
+            "column": "body"
+          },
+          "existing": "none: the base database has no to-do lists, tasks or steps for any user",
+          "note": "body.contentType is always 'text'"
+        },
+        {
+          "name": "importance",
+          "type": "integer",
+          "choices": [
+            0,
+            1
+          ],
+          "status": "verified",
+          "probe": "wrote 1; diff shows todo_tasks.importance 0 -> 1; get_todo_task returns importance='high'",
+          "read": {
+            "tool": "get_todo_task",
+            "field": "importance"
+          },
+          "db": {
+            "table": "todo_tasks",
+            "column": "importance"
+          },
+          "existing": "none: the base database has no to-do lists, tasks or steps for any user",
+          "note": "0 is read as 'normal', 1 as 'high'"
+        },
+        {
+          "name": "status",
+          "type": "integer",
+          "choices": [
+            0,
+            1
+          ],
+          "status": "verified",
+          "probe": "wrote 1; diff shows status 0 -> 1 and completedDateTime null -> the time of the call; get_todo_task returns status='completed' and completedDateTime. Wrote 0: status 1 -> 0, completedDateTime -> null",
+          "read": {
+            "tool": "get_todo_task",
+            "field": "status"
+          },
+          "db": {
+            "table": "todo_tasks",
+            "column": "status"
+          },
+          "existing": "none: the base database has no to-do lists, tasks or steps for any user",
+          "note": "0 is read as 'notStarted', 1 as 'completed'. The application sets and clears completedDateTime itself"
+        },
+        {
+          "name": "dueDateTime",
+          "type": "string",
+          "status": "verified",
+          "probe": "wrote '2025-10-22T17:00:00Z'; diff shows todo_tasks.dueDateTime null -> that value; get_todo_task returns dueDateTime.dateTime",
+          "read": {
+            "tool": "get_todo_task",
+            "field": "dueDateTime.dateTime"
+          },
+          "db": {
+            "table": "todo_tasks",
+            "column": "dueDateTime"
+          },
+          "existing": "none: the base database has no to-do lists, tasks or steps for any user",
+          "note": "the string is stored as given"
+        },
+        {
+          "name": "reminderDateTime",
+          "type": "string",
+          "status": "verified",
+          "probe": "wrote '2025-10-21T08:15:00Z'; diff shows reminderDateTime null -> that value and isReminderOn 0 -> 1; get_todo_task returns reminderDateTime.dateTime and isReminderOn=true. Wrote null: rejected by input validation ('expected string, received null')",
+          "read": {
+            "tool": "get_todo_task",
+            "field": "reminderDateTime.dateTime"
+          },
+          "db": {
+            "table": "todo_tasks",
+            "column": "reminderDateTime"
+          },
+          "existing": "none: the base database has no to-do lists, tasks or steps for any user",
+          "note": "the description says 'set to null to clear', but null is rejected: a reminder cannot be removed with the tools"
+        },
+        {
+          "name": "recurrence",
+          "type": "string/null",
+          "choices": [
+            "daily",
+            "weekdays",
+            "weekly",
+            "monthly",
+            "yearly",
+            null
+          ],
+          "status": "verified",
+          "probe": "wrote 'weekdays'; diff shows todo_tasks.recurrence null -> '\"RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR\"'; get_todo_task returns recurrence='RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR'. null was accepted on a task without recurrence (no change); clearing an existing one was not probed",
+          "read": {
+            "tool": "get_todo_task",
+            "field": "recurrence"
+          },
+          "db": {
+            "table": "todo_tasks",
+            "column": "recurrence"
+          },
+          "existing": "none: the base database has no to-do lists, tasks or steps for any user",
+          "note": "stored as a JSON string holding an RRULE and returned as the RRULE, not as the word: daily='RRULE:FREQ=DAILY', weekdays='RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR', weekly='RRULE:FREQ=WEEKLY', monthly='RRULE:FREQ=MONTHLY', yearly='RRULE:FREQ=YEARLY'. It is only a label: completing a recurring task made no next task"
+        },
+        {
+          "name": "categories",
+          "type": "array",
+          "choices": [
+            "Blue category",
+            "Green category",
+            "Orange category",
+            "Purple category",
+            "Red category",
+            "Yellow category",
+            "myDay:YYYY-MM-DD"
+          ],
+          "status": "verified",
+          "probe": "wrote ['Red category','myDay:2025-10-14']; diff shows todo_tasks.categories '[]' -> '[\"Red category\",\"myDay:2025-10-14\"]'; get_todo_task returns the same list. [] stores '[]'. ['Red category','PROBE-cat'] -> 'InternalServerError: Failed to update task', nothing stored",
+          "read": {
+            "tool": "get_todo_task",
+            "field": "categories"
+          },
+          "db": {
+            "table": "todo_tasks",
+            "column": "categories"
+          },
+          "existing": "none: the base database has no to-do lists, tasks or steps for any user",
+          "note": "stored as a JSON array in one text column. Only the six colour names and 'myDay:YYYY-MM-DD' are accepted; any other name fails the whole call with 'InternalServerError'. The field is left out of a result when the column is null. The list replaces the old one"
+        }
+      ],
+      "side_effects": [],
+      "notes": [
+        "every successful update sets lastModifiedDateTime",
+        "a task cannot be moved to another list"
+      ]
+    },
+    {
+      "id": "delete_task",
+      "summary": "Delete a task and its steps.",
+      "tools": [
+        "delete_todo_task"
+      ],
+      "object": "to-do task",
+      "read_with": [
+        "get_todo_task",
+        "list_todo_tasks"
+      ],
+      "parameters": [
+        {
+          "name": "listId",
+          "type": "string/number",
+          "status": "unusable",
+          "probe": "task 2 was in list 2: without listId -> 'The specified task was not found'; with listId=2 it was deleted",
+          "note": "only says where the task is; it must be the list that holds the task (the default list when left out)"
+        },
+        {
+          "name": "taskId",
+          "type": "string/number",
+          "status": "verified",
+          "probe": "taskId=2 with listId=2; diff shows todo_tasks {'id': 2} deleted and its step 1 deleted; 999 -> 'The specified task was not found'",
+          "read": {
+            "tool": "get_todo_task",
+            "field": "id"
+          },
+          "db": {
+            "table": "todo_tasks",
+            "column": "id"
+          },
+          "existing": "none: the base database has no to-do lists, tasks or steps for any user",
+          "note": "selects the task"
+        }
+      ],
+      "side_effects": [
+        "deletes the steps of the task (todo_task_steps)"
+      ],
+      "notes": []
+    },
+    {
+      "id": "add_step",
+      "summary": "Add a step (checklist item) to a task.",
+      "tools": [
+        "create_todo_step"
+      ],
+      "object": "to-do step",
+      "read_with": [
+        "list_todo_steps",
+        "get_todo_step",
+        "get_todo_task"
+      ],
+      "parameters": [
+        {
+          "name": "listId",
+          "type": "string/number",
+          "status": "unusable",
+          "probe": "task 2 was in list 2: with listId=2 the step was made; without listId -> 'The specified task was not found'",
+          "note": "only says where the task is; it must be the list that holds the task (the default list when left out)"
+        },
+        {
+          "name": "taskId",
+          "type": "string/number",
+          "status": "verified",
+          "probe": "wrote 2; diff shows todo_task_steps.taskId=2; get_todo_task 2 returns the step under checklistItems. 999 -> 'The specified task was not found'",
+          "read": {
+            "tool": "get_todo_task",
+            "field": "checklistItems"
+          },
+          "db": {
+            "table": "todo_task_steps",
+            "column": "taskId"
+          },
+          "existing": "none: the base database has no to-do lists, tasks or steps for any user",
+          "note": "a step result does not carry the task id as a field; get_todo_step shows it only inside '@odata.context'"
+        },
+        {
+          "name": "displayName",
+          "type": "string",
+          "status": "verified",
+          "probe": "wrote 'PROBE-todo-04'; diff shows todo_task_steps.displayName; list_todo_steps returns displayName",
+          "read": {
+            "tool": "list_todo_steps",
+            "field": "displayName"
+          },
+          "db": {
+            "table": "todo_task_steps",
+            "column": "displayName"
+          },
+          "existing": "none: the base database has no to-do lists, tasks or steps for any user",
+          "note": ""
+        },
+        {
+          "name": "isChecked",
+          "type": "boolean",
+          "choices": [
+            true,
+            false
+          ],
+          "default": false,
+          "stored_default": 0,
+          "status": "verified",
+          "probe": "wrote true; diff shows todo_task_steps.isChecked=1; list_todo_steps returns isChecked=true",
+          "read": {
+            "tool": "list_todo_steps",
+            "field": "isChecked"
+          },
+          "db": {
+            "table": "todo_task_steps",
+            "column": "isChecked"
+          },
+          "existing": "none: the base database has no to-do lists, tasks or steps for any user",
+          "note": ""
+        }
+      ],
+      "side_effects": [],
+      "notes": [
+        "the application numbers the steps of a task in displayOrder (0, 1, ...); no tool sets or returns it, and the tools list steps in that order",
+        "adding a step does not change the task's lastModifiedDateTime"
+      ]
+    },
+    {
+      "id": "change_step",
+      "summary": "Rename a step or tick it off.",
+      "tools": [
+        "update_todo_step"
+      ],
+      "object": "to-do step",
+      "read_with": [
+        "list_todo_steps",
+        "get_todo_step",
+        "get_todo_task"
+      ],
+      "parameters": [
+        {
+          "name": "stepId",
+          "type": "string/number",
+          "status": "verified",
+          "probe": "stepId=1; diff shows todo_task_steps {'id': 1} updated, the same row; get_todo_step returns id=1. 999 -> 'The specified checklist item was not found'",
+          "read": {
+            "tool": "get_todo_step",
+            "field": "id"
+          },
+          "db": {
+            "table": "todo_task_steps",
+            "column": "id"
+          },
+          "existing": "none: the base database has no to-do lists, tasks or steps for any user",
+          "note": "selects the step; no list or task id is needed"
+        },
+        {
+          "name": "displayName",
+          "type": "string",
+          "status": "verified",
+          "probe": "wrote 'PROBE-todo-10'; diff shows displayName 'PROBE-todo-04' -> 'PROBE-todo-10'; update result and get_todo_task return it",
+          "read": {
+            "tool": "get_todo_step",
+            "field": "displayName"
+          },
+          "db": {
+            "table": "todo_task_steps",
+            "column": "displayName"
+          },
+          "existing": "none: the base database has no to-do lists, tasks or steps for any user",
+          "note": ""
+        },
+        {
+          "name": "isChecked",
+          "type": "boolean",
+          "choices": [
+            true,
+            false
+          ],
+          "status": "verified",
+          "probe": "wrote true; diff shows isChecked 0 -> 1; the result returns isChecked=true",
+          "read": {
+            "tool": "get_todo_step",
+            "field": "isChecked"
+          },
+          "db": {
+            "table": "todo_task_steps",
+            "column": "isChecked"
+          },
+          "existing": "none: the base database has no to-do lists, tasks or steps for any user",
+          "note": ""
+        }
+      ],
+      "side_effects": [],
+      "notes": [
+        "the diff of checking a step showed only the step row: the task row was not touched"
+      ]
+    },
+    {
+      "id": "delete_step",
+      "summary": "Remove a step from a task.",
+      "tools": [
+        "delete_todo_step"
+      ],
+      "object": "to-do step",
+      "read_with": [
+        "list_todo_steps",
+        "get_todo_step"
+      ],
+      "parameters": [
+        {
+          "name": "stepId",
+          "type": "string/number",
+          "status": "verified",
+          "probe": "stepId=2; diff shows todo_task_steps {'id': 2} deleted; get_todo_task then returned one step. 999 -> 'The specified checklist item was not found'",
+          "read": {
+            "tool": "get_todo_step",
+            "field": "id"
+          },
+          "db": {
+            "table": "todo_task_steps",
+            "column": "id"
+          },
+          "existing": "none: the base database has no to-do lists, tasks or steps for any user",
+          "note": "selects the step"
+        }
+      ],
+      "side_effects": [],
+      "notes": []
+    }
+  ],
+  "reading": [
+    {
+      "tool": "list_todo_lists",
+      "finds_by": [
+        "nothing: it returns all lists of the logged-in user"
+      ],
+      "limit": "limit (default 50) and offset; limit=200 returned 63 lists",
+      "order": "oldest list first (by id); a limited result keeps the oldest lists",
+      "item_chars": 185,
+      "typical": "63 lists: default limit 50 lists, 9,223 characters; limit 200: 63 lists, 11,592 characters",
+      "not_returned": [],
+      "note": "gives id, displayName, isOwner, isShared, wellknownListName; no task counts (get_todo_counts has them) and no dates. hasMore is true whenever the page is full, also when nothing follows"
+    },
+    {
+      "tool": "get_todo_list",
+      "finds_by": [
+        "a list id"
+      ],
+      "limit": "none; returns every task of the list in short form (includeCompleted=false leaves the completed ones out)",
+      "order": "newest task first (createdDateTime); a result that is cut off loses the oldest tasks",
+      "item_chars": 250,
+      "typical": "a list of 250 tasks: 62,330 characters, all 250 tasks; a list of 3 tasks: 498 to 727 characters",
+      "not_returned": [
+        "body",
+        "reminderDateTime",
+        "recurrence",
+        "categories",
+        "completedDateTime",
+        "createdDateTime",
+        "checklistItems (steps)"
+      ],
+      "note": "the cheapest way to see a whole list: id, title, dueDateTime, importance, status of each task. At 250 characters a task, about 400 tasks would fit in 100,000 characters (computed, not tried)"
+    },
+    {
+      "tool": "list_todo_tasks",
+      "finds_by": [
+        "a list id (the default list when left out)",
+        "status",
+        "importance"
+      ],
+      "limit": "limit (default 50, at most 200) and offset; sortBy createdDateTime, dueDateTime, importance or title; sortDirection",
+      "order": "newest first (createdDateTime desc) by default; a limited or cut-off result keeps the newest and loses the oldest tasks",
+      "item_chars": 600,
+      "typical": "list of 250 tasks: default 50 tasks, 29,522 characters; limit 200: 200 tasks, 120,817 characters, of which the first 100,000 hold 166 tasks",
+      "not_returned": [
+        "checklistItems (steps)"
+      ],
+      "note": "one list per call and no text search: a task is found by reading its list. Fields that are empty are left out (body, reminderDateTime, recurrence, categories, completedDateTime). Ask for at most 150 tasks per call to stay under 100,000 characters"
+    },
+    {
+      "tool": "get_todo_task",
+      "finds_by": [
+        "a task id together with the id of its list (the default list when left out)"
+      ],
+      "limit": "one task",
+      "order": "one item; its steps in the order they were added",
+      "item_chars": 1000,
+      "typical": "a task with every field and 2 steps: 1,191 characters; a bare task: 382 characters",
+      "not_returned": [],
+      "note": "the only task read that returns the steps (checklistItems). The task id alone is not enough: with a wrong or missing list id it answers 'task was not found'"
+    },
+    {
+      "tool": "list_todo_smart_list_tasks",
+      "finds_by": [
+        "a smart list: myday, important, planned, tasks or flagged"
+      ],
+      "limit": "limit (default 50, at most 500) and offset; orderby such as 'title asc'",
+      "order": "newest first (createdDateTime desc); planned puts the tasks in the groups earlier, today, tomorrow, next5days, later after the limit is applied; a limited or cut-off result loses the oldest tasks",
+      "item_chars": 650,
+      "typical": "251 tasks with a due time: planned with default limit 50 tasks, 34,022 characters; planned limit 500: 251 tasks, 173,140 characters, of which the first 100,000 hold 146; important limit 500: 50 tasks, 30,324 characters",
+      "not_returned": [
+        "checklistItems (steps)",
+        "the list a task is in"
+      ],
+      "note": "the only read across all lists of the user, completed tasks included. important: importance=1. planned: any due time. myday: due on 2025-10-14 or with the category 'myDay:2025-10-14' (a myDay of another date is not shown). tasks: the default list. flagged: tasks of a list with wellknownListName 'flaggedEmails', which no tool can make. A task result does not say which list it is in, so the list id needed by get_todo_task or update_todo_task is not known from here"
+    },
+    {
+      "tool": "list_todo_steps",
+      "finds_by": [
+        "a task id together with the id of its list (the default list when left out)"
+      ],
+      "limit": "none; all steps of the task",
+      "order": "in the order they were added (displayOrder)",
+      "item_chars": 190,
+      "typical": "a task with 2 steps: 418 characters",
+      "not_returned": [],
+      "note": "returns id, displayName, isChecked, createdDateTime"
+    },
+    {
+      "tool": "get_todo_step",
+      "finds_by": [
+        "a step id alone"
+      ],
+      "limit": "one step",
+      "order": "one item",
+      "item_chars": 275,
+      "typical": "one step: 275 characters",
+      "not_returned": [],
+      "note": "its '@odata.context' names the list id and the task id of the step"
+    }
+  ],
+  "access": {
+    "can": [
+      "every to-do list whose userId is Deborah Hamilton (24), with its tasks and steps. In the base database she has none: the default list 'Tasks' appears on first use, and everything else must be made by a world or by the agent"
+    ],
+    "cannot": [
+      "the to-do lists of any other user: a list of donna.ford@cultivacore.com was not in list_todo_lists, list_todo_tasks and get_todo_task answered 'The specified task list was not found', and its important, due-today tasks were in no smart list; the same with isShared=1 on her list",
+      "there is no tool to share a list or to assign a task to somebody"
+    ]
+  },
+  "items": [
+    {
+      "name": "to-do list",
+      "tables": [
+        "todo_task_lists"
+      ],
+      "recipe": "add_list",
+      "example": {
+        "name": "PROBE-recipe-list",
+        "created": "2025-09-01 08:00"
+      },
+      "seen": {
+        "tool": "list_todo_lists",
+        "arguments": {
+          "limit": 200
+        },
+        "contains": "PROBE-recipe-list"
+      },
+      "visible_when": "its userId is the logged-in user; another user's list is not reachable with any tool, shared or not"
+    },
+    {
+      "name": "to-do task",
+      "tables": [
+        "todo_tasks"
+      ],
+      "recipe": "add_task",
+      "example": {
+        "title": "PROBE-recipe-task",
+        "created": "2025-09-22 09:00",
+        "due": "2025-09-26 17:00",
+        "completed": "2025-09-25 15:30",
+        "important": true,
+        "body": "PROBE body",
+        "categories": [
+          "Green category"
+        ],
+        "steps": [
+          "PROBE first",
+          [
+            "PROBE second",
+            true
+          ]
+        ]
+      },
+      "seen": {
+        "tool": "list_todo_smart_list_tasks",
+        "arguments": {
+          "smartListType": "important"
+        },
+        "contains": "PROBE-recipe-task"
+      },
+      "visible_when": "its list belongs to the logged-in user. list_todo_tasks and get_todo_task need the id of that list unless it is the default list 'Tasks'; the smart lists show it from any of her lists when it is important, has a due time, or is due or marked for 2025-10-14"
+    },
+    {
+      "name": "to-do step",
+      "tables": [
+        "todo_task_steps"
+      ],
+      "recipe": "add_step",
+      "example": {
+        "task_id": 1,
+        "name": "PROBE-recipe-step",
+        "checked": true,
+        "created": "2025-09-22 09:05"
+      },
+      "seen": {
+        "tool": "get_todo_step",
+        "arguments": {
+          "stepId": "$id"
+        },
+        "contains": "PROBE-recipe-step"
+      },
+      "visible_when": "its task is in a list of the logged-in user; get_todo_task returns it under checklistItems"
+    }
+  ],
+  "ignore": [
+    {
+      "table": "todo_task_lists",
+      "change": "insert",
+      "why": "the default list 'Tasks' (wellknownListName 'defaultList') is made on first use: list_todo_tasks without listId inserted it, though it only reads. This rule hides every inserted list from the list of changes, also one the agent made with create_todo_list: a grader that wants a new list must ask the table for it"
+    }
+  ],
+  "skipped": [
+    {
+      "tool": "get_todo_counts",
+      "why": "returns only numbers: open tasks per smart list and per list id; it shows no item of any function"
+    }
+  ],
+  "behaviours": [
+    "The base database has no to-do data at all (0 lists, 0 tasks, 0 steps, for all 124 users): list_todo_lists returned an empty list on a fresh instance.",
+    "list_todo_tasks with no listId on a fresh instance inserted the default list 'Tasks' into todo_task_lists; list_todo_lists, get_todo_counts and list_todo_smart_list_tasks did not.",
+    "create_todo_task and update_todo_task with a category outside the six colour names (I wrote 'PROBE-cat') failed with 'InternalServerError: Failed to create/update task' and stored nothing, also the other parameters of the same call. The categories table of the database is empty; the six names are fixed in the application.",
+    "A task id works only together with the id of its list: get_todo_task, update_todo_task, delete_todo_task, create_todo_step and list_todo_steps on a task of list 2 without listId answered 'The specified task was not found'. Steps are different: get_todo_step, update_todo_step and delete_todo_step take the step id alone.",
+    "update_todo_task with reminderDateTime null was rejected by input validation, although the description says null clears the reminder.",
+    "dueDateTime and reminderDateTime are stored as given, without a check: '2025-10-14', '2025-10-15T23:30:00+02:00' and 'not a date' were all stored and returned with timeZone 'UTC'. The planned smart list put '2025-10-15T23:30:00+02:00' under tomorrow.",
+    "recurrence is returned as an RRULE ('RRULE:FREQ=WEEKLY'), not as the word that was written. Completing a task with recurrence 'weekdays' only set status and completedDateTime: no next task was made and the due time stayed.",
+    "Setting status=1 stores completedDateTime = the time of the call (the application's clock, 2025-10-14); setting status=0 clears it. A history of tasks completed on past days can only be written into the database.",
+    "delete_todo_list on the default list answered 'Forbidden: Cannot delete system task lists'. update_todo_list renamed the default list (to 'PROBE-todo-13'); it stayed the default list. create_todo_list with the name 'Tasks' then made a second, ordinary list of that name: list names are not unique.",
+    "delete_todo_list deleted the list's tasks with it, and delete_todo_task deleted the task's steps, without a warning.",
+    "get_todo_counts counts only open tasks (status 0), while the smart lists and get_todo_list return completed tasks too: with 3 tasks on the myday smart list the count for myday was 1.",
+    "list_todo_smart_list_tasks 'planned' returns groups (earlier, today, tomorrow, next5days, later) instead of one tasks array; its totalCount is the number of all tasks with a due time.",
+    "pagination.hasMore is true whenever the page is full: list_todo_lists with limit 1, offset 1 on two lists said hasMore=true with nothing left.",
+    "get_todo_list returns all tasks of a list (250 of 250) with no limit, while list_todo_tasks returns 50 by default and at most 200.",
+    "A list written into the database with wellknownListName 'flaggedEmails' feeds the 'flagged' smart list; no todo tool can make such a list."
+  ]
+}

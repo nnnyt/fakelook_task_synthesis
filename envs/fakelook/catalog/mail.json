@@ -1,0 +1,1277 @@
+{
+ "area": "mail",
+ "functions": [
+  {
+   "id": "send_mail",
+   "summary": "Send a new mail, or save it as a draft.",
+   "tools": [
+    "send_email"
+   ],
+   "object": "mail",
+   "read_with": [
+    "view_email",
+    "list_emails",
+    "search_emails",
+    "get_conversation_messages",
+    "get_email_mime"
+   ],
+   "parameters": [
+    {
+     "name": "to",
+     "type": "array of mail addresses",
+     "status": "verified",
+     "probe": "wrote ['logan.foster@cultivacore.com; amelia.brown@cultivacore.com'] (one element, two addresses); diff shows messages.toRecipients with two emailAddress entries; view_email returns both under toRecipients",
+     "read": {
+      "tool": "view_email",
+      "field": "toRecipients"
+     },
+     "db": {
+      "table": "messages",
+      "column": "toRecipients"
+     },
+     "existing": "1 recipient in 1,368 mails, 2 in 2,204, 3 in 1,875, 4 in 767, 10 in 100, 74 in 170; a JSON list of {emailAddress: {name, address}}",
+     "note": "the application stores the address without the name ({\"emailAddress\":{\"address\":...}}); each recipient who is a user with a mailbox gets an email_folders row in her Inbox, unread"
+    },
+    {
+     "name": "subject",
+     "type": "string",
+     "status": "verified",
+     "probe": "wrote 'PROBE-mail-02'; diff shows messages.subject='PROBE-mail-02'; view_email returns subject",
+     "read": {
+      "tool": "view_email",
+      "field": "subject"
+     },
+     "db": {
+      "table": "messages",
+      "column": "subject"
+     },
+     "existing": "free text; 2,049 of 6,794 start with 'Re: ', none with 'Fwd:'; 1,884 conversations",
+     "note": ""
+    },
+    {
+     "name": "body",
+     "type": "string",
+     "status": "verified",
+     "probe": "wrote 'PROBE-mail-02 body <b>bold</b>\\nline2'; diff shows messages.body_content with the same text and body_contentType='text'; view_email returns it under body",
+     "read": {
+      "tool": "view_email",
+      "field": "body"
+     },
+     "db": {
+      "table": "messages",
+      "column": "body_content"
+     },
+     "existing": "free text, 511 characters on average, 3,041 at most; body_contentType html in 6,619 mails, text in 175",
+     "note": "always stored as body_contentType='text', also when it has tags; bodyPreview is the text without tags, whitespace collapsed, 255 characters"
+    },
+    {
+     "name": "cc",
+     "type": "array of mail addresses",
+     "stored_default": null,
+     "status": "verified",
+     "probe": "wrote ['donna.ford@cultivacore.com']; diff shows messages.ccRecipients with that address; view_email returns ccRecipients",
+     "read": {
+      "tool": "view_email",
+      "field": "ccRecipients"
+     },
+     "db": {
+      "table": "messages",
+      "column": "ccRecipients"
+     },
+     "existing": "NULL in 6,539 mails, [] in 220, one address in 35; no mail in the logged-in user's mailbox has a cc",
+     "note": "list_emails, search_emails and get_conversation_messages do not return cc: only view_email and get_email_mime do"
+    },
+    {
+     "name": "bcc",
+     "type": "array of mail addresses",
+     "stored_default": null,
+     "status": "verified",
+     "probe": "wrote ['isaac.watson@cultivacore.com']; diff shows messages.bccRecipients; view_email returns bccRecipients (the sender sees it); the bcc recipient got an Inbox row",
+     "read": {
+      "tool": "view_email",
+      "field": "bccRecipients"
+     },
+     "db": {
+      "table": "messages",
+      "column": "bccRecipients"
+     },
+     "existing": "NULL in 6,539 mails, [] in 255: no existing mail has a bcc",
+     "note": "only view_email returns it"
+    },
+    {
+     "name": "saveAsDraft",
+     "type": "boolean",
+     "choices": [
+      true,
+      false
+     ],
+     "default": false,
+     "stored_default": 0,
+     "status": "verified",
+     "probe": "wrote true; diff shows messages.isDraft=1, parentFolderId=171 (Drafts), no sent or received time, one email_folders row in Drafts and none for the recipients; search_emails folder=drafts returns isDraft=true, list_emails folder=drafts lists it with receivedDateTime null",
+     "read": {
+      "tool": "search_emails",
+      "field": "isDraft"
+     },
+     "db": {
+      "table": "messages",
+      "column": "isDraft"
+     },
+     "existing": "0 in all 6,794 mails: the company has no drafts",
+     "note": ""
+    },
+    {
+     "name": "importance",
+     "type": "string",
+     "choices": [
+      "low",
+      "normal",
+      "high"
+     ],
+     "default": "normal",
+     "stored_default": "normal",
+     "status": "verified",
+     "probe": "wrote 'high' (sent mail) and 'low' (draft); diff shows messages.importance='high' / 'low'; view_email returns importance",
+     "read": {
+      "tool": "view_email",
+      "field": "importance"
+     },
+     "db": {
+      "table": "messages",
+      "column": "importance"
+     },
+     "existing": "normal in 6,362 mails, high in 302, low in 130",
+     "note": ""
+    }
+   ],
+   "side_effects": [
+    "one email_folders row per recipient (to, cc, bcc) who is a user with a mailbox: her Inbox, isRead=0; one for the sender: Sent Items, isRead=1",
+    "folders.totalItemCount and unreadItemCount of every touched folder are computed again"
+   ],
+   "notes": [
+    "view_email also returns categories (messages.categories, a JSON list of names); 838 mails have some (Product 337, System 160, Update 125, Alert 117), but no tool sets the categories of a mail",
+    "the read tools return conversationId; a new mail gets conversationId = its own id",
+    "the mail's own times cannot be set: sentDateTime and receivedDateTime are the application's clock (2025-10-14T00:00 plus the time the instance has run)",
+    "no tool changes a mail or a draft after it was made (only attachments can be added to a draft)"
+   ]
+  },
+  {
+   "id": "send_saved_draft",
+   "summary": "Send a draft that exists.",
+   "tools": [
+    "send_draft"
+   ],
+   "object": "mail",
+   "read_with": [
+    "view_email",
+    "search_emails"
+   ],
+   "parameters": [
+    {
+     "name": "messageId",
+     "type": "id of a draft",
+     "status": "verified",
+     "probe": "made draft 6864 with send_email saveAsDraft, then send_draft 6864; diff shows the same row messages 6864: isDraft 1 -> 0, sentDateTime and receivedDateTime set, parentFolderId 171 -> 170, the Drafts row of email_folders deleted, rows added for Sent Items and the recipients; search_emails returns it with folderId 170, isDraft false",
+     "read": {
+      "tool": "search_emails",
+      "field": "isDraft"
+     },
+     "db": {
+      "table": "messages",
+      "column": "isDraft"
+     },
+     "existing": "no drafts exist in the company's data",
+     "note": "a mail that is not a draft: 'BadRequest: The message is not a draft.'"
+    }
+   ],
+   "side_effects": [
+    "email_folders rows for the recipients' Inboxes, as send_email"
+   ],
+   "notes": [
+    "the message keeps its id and its attachments"
+   ]
+  },
+  {
+   "id": "reply_to_mail",
+   "summary": "Reply to a mail, to the sender or to all, at once or as a draft.",
+   "tools": [
+    "reply_to_email",
+    "create_reply_draft",
+    "create_reply_all_draft"
+   ],
+   "object": "mail",
+   "read_with": [
+    "view_email",
+    "list_emails",
+    "search_emails",
+    "get_conversation_messages",
+    "get_email_mime"
+   ],
+   "parameters": [
+    {
+     "name": "messageId",
+     "type": "id of a mail",
+     "status": "verified",
+     "probe": "replied to 4410 and 3053; diff shows a new messages row with conversationId of the original (1963284818, 1875540042) and subject 'Re: ' + original; get_conversation_messages of that conversation returns the reply; view_email returns conversationId",
+     "read": {
+      "tool": "view_email",
+      "field": "conversationId"
+     },
+     "db": {
+      "table": "messages",
+      "column": "conversationId"
+     },
+     "existing": "1,884 conversations in 6,794 mails; the largest of the logged-in user has 18 mails",
+     "note": "an id that does not exist: 'ItemNotFound: The specified message was not found.'; the original mail is not changed (not marked read)"
+    },
+    {
+     "name": "message",
+     "type": "string",
+     "status": "verified",
+     "probe": "wrote 'PROBE-mail-10 replyall'; diff shows messages.body_content = the text, then <br/><br/><hr/>, a block with From, Sent, To, Subject of the original, then the original body; body_contentType='html'; view_email returns it under body; search_emails query='PROBE-mail-10 replyall' finds the mail",
+     "read": {
+      "tool": "view_email",
+      "field": "body"
+     },
+     "db": {
+      "table": "messages",
+      "column": "body_content"
+     },
+     "existing": "free text; replies in the base data hold only the new text, without the quoted original",
+     "note": ""
+    },
+    {
+     "name": "cc",
+     "type": "array of mail addresses",
+     "stored_default": null,
+     "status": "verified",
+     "probe": "wrote ['logan.foster@cultivacore.com'] with reply_to_email, create_reply_draft and create_reply_all_draft; each diff shows messages.ccRecipients with it; view_email of 6866 returns ccRecipients",
+     "read": {
+      "tool": "view_email",
+      "field": "ccRecipients"
+     },
+     "db": {
+      "table": "messages",
+      "column": "ccRecipients"
+     },
+     "existing": "NULL in 6,539 mails, [] in 220, one address in 35",
+     "note": "reply all does not copy anybody to cc by itself: all recipients of the original go to `to`"
+    },
+    {
+     "name": "bcc",
+     "type": "array of mail addresses",
+     "stored_default": null,
+     "status": "verified",
+     "probe": "wrote ['amelia.brown@cultivacore.com'] with all three tools; each diff shows messages.bccRecipients; view_email of 6866 returns bccRecipients",
+     "read": {
+      "tool": "view_email",
+      "field": "bccRecipients"
+     },
+     "db": {
+      "table": "messages",
+      "column": "bccRecipients"
+     },
+     "existing": "no existing mail has a bcc",
+     "note": ""
+    },
+    {
+     "name": "replyAll",
+     "type": "boolean",
+     "choices": [
+      true,
+      false
+     ],
+     "default": false,
+     "stored_default": "to = the sender of the original only",
+     "status": "verified",
+     "probe": "wrote true on 3053 (from Isaac Watson, to Deborah Hamilton and three others); diff shows messages.toRecipients = Isaac Watson, Donna Ford, Evelyn Bailey, Joseph Moore (the sender and the other recipients, without the logged-in user); without it toRecipients = only the sender (Amelia Brown for 4410); view_email returns toRecipients",
+     "read": {
+      "tool": "view_email",
+      "field": "toRecipients"
+     },
+     "db": {
+      "table": "messages",
+      "column": "toRecipients"
+     },
+     "existing": "replies in the base data go to 1 to 4 people",
+     "note": "only reply_to_email has it; create_reply_all_draft is the same as replyAll=true saved as a draft, create_reply_draft the same as false"
+    }
+   ],
+   "side_effects": [
+    "reply_to_email: email_folders rows for the sender (Sent Items) and each recipient with a mailbox (Inbox, unread)",
+    "the draft tools: one email_folders row in Drafts, messages.isDraft=1, no times"
+   ],
+   "notes": [
+    "a reply takes the names of the recipients from the original mail, so toRecipients has name and address; cc and bcc given to the tool have the address only",
+    "importance cannot be set on a reply: it is 'normal'"
+   ]
+  },
+  {
+   "id": "forward_mail",
+   "summary": "Forward a mail to other people, at once or as a draft.",
+   "tools": [
+    "forward_email",
+    "create_forward_draft"
+   ],
+   "object": "mail",
+   "read_with": [
+    "view_email",
+    "list_emails",
+    "search_emails",
+    "get_conversation_messages",
+    "get_email_mime"
+   ],
+   "parameters": [
+    {
+     "name": "messageId",
+     "type": "id of a mail",
+     "status": "verified",
+     "probe": "forwarded 3053 and 6864; diff shows a new messages row with the conversationId of the original, subject 'Fwd: ' + original, and for 6864 (3 attachments) three new attachments rows for the new mail and hasAttachments=1; view_email returns conversationId and subject",
+     "read": {
+      "tool": "view_email",
+      "field": "conversationId"
+     },
+     "db": {
+      "table": "messages",
+      "column": "conversationId"
+     },
+     "existing": "no existing mail has a subject that starts with 'Fwd:'",
+     "note": "an id that does not exist: 'ItemNotFound'"
+    },
+    {
+     "name": "message",
+     "type": "string",
+     "stored_default": "empty text before the quoted original",
+     "status": "verified",
+     "probe": "wrote 'PROBE-mail-15 fwd'; diff shows messages.body_content = the text, then the quoted header block and the original body, body_contentType='html'; without it the body starts with the quoted block; view_email returns body",
+     "read": {
+      "tool": "view_email",
+      "field": "body"
+     },
+     "db": {
+      "table": "messages",
+      "column": "body_content"
+     },
+     "existing": "free text",
+     "note": ""
+    },
+    {
+     "name": "toRecipients",
+     "type": "array of mail addresses",
+     "status": "verified",
+     "probe": "wrote ['logan.foster@cultivacore.com','amelia.brown@cultivacore.com']; diff shows messages.toRecipients with both and Inbox rows for both; view_email returns toRecipients",
+     "read": {
+      "tool": "view_email",
+      "field": "toRecipients"
+     },
+     "db": {
+      "table": "messages",
+      "column": "toRecipients"
+     },
+     "existing": "see send_mail.to",
+     "note": ""
+    },
+    {
+     "name": "cc",
+     "type": "array of mail addresses",
+     "status": "unusable",
+     "probe": "wrote ['donna.ford@cultivacore.com'] with create_forward_draft; the diff has no ccRecipients; view_email of the draft returns ccRecipients []",
+     "note": "only create_forward_draft declares it, and it does not store it; forward_email has no cc"
+    },
+    {
+     "name": "bcc",
+     "type": "array of mail addresses",
+     "status": "unusable",
+     "probe": "wrote ['amelia.brown@cultivacore.com'] with create_forward_draft; the diff has no bccRecipients; view_email of the draft returns bccRecipients []",
+     "note": "only create_forward_draft declares it, and it does not store it; forward_email has no bcc"
+    }
+   ],
+   "side_effects": [
+    "forward_email: email_folders rows for the sender (Sent Items) and each recipient with a mailbox (Inbox, unread)",
+    "the attachments of the original are copied as new attachments rows",
+    "create_forward_draft: one email_folders row in Drafts"
+   ],
+   "notes": []
+  },
+  {
+   "id": "attach_file",
+   "summary": "Add a file to a draft.",
+   "tools": [
+    "add_email_attachment"
+   ],
+   "object": "mail attachment",
+   "read_with": [
+    "list_email_attachments",
+    "get_email_attachment",
+    "get_email_mime"
+   ],
+   "parameters": [
+    {
+     "name": "messageId",
+     "type": "id of a draft",
+     "status": "verified",
+     "probe": "wrote 6864 (a draft); diff shows attachments.sourceId=6864, source='email' and messages 6864 hasAttachments 0 -> 1; list_email_attachments 6864 returns the file; view_email returns hasAttachments",
+     "read": {
+      "tool": "view_email",
+      "field": "hasAttachments"
+     },
+     "db": {
+      "table": "attachments",
+      "column": "sourceId"
+     },
+     "existing": "48 mail attachments on 53 mails with hasAttachments=1; the logged-in user's mailbox has none",
+     "note": "a mail that is not a draft (6862): 'InternalServerError'"
+    },
+    {
+     "name": "name",
+     "type": "string",
+     "status": "verified",
+     "probe": "wrote 'PROBE-mail-05.txt'; diff shows attachments.name; list_email_attachments returns name",
+     "read": {
+      "tool": "list_email_attachments",
+      "field": "name"
+     },
+     "db": {
+      "table": "attachments",
+      "column": "name"
+     },
+     "existing": "file names like Proposal_Quantum_Titan_Nanotech_Inc_v1.pdf: 35 pdf, 13 xlsx",
+     "note": ""
+    },
+    {
+     "name": "textContent",
+     "type": "string",
+     "status": "verified",
+     "probe": "wrote 'PROBE-mail-05 text'; diff shows attachments.size=18, contentType='text/plain', contentHash=093b7735... (the sha256 of the text), filePath; get_email_attachment and get_email_mime return the content in base64",
+     "read": {
+      "tool": "get_email_attachment",
+      "field": "contentBytes"
+     },
+     "db": {
+      "table": "attachments",
+      "column": "contentHash"
+     },
+     "existing": "the existing attachments are pdf and xlsx files, none is text",
+     "note": "the content is in a file of the container (attachments.filePath), not in the database; the database has its size and its sha256"
+    },
+    {
+     "name": "htmlContent",
+     "type": "string",
+     "status": "verified",
+     "probe": "wrote '<h1>PROBE-mail-07</h1>' with name PROBE-mail-07.html; diff shows attachments.size=22, contentType='text/html', contentHash; get_email_mime returns the content in base64 (PGgxPlBST0JFLW1haWwtMDc8L2gxPg==)",
+     "read": {
+      "tool": "get_email_mime",
+      "field": "the part with the file name"
+     },
+     "db": {
+      "table": "attachments",
+      "column": "contentHash"
+     },
+     "existing": "none is html",
+     "note": "as textContent"
+    },
+    {
+     "name": "contentBytes",
+     "type": "base64 string",
+     "status": "verified",
+     "probe": "wrote 'UFJPQkUtbWFpbC0wNg=='; diff shows attachments.size=13, contentHash; get_email_attachment returns contentBytes 'UFJPQkUtbWFpbC0wNg=='",
+     "read": {
+      "tool": "get_email_attachment",
+      "field": "contentBytes"
+     },
+     "db": {
+      "table": "attachments",
+      "column": "contentHash"
+     },
+     "existing": "35 pdf, 13 xlsx",
+     "note": "as textContent"
+    },
+    {
+     "name": "contentType",
+     "type": "string",
+     "stored_default": "from the extension of the name: text/plain for .txt, text/html for .html",
+     "status": "verified",
+     "probe": "wrote 'application/x-probe'; diff shows attachments.contentType; list_email_attachments returns contentType",
+     "read": {
+      "tool": "list_email_attachments",
+      "field": "contentType"
+     },
+     "db": {
+      "table": "attachments",
+      "column": "contentType"
+     },
+     "existing": "application/pdf 35, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet 13",
+     "note": ""
+    },
+    {
+     "name": "isInline",
+     "type": "boolean",
+     "choices": [
+      true,
+      false
+     ],
+     "default": false,
+     "stored_default": 0,
+     "status": "verified",
+     "probe": "wrote true; diff shows attachments.isInline=1; list_email_attachments returns isInline true",
+     "read": {
+      "tool": "list_email_attachments",
+      "field": "isInline"
+     },
+     "db": {
+      "table": "attachments",
+      "column": "isInline"
+     },
+     "existing": "0 in all 48",
+     "note": ""
+    }
+   ],
+   "side_effects": [
+    "messages.hasAttachments of the draft becomes 1"
+   ],
+   "notes": [
+    "list_email_attachments also returns contentId (always null) and lastModifiedDateTime; no tool sets them",
+    "no tool removes an attachment"
+   ]
+  },
+  {
+   "id": "mark_read",
+   "summary": "Mark mails read or unread.",
+   "tools": [
+    "mark_email_read"
+   ],
+   "object": "mail",
+   "read_with": [
+    "list_emails",
+    "view_email",
+    "search_emails"
+   ],
+   "parameters": [
+    {
+     "name": "messageIds",
+     "type": "array of mail ids",
+     "status": "verified",
+     "probe": "wrote [4410, 4412]; diff shows the email_folders rows of user 24 for these two mails updated",
+     "read": {
+      "tool": "list_emails",
+      "field": "id"
+     },
+     "db": {
+      "table": "email_folders",
+      "column": "emailId"
+     },
+     "existing": "every mail of a user has one email_folders row per folder it is in",
+     "note": ""
+    },
+    {
+     "name": "isRead",
+     "type": "boolean",
+     "choices": [
+      true,
+      false
+     ],
+     "status": "verified",
+     "probe": "wrote true on 4410, 4412 and false on 3053; diff shows email_folders.isRead 0 -> 1 and 1 -> 0 on the same rows; list_emails, view_email and search_emails return isRead",
+     "read": {
+      "tool": "view_email",
+      "field": "isRead"
+     },
+     "db": {
+      "table": "email_folders",
+      "column": "isRead"
+     },
+     "existing": "in the logged-in user's Inbox 891 read, 415 unread; all 510 in Sent Items read; all 16 in Archive and 2 in Deleted Items unread",
+     "note": "the read mark is per user and folder (email_folders.isRead); messages.isRead is another column, which get_conversation_messages returns"
+    }
+   ],
+   "side_effects": [
+    "messages.changeKey and lastModifiedDateTime of the mail change",
+    "marking read also sets messages.isRead=1 on other mails of the same conversation (4411 when 4410 and 4412 were marked)"
+   ],
+   "notes": []
+  },
+  {
+   "id": "flag_mail",
+   "summary": "Flag a mail for follow-up, mark the flag complete, or remove it.",
+   "tools": [
+    "flag_email"
+   ],
+   "object": "mail",
+   "read_with": [
+    "view_email",
+    "list_emails",
+    "search_emails",
+    "get_conversation_messages"
+   ],
+   "parameters": [
+    {
+     "name": "messageIds",
+     "type": "array of mail ids",
+     "status": "verified",
+     "probe": "wrote [4410] and [4412, 999999]; diff shows messages 4410 and 4412 updated; 999999 is reported as failed (ItemNotFound) while 4412 is done",
+     "read": {
+      "tool": "list_emails",
+      "field": "id"
+     },
+     "db": {
+      "table": "messages",
+      "column": "id"
+     },
+     "existing": "ids of mails",
+     "note": ""
+    },
+    {
+     "name": "flagStatus",
+     "type": "string",
+     "choices": [
+      "flagged",
+      "notFlagged",
+      "complete"
+     ],
+     "status": "verified",
+     "probe": "wrote 'flagged' on 4410 and 'complete' on 4412; diff shows messages.flagStatus notFlagged -> flagged / complete; search_emails returns flag.flagStatus 'complete' for 4412",
+     "read": {
+      "tool": "view_email",
+      "field": "flag.flagStatus"
+     },
+     "db": {
+      "table": "messages",
+      "column": "flagStatus"
+     },
+     "existing": "notFlagged in 5,443 mails, empty in 1,321, flagged in 30, complete in none",
+     "note": "the flag is on the message row, which all users share: it is not per user"
+    }
+   ],
+   "side_effects": [
+    "messages.lastModifiedDateTime changes"
+   ],
+   "notes": []
+  },
+  {
+   "id": "file_mail",
+   "summary": "Move mails to another folder: a custom folder, the Archive, or Deleted Items.",
+   "tools": [
+    "move_email",
+    "archive_email",
+    "delete_email"
+   ],
+   "object": "mail",
+   "read_with": [
+    "search_emails",
+    "list_emails",
+    "get_conversation_messages"
+   ],
+   "parameters": [
+    {
+     "name": "messageIds",
+     "type": "array of mail ids",
+     "status": "verified",
+     "probe": "moved 4410, 4412, 3482, 3125, 6861, archived 4415, deleted 3125; each diff shows the email_folders row of user 24 for that mail deleted and a new one in the destination",
+     "read": {
+      "tool": "search_emails",
+      "field": "id"
+     },
+     "db": {
+      "table": "email_folders",
+      "column": "emailId"
+     },
+     "existing": "ids of mails",
+     "note": "a mail in Drafts: 'Cannot move from Drafts to Archive. Allowed destinations: Deleted Items'; an id that does not exist is reported as failed"
+    },
+    {
+     "name": "destinationFolder",
+     "type": "string: a system folder word, the display name or the id of a folder",
+     "choices": [
+      "inbox",
+      "sent",
+      "drafts",
+      "deleted",
+      "junk",
+      "archive",
+      "outbox",
+      "<folder display name>",
+      "<folder id>"
+     ],
+     "status": "verified",
+     "probe": "wrote 'PROBE-mail-18 child' (a name), '527' (an id), 'archive', 'junk', 'inbox'; diff shows email_folders.folderId = 527, 527, 175, 173, 169 and messages.parentFolderId the same; search_emails returns folderId 527 for 4412; list_emails folder='PROBE-mail-18 child' lists it",
+     "read": {
+      "tool": "search_emails",
+      "field": "folderId"
+     },
+     "db": {
+      "table": "email_folders",
+      "column": "folderId"
+     },
+     "existing": "of the logged-in user's mails 1,306 are in Inbox, 510 in Sent Items, 16 in Archive, 2 in Deleted Items; no user has a custom folder",
+     "note": "only move_email has it; archive_email moves to Archive (175) and delete_email to Deleted Items (172). A name that does not exist: 'InvalidDestination: Destination folder ... not found'. 'sent' as destination answers OK and changes nothing"
+    }
+   ],
+   "side_effects": [
+    "messages.parentFolderId is set to the destination folder and lastModifiedDateTime changes (the message row is shared by all users)",
+    "the moved copy keeps or gets isRead=1 in the new email_folders row (4410, 4412 had been marked read; 3482 was read before; an unread mail was not moved)",
+    "delete_email on a mail that is in Deleted Items already deletes the messages row itself, for every user"
+   ],
+   "notes": []
+  },
+  {
+   "id": "copy_mail",
+   "summary": "Put a copy of a mail into another folder.",
+   "tools": [
+    "copy_email"
+   ],
+   "object": "mail",
+   "read_with": [
+    "search_emails",
+    "list_emails"
+   ],
+   "parameters": [
+    {
+     "name": "messageIds",
+     "type": "array of mail ids",
+     "status": "verified",
+     "probe": "wrote [6803]; diff shows a new messages row (6873, 6874) with the subject, body, sender, recipients, times, categories and conversationId of 6803; list_emails folder=526 lists the copy",
+     "read": {
+      "tool": "list_emails",
+      "field": "id"
+     },
+     "db": {
+      "table": "messages",
+      "column": "id"
+     },
+     "existing": "ids of mails",
+     "note": "an id that does not exist is reported as failed (ItemNotFound)"
+    },
+    {
+     "name": "destinationId",
+     "type": "string: a system folder word, the display name or the id of a folder",
+     "status": "verified",
+     "probe": "wrote 'PROBE-mail-17' and 'archive'; diff shows email_folders.folderId=526 / 175 and messages.parentFolderId the same for the copy; list_emails folder='526' returns the copies in that folder",
+     "read": {
+      "tool": "list_emails",
+      "field": "folder"
+     },
+     "db": {
+      "table": "email_folders",
+      "column": "folderId"
+     },
+     "existing": "no existing mail is a copy",
+     "note": "the description lists only system folders, but a custom folder name works"
+    }
+   ],
+   "side_effects": [
+    "the copy is a new messages row with a new id in the same conversation; its email_folders row has isRead=1 although the original was unread"
+   ],
+   "notes": []
+  },
+  {
+   "id": "make_folder",
+   "summary": "Create a custom mail folder.",
+   "tools": [
+    "create_mail_folder"
+   ],
+   "object": "mail folder",
+   "read_with": [
+    "list_mail_folders"
+   ],
+   "parameters": [
+    {
+     "name": "displayName",
+     "type": "string",
+     "status": "verified",
+     "probe": "wrote 'PROBE-mail-17'; diff shows folders.displayName='PROBE-mail-17', userId=24; list_mail_folders returns displayName",
+     "read": {
+      "tool": "list_mail_folders",
+      "field": "displayName"
+     },
+     "db": {
+      "table": "folders",
+      "column": "displayName"
+     },
+     "existing": "every user with a mailbox has the 7 system folders Inbox, Sent Items, Drafts, Deleted Items, Junk Email, Outbox, Archive; nobody has a custom folder",
+     "note": "a second folder with the same name is made without an error"
+    },
+    {
+     "name": "parentFolderId",
+     "type": "id of a folder",
+     "stored_default": null,
+     "status": "write-only",
+     "probe": "wrote 526; diff shows folders.parentFolderId=526 and childFolderCount of 526 0 -> 1; the tool's own answer shows parentFolderId, but list_mail_folders returns only id, displayName and the two counts",
+     "db": {
+      "table": "folders",
+      "column": "parentFolderId"
+     },
+     "note": "list_mail_folders lists a child folder like any other and does not say what its parent is. An id that does not exist: 'BadRequest: Parent folder not found'"
+    }
+   ],
+   "side_effects": [
+    "folders.childFolderCount of the parent goes up by one"
+   ],
+   "notes": [
+    "no tool renames or deletes a folder"
+   ]
+  },
+  {
+   "id": "manage_categories",
+   "summary": "Create, change or delete a category of the master list.",
+   "tools": [
+    "create_email_category",
+    "update_email_category",
+    "delete_email_category"
+   ],
+   "object": "mail category",
+   "read_with": [
+    "list_email_categories",
+    "get_email_category"
+   ],
+   "parameters": [
+    {
+     "name": "displayName",
+     "type": "string",
+     "status": "verified",
+     "probe": "created 'PROBE-mail-21', updated it to 'PROBE-mail-22'; diff shows categories.displayName on the same row (id 2); get_email_category 2 returns displayName 'PROBE-mail-22'",
+     "read": {
+      "tool": "get_email_category",
+      "field": "displayName"
+     },
+     "db": {
+      "table": "categories",
+      "column": "displayName"
+     },
+     "existing": "the categories table is empty; list_email_categories still returns 56 names with negative ids (Alert, All-Company, Analytics, ...), taken from the categories of the mails",
+     "note": "a name that exists: 'Conflict: A category with this name already exists'"
+    },
+    {
+     "name": "color",
+     "type": "string",
+     "choices": [
+      "preset0",
+      "preset1",
+      "preset2",
+      "preset3",
+      "preset4",
+      "preset5",
+      "preset6",
+      "preset7",
+      "preset8",
+      "preset9",
+      "preset10",
+      "preset11",
+      "preset12",
+      "preset13",
+      "preset14",
+      "preset15",
+      "preset16",
+      "preset17",
+      "preset18",
+      "preset19",
+      "preset20",
+      "preset21",
+      "preset22",
+      "preset23",
+      "preset24"
+     ],
+     "stored_default": "#FF0000 (preset0)",
+     "status": "verified",
+     "probe": "created with 'preset7', updated to 'preset9'; diff shows categories.color '#FF1493' then '#0000FF'; get_email_category returns color 'preset9'",
+     "read": {
+      "tool": "get_email_category",
+      "field": "color"
+     },
+     "db": {
+      "table": "categories",
+      "column": "color"
+     },
+     "existing": "the table is empty",
+     "note": "stored as a hex colour: preset0 #FF0000, preset7 #FF1493, preset9 #0000FF"
+    },
+    {
+     "name": "categoryId",
+     "type": "number",
+     "status": "verified",
+     "probe": "updated 2, deleted 1; diff shows categories row 2 updated and row 1 deleted; list_email_categories returns id 2 and no id 1",
+     "read": {
+      "tool": "list_email_categories",
+      "field": "id"
+     },
+     "db": {
+      "table": "categories",
+      "column": "id"
+     },
+     "existing": "the table is empty",
+     "note": "an id that does not exist: 'ItemNotFound: The specified category was not found.'"
+    }
+   ],
+   "side_effects": [],
+   "notes": [
+    "no tool gives a category to a mail, so the master list and the categories on the mails are not connected through the tools",
+    "the categories table has no user column: the list is one for all users"
+   ]
+  },
+  {
+   "id": "task_from_mail",
+   "summary": "Make a to-do task from a mail.",
+   "tools": [
+    "create_task_from_email"
+   ],
+   "object": "to-do task",
+   "read_with": [],
+   "parameters": [
+    {
+     "name": "emailId",
+     "type": "id of a mail",
+     "status": "write-only",
+     "probe": "wrote 6803 and 4410; diff shows todo_tasks.title = the subject of the mail, body = the bodyPreview, and task_linked_resources.externalId='6803' / '4410', resourceType='message'; the tool's answer shows the task",
+     "db": {
+      "table": "task_linked_resources",
+      "column": "externalId"
+     },
+     "note": "no tool of the mail area shows the task or its link to the mail; the tools of the todo area were not called. An id that does not exist: 'ItemNotFound'. A second call for the same mail returns the same task and writes nothing"
+    }
+   ],
+   "side_effects": [
+    "writes one row to todo_tasks and one to task_linked_resources (todo area)",
+    "sets messages.flagStatus='flagged' when the mail was not flagged (6803)",
+    "the first call made the default list: todo_task_lists 'Tasks', wellknownListName='defaultList', userId=24"
+   ],
+   "notes": []
+  }
+ ],
+ "reading": [
+  {
+   "tool": "view_email",
+   "finds_by": [
+    "only a message id"
+   ],
+   "limit": "one mail",
+   "order": "one item",
+   "item_chars": 1700,
+   "typical": "a mail with one recipient: 1,728 characters; a reply-all with the quoted original: 2,359; a mail to four people: 1,809",
+   "not_returned": [],
+   "note": "the only tool besides get_email_mime that returns ccRecipients and bccRecipients; it returns any mail by id, also one that is not in the logged-in user's mailbox (6584) and one with a future date (3104); markAsRead=true sets the read mark"
+  },
+  {
+   "tool": "list_emails",
+   "finds_by": [
+    "a folder: inbox, sent, drafts, deleted, junk, archive, outbox, or the display name or id of a custom folder"
+   ],
+   "limit": "limit 10 by default, 100 at most; offset for pages",
+   "order": "newest first by receivedDateTime; a limited or cut result keeps the newest",
+   "item_chars": 1050,
+   "typical": "inbox, limit 10: 10 mails, 10,210 characters; limit 100: 100 mails back to 2025-10-10, 106,967 characters; limit 100 offset 500: 100 mails from 2025-08/09 with many recipients, 307,517 characters; sent, limit 3: 2,882",
+   "not_returned": [
+    "cc",
+    "bcc",
+    "body (only bodyPreview)",
+    "sentDateTime",
+    "isDraft",
+    "folderId"
+   ],
+   "note": "no filter by text, sender or date; mails with a time after the application's clock are not listed; 100 mails can exceed the 100,000 characters an agent sees, so pages of 50 are safer"
+  },
+  {
+   "tool": "search_emails",
+   "finds_by": [
+    "a text query (subject and body)",
+    "a folder",
+    "a sender address",
+    "a to address",
+    "a cc address",
+    "a date range",
+    "read status",
+    "has attachments"
+   ],
+   "limit": "limit 50 by default, 100 at most (400 asked: 100 returned); no offset",
+   "order": "newest first; a limited result keeps the newest, the older mails cannot be reached except with a narrower date range",
+   "item_chars": 1050,
+   "typical": "query 'NOTI-18': 4 mails, 3,203 characters; query 'dashboard' limit 25: 27,430; limit 100: 100 mails, 105,033; dateFrom 2025-10-06 dateTo 2025-10-13 limit 100: 100 mails that reach back only to 2025-10-11, 99,981 characters; from+folder+unread: 1 mail, 1,237",
+   "not_returned": [
+    "cc",
+    "bcc",
+    "body (only bodyPreview)",
+    "categories"
+   ],
+   "note": "returns folderId and isDraft, which list_emails does not. Without a folder it searches every folder, also Drafts and custom folders. dateTo includes that day. Future mail is not found. The to and cc filters do not find mails written through the tools (see behaviours). A query with the name of an attachment found nothing"
+  },
+  {
+   "tool": "get_conversation_messages",
+   "finds_by": [
+    "only a conversation id (list_emails, search_emails and view_email return it)"
+   ],
+   "limit": "limit 10 by default; offset for pages; limit 100 returned all 18",
+   "order": "oldest first; a limited result keeps the oldest",
+   "item_chars": 1500,
+   "typical": "a conversation of 3 mails: 3,244 characters; of 18 mails (limit 100): 26,954; limit 3 offset 2: 4,772",
+   "not_returned": [
+    "cc",
+    "bcc",
+    "conversationId of each mail",
+    "isDraft"
+   ],
+   "note": "returns the full body of every mail and parentFolderId (messages.parentFolderId, mostly null). isRead here is messages.isRead, not the user's read mark. It returns only the mails that the logged-in user has in a folder: a conversation of other people is empty. 'total' repeats the count of the page"
+  },
+  {
+   "tool": "get_email_mime",
+   "finds_by": [
+    "only a message id"
+   ],
+   "limit": "one mail",
+   "order": "one item",
+   "item_chars": 1200,
+   "typical": "a mail with three small attachments: 1,227 characters",
+   "not_returned": [
+    "flag",
+    "categories",
+    "isRead",
+    "conversationId"
+   ],
+   "note": "plain text with From, To, Cc, Subject, Date, Importance and every attachment in base64: a large attachment makes it large"
+  },
+  {
+   "tool": "list_email_attachments",
+   "finds_by": [
+    "only a message id"
+   ],
+   "limit": "none",
+   "order": "by attachment id, oldest first",
+   "item_chars": 210,
+   "typical": "a mail with 3 attachments: 631 characters",
+   "not_returned": [
+    "the content"
+   ],
+   "note": "returns id, name, contentType, size, isInline, contentId, lastModifiedDateTime"
+  },
+  {
+   "tool": "get_email_attachment",
+   "finds_by": [
+    "a message id, with an attachment id or a part of its name"
+   ],
+   "limit": "one attachment",
+   "order": "one item",
+   "item_chars": 185,
+   "typical": "a 13 byte file: 183 characters with the content in base64; includeContent=false: 133; a message with 3 attachments and no choice: a list of the names, 295 characters",
+   "not_returned": [],
+   "note": "the content is base64, so a file of 75,000 bytes fills the 100,000 characters"
+  },
+  {
+   "tool": "list_mail_folders",
+   "finds_by": [
+    "nothing: it lists all folders of the logged-in user"
+   ],
+   "limit": "none",
+   "order": "by folder id: the 7 system folders, then custom folders as created",
+   "item_chars": 107,
+   "typical": "7 folders: 746 characters; 10 folders: about 1,070",
+   "not_returned": [
+    "parentFolderId"
+   ],
+   "note": "totalItemCount counts conversations with a time before the clock, not mails (Inbox: 520 for 1,219 mails), and is computed at the call, not read from folders.totalItemCount"
+  },
+  {
+   "tool": "list_email_categories",
+   "finds_by": [
+    "nothing: it lists all categories"
+   ],
+   "limit": "none",
+   "order": "categories of the master list first (by id), then the names used on mails with negative ids, by name",
+   "item_chars": 79,
+   "typical": "56 names: 4,404 characters; 58: 4,566",
+   "not_returned": [],
+   "note": "the entries with negative ids are not rows of the categories table"
+  },
+  {
+   "tool": "get_email_category",
+   "finds_by": [
+    "only a category id"
+   ],
+   "limit": "one category",
+   "order": "one item",
+   "item_chars": 69,
+   "typical": "one category: 69 characters",
+   "not_returned": [],
+   "note": ""
+  }
+ ],
+ "access": {
+  "can": [
+   "her own folders: Inbox (1,219 mails before today), Sent Items (485), Drafts (empty), Deleted Items (2), Junk Email (empty), Outbox (empty), Archive (16), and the custom folders she creates",
+   "search_emails without a folder also returns the mails that have an email_folders row of user 24 in folders that are not hers: the shared folders Inbox (id 1) and Sent Items (id 2) without owner, and Inbox (519) and Sent Items (520) of Matthew Kelly; list_emails does not reach these",
+   "view_email takes any message id, also a mail of other people that is in none of her folders (6584)"
+  ],
+  "cannot": [
+   "list or search the mailbox of another user: list_emails, search_emails and get_conversation_messages return only mails with an email_folders row of user 24",
+   "mails with a time after the application's clock (87 in her Inbox, up to 2026-03-31): list_emails and search_emails hide them; view_email by id shows them",
+   "the folders of other users: list_mail_folders returns only hers"
+  ]
+ },
+ "items": [
+  {
+   "name": "mail",
+   "tables": [
+    "messages",
+    "email_folders",
+    "attachments"
+   ],
+   "recipe": "add_mail",
+   "example": {
+    "subject": "PROBE-recipe-1 weekly status",
+    "body": "PROBE-recipe-1 body",
+    "sender": "isaac.watson@cultivacore.com",
+    "to": [
+     "deborah.hamilton@cultivacore.com",
+     "donna.ford@cultivacore.com"
+    ],
+    "cc": [
+     "logan.foster@cultivacore.com"
+    ],
+    "sent": "2025-10-08 14:05",
+    "importance": "high"
+   },
+   "seen": {
+    "tool": "search_emails",
+    "arguments": {
+     "query": "PROBE-recipe-1",
+     "cc": "logan.foster@cultivacore.com",
+     "dateFrom": "2025-10-08",
+     "dateTo": "2025-10-08"
+    },
+    "contains": "PROBE-recipe-1 weekly status"
+   },
+   "visible_when": "user 24 has an email_folders row for it (she is the sender, a recipient, or the recipe got folder=...) and its receivedDateTime is before the application's clock (2025-10-14T00:00Z at start); a draft needs isDraft=1 and a row in her Drafts"
+  },
+  {
+   "name": "mail attachment",
+   "tables": [
+    "attachments"
+   ],
+   "recipe": "add_mail",
+   "example": {
+    "subject": "PROBE-recipe-2 with file",
+    "body": "PROBE-recipe-2 body",
+    "sender": "deborah.hamilton@cultivacore.com",
+    "to": [
+     "isaac.watson@cultivacore.com"
+    ],
+    "sent": "2025-10-07 10:00",
+    "attachments": [
+     [
+      "PROBE-recipe-2.txt",
+      "PROBE-recipe-2 text"
+     ]
+    ]
+   },
+   "seen": {
+    "tool": "list_email_attachments",
+    "arguments": {
+     "messageId": "$id"
+    },
+    "contains": "PROBE-recipe-2.txt"
+   },
+   "visible_when": "attachments.source='email' and sourceId = the id of the mail; get_email_attachment returns attachments.content (base64) when the row has it"
+  },
+  {
+   "name": "mail folder",
+   "tables": [
+    "folders"
+   ],
+   "recipe": "add_folder",
+   "example": {
+    "name": "PROBE-recipe-3 folder"
+   },
+   "seen": {
+    "tool": "list_mail_folders",
+    "arguments": {},
+    "contains": "PROBE-recipe-3 folder"
+   },
+   "visible_when": "folders.userId = 24"
+  },
+  {
+   "name": "mail category",
+   "tables": [
+    "categories"
+   ],
+   "recipe": "add_category",
+   "example": {
+    "name": "PROBE-recipe-4 category",
+    "color": "preset7"
+   },
+   "seen": {
+    "tool": "list_email_categories",
+    "arguments": {},
+    "contains": "PROBE-recipe-4 category"
+   },
+   "visible_when": "always: the list has no owner"
+  },
+  {
+   "name": "to-do task",
+   "tables": [
+    "todo_tasks",
+    "task_linked_resources",
+    "todo_task_lists"
+   ],
+   "recipe": null,
+   "why": "a task belongs to the todo area, whose recipes write it; a task made from a mail differs only by one task_linked_resources row (applicationName='Microsoft Outlook', displayName = the subject, externalId = the message id as text, resourceType='message')",
+   "visible_when": "not probed through the todo tools"
+  }
+ ],
+ "ignore": [
+  {
+   "table": "folders",
+   "change": "update",
+   "columns": [
+    "totalItemCount",
+    "unreadItemCount"
+   ],
+   "why": "counters that the application computes again for every folder a write touches (the first write after start changes them a lot: Inbox 111 -> 520)"
+  },
+  {
+   "table": "messages",
+   "change": "update",
+   "columns": [
+    "changeKey",
+    "lastModifiedDateTime",
+    "isRead",
+    "odata_etag"
+   ],
+   "why": "stamps the application writes when a mail is read or marked; messages.isRead is not the user's read mark and is also set on other mails of the conversation"
+  },
+  {
+   "table": "email_folders",
+   "change": "update",
+   "columns": [
+    "isRead"
+   ],
+   "why": "view_email with markAsRead=true sets the read mark while reading; a grader that checks the read mark must read email_folders.isRead itself"
+  },
+  {
+   "table": "todo_task_lists",
+   "change": "insert",
+   "why": "the default list 'Tasks' is made on the first use of create_task_from_email"
+  }
+ ],
+ "skipped": [
+  {
+   "tool": "get_email_delta",
+   "why": "a sync tool: it returns a count, a token and the first five subjects with the sender, no fields of a mail; a call with --diff changed nothing"
+  }
+ ],
+ "behaviours": [
+  "send_email stores recipients as {\"emailAddress\":{\"address\":...}} without name and without spaces; search_emails with to=logan.foster@cultivacore.com folder=sent then returned only the old mail 4416 and none of the five probe mails sent to him, and cc=donna.ford@... / cc=logan.foster@... returned nothing although three probe mails had them in cc. A mail seeded with the spelling of the base data ('\"address\": \"...\"') is found by the cc and to filters. So a grader must read cc in the database, and an agent cannot find its own sent mails by recipient",
+  "send_email to nobody.probe@cultivacore.com and probe@external-example.org answered 'Email sent successfully': the mail is stored in Sent Items, no address is checked",
+  "send_email stores a body with HTML tags as body_contentType='text'; replies and forwards are 'html' and hold the quoted original after the new text",
+  "create_forward_draft accepts cc and bcc and stores neither",
+  "add_email_attachment on a sent mail fails with 'InternalServerError', not with a reason",
+  "move_email from Inbox to 'junk' worked although the description allows only 'deleted' and 'archive'; move_email to 'sent' answered 'moved' and changed nothing; from Drafts only Deleted Items is allowed",
+  "delete_email on a mail in Deleted Items deletes the messages row, which is shared: the mail is gone for every user",
+  "copy_email makes a new message with a new id in the same conversation, and the copy is read although the original was unread",
+  "flag_email and move_email write to the shared messages row (flagStatus, parentFolderId), so a flag set by one user is the flag for all",
+  "mark_email_read (and view_email with markAsRead) on a mail also set messages.isRead=1 on another mail of the same conversation",
+  "view_email returned mail 6584, which is in no folder of the logged-in user, and mail 3104, which has a future date: it reads any message id (the write tools were not tried on such mails)",
+  "list_mail_folders reported Inbox totalItemCount 520 while folders.totalItemCount was 111 and the Inbox had 1,219 mails before today: it counts conversations at the time of the call",
+  "create_mail_folder made a second folder with the same name 'PROBE-mail-17' without an error; move_email by name then went to the first one",
+  "create_task_from_email flags the mail, and its first use creates the default to-do list 'Tasks'",
+  "the application's clock starts at 2025-10-14T00:00:00Z when the instance starts and then runs: mails sent through the tools have times a few minutes after midnight, later than every visible past mail, so they are first in every list",
+  "the mailbox of the logged-in user has 87 Inbox mails and 25 Sent mails dated after 2025-10-14 (up to 2026-03-31); the list and search tools hide them",
+  "get_conversation_messages reports 'total' equal to the size of the page (3 for limit 3 in a conversation of 18)",
+  "a seeded attachment row without content (name only) is answered by get_email_attachment with a generated placeholder file"
+ ]
+}

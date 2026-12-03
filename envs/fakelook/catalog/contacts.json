@@ -1,0 +1,669 @@
+{
+ "area": "contacts",
+ "functions": [
+  {
+   "id": "add_contact",
+   "summary": "Add a contact card to the logged-in user's contacts.",
+   "tools": [
+    "create_contact"
+   ],
+   "object": "contact",
+   "read_with": [
+    "get_contact",
+    "list_contacts",
+    "search_people"
+   ],
+   "parameters": [
+    {
+     "name": "displayName",
+     "type": "string",
+     "status": "verified",
+     "probe": "wrote 'PROBE-contacts-02'; diff shows contacts.displayName='PROBE-contacts-02'; get_contact returns displayName='PROBE-contacts-02'",
+     "read": {
+      "tool": "get_contact",
+      "field": "displayName"
+     },
+     "db": {
+      "table": "contacts",
+      "column": "displayName"
+     },
+     "existing": "always givenName + ' ' + surname (246 of 246), e.g. 'Jackson Carter'",
+     "note": "required by create_contact; an empty string is rejected (BadRequest: displayName is required). Not unique: a second 'Karen Robinson' was accepted"
+    },
+    {
+     "name": "givenName",
+     "type": "string",
+     "stored_default": null,
+     "status": "verified",
+     "probe": "wrote 'ProbeGiven02'; diff shows contacts.givenName='ProbeGiven02'; get_contact returns givenName='ProbeGiven02'",
+     "read": {
+      "tool": "get_contact",
+      "field": "givenName"
+     },
+     "db": {
+      "table": "contacts",
+      "column": "givenName"
+     },
+     "existing": "set on all 246; first names, William 9, James 9, John 5",
+     "note": "not derived from displayName: stays NULL when not given (search_people then shows givenName = displayName)"
+    },
+    {
+     "name": "surname",
+     "type": "string",
+     "stored_default": null,
+     "status": "verified",
+     "probe": "wrote 'ProbeSur02'; diff shows contacts.surname='ProbeSur02'; get_contact returns surname='ProbeSur02'",
+     "read": {
+      "tool": "get_contact",
+      "field": "surname"
+     },
+     "db": {
+      "table": "contacts",
+      "column": "surname"
+     },
+     "existing": "set on all 246",
+     "note": ""
+    },
+    {
+     "name": "emailAddresses",
+     "type": "array of {address, name?}",
+     "stored_default": null,
+     "status": "verified",
+     "probe": "wrote [{address:'probe02@probe-example.com', name:'Probe Name02'}, {address:'probe02b@probe-example.com'}]; diff shows contacts.emailAddresses with both entries as JSON; get_contact returns emailAddresses with both entries",
+     "read": {
+      "tool": "get_contact",
+      "field": "emailAddresses"
+     },
+     "db": {
+      "table": "contacts",
+      "column": "emailAddresses"
+     },
+     "existing": "exactly one address on all 246, with name = displayName; domains: cultivacore.com 74, dropbox.com 16, slack.com 11, legal.com 11, hubspot.com 11, consulting.com 11",
+     "note": "a JSON list in one text column; update replaces the whole list. An address without '@' is rejected (InvalidArgument: Invalid email address). An unknown key in an entry ('type') is dropped. The same address may be on several contacts"
+    },
+    {
+     "name": "businessPhones",
+     "type": "array of string",
+     "stored_default": null,
+     "status": "verified",
+     "probe": "wrote ['+1-555-0102','+1-555-0103']; diff shows contacts.businessPhones='[\"+1-555-0102\",\"+1-555-0103\"]'; get_contact returns both",
+     "read": {
+      "tool": "get_contact",
+      "field": "businessPhones"
+     },
+     "db": {
+      "table": "contacts",
+      "column": "businessPhones"
+     },
+     "existing": "NULL on the 123 external contacts (ids 124-246); one number like '+1-748-766-3699' on each of the 123 others",
+     "note": "a JSON list in one text column; update replaces the whole list"
+    },
+    {
+     "name": "mobilePhone",
+     "type": "string",
+     "stored_default": null,
+     "status": "verified",
+     "probe": "wrote '+1-555-0199'; diff shows contacts.mobilePhone='+1-555-0199'; get_contact returns mobilePhone='+1-555-0199'",
+     "read": {
+      "tool": "get_contact",
+      "field": "mobilePhone"
+     },
+     "db": {
+      "table": "contacts",
+      "column": "mobilePhone"
+     },
+     "existing": "NULL on the 123 external contacts; a number like '+1 (737) 264-8048' on each of the 123 others",
+     "note": "no format check"
+    },
+    {
+     "name": "companyName",
+     "type": "string",
+     "stored_default": null,
+     "status": "verified",
+     "probe": "wrote 'PROBE-Co-02'; diff shows contacts.companyName='PROBE-Co-02'; get_contact returns companyName='PROBE-Co-02'",
+     "read": {
+      "tool": "get_contact",
+      "field": "companyName"
+     },
+     "db": {
+      "table": "contacts",
+      "column": "companyName"
+     },
+     "existing": "CultivaCore 74, Enterprise Software Co 15, Digital Marketing Agency 14, Strategic Consulting Group 13, Professional Services LLC 13, Tech Innovations LLC 12",
+     "note": "list_contacts search also matches this column"
+    },
+    {
+     "name": "department",
+     "type": "string",
+     "stored_default": null,
+     "status": "verified",
+     "probe": "wrote 'PROBE-Dept-02'; diff shows contacts.department='PROBE-Dept-02'; get_contact returns department='PROBE-Dept-02'",
+     "read": {
+      "tool": "get_contact",
+      "field": "department"
+     },
+     "db": {
+      "table": "contacts",
+      "column": "department"
+     },
+     "existing": "External 123, NULL 49, Engineering 25, Product 12, Sales 9, Operations 9, Marketing 7",
+     "note": ""
+    },
+    {
+     "name": "officeLocation",
+     "type": "string",
+     "stored_default": null,
+     "status": "verified",
+     "probe": "wrote 'PROBE-Office-02'; diff shows contacts.officeLocation='PROBE-Office-02'; get_contact returns officeLocation='PROBE-Office-02'",
+     "read": {
+      "tool": "get_contact",
+      "field": "officeLocation"
+     },
+     "db": {
+      "table": "contacts",
+      "column": "officeLocation"
+     },
+     "existing": "NULL on all 246: no existing contact has an office location",
+     "note": ""
+    },
+    {
+     "name": "jobTitle",
+     "type": "string",
+     "stored_default": null,
+     "status": "verified",
+     "probe": "wrote 'PROBE-Title-02'; diff shows contacts.jobTitle='PROBE-Title-02'; get_contact returns jobTitle='PROBE-Title-02'",
+     "read": {
+      "tool": "get_contact",
+      "field": "jobTitle"
+     },
+     "db": {
+      "table": "contacts",
+      "column": "jobTitle"
+     },
+     "existing": "Account Manager 22, Operations Manager 19, Consultant 19, Client Success Manager 19, Marketing Manager 18, Account Executive 18",
+     "note": ""
+    },
+    {
+     "name": "personalNotes",
+     "type": "string",
+     "stored_default": null,
+     "status": "verified",
+     "probe": "wrote 'PROBE-notes-02'; diff shows contacts.personalNotes='PROBE-notes-02'; get_contact returns personalNotes='PROBE-notes-02'",
+     "read": {
+      "tool": "get_contact",
+      "field": "personalNotes"
+     },
+     "db": {
+      "table": "contacts",
+      "column": "personalNotes"
+     },
+     "existing": "one sentence on all 246: 'External contact - <company>' (123) or 'Internal contact - <job title> at CultivaCore'",
+     "note": "list_contacts search does not match this column; search_people does not return it"
+    },
+    {
+     "name": "businessAddress",
+     "type": "object {street, city, state, postalCode, countryOrRegion}",
+     "stored_default": null,
+     "status": "verified",
+     "probe": "wrote {street:'45 Probe St', city:'ProbeCity', state:'PS', postalCode:'45045', countryOrRegion:'Probeland'}; diff shows contacts.businessAddress with these five as JSON; get_contact returns businessAddress with the five parts",
+     "read": {
+      "tool": "get_contact",
+      "field": "businessAddress"
+     },
+     "db": {
+      "table": "contacts",
+      "column": "businessAddress"
+     },
+     "existing": "set on all 246 with all five keys. External contacts: a US street address ('7449 Main St', Washington, IL, United States). The 74 CultivaCore contacts: street is a place word and the rest is empty: Remote 30, HQ 20, Remote - EST 11, Remote - PST 10, Satellite Office 3",
+     "note": "a JSON object in one text column; read the parts as businessAddress.street, .city, .state, .postalCode, .countryOrRegion. Only the parts given are stored; update replaces the whole object, it does not merge. An unknown part ('bogus') is dropped"
+    },
+    {
+     "name": "homeAddress",
+     "type": "object {street, city, state, postalCode, countryOrRegion}",
+     "stored_default": null,
+     "status": "verified",
+     "probe": "wrote {street:'46 Home Rd', city:'HomeCity'}; diff shows contacts.homeAddress='{\"street\":\"46 Home Rd\",\"city\":\"HomeCity\"}'; get_contact returns homeAddress with these two parts only",
+     "read": {
+      "tool": "get_contact",
+      "field": "homeAddress"
+     },
+     "db": {
+      "table": "contacts",
+      "column": "homeAddress"
+     },
+     "existing": "NULL on the 123 external contacts; a full US address on each of the 123 others",
+     "note": "as businessAddress"
+    },
+    {
+     "name": "otherAddress",
+     "type": "object {street, city, state, postalCode, countryOrRegion}",
+     "stored_default": null,
+     "status": "verified",
+     "probe": "wrote {street:'47 Other Ave', countryOrRegion:'Otherland'}; diff shows contacts.otherAddress with these two parts; get_contact returns them",
+     "read": {
+      "tool": "get_contact",
+      "field": "otherAddress"
+     },
+     "db": {
+      "table": "contacts",
+      "column": "otherAddress"
+     },
+     "existing": "NULL on all 246",
+     "note": "as businessAddress"
+    }
+   ],
+   "side_effects": [],
+   "notes": [
+    "the call writes one row to contacts and nothing else: createdBy = 24 (the logged-in user), createdDateTime = lastModifiedDateTime = the time of the call with milliseconds ('2025-10-14T00:00:24.560Z'); no row in user_contacts",
+    "get_contact also returns middleName, homePhones, birthday and categories; no write tool sets them (a call with these keys succeeded and stored nothing). The base contacts have categories (['Internal','Employee'] on 123, ['External', <industry>, <relation>] on 123) and homePhones on 123; middleName and birthday are NULL on all",
+    "createdBy is in no tool result: the tools do not show whether a contact is a company contact (createdBy NULL) or the user's own",
+    "user_contacts.isFavorite exists, but no tool sets or returns it (a row with isFavorite=1 changed nothing in get_contact)",
+    "the tables contact_lists and contact_list_members are empty and no tool reads or writes them"
+   ]
+  },
+  {
+   "id": "edit_contact",
+   "summary": "Change fields of an existing contact card.",
+   "tools": [
+    "update_contact"
+   ],
+   "object": "contact",
+   "read_with": [
+    "get_contact",
+    "list_contacts",
+    "search_people"
+   ],
+   "parameters": [
+    {
+     "name": "contactId",
+     "type": "string or number",
+     "status": "unusable",
+     "probe": "made contact 247, then updated it: the diff shows the same row contacts id=247 changed; 99999 gives 'ItemNotFound: The specified contact was not found' and no change",
+     "note": "selects the contact; it is not stored. The number and the same number as a string both work. An id that does not exist, the id of another user's private contact, and the id of a company contact the user has deleted all give ItemNotFound"
+    },
+    {
+     "name": "displayName",
+     "type": "string",
+     "stored_default": "unchanged",
+     "status": "verified",
+     "probe": "on contact 247 wrote 'PROBE-contacts-03'; diff shows contacts.displayName 'PROBE-contacts-01' -> 'PROBE-contacts-03' on the same row; get_contact returns it",
+     "read": {
+      "tool": "get_contact",
+      "field": "displayName"
+     },
+     "db": {
+      "table": "contacts",
+      "column": "displayName"
+     },
+     "existing": "always givenName + ' ' + surname (246 of 246), e.g. 'Jackson Carter'",
+     "note": "required by create_contact; an empty string is rejected (BadRequest: displayName is required). Not unique: a second 'Karen Robinson' was accepted"
+    },
+    {
+     "name": "givenName",
+     "type": "string",
+     "stored_default": "unchanged",
+     "status": "verified",
+     "probe": "wrote 'ProbeGiven03'; diff shows contacts.givenName null -> 'ProbeGiven03'; get_contact returns it",
+     "read": {
+      "tool": "get_contact",
+      "field": "givenName"
+     },
+     "db": {
+      "table": "contacts",
+      "column": "givenName"
+     },
+     "existing": "set on all 246; first names, William 9, James 9, John 5",
+     "note": "not derived from displayName: stays NULL when not given (search_people then shows givenName = displayName)"
+    },
+    {
+     "name": "surname",
+     "type": "string",
+     "stored_default": "unchanged",
+     "status": "verified",
+     "probe": "wrote 'ProbeSur03'; diff shows contacts.surname null -> 'ProbeSur03'; get_contact returns it",
+     "read": {
+      "tool": "get_contact",
+      "field": "surname"
+     },
+     "db": {
+      "table": "contacts",
+      "column": "surname"
+     },
+     "existing": "set on all 246",
+     "note": ""
+    },
+    {
+     "name": "emailAddresses",
+     "type": "array of {address, name?}",
+     "stored_default": "unchanged",
+     "status": "verified",
+     "probe": "wrote [{address:'probe03@probe-example.com', name:'Probe Name03'}]; diff shows contacts.emailAddresses null -> that list; get_contact returns it. On contact 248 wrote []: diff shows the list replaced by '[]'",
+     "read": {
+      "tool": "get_contact",
+      "field": "emailAddresses"
+     },
+     "db": {
+      "table": "contacts",
+      "column": "emailAddresses"
+     },
+     "existing": "exactly one address on all 246, with name = displayName; domains: cultivacore.com 74, dropbox.com 16, slack.com 11, legal.com 11, hubspot.com 11, consulting.com 11",
+     "note": "a JSON list in one text column; update replaces the whole list. An address without '@' is rejected (InvalidArgument: Invalid email address). An unknown key in an entry ('type') is dropped. The same address may be on several contacts"
+    },
+    {
+     "name": "businessPhones",
+     "type": "array of string",
+     "stored_default": "unchanged",
+     "status": "verified",
+     "probe": "wrote ['+1-555-0303']; diff shows contacts.businessPhones null -> '[\"+1-555-0303\"]'; get_contact returns it; later wrote []: diff shows '[]'",
+     "read": {
+      "tool": "get_contact",
+      "field": "businessPhones"
+     },
+     "db": {
+      "table": "contacts",
+      "column": "businessPhones"
+     },
+     "existing": "NULL on the 123 external contacts (ids 124-246); one number like '+1-748-766-3699' on each of the 123 others",
+     "note": "a JSON list in one text column; update replaces the whole list"
+    },
+    {
+     "name": "mobilePhone",
+     "type": "string",
+     "stored_default": "unchanged",
+     "status": "verified",
+     "probe": "wrote '+1-555-0399'; diff shows contacts.mobilePhone null -> '+1-555-0399'; get_contact returns it; later wrote '': diff shows ''",
+     "read": {
+      "tool": "get_contact",
+      "field": "mobilePhone"
+     },
+     "db": {
+      "table": "contacts",
+      "column": "mobilePhone"
+     },
+     "existing": "NULL on the 123 external contacts; a number like '+1 (737) 264-8048' on each of the 123 others",
+     "note": "no format check"
+    },
+    {
+     "name": "companyName",
+     "type": "string",
+     "stored_default": "unchanged",
+     "status": "verified",
+     "probe": "wrote 'PROBE-Co-03'; diff shows contacts.companyName null -> 'PROBE-Co-03'; get_contact returns it; later wrote '': diff shows '' (not NULL)",
+     "read": {
+      "tool": "get_contact",
+      "field": "companyName"
+     },
+     "db": {
+      "table": "contacts",
+      "column": "companyName"
+     },
+     "existing": "CultivaCore 74, Enterprise Software Co 15, Digital Marketing Agency 14, Strategic Consulting Group 13, Professional Services LLC 13, Tech Innovations LLC 12",
+     "note": "list_contacts search also matches this column"
+    },
+    {
+     "name": "department",
+     "type": "string",
+     "stored_default": "unchanged",
+     "status": "verified",
+     "probe": "wrote 'PROBE-Dept-03'; diff shows contacts.department null -> 'PROBE-Dept-03'; get_contact returns it",
+     "read": {
+      "tool": "get_contact",
+      "field": "department"
+     },
+     "db": {
+      "table": "contacts",
+      "column": "department"
+     },
+     "existing": "External 123, NULL 49, Engineering 25, Product 12, Sales 9, Operations 9, Marketing 7",
+     "note": ""
+    },
+    {
+     "name": "officeLocation",
+     "type": "string",
+     "stored_default": "unchanged",
+     "status": "verified",
+     "probe": "wrote 'PROBE-Office-03'; diff shows contacts.officeLocation null -> 'PROBE-Office-03'; get_contact returns it",
+     "read": {
+      "tool": "get_contact",
+      "field": "officeLocation"
+     },
+     "db": {
+      "table": "contacts",
+      "column": "officeLocation"
+     },
+     "existing": "NULL on all 246: no existing contact has an office location",
+     "note": ""
+    },
+    {
+     "name": "jobTitle",
+     "type": "string",
+     "stored_default": "unchanged",
+     "status": "verified",
+     "probe": "wrote 'PROBE-Title-03'; diff shows contacts.jobTitle null -> 'PROBE-Title-03'; get_contact returns it. On contact 248 wrote only jobTitle (with businessAddress, emailAddresses): the other columns stayed",
+     "read": {
+      "tool": "get_contact",
+      "field": "jobTitle"
+     },
+     "db": {
+      "table": "contacts",
+      "column": "jobTitle"
+     },
+     "existing": "Account Manager 22, Operations Manager 19, Consultant 19, Client Success Manager 19, Marketing Manager 18, Account Executive 18",
+     "note": ""
+    },
+    {
+     "name": "personalNotes",
+     "type": "string",
+     "stored_default": "unchanged",
+     "status": "verified",
+     "probe": "wrote 'PROBE-notes-03'; diff shows contacts.personalNotes null -> 'PROBE-notes-03'; get_contact returns it",
+     "read": {
+      "tool": "get_contact",
+      "field": "personalNotes"
+     },
+     "db": {
+      "table": "contacts",
+      "column": "personalNotes"
+     },
+     "existing": "one sentence on all 246: 'External contact - <company>' (123) or 'Internal contact - <job title> at CultivaCore'",
+     "note": "list_contacts search does not match this column; search_people does not return it"
+    },
+    {
+     "name": "businessAddress",
+     "type": "object {street, city, state, postalCode, countryOrRegion}",
+     "stored_default": "unchanged",
+     "status": "verified",
+     "probe": "wrote {street:'35 Probe St', city:'ProbeCity3', state:'P3', postalCode:'35035', countryOrRegion:'Probeland3'}; diff shows contacts.businessAddress null -> that JSON; get_contact returns it. On contact 248 wrote {city:'OnlyCity4'}: diff shows the whole address replaced by {\"city\":\"OnlyCity4\"}",
+     "read": {
+      "tool": "get_contact",
+      "field": "businessAddress"
+     },
+     "db": {
+      "table": "contacts",
+      "column": "businessAddress"
+     },
+     "existing": "set on all 246 with all five keys. External contacts: a US street address ('7449 Main St', Washington, IL, United States). The 74 CultivaCore contacts: street is a place word and the rest is empty: Remote 30, HQ 20, Remote - EST 11, Remote - PST 10, Satellite Office 3",
+     "note": "a JSON object in one text column; read the parts as businessAddress.street, .city, .state, .postalCode, .countryOrRegion. Only the parts given are stored; update replaces the whole object, it does not merge. An unknown part ('bogus') is dropped"
+    },
+    {
+     "name": "homeAddress",
+     "type": "object {street, city, state, postalCode, countryOrRegion}",
+     "stored_default": "unchanged",
+     "status": "verified",
+     "probe": "wrote {street:'36 Home Rd'}; diff shows contacts.homeAddress null -> '{\"street\":\"36 Home Rd\"}'; get_contact returns it",
+     "read": {
+      "tool": "get_contact",
+      "field": "homeAddress"
+     },
+     "db": {
+      "table": "contacts",
+      "column": "homeAddress"
+     },
+     "existing": "NULL on the 123 external contacts; a full US address on each of the 123 others",
+     "note": "as businessAddress"
+    },
+    {
+     "name": "otherAddress",
+     "type": "object {street, city, state, postalCode, countryOrRegion}",
+     "stored_default": "unchanged",
+     "status": "verified",
+     "probe": "wrote {city:'OtherCity3'}; diff shows contacts.otherAddress null -> '{\"city\":\"OtherCity3\"}'; get_contact returns it",
+     "read": {
+      "tool": "get_contact",
+      "field": "otherAddress"
+     },
+     "db": {
+      "table": "contacts",
+      "column": "otherAddress"
+     },
+     "existing": "NULL on all 246",
+     "note": "as businessAddress"
+    }
+   ],
+   "side_effects": [],
+   "notes": [
+    "only the given columns change, and lastModifiedDateTime is set to the time of the call",
+    "a company contact (createdBy NULL) is changed in place, for every user: updating contact 5 (Karen Robinson) changed the shared row, and createdBy stayed NULL"
+   ]
+  },
+  {
+   "id": "remove_contact",
+   "summary": "Remove a contact from the logged-in user's contacts.",
+   "tools": [
+    "delete_contact"
+   ],
+   "object": "contact",
+   "read_with": [
+    "get_contact",
+    "list_contacts",
+    "search_people"
+   ],
+   "parameters": [
+    {
+     "name": "contactId",
+     "type": "string or number",
+     "status": "unusable",
+     "probe": "made contact 248 and deleted it: diff shows the row contacts id=248 deleted; deleted company contact 7: diff shows no deletion but a new row user_contacts(userId=24, contactId=7, isFavorite=0, isHidden=1); 248 a second time gives ItemNotFound",
+     "note": "selects the contact; it is not stored. The number and the same number as a string both work. An id that does not exist, the id of another user's private contact, and the id of a company contact the user has deleted all give ItemNotFound"
+    }
+   ],
+   "side_effects": [],
+   "notes": [
+    "a grader must look for two results: a deleted contacts row (the user's own contact) or an inserted user_contacts row with isHidden=1 (a company contact)"
+   ]
+  }
+ ],
+ "reading": [
+  {
+   "tool": "get_contact",
+   "finds_by": [
+    "only a contact id"
+   ],
+   "limit": "one contact",
+   "order": "one item",
+   "item_chars": 1190,
+   "typical": "a base contact: 1,192 characters; a contact with only a name: 670 characters",
+   "not_returned": [],
+   "note": "returns every column of contacts but createdBy. The id comes from list_contacts or search_people"
+  },
+  {
+   "tool": "list_contacts",
+   "finds_by": [
+    "nothing (all contacts)",
+    "a text query (search) that matches part of the display name, a mail address or the company name, without regard to case"
+   ],
+   "limit": "count: default 50, at most 250; no pages, so contacts after the first `count` cannot be reached except with a narrower search",
+   "order": "by display name, A to Z; a result that is limited or cut off keeps the start of the alphabet",
+   "item_chars": 1200,
+   "typical": "no arguments: 50 contacts, 58,825 characters; count=200: 200 contacts, 241,800 characters; count=250: all 248 contacts, 299,478 characters (an agent sees about the first 83); search='cultivacore': 50 contacts, 64,338 characters; search='cultivacore', count=250: 73 contacts, 94,045 characters; search='PROBE': 2 contacts, 2,019 characters; count=3: 3,338 characters",
+   "not_returned": [],
+   "note": "every contact comes in full, as in get_contact. The search does not match jobTitle, department or personalNotes ('PROBE-Title', 'PROBE-Dept', 'PROBE-notes' found nothing, 'No contacts found.'). The limit of 50 also applies to a search. To read the contacts of one company an agent searches the company name: search='Enterprise Software Co' gave 15 contacts, 17,564 characters"
+  },
+  {
+   "tool": "search_people",
+   "finds_by": [
+    "a text query that matches part of a name or a mail address; an empty query matches everybody"
+   ],
+   "limit": "limit: default 10, at most 1000; no pages",
+   "order": "users of the company first, by relevance to the logged-in user (relevanceScore 6, then 4, then 1) and by name; then contacts that are not users, by contact id. A result that is limited or cut off keeps the most relevant users",
+   "item_chars": 515,
+   "typical": "query='a': 10 people, 6,016 characters; query='a', limit=1000: 248 people, 127,745 characters; query='karen': 1 person, 657 characters; query='PROBE': 1 person, 528 characters",
+   "not_returned": [
+    "businessPhones",
+    "mobilePhone",
+    "officeLocation",
+    "personalNotes",
+    "businessAddress",
+    "homeAddress",
+    "otherAddress"
+   ],
+   "note": "it mixes two tables: the company's users (from users, with scoredEmailAddresses) and the contacts whose mail address is no user's. 'id' is a user id for the first and a contact id for the second, and the two overlap (124 was both System Bot and the contact Timothy Black), so an id from here is not safe for get_contact. A person who is a user is shown from the users table: after update_contact set contact 5's jobTitle to 'PROBE-Title-05', search_people still showed 'Staff Engineer'. It returns displayName, givenName, surname, emailAddresses (address, name, rank), companyName, jobTitle, department. It does not match jobTitle ('Engineer' found nobody)"
+  }
+ ],
+ "access": {
+  "can": [
+   "all 246 company contacts (createdBy NULL): 123 with department External at 15 outside companies (Enterprise Software Co, Digital Marketing Agency, Strategic Consulting Group, Professional Services LLC, Tech Innovations LLC, Healthcare Solutions, Financial Services Group, Creative Design Studio, ...) and 123 with the categories Internal, Employee",
+   "the contacts she creates herself (createdBy 24); the base database has none"
+  ],
+  "cannot": [
+   "a private contact of another user (createdBy = another user id): list_contacts and search_people do not show it and get_contact answers ItemNotFound; the base database has none",
+   "a company contact that she has deleted (user_contacts row with isHidden=1); the base database has no such row for her"
+  ]
+ },
+ "items": [
+  {
+   "name": "contact",
+   "tables": [
+    "contacts",
+    "user_contacts"
+   ],
+   "recipe": "add_contact",
+   "example": {
+    "name": "PROBE-recipe Vendor",
+    "email": "probe.recipe@probe-example.com",
+    "created": "2025-09-18 09:30",
+    "companyName": "PROBE-recipe-Co",
+    "jobTitle": "Account Manager",
+    "department": "External",
+    "givenName": "PROBE-recipe",
+    "surname": "Vendor",
+    "businessPhones": [
+     "+1-555-0145"
+    ],
+    "businessAddress": {
+     "street": "45 Probe St",
+     "city": "Denver",
+     "state": "CO",
+     "postalCode": "80014",
+     "countryOrRegion": "United States"
+    },
+    "personalNotes": "PROBE-recipe-note"
+   },
+   "seen": {
+    "tool": "get_contact",
+    "arguments": {
+     "contactId": "$id"
+    },
+    "contains": "PROBE-recipe-note"
+   },
+   "visible_when": "contacts.createdBy is NULL (a company contact) or the logged-in user's id, and user_contacts has no row (logged-in user, contact) with isHidden=1. user_contacts rows of other users and rows with isHidden=0 change nothing. A second recipe, hide_contact, writes the isHidden row that delete_contact leaves for a company contact"
+  }
+ ],
+ "ignore": [],
+ "skipped": [],
+ "behaviours": [
+  "delete_contact on a company contact (createdBy NULL) does not delete it: it inserted user_contacts(userId=24, contactId=7, isFavorite=0, isHidden=1) and left the contacts row. After that list_contacts, get_contact, update_contact and delete_contact treat contact 7 as not existing for her (ItemNotFound), while search_people still shows Aria Hamilton, because she is also a user. delete_contact on her own contact (248) deleted the row",
+  "update_contact on a company contact changes the one shared row for all users (contact 5: jobTitle 'Staff Engineer' -> 'PROBE-Title-05')",
+  "update_contact replaces a list or an address as a whole: businessAddress {city:'OnlyCity4'} on a contact with a full address left only the city; emailAddresses [] removed all addresses",
+  "update_contact with an empty string stores '' and not NULL (companyName, mobilePhone); get_contact then returns \"\"",
+  "update_contact with only contactId fails: 'Forbidden: No update data provided'",
+  "create_contact does not look for duplicates: a second contact 'Karen Robinson' with karen.robinson@cultivacore.com was created next to the company contact (id 249 beside id 5)",
+  "create_contact with displayName '' fails ('BadRequest: displayName is required'); with the address 'not-an-email' it fails ('InvalidArgument: Invalid email address'); nothing is stored in either case",
+  "create_contact stores nothing for keys the schema does not have (middleName, categories, birthday, homePhones; 'bogus' inside an address; 'type' inside an email entry) and still answers 'Contact created successfully'",
+  "create_contact and update_contact answer with four lines only (ID, Name, Email, Company); the stored card is seen with get_contact",
+  "no read tool changed the database: list_contacts, get_contact and search_people with --diff all printed 'DB changes: none'",
+  "the 246 base contacts all have createdDateTime = lastModifiedDateTime = '2025-10-14T00:00:00Z', so the base data shows no history in time; contacts made by the tools have times with milliseconds",
+  "on an instance built with the recipes: a contact with createdBy = another user (Karen Robinson) was in no tool result; a company contact that is not a user (Rahul Lewis), hidden with a user_contacts isHidden=1 row, was gone from list_contacts and from search_people",
+  "search_people returned 248 people for 'a' with 247 different ids: user ids and contact ids are one number space in its result (id 124 twice, System Bot and Timothy Black)"
+ ]
+}

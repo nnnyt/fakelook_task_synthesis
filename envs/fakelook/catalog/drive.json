@@ -1,0 +1,386 @@
+{
+ "area": "drive",
+ "functions": [
+  {
+   "id": "upload_file",
+   "summary": "Put a new file into a folder of a team drive.",
+   "tools": [
+    "upload_drive_item"
+   ],
+   "object": "drive file",
+   "read_with": [
+    "get_drive_item",
+    "list_drive_items"
+   ],
+   "parameters": [
+    {
+     "name": "driveId",
+     "type": "string/number",
+     "status": "verified",
+     "probe": "wrote 2; diff shows drive_items.driveId=2; get_drive_item(driveId 2, the new id) returns webUrl '.../files/drive/2/items/1677', and the item is found only under driveId 2",
+     "read": {
+      "tool": "get_drive_item",
+      "field": "webUrl"
+     },
+     "db": {
+      "table": "drive_items",
+      "column": "driveId"
+     },
+     "existing": "9 drives, one per team; items per drive: All Company 305, Product 268, Finance 199, Sales 185, Marketing 168, Customer Service 146, Engineering 143, Operations 136, HR 123. Only Product (id 2) and All Company (id 9) are open to the account",
+     "note": "no read tool returns driveId as a field of its own: it is the driveId the agent asked with, and part of webUrl"
+    },
+    {
+     "name": "parentId",
+     "type": "string/number",
+     "status": "verified",
+     "probe": "wrote 9; diff shows drive_items.parentId=9; get_drive_item returns parentId=9, and list_drive_items(folderId 9) lists the file. Wrote 'root' in create_folder: stored the id of the drive's root folder (7)",
+     "read": {
+      "tool": "get_drive_item",
+      "field": "parentId"
+     },
+     "db": {
+      "table": "drive_items",
+      "column": "parentId"
+     },
+     "existing": "every file is in a folder one or two levels below the root (464 files at depth 2, 992 at depth 3); no file is directly in a root. The folders below the root are named like the team's channels (General, planning, projects, ship-it, System Announcements in Product); below them Archive (35 folders), Documents (26), Product_Strategy, Customer_Feedback, Announcements (10 each), Meetings, Policies, Resources, Updates (9 each)",
+     "note": "'root' is accepted and stored as the id of the root folder. list_drive_items does not return parentId, but it lists by folder"
+    },
+    {
+     "name": "fileName",
+     "type": "string",
+     "status": "verified",
+     "probe": "wrote 'PROBE-drive-02.csv'; diff shows drive_items.name='PROBE-drive-02.csv'; get_drive_item and list_drive_items return name='PROBE-drive-02.csv'",
+     "read": {
+      "tool": "get_drive_item",
+      "field": "name"
+     },
+     "db": {
+      "table": "drive_items",
+      "column": "name"
+     },
+     "existing": "files: words joined by underscores with an extension, often with a quarter or a year (Q3_Feature_Plan.docx, Annual_Budget_2024.csv, Team_Meeting_Agenda_Nov2023.pdf), lower case for code (business_logic_engine.py, data_pipeline_config.json), image_<6 digits>.jpg and screenshot_<6 digits>.png for pictures. Folders: one word or words joined by underscores (Archive, Product_Roadmaps); 'System Announcements' has a space",
+     "note": "must be unique in the folder, also against deleted items"
+    },
+    {
+     "name": "content",
+     "type": "string (base64)",
+     "status": "write-only",
+     "probe": "wrote base64 of 'PROBE-drive-02,body\\n1,2\\n'; diff shows drive_items.content with the same base64 text and size=24; get_drive_item and list_drive_items return only size=24",
+     "db": {
+      "table": "drive_items",
+      "column": "content"
+     },
+     "note": "no tool of the environment returns the content of a drive file; a read tool shows only its length in bytes as size. A grader can decode drive_items.content (base64); a solving agent cannot read what existing files say"
+    },
+    {
+     "name": "contentType",
+     "type": "string",
+     "status": "verified",
+     "probe": "wrote 'text/csv'; diff shows drive_items.mimeType='text/csv'; get_drive_item and list_drive_items return mimeType='text/csv'. Wrote 'PROBE/weird': stored and returned as it is",
+     "default": "application/octet-stream",
+     "stored_default": "application/octet-stream",
+     "read": {
+      "tool": "get_drive_item",
+      "field": "mimeType"
+     },
+     "db": {
+      "table": "drive_items",
+      "column": "mimeType"
+     },
+     "existing": "wordprocessingml.document (docx) 363, application/pdf 335, spreadsheetml.sheet (xlsx) 229, text/csv 212, text/x-python 96, application/json 94, image/png 69, image/jpeg 30, presentationml.presentation (pptx) 28; always the type of the extension; folders have none",
+     "note": ""
+    }
+   ],
+   "side_effects": [],
+   "notes": [
+    "the application also stores createdByUserId='24' and createdByDisplayName='Deborah Hamilton' (the logged-in user); get_drive_item returns the name as createdBy and as lastModifiedBy. No tool sets them. In the base database 1,426 of 1,673 items have no author (get_drive_item then leaves out createdBy and lastModifiedBy); 197 are by Deborah Hamilton (drives Product and All Company) and 50 files by Lucas Wilson (Product/General, 2025-09-12 to 2025-10-13)",
+    "createdDateTime and lastModifiedDateTime are set to the time of the call, with milliseconds (2025-10-14T00:00:48.355Z); the base items have none (2025-06-28T06:34:50Z). No tool sets them; both read tools return them",
+    "size is the number of bytes of the decoded content (19 for 19 bytes); in the base database size is not the length of the content (24 of 1,456 files agree)",
+    "the columns storageId and filePath stay empty, in the upload and in every base item; file_storage (42 rows) belongs to mail attachments",
+    "the parent folder's lastModifiedDateTime does not change when a file is put into it"
+   ]
+  },
+  {
+   "id": "create_folder",
+   "summary": "Make a new folder in a team drive.",
+   "tools": [
+    "create_folder"
+   ],
+   "object": "drive folder",
+   "read_with": [
+    "get_drive_item",
+    "list_drive_items"
+   ],
+   "parameters": [
+    {
+     "name": "driveId",
+     "type": "string/number",
+     "status": "verified",
+     "probe": "wrote 2; diff shows drive_items.driveId=2; get_drive_item(driveId 2, id 1674) returns webUrl '.../files/drive/2/items/1674'",
+     "read": {
+      "tool": "get_drive_item",
+      "field": "webUrl"
+     },
+     "db": {
+      "table": "drive_items",
+      "column": "driveId"
+     },
+     "existing": "9 drives, one per team; items per drive: All Company 305, Product 268, Finance 199, Sales 185, Marketing 168, Customer Service 146, Engineering 143, Operations 136, HR 123. Only Product (id 2) and All Company (id 9) are open to the account",
+     "note": "returned only inside webUrl"
+    },
+    {
+     "name": "parentId",
+     "type": "string/number",
+     "status": "verified",
+     "probe": "wrote 9: diff shows parentId=9, get_drive_item returns parentId=9. Wrote 'root': diff shows parentId=7 (the root folder of drive 2), list_drive_items(driveId 2) lists the folder",
+     "read": {
+      "tool": "get_drive_item",
+      "field": "parentId"
+     },
+     "db": {
+      "table": "drive_items",
+      "column": "parentId"
+     },
+     "existing": "44 folders directly below a root (5 or 6 in each drive), 164 one level deeper, none deeper than that",
+     "note": ""
+    },
+    {
+     "name": "name",
+     "type": "string",
+     "status": "verified",
+     "probe": "wrote 'PROBE-drive-folder-01'; diff shows drive_items.name='PROBE-drive-folder-01', itemType='folder', size=0; get_drive_item returns name='PROBE-drive-folder-01', isFolder=true",
+     "read": {
+      "tool": "get_drive_item",
+      "field": "name"
+     },
+     "db": {
+      "table": "drive_items",
+      "column": "name"
+     },
+     "existing": "Archive 35, Documents 26, Product_Strategy 10, Customer_Feedback 10, Announcements 10, then Updates, System Announcements, Resources, Product_Metrics, Policies, Meetings with 9 each",
+     "note": "must be unique in the parent folder, also against deleted items"
+    }
+   ],
+   "side_effects": [],
+   "notes": [
+    "author and times are stored as for a file: createdByUserId '24', createdByDisplayName 'Deborah Hamilton', both times the time of the call; mimeType stays empty and get_drive_item leaves the field out",
+    "in the base database 66 folders have a lastModifiedDateTime before their createdDateTime, and no folder has the two equal"
+   ]
+  },
+  {
+   "id": "rename_or_move_item",
+   "summary": "Rename a file or folder, move it to another folder of the same drive, or both.",
+   "tools": [
+    "update_drive_item"
+   ],
+   "object": "drive file",
+   "read_with": [
+    "get_drive_item",
+    "list_drive_items"
+   ],
+   "parameters": [
+    {
+     "name": "driveId",
+     "type": "string/number",
+     "status": "unusable",
+     "probe": "the drive of the item; with driveId 1 (closed to the account) or with the wrong drive the tool answers 'Item not found'",
+     "note": "it only says where the item is; no call changed drive_items.driveId, and a newParentId in another drive is refused, so an item cannot leave its drive"
+    },
+    {
+     "name": "itemId",
+     "type": "string/number",
+     "status": "unusable",
+     "probe": "made file 1676, then changed it: the diff shows the same row {'id': 1676} updated. Folders (1674) change the same way",
+     "note": "it only names the item to change; it is not a stored value"
+    },
+    {
+     "name": "name",
+     "type": "string",
+     "status": "verified",
+     "probe": "made 'PROBE-drive-01.txt' (id 1676), wrote name 'PROBE-drive-01-renamed.txt'; diff shows drive_items.name of row 1676 changed and lastModifiedDateTime set to the time of the call; get_drive_item returns the new name",
+     "read": {
+      "tool": "get_drive_item",
+      "field": "name"
+     },
+     "db": {
+      "table": "drive_items",
+      "column": "name"
+     },
+     "existing": "files: words joined by underscores with an extension, often with a quarter or a year (Q3_Feature_Plan.docx, Annual_Budget_2024.csv, Team_Meeting_Agenda_Nov2023.pdf), lower case for code (business_logic_engine.py, data_pipeline_config.json), image_<6 digits>.jpg and screenshot_<6 digits>.png for pictures. Folders: one word or words joined by underscores (Archive, Product_Roadmaps); 'System Announcements' has a space",
+     "note": "the extension and mimeType are not checked against each other; mimeType stays"
+    },
+    {
+     "name": "newParentId",
+     "type": "string/number",
+     "status": "verified",
+     "probe": "wrote 1674 for file 1676; diff shows drive_items.parentId 9 -> 1674 and a new lastModifiedDateTime; get_drive_item returns parentId=1674. Wrote 'root': parentId became 7",
+     "read": {
+      "tool": "get_drive_item",
+      "field": "parentId"
+     },
+     "db": {
+      "table": "drive_items",
+      "column": "parentId"
+     },
+     "existing": "every file is in a folder one or two levels below the root (464 files at depth 2, 992 at depth 3); no file is directly in a root. The folders below the root are named like the team's channels (General, planning, projects, ship-it, System Announcements in Product); below them Archive (35 folders), Documents (26), Product_Strategy, Customer_Feedback, Announcements (10 each), Meetings, Policies, Resources, Updates (9 each)",
+     "note": "'root' is accepted. Together with name it renames and moves in one call"
+    }
+   ],
+   "side_effects": [],
+   "notes": [
+    "lastModifiedDateTime becomes the time of the call; createdBy stays, and lastModifiedBy stays the creator too: after Deborah renamed a file of Lucas Wilson, get_drive_item still returned lastModifiedBy 'Lucas Wilson'. Who renamed or moved an item is stored nowhere",
+    "the old name and the old folder are not kept anywhere: a grader sees a move only as the new parentId against the baseline"
+   ]
+  },
+  {
+   "id": "delete_item",
+   "summary": "Delete a file or a folder with everything in it (soft delete).",
+   "tools": [
+    "delete_drive_item"
+   ],
+   "object": "drive file",
+   "read_with": [
+    "get_drive_item",
+    "list_drive_items"
+   ],
+   "parameters": [
+    {
+     "name": "driveId",
+     "type": "string/number",
+     "status": "unusable",
+     "probe": "the drive of the item; with driveId 1 the tool answers 'Item not found' and changes nothing",
+     "note": "it only says where the item is"
+    },
+    {
+     "name": "itemId",
+     "type": "string/number",
+     "status": "unusable",
+     "probe": "made file 1677, deleted it: diff shows the same row with deletedDateTime null -> '2025-10-14T00:02:05.074Z'; after that get_drive_item answers 'Item not found' and list_drive_items leaves it out",
+     "note": "it only names the item to delete; the deletion is stored in drive_items.deletedDateTime, which no read tool returns (a deleted item is only missing)"
+    }
+   ],
+   "side_effects": [],
+   "notes": [
+    "the row stays in drive_items with deletedDateTime set; name, parentId and lastModifiedDateTime do not change. No base item is deleted (deletedDateTime is empty in all 1,673)",
+    "no tool restores a deleted item or lists deleted items"
+   ]
+  }
+ ],
+ "reading": [
+  {
+   "tool": "list_drive_items",
+   "finds_by": [
+    "a drive id and a folder id (one folder per call; without folderId the root)"
+   ],
+   "limit": "top (declared default 50, max 250) and skip; without top all 74 items of the largest folder came back, so the default of 50 is not applied. 'count' is the number of items in this result, not the total in the folder",
+   "order": "folders first, then files, each by name with capital letters before small ones (Team_... before business_...); top keeps the start of that order, skip moves on",
+   "item_chars": 250,
+   "typical": "root of Product: 5 items, 1,031 characters; Product/General: 74 items, 18,334 characters; top 5: 1,055 characters; top 20: 4,896 characters; top 20 skip 70: the last 4 items, 1,055 characters; Product/planning with probes: 22 items, 5,716 characters",
+   "not_returned": [
+    "parentId",
+    "createdBy",
+    "lastModifiedBy",
+    "webUrl",
+    "content"
+   ],
+   "note": "no search and no listing across folders: to see a whole drive an agent must call it once for every folder (Product: 44 folders, 268 items; All Company: 43 folders, 305 items; about 70,000 characters each in all). The largest folder has 74 items, so no single result comes near 100,000 characters. An empty folder, and the id of a file, give the text 'No items found in this folder.'"
+  },
+  {
+   "tool": "get_drive_item",
+   "finds_by": [
+    "a drive id and an item id"
+   ],
+   "limit": "one item",
+   "order": "one item",
+   "item_chars": 370,
+   "typical": "a file with an author: 372 characters; a base file without author: 296; a folder: 244 to 347",
+   "not_returned": [
+    "content"
+   ],
+   "note": "the only tool that shows the author (createdBy, lastModifiedBy; both are createdByDisplayName, left out when the item has none) and parentId. It never returns the content of a file. The root folder is returned by its number (7 for Product) but not by 'root' (error 'Invalid ID format: root')"
+  }
+ ],
+ "access": {
+  "can": [
+   "the drive of the team Product (drive id 2, root folder 7; she is owner of the team): folders General, planning, projects, ship-it, System Announcements",
+   "the drive of the team All Company (drive id 9, root folder 40; she is member): folders General, Announcements, wins, random, System Announcements",
+   "in both she can read, upload, make folders, rename, move and delete any item, also those of other people"
+  ],
+  "cannot": [
+   "the drives of the teams Engineering (1), Sales (3), Marketing (4), Operations (5), HR (6), Finance (7) and Customer Service (8): list_drives leaves them out, and every read and write tool answers 'Folder not found' or 'Item not found' for them",
+   "the content of any file, in any drive: no tool returns it",
+   "deleted items"
+  ]
+ },
+ "items": [
+  {
+   "name": "drive file",
+   "tables": [
+    "drive_items"
+   ],
+   "recipe": "add_file",
+   "example": {
+    "drive": "Product",
+    "folder": "planning",
+    "name": "PROBE-recipe-file.docx",
+    "content": "PROBE recipe text",
+    "author": "lucas.wilson@cultivacore.com",
+    "created": "2025-09-22 09:30"
+   },
+   "seen": {
+    "tool": "get_drive_item",
+    "arguments": {
+     "driveId": 2,
+     "itemId": "$id"
+    },
+    "contains": "PROBE-recipe-file.docx"
+   },
+   "visible_when": "the logged-in user is a member of the team that owns the drive (Product, All Company) and deletedDateTime is empty; list_drive_items shows it in the folder that parentId names"
+  },
+  {
+   "name": "drive folder",
+   "tables": [
+    "drive_items"
+   ],
+   "recipe": "add_folder",
+   "example": {
+    "drive": "Product",
+    "folder": "General",
+    "name": "PROBE-recipe-folder",
+    "author": "lucas.wilson@cultivacore.com",
+    "created": "2025-09-01 08:00"
+   },
+   "seen": {
+    "tool": "list_drive_items",
+    "arguments": {
+     "driveId": 2,
+     "folderId": 8
+    },
+    "contains": "PROBE-recipe-folder"
+   },
+   "visible_when": "the logged-in user is a member of the team that owns the drive (Product, All Company) and deletedDateTime is empty"
+  }
+ ],
+ "ignore": [],
+ "skipped": [
+  {
+   "tool": "list_drives",
+   "why": "no write tool makes or changes a drive; it returns the fixed list of the drives of the user's teams (2 items, 166 characters: id 2 and id 9, both named 'Documents', without the team's name). Called with --diff: it changes nothing"
+  }
+ ],
+ "behaviours": [
+  "all nine drives are named 'Documents', and list_drives returns only id, name and driveType: the two drives the account sees cannot be told apart by list_drives. The team shows only in the folders below the root (planning, projects, ship-it in drive 2 = Product; wins, random, Announcements in drive 9 = All Company)",
+  "no tool returns the content of a file. upload_drive_item stores the content in drive_items.content, but an agent can never read a file back, its own or an existing one",
+  "most refusals come back as an ordinary result, not as a tool error: 'Folder not found. Verify the drive ID and item ID are correct.' (parentId 999999, a parent in another drive, a drive closed to the account), 'Item not found...' (itemId or newParentId that does not exist, a deleted item), 'An item with this name already exists in the folder.', 'At least one of 'name' or 'newParentId' must be provided.' None of them changes the database",
+  "upload_drive_item with a parentId that does not exist answers 'Upload not found. Verify the drive ID and item ID are correct.' and stores nothing",
+  "tool errors (also without a change): a file as parent in create_folder or as newParentId ('InvalidRequest: Parent item is not a folder'), a folder moved into its own subfolder ('Cannot move a folder into its own child'), get_drive_item with itemId 'root' ('Invalid ID format: root')",
+  "upload_drive_item on a name that the folder already has does not replace the file: it answers 'An item with this name already exists in the folder.' There is no tool that changes the content of an existing file",
+  "a deleted item keeps its name in the unique index (driveId, parentId, name): after deleting PROBE-drive-02-renamed.csv from the root, an upload of the same name there failed with the tool error 'InternalServerError: UNIQUE constraint failed: drive_items.driveId, drive_items.parentId, drive_items.name'",
+  "delete_drive_item on a folder sets deletedDateTime on the folder and on everything below it, with one time (deleted folder 1675: rows 1674, 1675, 1676, 1678 got the same deletedDateTime). The message says only 'Item 1675 deleted successfully.'",
+  "update_drive_item sets lastModifiedDateTime, but lastModifiedBy stays the creator: Deborah renamed Lucas Wilson's screenshot_356150.png and get_drive_item returned lastModifiedBy 'Lucas Wilson' afterwards",
+  "upload_drive_item does not check the content: 'this is not base64 !!' was stored as 'thisisnotbase64=' with size 11; any contentType text is stored ('PROBE/weird')",
+  "list_drive_items without top returned all 74 items of Product/General although the tool declares a default of 50",
+  "an item is found only under its own drive: get_drive_item(driveId 2, itemId 2) answers 'Item not found' for an item of drive 1, and a newParentId in drive 9 is refused for an item of drive 2",
+  "one base item has a createdDateTime after the application's date (2026-01-12T10:00:07Z, by Deborah Hamilton)"
+ ]
+}

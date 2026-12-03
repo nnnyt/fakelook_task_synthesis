@@ -1,0 +1,568 @@
+{
+ "area": "teams",
+ "functions": [
+  {
+   "id": "create_channel",
+   "summary": "Open a new channel in a team the user belongs to.",
+   "tools": [
+    "create_channel"
+   ],
+   "object": "channel",
+   "read_with": [
+    "list_team_channels",
+    "get_channel"
+   ],
+   "parameters": [
+    {
+     "name": "teamId",
+     "type": "string/number",
+     "status": "verified",
+     "probe": "wrote teamId=2 (PROBE-teams-01) and teamId=9 (PROBE-teams-04); diff shows channels.teamId=2 and 9; list_team_channels of team 2 / team 9 lists the new channel",
+     "read": {
+      "tool": "list_team_channels",
+      "field": "the channel is listed under the team that was asked for (no teamId field is returned)"
+     },
+     "db": {
+      "table": "channels",
+      "column": "teamId"
+     },
+     "existing": "45 channels in 9 teams: 4 to 6 per team. Product (2): General, planning, projects, ship-it, System Announcements. All Company (9): General, Announcements, wins, random, System Announcements",
+     "note": "only the teams of the account work: 2 Product and 9 All Company. teamId=1 (Engineering) and teamId=999 both answer OK with the text 'Access denied. You may not have permission to create channels in this team.' and write nothing"
+    },
+    {
+     "name": "displayName",
+     "type": "string (1-50 characters)",
+     "status": "verified",
+     "probe": "wrote 'PROBE-teams-02'; diff shows channels.displayName='PROBE-teams-02'; get_channel returns displayName='PROBE-teams-02'",
+     "read": {
+      "tool": "get_channel",
+      "field": "displayName"
+     },
+     "db": {
+      "table": "channels",
+      "column": "displayName"
+     },
+     "existing": "lower-case topic words (planning 4, projects 3, ship-it 2, wins 2, deals, pipeline, hiring, ...), 'General' in every team (9), 'System Announcements' in every team (9), a few title-case names (HR Announcements, Budget & Planning, Expenses & Receipts)",
+     "note": "a name that the team already has is rejected: 'planning' in team 2 gave TOOL ERROR 'Conflict: A channel with this name already exists in the team'"
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "stored_default": "<displayName> channel",
+     "status": "verified",
+     "probe": "wrote 'PROBE-teams-02 description'; diff shows channels.description='PROBE-teams-02 description'; get_channel and list_team_channels return it. Without it the application stored 'PROBE-teams-01 channel'",
+     "read": {
+      "tool": "get_channel",
+      "field": "description"
+     },
+     "db": {
+      "table": "channels",
+      "column": "description"
+     },
+     "existing": "NULL in 35 channels, 'Automated system notifications and updates' in the 9 System Announcements channels, 'Sales team discussions' in 1",
+     "note": "the stored default '<name> channel' is in no existing channel: a channel made by the tool without a description differs from every seeded one"
+    },
+    {
+     "name": "membershipType",
+     "type": "string",
+     "choices": [
+      "standard",
+      "private",
+      "shared"
+     ],
+     "default": "standard",
+     "stored_default": "standard",
+     "status": "verified",
+     "probe": "wrote 'private' (PROBE-teams-02) and 'shared' (PROBE-teams-03); diff shows channels.membershipType='private' / 'shared'; get_channel returns membershipType='private'",
+     "read": {
+      "tool": "get_channel",
+      "field": "membershipType"
+     },
+     "db": {
+      "table": "channels",
+      "column": "membershipType"
+     },
+     "existing": "standard in all 45 channels",
+     "note": "list_team_channels does not return it. A private channel got no member rows (user_channels stayed empty) and the account read and posted in it as in any other"
+    }
+   ],
+   "side_effects": [
+    "writes one row to drive_items (drive area): a folder with the channel's name in the root folder of the team's drive, createdByUserId = the logged-in user; channels.filesFolderId points to it"
+   ],
+   "notes": [
+    "channels.webUrl is written by the application ('https://teams.microsoft.com/l/channel/<teamId>/<channelId>'); get_channel returns it",
+    "get_channel returns isFavoriteByDefault and createdDateTime; no tool sets them. channels.moderationMode ('anyone') and layout ('posts') are stored and no tool returns or sets them",
+    "no tool renames or deletes a channel, and no tool changes a team or its members"
+   ]
+  },
+  {
+   "id": "post_channel_message",
+   "summary": "Post a message in a channel, or reply to a message of that channel (replyToId).",
+   "tools": [
+    "send_channel_message"
+   ],
+   "object": "channel message",
+   "read_with": [
+    "get_channel_messages",
+    "get_channel_message"
+   ],
+   "parameters": [
+    {
+     "name": "teamId",
+     "type": "string/number",
+     "status": "verified",
+     "probe": "wrote teamId=2 and teamId=9; diff shows channel_messages.teamId=2 / 9; get_channel_messages of that team and channel lists the message",
+     "read": {
+      "tool": "get_channel_messages",
+      "field": "the message is listed under the team and channel that were asked for (no teamId field is returned)"
+     },
+     "db": {
+      "table": "channel_messages",
+      "column": "teamId"
+     },
+     "existing": "Product 7413 messages, Engineering 3629, Sales 1604, Marketing 1573, Finance 1537, HR 1511, Customer Service 1504, Operations 1446, All Company 1420",
+     "note": "must be the team of the channel: teamId=9 with channelId=7 gave TOOL ERROR 'BadRequest: Team ID does not match the channel's team'. A team the account is not in (teamId=1) gave TOOL ERROR 'Forbidden: Access denied to this channel'"
+    },
+    {
+     "name": "channelId",
+     "type": "string/number",
+     "status": "verified",
+     "probe": "wrote channelId=46, 47 and 33; diff shows channel_messages.channelId=46 / 47 / 33; get_channel_messages of the channel lists the message",
+     "read": {
+      "tool": "get_channel_messages",
+      "field": "the message is listed under the channel that was asked for (no channelId field is returned)"
+     },
+     "db": {
+      "table": "channel_messages",
+      "column": "channelId"
+     },
+     "existing": "visible messages (before 2025-10-14) in the account's channels: Product General 2623, projects 1738, planning 1451, ship-it 1363, System Announcements 7; All Company General 1109, random 167, Announcements 72, wins 55, System Announcements 17",
+     "note": "channelId=9999 gave TOOL ERROR 'ItemNotFound: Channel not found'"
+    },
+    {
+     "name": "message",
+     "type": "string",
+     "status": "verified",
+     "probe": "wrote 'PROBE-teams-11 <b>bold</b> hello @Gabriel Lopez'; diff shows channel_messages.bodyContent with the same text and bodyContentType='text'; get_channel_message returns body.content with the same text, body.contentType='text'",
+     "read": {
+      "tool": "get_channel_message",
+      "field": "body.content"
+     },
+     "db": {
+      "table": "channel_messages",
+      "column": "bodyContent"
+     },
+     "existing": "short lower-case chat sentences, 107 characters on average, 442 at most; 21,450 text and 187 html",
+     "note": "stored as plain text as given: HTML tags are kept as characters, and '@Gabriel Lopez' in the text writes no row to message_mentions (get_channel_message returns mentions=[]). get_channel_messages returns only the first 100 characters as 'preview'"
+    },
+    {
+     "name": "subject",
+     "type": "string",
+     "stored_default": null,
+     "status": "verified",
+     "probe": "wrote 'PROBE-teams-11 subject'; diff shows channel_messages.subject='PROBE-teams-11 subject'; get_channel_message and get_channel_messages return subject='PROBE-teams-11 subject'. Without it the column stays NULL and the tools return null",
+     "read": {
+      "tool": "get_channel_message",
+      "field": "subject"
+     },
+     "db": {
+      "table": "channel_messages",
+      "column": "subject"
+     },
+     "existing": "NULL in 21,521 messages; set in 116, all of them System Bot posts in the System Announcements channels ('Upcoming Marketing Strategy Meeting', 'Quarterly Budget Review Reminder', ...)",
+     "note": "a reply may carry a subject too (PROBE-teams-15)"
+    },
+    {
+     "name": "replyToId",
+     "type": "string/number",
+     "stored_default": null,
+     "status": "verified",
+     "probe": "wrote replyToId=21639 (my own message in channel 47); diff shows channel_messages.replyToId=21639; get_channel_message and get_channel_messages return replyToId=21639",
+     "read": {
+      "tool": "get_channel_messages",
+      "field": "replyToId"
+     },
+     "db": {
+      "table": "channel_messages",
+      "column": "replyToId"
+     },
+     "existing": "18,118 messages are replies, 3,519 start a thread; 10,391 replies answer a message that is itself a reply",
+     "note": "the id must be a message of the same channel that is not deleted: 999999, 16180 (a message of channel 7, sent to channel 47) and a deleted message all gave TOOL ERROR 'InternalServerError: Failed to create message' and wrote nothing. A reply to a reply is stored with the reply's id (no flattening to the first message)"
+    }
+   ],
+   "side_effects": [
+    "a reply writes one row to followed_threads (userId = the sender, messageId = the message answered, channelId, unreadCount 0) the first time the sender replies to that message; a second reply to the same message writes none",
+    "no mail, no activities row and no message_mentions row is written"
+   ],
+   "notes": [
+    "the sender is always the logged-in user (fromUserId 24, fromDisplayName, fromEmail); the time is the application's clock",
+    "the application writes etag = the id as text and webUrl = 'https://teams.microsoft.com/l/message/<teamId>/<channelId>/<id>'; the seeded messages have NULL in both",
+    "get_channel_message returns importance (always 'normal' from the tool; 67 seeded messages have 'high'), attachments [{id, name, contentType}] and mentions [{mentionText, mentioned}]; no tool sets them. Reactions (message_reactions, 4,486 rows) are returned by no tool",
+    "get_channel_message returns lastModifiedDateTime = createdDateTime while the column is NULL"
+   ]
+  },
+  {
+   "id": "edit_channel_message",
+   "summary": "Replace the text of a channel message that the user sent.",
+   "tools": [
+    "update_channel_message"
+   ],
+   "object": "channel message",
+   "read_with": [
+    "get_channel_message",
+    "get_channel_messages"
+   ],
+   "parameters": [
+    {
+     "name": "teamId",
+     "type": "string/number",
+     "status": "unusable",
+     "probe": "teamId=2 with messages of channels 46 and 47: the row with that id was updated",
+     "note": "selects the message; nothing of it is stored"
+    },
+    {
+     "name": "channelId",
+     "type": "string/number",
+     "status": "unusable",
+     "probe": "channelId=7 with messageId=21638 (a message of channel 46): OK with the text 'Message not found. Please verify team ID, channel ID, and message ID are correct.', no change",
+     "note": "selects the message; it must be the channel of the message. A message cannot be moved to another channel"
+    },
+    {
+     "name": "messageId",
+     "type": "string/number",
+     "status": "unusable",
+     "probe": "messageId=21638: diff shows the row id=21638 updated. 999999: 'Message not found'. 16181 (a message of Gabriel Lopez): OK with the text 'Access denied. You can only edit your own messages.', no change",
+     "note": "selects the message; only the user's own, not deleted messages can be edited"
+    },
+    {
+     "name": "content",
+     "type": "string (at least 1 character)",
+     "status": "verified",
+     "probe": "wrote 'PROBE-teams-20 edited minimal' to message 21638; diff shows bodyContent 'PROBE-teams-10 minimal' -> 'PROBE-teams-20 edited minimal' and lastModifiedDateTime NULL -> the clock time; get_channel_message returns body.content with the new text",
+     "read": {
+      "tool": "get_channel_message",
+      "field": "body.content"
+     },
+     "db": {
+      "table": "channel_messages",
+      "column": "bodyContent"
+     },
+     "existing": "see post_channel_message.message. No seeded message was edited: lastModifiedDateTime is NULL or equal to createdDateTime in all 21,637"
+    },
+    {
+     "name": "contentType",
+     "type": "string",
+     "choices": [
+      "text",
+      "html"
+     ],
+     "default": "text",
+     "stored_default": "text",
+     "status": "verified",
+     "probe": "wrote 'html' to message 21639; diff shows bodyContentType 'text' -> 'html'; get_channel_message returns body.contentType='html'. A second edit without contentType put it back: 'html' -> 'text'",
+     "read": {
+      "tool": "get_channel_message",
+      "field": "body.contentType"
+     },
+     "db": {
+      "table": "channel_messages",
+      "column": "bodyContentType"
+     },
+     "existing": "text in 21,450 messages, html in 187",
+     "note": "send_channel_message has no such parameter and always stores 'text'; html can only be reached by an edit. get_channel_messages does not return it"
+    }
+   ],
+   "side_effects": [],
+   "notes": [
+    "an edit shows only as lastModifiedDateTime later than createdDateTime (get_channel_message); subject and replyToId cannot be changed"
+   ]
+  },
+  {
+   "id": "delete_channel_message",
+   "summary": "Delete a channel message that the user sent.",
+   "tools": [
+    "delete_channel_message"
+   ],
+   "object": "channel message",
+   "read_with": [
+    "get_channel_message",
+    "get_channel_messages"
+   ],
+   "parameters": [
+    {
+     "name": "teamId",
+     "type": "string/number",
+     "status": "unusable",
+     "probe": "teamId=2 with message 21640: that row was updated",
+     "note": "selects the message; nothing of it is stored"
+    },
+    {
+     "name": "channelId",
+     "type": "string/number",
+     "status": "unusable",
+     "probe": "channelId=47 with message 21640: that row was updated",
+     "note": "selects the message; nothing of it is stored"
+    },
+    {
+     "name": "messageId",
+     "type": "string/number",
+     "status": "unusable",
+     "probe": "messageId=21640 (my reply): diff shows channel_messages id=21640 deletedDateTime NULL -> the clock time, no row removed. Afterwards get_channel_message answers 'Message not found...' and get_channel_messages leaves it out. 16181 (Gabriel Lopez's): OK with the text 'Access denied. You can only delete your own messages.'. 999999 and a second delete of 21640: 'Message not found'",
+     "note": "selects the message. The delete is a mark in channel_messages.deletedDateTime: a grader reads it there; through the tools the message is gone"
+    }
+   ],
+   "side_effects": [],
+   "notes": [
+    "a reply to a deleted message stays listed with its replyToId (21641 after 21640 was deleted)",
+    "no seeded message is deleted (deletedDateTime NULL in all 21,637)"
+   ]
+  }
+ ],
+ "reading": [
+  {
+   "tool": "list_team_channels",
+   "finds_by": [
+    "a team id"
+   ],
+   "limit": "none; every channel of the team",
+   "order": "by name (capital letters first: General, System Announcements, planning, ...)",
+   "item_chars": 90,
+   "typical": "team 2: 5 channels, 438 characters; team 9 with one new channel: 6 channels, 546 characters",
+   "not_returned": [
+    "membershipType",
+    "createdDateTime",
+    "webUrl"
+   ],
+   "note": "returns id, displayName, description. A team the account is not in: TOOL ERROR 'Forbidden'"
+  },
+  {
+   "tool": "get_channel",
+   "finds_by": [
+    "a team id and a channel id"
+   ],
+   "limit": "one channel",
+   "order": "one item",
+   "item_chars": 270,
+   "typical": "channel 7: 278 characters; channel 47: 266 characters",
+   "not_returned": [],
+   "note": "returns id, displayName, description, membershipType, webUrl, isFavoriteByDefault, createdDateTime; no message count and no members"
+  },
+  {
+   "tool": "get_channel_messages",
+   "finds_by": [
+    "a team id and a channel id; nothing else: no text query, no date range, no sender"
+   ],
+   "limit": "limit, default 20, at most 50 (80 and 5000 gave an input validation error); no offset and no pages: only the newest 50 messages of a channel can be listed",
+   "order": "newest first by createdDateTime; first-level messages and replies mixed in one flat list; the older messages are the ones lost",
+   "item_chars": 267,
+   "typical": "channel 7 planning, default: 20 messages, 5,354 characters, back to 2025-10-13 12:00. Channel 6 General, limit 50: 50 messages, 13,347 characters. Channel 37 System Announcements: all 7 messages, 2,044 characters. The 50 newest reach back to: Product General 2025-10-10, planning 2025-10-09, projects 2025-10-09, ship-it 2025-10-10; All Company General 2025-09-19, random 2025-05-27, Announcements 2025-02-18, wins 2024-10-28 (55 messages); both System Announcements channels are listed whole (7 and 17 messages)",
+   "not_returned": [
+    "message (only the first 100 characters, as preview, then '...')",
+    "contentType",
+    "lastModifiedDateTime (whether a message was edited)",
+    "importance",
+    "mentions",
+    "attachments"
+   ],
+   "note": "returns id, replyToId, subject, preview, createdDateTime, from (a display name). Messages with a time after the application's clock are left out (the seed has messages up to 2026; 61 of channel 7 are later than 2025-10-14 00:00), and so are deleted ones. A convention that shows in channel messages can be learned only from the newest 50 of a channel: in the four busy Product channels that is four days of chatter"
+  },
+  {
+   "tool": "get_channel_message",
+   "finds_by": [
+    "a team id, a channel id and a message id"
+   ],
+   "limit": "one message",
+   "order": "one item",
+   "item_chars": 440,
+   "typical": "message 16180: 440 characters; with three mentions: 696 characters; with one attachment: 651 characters",
+   "not_returned": [],
+   "note": "returns id, replyToId, subject, body.contentType, body.content (whole), createdDateTime, lastModifiedDateTime, from, importance, attachments, mentions; not the replies to the message and not reactions. It also returns a message whose time is after the clock (16162, 2025-10-14 07:25), which the list hides. With the wrong channel id: OK with the text 'Message not found...'"
+  },
+  {
+   "tool": "search_chat_messages",
+   "finds_by": [
+    "a text query over chat messages and chat topics (chats only: 'PROBE-teams', the text of my channel messages, found nothing)"
+   ],
+   "limit": "limit, default 20, at most 50; offset; returns totalCount and hasMore",
+   "order": "newest first; pages reach everything",
+   "item_chars": 364,
+   "typical": "'onboarding': totalCount 213, 20 results, 7,271 characters",
+   "not_returned": [],
+   "note": "the only text search of the area. Returns messageId, chatId, chatTopic ('Direct Message' for a one-on-one chat), content (the whole text), from, createdDateTime, hasAttachments, mentions (a number)"
+  },
+  {
+   "tool": "get_chat_messages",
+   "finds_by": [
+    "a chat id"
+   ],
+   "limit": "limit, default 20, at most 50; offset; returns totalCount and hasMore",
+   "order": "newest first; pages reach everything",
+   "item_chars": 280,
+   "typical": "chat 364: 20 messages, 5,760 characters; limit 50 offset 50: 50 messages, 13,900 characters, back to 2025-10-01; totalCount 838",
+   "not_returned": [],
+   "note": "returns id, subject, preview (150 characters were returned uncut), createdDateTime, from. totalCount counts also the messages after the clock, which are not listed. A chat without the account: OK with the text 'Access denied to chat 1...'"
+  },
+  {
+   "tool": "list_user_chats",
+   "finds_by": [
+    "nothing: all chats of the logged-in user"
+   ],
+   "limit": "limit, default 20, at most 50; offset; hasMore",
+   "order": "by last activity, newest first",
+   "item_chars": 340,
+   "typical": "default: 20 chats, 6,903 characters; limit 50 offset 20: the other 24 chats, 8,088 characters",
+   "not_returned": [
+    "members (the other person of a one-on-one chat shows only when she wrote the last message)"
+   ],
+   "note": "44 chats: 10 group chats with a topic and 34 one-on-one chats, all with the topic 'Direct Message'. totalCount is the number of chats on the page, not of all"
+  },
+  {
+   "tool": "get_chat_details",
+   "finds_by": [
+    "a chat id"
+   ],
+   "limit": "one chat",
+   "order": "one item",
+   "item_chars": 1050,
+   "typical": "group chat 364 with 5 members: 1,050 characters",
+   "not_returned": [],
+   "note": "returns topic, chatType, webUrl, created and updated times, members (id = user id, displayName, email, roles), memberCount, unreadCount"
+  }
+ ],
+ "access": {
+  "can": [
+   "the teams Product (id 2; Deborah Hamilton is its owner; 12 members with the System Bot) and All Company (id 9; member; 75 members): read their channels and messages, post, reply, create channels",
+   "Product channels: General (6), planning (7), projects (8), ship-it (9), System Announcements (37)",
+   "All Company channels: General (32), Announcements (33), wins (34), random (35), System Announcements (44)",
+   "edit and delete only her own channel messages",
+   "the 44 chats she is a member of, read only: group chats Product Team Sync (363), Design & Discovery (364), Launch & GTM (365), Metrics & Bets (366), Sprint Coordination (713), Epic Alignment (714), Post-Ship Review (715), Stakeholder Mgmt (716), document collaboration (727), file coordination (728), and 34 one-on-one chats"
+  ],
+  "cannot": [
+   "the teams Engineering (1), Sales (3), Marketing (4), Operations (5), HR (6), Finance (7), Customer Service (8): list_teams does not list them; get_team, get_channel_messages, get_channel_message and send_channel_message answer 'Forbidden: Access denied', create_channel answers 'Access denied'",
+   "messages of other people: no edit, no delete",
+   "chats she is not a member of (about 330 of the 374 chats)",
+   "writing into a chat, starting a chat, reacting, mentioning, pinning, attaching a file, renaming or deleting a channel, changing team members: no tool",
+   "channel messages older than the newest 50 of a channel, unless their id is known"
+  ]
+ },
+ "items": [
+  {
+   "name": "channel",
+   "tables": [
+    "channels",
+    "drive_items"
+   ],
+   "recipe": "add_channel",
+   "example": {
+    "team": "Product",
+    "name": "PROBE-recipe-1",
+    "description": "PROBE-recipe-1 description",
+    "creator": "gabriel.lopez@cultivacore.com",
+    "created": "2025-06-02 09:00"
+   },
+   "seen": {
+    "tool": "list_team_channels",
+    "arguments": {
+     "teamId": 2
+    },
+    "contains": "PROBE-recipe-1 description"
+   },
+   "visible_when": "the logged-in user is a member of the channel's team (team_members): Product or All Company"
+  },
+  {
+   "name": "channel message",
+   "tables": [
+    "channel_messages",
+    "followed_threads",
+    "message_mentions"
+   ],
+   "recipe": "add_channel_message",
+   "example": {
+    "team": "All Company",
+    "channel": "Announcements",
+    "text": "PROBE-recipe-2 office closed on friday",
+    "sender": "daniel.hall@cultivacore.com",
+    "time": "2025-09-30 14:05",
+    "subject": "PROBE-recipe-2 subject"
+   },
+   "seen": {
+    "tool": "get_channel_messages",
+    "arguments": {
+     "teamId": 9,
+     "channelId": 33,
+     "limit": 50
+    },
+    "contains": "PROBE-recipe-2 office closed"
+   },
+   "visible_when": "the logged-in user is a member of the team, deletedDateTime is NULL, and for get_channel_messages: createdDateTime is not after the application's clock and the message is among the 50 newest such messages of its channel. get_channel_message shows any message of her teams that is not deleted, by id"
+  },
+  {
+   "name": "chat message",
+   "tables": [
+    "chat_messages",
+    "chats",
+    "chat_members"
+   ],
+   "recipe": "add_chat_message",
+   "example": {
+    "text": "PROBE-recipe-3 can you send me the numbers",
+    "sender": "gabriel.lopez@cultivacore.com",
+    "time": "2025-09-29 10:15",
+    "to": "deborah.hamilton@cultivacore.com"
+   },
+   "seen": {
+    "tool": "search_chat_messages",
+    "arguments": {
+     "query": "PROBE-recipe-3"
+    },
+    "contains": "PROBE-recipe-3 can you send me the numbers"
+   },
+   "visible_when": "the logged-in user is a member of the chat (chat_members) and createdDateTime is not after the application's clock"
+  }
+ ],
+ "ignore": [],
+ "skipped": [
+  {
+   "tool": "list_teams",
+   "why": "reads the teams of the account (Product, All Company); no tool changes a team. Called once with --diff: no change"
+  },
+  {
+   "tool": "get_team",
+   "why": "reads one team (id, displayName, description, visibility, isArchived, webUrl, createdDateTime); no tool changes a team. Called with --diff: no change"
+  },
+  {
+   "tool": "list_team_members",
+   "why": "reads the members of a team; no tool changes them. Called with --diff: no change. Its 'id' is the id of the team_members row, not the user id (Deborah Hamilton: 25, her user id is 24)"
+  },
+  {
+   "tool": "search_chat_messages",
+   "why": "reads chats; the account has no tool that writes into a chat, so no function has it as result. Measured under 'reading'; --diff: no change"
+  },
+  {
+   "tool": "list_user_chats",
+   "why": "reads chats; no function writes them. Measured under 'reading'; --diff: no change"
+  },
+  {
+   "tool": "get_chat_messages",
+   "why": "reads chats; no function writes them. Measured under 'reading'; --diff: no change (no read mark is written)"
+  },
+  {
+   "tool": "get_chat_details",
+   "why": "reads chats; no function writes them. Measured under 'reading'; --diff: no change"
+  }
+ ],
+ "behaviours": [
+  "The application's clock starts near 2025-10-14T00:00:00Z when the instance starts and then runs: my writes were stamped 00:01 to 00:04. get_channel_messages, get_chat_messages and search_chat_messages hide every message with a later time. The seed has such messages (channel messages up to 2026-03, 61 in Product/planning after 2025-10-14 00:00); a recipe message at 2025-10-14 02:00 was not listed either.",
+  "get_channel_messages has no offset: with limit 50 (the maximum) the 51st newest message of a channel cannot be listed by any tool, and no tool searches channel messages (search_chat_messages searches chats only).",
+  "Several refusals come back as OK, not as a tool error: create_channel in a team the account is not in ('Access denied...'), update/delete of another person's message ('Access denied. You can only edit your own messages.'), a message id that does not exist or is deleted ('Message not found...'), a chat of other people. Nothing is written in these cases.",
+  "create_channel without a description stores '<displayName> channel', not NULL as in the seeded channels.",
+  "create_channel with membershipType 'private' or 'shared' stores the type and nothing else: no member rows, and the channel reads and posts like a standard one.",
+  "send_channel_message with replyToId of a message that does not exist, is deleted, or is in another channel fails with 'InternalServerError: Failed to create message'.",
+  "A reply to a reply keeps the reply's id in replyToId; threads are not flattened. get_channel_message does not list the replies of a message; a thread is put together from replyToId in the list.",
+  "'@Name' in the text of send_channel_message makes no mention: message_mentions gets no row and get_channel_message returns mentions=[]. Seeded messages have mention rows, and the tool returns those.",
+  "update_channel_message without contentType sets bodyContentType back to 'text', also on a message that was 'html'.",
+  "delete_channel_message only sets deletedDateTime; the row stays. Replies to the deleted message stay listed.",
+  "list_team_members returns the id of the membership row as 'id'; get_chat_details returns the user id as 'id' of a member.",
+  "get_chat_messages reports a totalCount that includes messages hidden by the clock (chat 364: totalCount 838, of which 36 are later than 2025-10-14 00:00)."
+ ]
+}
