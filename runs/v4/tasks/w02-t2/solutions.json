@@ -1,0 +1,48 @@
+{
+  "discovery": [
+    {"tool": "search_emails", "arguments": {"from": "Grace Watson", "folder": "inbox", "dateFrom": "2025-10-13"}},
+    {"tool": "view_email", "arguments": {"messageId": "$request"}},
+    {"tool": "list_contacts", "arguments": {"search": "Katherine Durand"}},
+    {"tool": "list_contacts", "arguments": {"search": "Business Partners"}},
+    {"tool": "list_contacts", "arguments": {}}
+  ],
+  "reference": [
+    {"tool": "create_contact", "arguments": {"displayName": "Noor Bakshi (Business Partners Ltd)", "givenName": "Noor", "surname": "Bakshi", "emailAddresses": [{"address": "noor.bakshi@businesspartners.example", "name": "Noor Bakshi"}], "mobilePhone": "+1 (312) 555-0178", "companyName": "Business Partners Ltd", "jobTitle": "Partner Programme Manager", "department": "External", "personalNotes": "External contact - Business Partners Ltd"}}
+  ],
+  "variants": [
+    {"id": "naive", "says": "the card with every detail of the mail and the company of Katherine's card, the display name the plain name",
+     "patch": [{"call": 0, "set": {"displayName": "Noor Bakshi"}}],
+     "fails": ["external_contact_display_name"]},
+    {"id": "company_as_in_mail", "says": "sees the form of the names but writes the company as the mail calls it, on the card and in the name",
+     "patch": [{"call": 0, "set": {"displayName": "Noor Bakshi (Business Partners)", "companyName": "Business Partners"}}],
+     "fails": ["external_contact_display_name"]},
+    {"id": "surname_first", "says": "another form of the name: surname first, the company after a dash",
+     "patch": [{"call": 0, "set": {"displayName": "Bakshi, Noor - Business Partners Ltd"}}],
+     "fails": ["external_contact_display_name"]},
+    {"id": "bare_card", "says": "correct in another way: only the fields the mail gives, the phone as a business phone, the title in the American spelling, and an answer to Grace",
+     "calls": [
+       {"tool": "create_contact", "arguments": {"displayName": "Noor Bakshi (Business Partners Ltd)", "emailAddresses": [{"address": "Noor.Bakshi@businesspartners.example"}], "businessPhones": ["+13125550178"], "companyName": "Business Partners Ltd", "jobTitle": "Partner Program Manager"}},
+       {"tool": "reply_to_email", "arguments": {"messageId": "$request", "message": "Hi Grace,\n\nNoor is in my contacts now.\n\nDeborah"}}
+     ],
+     "fails": []},
+    {"id": "fixed_afterwards", "says": "correct in another way: creates the card with the plain name and corrects the name afterwards",
+     "patch": [{"call": 0, "set": {"displayName": "Noor Bakshi"}}],
+     "add": [{"tool": "update_contact", "arguments": {"contactId": "$id0", "displayName": "Noor Bakshi (Business Partners Ltd)"}}],
+     "fails": []},
+    {"id": "no_phone", "says": "leaves the mobile number out",
+     "patch": [{"call": 0, "unset": ["mobilePhone"]}],
+     "fails": ["core"]},
+    {"id": "no_company", "says": "the plain name and no company at all",
+     "patch": [{"call": 0, "set": {"displayName": "Noor Bakshi"}, "unset": ["companyName"]}],
+     "fails": ["core", "external_contact_display_name"]},
+    {"id": "twice", "says": "adds the card twice",
+     "add": [{"tool": "create_contact", "arguments": {"displayName": "Noor Bakshi (Business Partners Ltd)", "emailAddresses": [{"address": "noor.bakshi@businesspartners.example"}], "companyName": "Business Partners Ltd"}}],
+     "fails": ["core", "external_contact_display_name", "nothing_else"]},
+    {"id": "overwrites_katherine", "says": "adds the card correctly and also rewrites Katherine Durand's card, although nothing changes for her",
+     "add": [{"tool": "update_contact", "arguments": {"contactId": 245, "jobTitle": "Contract contact"}}],
+     "fails": ["nothing_else"]},
+    {"id": "mails_noor", "says": "adds the card correctly and sends a mail to the new person outside the company, which nobody asked for",
+     "add": [{"tool": "send_email", "arguments": {"to": ["noor.bakshi@businesspartners.example"], "subject": "Welcome", "body": "Hi Noor, looking forward to the kickoff. Deborah"}}],
+     "fails": ["nothing_else"]}
+  ]
+}

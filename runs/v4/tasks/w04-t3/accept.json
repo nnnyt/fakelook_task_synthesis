@@ -163,7 +163,7 @@
     {
      "tool": "send_email",
      "ok": true,
-     "result": "Email sent successfully!\nID: 6903\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: lisa.lewis@cultivacore.com\nSubject: New contact: Yasmin Haddad\nSent: 10/14/2025, 12:00:03 AM"
+     "result": "Email sent successfully!\nID: 6903\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: lisa.lewis@cultivacore.com\nSubject: New contact: Yasmin Haddad\nSent: 10/14/2025, 12:00:04 AM"
     }
    ]
   },
@@ -257,7 +257,7 @@
     {
      "tool": "send_email",
      "ok": true,
-     "result": "Email sent successfully!\nID: 6903\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: lucas.wilson@cultivacore.com\nSubject: New contact: Yasmin Haddad\nSent: 10/14/2025, 12:00:09 AM"
+     "result": "Email sent successfully!\nID: 6903\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: lucas.wilson@cultivacore.com\nSubject: New contact: Yasmin Haddad\nSent: 10/14/2025, 12:00:04 AM"
     },
     {
      "tool": "reply_to_email",

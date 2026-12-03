@@ -97,6 +97,19 @@
     "hint_rate": 0.5,
     "seed": 3
    }
+  },
+  {
+   "command": "tasks",
+   "commit": "37680d2",
+   "arguments": {
+    "cmd": "tasks",
+    "per_world": 3,
+    "world": null,
+    "k": "1-4",
+    "compound": 0.2,
+    "hint_rate": 0.5,
+    "seed": 2
+   }
   }
  ]
 }

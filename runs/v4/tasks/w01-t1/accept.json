@@ -85,7 +85,7 @@
     {
      "tool": "send_email",
      "ok": true,
-     "result": "Email sent successfully!\nID: 7004\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: logan.foster@cultivacore.com, grace.watson@cultivacore.com, william.fernandez@cultivacore.com, richard.bennett@cultivacore.com\nSubject: Status update: Vendor Payment Automation\nSent: 10/14/2025, 12:00:03 "
+     "result": "Email sent successfully!\nID: 7004\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: logan.foster@cultivacore.com, grace.watson@cultivacore.com, william.fernandez@cultivacore.com, richard.bennett@cultivacore.com\nSubject: Status update: Vendor Payment Automation\nSent: 10/14/2025, 12:00:04 "
     }
    ]
   },
@@ -394,7 +394,7 @@
     {
      "tool": "send_email",
      "ok": true,
-     "result": "Email sent successfully!\nID: 7005\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: caleb.cooper@cultivacore.com\nSubject: Expense migration mails\nSent: 10/14/2025, 12:00:03 AM"
+     "result": "Email sent successfully!\nID: 7005\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: caleb.cooper@cultivacore.com\nSubject: Expense migration mails\nSent: 10/14/2025, 12:00:04 AM"
     }
    ]
   },

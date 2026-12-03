@@ -1,13 +1,31 @@
 # Build log
 
 What was built, what the runs showed, the decisions I took without asking, and what
-needs your decision. Written by Claude. Section 1 to 6 are about the second build
+needs your decision. Written by Claude. The first section is the current build. Section 0 is the third build; section 1 to 6 are about the second build
 (run `v2`, 2026-12-03); section 7 is a short record of the first build (run `v1`,
 2026-12-01), whose full log is in git at commit `225911b`.
 
 The design is in [DESIGN.md](DESIGN.md).
 
-## 0. Third build (run `v3`, 2026-12-03): read this first
+## Fourth build (run `v4`, 2026-12-03): read this first
+
+After your review of run v3 the pipeline was redesigned and run again from nothing. The
+design is [DESIGN.md](DESIGN.md) (it describes only the current pipeline; section 9 lists
+what needs your review). The account of the run is
+[runs/v4/report.md](../runs/v4/report.md). Everything below this section is about the
+earlier pipeline, whose outputs are in `archive/pipeline-v3/`.
+
+| Your point | What changed |
+| --- | --- |
+| `ENVIRONMENT.md` and `world.py` were about the calendar only | `world.py` has general row methods and nothing about any area. Stage 1 now writes, for every kind of object of its area, a **recipe** that puts a past item into the database, and the check tries each recipe on a real instance. `ENVIRONMENT.md` says how to work with the environment and holds no area knowledge. What a grader ignores also comes from stage 1 (`ignore`). |
+| Explore every area once | All six areas explored: 40 functions, 185 parameters (163 verified), 15 recipes. |
+| No hand-written families; propose rules per area | `families/` is gone. One agent per area reads its area's full catalog and proposes rules freely. Rule sets are versions (`rules/v1/`: 26 rules from six areas). |
+| No hard-coded item kinds or quotas in the sampler | Worlds are drawn at random; options narrow the draw (areas, kinds, rules, teams, number of conventions, k). Tasks are planned after a world is written, from the kinds of item its writer declared. |
+| No twin worlds | Removed. A request may not hint at any value of its rules; `naive` must fail every convention. |
+| Feasibility is "the evidence comes back through the tools", not "the strongest model succeeds" | The feasibility stage is removed. Readability is checked mechanically by the world's probes and the task's discovery path, both through the MCP tools with results cut off as for a solver. `synth.trial` remains as a measurement tool. |
+| The rubric should be code | A task's grader is `verify.py` with one function; `rubric.json` and its interpreter are gone. |
+
+## 0. Third build (run `v3`, 2026-12-03)
 
 After your review of run v2 the pipeline was changed in five ways and run again from
 nothing. The full account of the run, in Chinese, is

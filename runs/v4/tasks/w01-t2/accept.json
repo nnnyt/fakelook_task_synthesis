@@ -1,12 +1,9 @@
 {
- "accepted": false,
- "problems": [
-  "discovery call 2 (list_emails): the agent cannot know folder='Finance updates' (not seen before: updates) at this point. A value must be in the instruction or in the result of an earlier call",
-  "variant draft_only says it fails ['core'], but it fails ['core', 'status_mail_subject']"
- ],
+ "accepted": true,
+ "problems": [],
  "reading": {
-  "calls": 3,
-  "characters": 53379,
+  "calls": 4,
+  "characters": 54238,
   "precedents": {
    "status_mail_subject": 18,
    "broad_mail_importance": 17
@@ -236,7 +233,7 @@
    "success": false,
    "leaves": {
     "core": false,
-    "status_mail_subject": false,
+    "status_mail_subject": true,
     "broad_mail_importance": true,
     "nothing_else": true
    },

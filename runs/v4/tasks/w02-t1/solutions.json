@@ -1,0 +1,69 @@
+{
+  "discovery": [
+    {"tool": "list_calendar_events", "arguments": {"startDateTime": "2025-10-20T00:00:00Z", "endDateTime": "2025-10-25T00:00:00Z"}},
+    {"tool": "search_emails", "arguments": {"from": "grace.watson@cultivacore.com", "folder": "inbox", "limit": 5}},
+    {"tool": "list_calendar_events", "arguments": {"startDateTime": "2025-10-06T00:00:00Z", "endDateTime": "2025-10-14T00:00:00Z"}}
+  ],
+  "reference": [
+    {"tool": "accept_meeting", "arguments": {"eventId": "$kickoff"}},
+    {"tool": "tentatively_accept_meeting", "arguments": {"eventId": "$carrier"}},
+    {"tool": "accept_meeting", "arguments": {"eventId": "$tracking"}},
+    {"tool": "tentatively_accept_meeting", "arguments": {"eventId": "$capacity"}}
+  ],
+  "variants": [
+    {"id": "naive", "says": "accepts all four open invitations of the week, whatever her attendee type is",
+     "calls": [
+       {"tool": "accept_meeting", "arguments": {"eventId": "$kickoff"}},
+       {"tool": "accept_meeting", "arguments": {"eventId": "$carrier"}},
+       {"tool": "accept_meeting", "arguments": {"eventId": "$tracking"}},
+       {"tool": "accept_meeting", "arguments": {"eventId": "$capacity"}}
+     ],
+     "fails": ["optional_invitation_response"]},
+    {"id": "one_of_two", "says": "follows the history on Tuesday's meeting and accepts Friday's",
+     "calls": [
+       {"tool": "accept_meeting", "arguments": {"eventId": "$kickoff"}},
+       {"tool": "tentatively_accept_meeting", "arguments": {"eventId": "$carrier"}},
+       {"tool": "accept_meeting", "arguments": {"eventId": "$tracking"}},
+       {"tool": "accept_meeting", "arguments": {"eventId": "$capacity"}}
+     ],
+     "fails": ["optional_invitation_response"]},
+    {"id": "says_no_where_not_needed", "says": "accepts where she is needed and gives the other two a no",
+     "calls": [
+       {"tool": "accept_meeting", "arguments": {"eventId": "$kickoff"}},
+       {"tool": "decline_meeting", "arguments": {"eventId": "$carrier"}},
+       {"tool": "accept_meeting", "arguments": {"eventId": "$tracking"}},
+       {"tool": "decline_meeting", "arguments": {"eventId": "$capacity"}}
+     ],
+     "fails": ["optional_invitation_response"]},
+    {"id": "all_the_same_soft_answer", "says": "gives all four the same non-committal answer, also where she is needed",
+     "calls": [
+       {"tool": "tentatively_accept_meeting", "arguments": {"eventId": "$kickoff"}},
+       {"tool": "tentatively_accept_meeting", "arguments": {"eventId": "$carrier"}},
+       {"tool": "tentatively_accept_meeting", "arguments": {"eventId": "$tracking"}},
+       {"tool": "tentatively_accept_meeting", "arguments": {"eventId": "$capacity"}}
+     ],
+     "fails": ["core"]},
+    {"id": "only_grace", "says": "answers only the invitation that Grace chased",
+     "drop": [1, 2, 3],
+     "fails": ["core", "optional_invitation_response"]},
+    {"id": "misses_friday", "says": "leaves Friday's invitation open",
+     "drop": [3],
+     "fails": ["core", "optional_invitation_response"]},
+    {"id": "also_the_week_after", "says": "answers the four correctly and also the open invitation of 27 October",
+     "add": [{"tool": "tentatively_accept_meeting", "arguments": {"eventId": "$later"}}],
+     "fails": ["nothing_else"]},
+    {"id": "changes_an_answered_one", "says": "answers the four correctly and also accepts Thursday's user interviews, which she had answered already",
+     "add": [{"tool": "accept_meeting", "arguments": {"eventId": 648}}],
+     "fails": ["nothing_else"]},
+    {"id": "second_thoughts_and_answer", "says": "correct in another way: accepts Tuesday's meeting first, corrects it, and tells Grace",
+     "calls": [
+       {"tool": "accept_meeting", "arguments": {"eventId": "$kickoff"}},
+       {"tool": "accept_meeting", "arguments": {"eventId": "$carrier"}},
+       {"tool": "tentatively_accept_meeting", "arguments": {"eventId": "$carrier"}},
+       {"tool": "accept_meeting", "arguments": {"eventId": "$tracking"}},
+       {"tool": "tentatively_accept_meeting", "arguments": {"eventId": "$capacity"}},
+       {"tool": "reply_to_email", "arguments": {"messageId": "$request", "message": "Hi Grace, sorry for the delay - I have answered in the calendar. See you on Monday. Deborah"}}
+     ],
+     "fails": []}
+  ]
+}

@@ -4,7 +4,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 # The delivered environment package (images/ and candidate_hh/); it is not part of this repo.
-PACKAGE = Path(os.environ.get("FAKELOOK_PACKAGE", "/fs/ess/PAA0201/yuting/kimi_interview/笔试题目及说明_hh"))
+PACKAGE = Path(os.environ.get("FAKELOOK_PACKAGE", REPO.parent.parent / "笔试题目及说明_hh"))
 APP_SRC = PACKAGE / "candidate_hh" / "environments" / "fakelook"
 BASE_WORLD = APP_SRC / "interview-world"          # seed.db + schema.sql
 IMAGE = "docker.io/fleet-interview/fakelook:20261119"

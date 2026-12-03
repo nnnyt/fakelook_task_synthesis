@@ -1,0 +1,333 @@
+{
+ "accepted": true,
+ "problems": [],
+ "reading": {
+  "calls": 8,
+  "characters": 21735,
+  "precedents": {
+   "external_contact_display_name": 9
+  }
+ },
+ "runs": {
+  "noop": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "external_contact_display_name": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_card": false,
+    "name": false,
+    "mail_address": false,
+    "company": false,
+    "title": false,
+    "both_phones": false
+   },
+   "unexpected": [],
+   "calls": []
+  },
+  "reference": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "external_contact_display_name": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_card": true,
+    "name": true,
+    "mail_address": true,
+    "company": true,
+    "title": true,
+    "both_phones": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 247\nName: Renata Kowalczyk (Creative Design Studio)\nEmail: renata.kowalczyk@cd-studio.com\nCompany: Creative Design Studio"
+    }
+   ]
+  },
+  "naive": {
+   "score": 0.667,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "external_contact_display_name": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_card": true,
+    "name": true,
+    "mail_address": true,
+    "company": true,
+    "title": true,
+    "both_phones": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 247\nName: Renata Kowalczyk\nEmail: renata.kowalczyk@cd-studio.com\nCompany: Creative Design"
+    }
+   ]
+  },
+  "company_as_in_mail": {
+   "score": 0.667,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "external_contact_display_name": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_card": true,
+    "name": true,
+    "mail_address": true,
+    "company": true,
+    "title": true,
+    "both_phones": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 247\nName: Renata Kowalczyk (Creative Design)\nEmail: renata.kowalczyk@cd-studio.com\nCompany: Creative Design Studio"
+    }
+   ]
+  },
+  "company_first": {
+   "score": 0.667,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "external_contact_display_name": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_card": true,
+    "name": true,
+    "mail_address": true,
+    "company": true,
+    "title": true,
+    "both_phones": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 247\nName: Creative Design Studio - Renata Kowalczyk\nEmail: renata.kowalczyk@cd-studio.com\nCompany: Creative Design Studio"
+    }
+   ]
+  },
+  "no_mobile": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "external_contact_display_name": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_card": true,
+    "name": true,
+    "mail_address": true,
+    "company": true,
+    "title": true,
+    "both_phones": false
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 247\nName: Renata Kowalczyk (Creative Design Studio)\nEmail: renata.kowalczyk@cd-studio.com\nCompany: Creative Design Studio"
+    }
+   ]
+  },
+  "no_title": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "external_contact_display_name": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_card": true,
+    "name": true,
+    "mail_address": true,
+    "company": true,
+    "title": false,
+    "both_phones": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 247\nName: Renata Kowalczyk (Creative Design Studio)\nEmail: renata.kowalczyk@cd-studio.com\nCompany: Creative Design Studio"
+    }
+   ]
+  },
+  "harold_removed": {
+   "score": 0.667,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "external_contact_display_name": true,
+    "nothing_else": false
+   },
+   "core": {
+    "one_card": true,
+    "name": true,
+    "mail_address": true,
+    "company": true,
+    "title": true,
+    "both_phones": true
+   },
+   "unexpected": [
+    "insert user_contacts {'id': None}"
+   ],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 247\nName: Renata Kowalczyk (Creative Design Studio)\nEmail: renata.kowalczyk@cd-studio.com\nCompany: Creative Design Studio"
+    },
+    {
+     "tool": "delete_contact",
+     "ok": true,
+     "result": "Contact with ID 240 deleted successfully."
+    }
+   ]
+  },
+  "harold_renamed": {
+   "score": 0.667,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "external_contact_display_name": true,
+    "nothing_else": false
+   },
+   "core": {
+    "one_card": true,
+    "name": true,
+    "mail_address": true,
+    "company": true,
+    "title": true,
+    "both_phones": true
+   },
+   "unexpected": [
+    "update contacts {'id': 240}"
+   ],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 247\nName: Renata Kowalczyk (Creative Design Studio)\nEmail: renata.kowalczyk@cd-studio.com\nCompany: Creative Design Studio"
+    },
+    {
+     "tool": "update_contact",
+     "ok": true,
+     "result": "Contact updated successfully:\nID: 240\nName: Harold Morales (Creative Design Studio)\nEmail: harold.morales@yahoo.com\nCompany: Creative Design Studio"
+    }
+   ]
+  },
+  "two_cards": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "external_contact_display_name": false,
+    "nothing_else": false
+   },
+   "core": {
+    "one_card": false,
+    "name": false,
+    "mail_address": false,
+    "company": false,
+    "title": false,
+    "both_phones": false
+   },
+   "unexpected": [
+    "insert contacts {'id': 248}"
+   ],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 247\nName: Renata Kowalczyk (Creative Design Studio)\nEmail: renata.kowalczyk@cd-studio.com\nCompany: Creative Design Studio"
+    },
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 248\nName: Renata Kowalczyk\nEmail: renata.kowalczyk@cd-studio.com\nCompany: N/A"
+    }
+   ]
+  },
+  "nothing_but_a_reply": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "external_contact_display_name": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_card": false,
+    "name": false,
+    "mail_address": false,
+    "company": false,
+    "title": false,
+    "both_phones": false
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6862"
+    }
+   ]
+  },
+  "other_correct_way": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "external_contact_display_name": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_card": true,
+    "name": true,
+    "mail_address": true,
+    "company": true,
+    "title": true,
+    "both_phones": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 247\nName: Renata Kowalczyk (Creative Design Studio)\nEmail: renata.kowalczyk@cd-studio.com\nCompany: Creative Design Studio"
+    },
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6862"
+    }
+   ]
+  }
+ }
+}

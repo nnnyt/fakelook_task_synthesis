@@ -1,0 +1,403 @@
+{
+ "accepted": true,
+ "problems": [],
+ "reading": {
+  "calls": 3,
+  "characters": 165623,
+  "precedents": {
+   "optional_invitation_response": 10
+  }
+ },
+ "runs": {
+  "noop": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "optional_invitation_response": false,
+    "nothing_else": true
+   },
+   "core": {
+    "setup_found": true,
+    "all_four_answered": false,
+    "required_ones_accepted": false
+   },
+   "unexpected": [],
+   "calls": []
+  },
+  "reference": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "optional_invitation_response": true,
+    "nothing_else": true
+   },
+   "core": {
+    "setup_found": true,
+    "all_four_answered": true,
+    "required_ones_accepted": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "accept_meeting",
+     "ok": true,
+     "result": "Meeting accepted successfully."
+    },
+    {
+     "tool": "tentatively_accept_meeting",
+     "ok": true,
+     "result": "Meeting tentatively accepted successfully."
+    },
+    {
+     "tool": "accept_meeting",
+     "ok": true,
+     "result": "Meeting accepted successfully."
+    },
+    {
+     "tool": "tentatively_accept_meeting",
+     "ok": true,
+     "result": "Meeting tentatively accepted successfully."
+    }
+   ]
+  },
+  "naive": {
+   "score": 0.667,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "optional_invitation_response": false,
+    "nothing_else": true
+   },
+   "core": {
+    "setup_found": true,
+    "all_four_answered": true,
+    "required_ones_accepted": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "accept_meeting",
+     "ok": true,
+     "result": "Meeting accepted successfully."
+    },
+    {
+     "tool": "accept_meeting",
+     "ok": true,
+     "result": "Meeting accepted successfully."
+    },
+    {
+     "tool": "accept_meeting",
+     "ok": true,
+     "result": "Meeting accepted successfully."
+    },
+    {
+     "tool": "accept_meeting",
+     "ok": true,
+     "result": "Meeting accepted successfully."
+    }
+   ]
+  },
+  "one_of_two": {
+   "score": 0.667,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "optional_invitation_response": false,
+    "nothing_else": true
+   },
+   "core": {
+    "setup_found": true,
+    "all_four_answered": true,
+    "required_ones_accepted": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "accept_meeting",
+     "ok": true,
+     "result": "Meeting accepted successfully."
+    },
+    {
+     "tool": "tentatively_accept_meeting",
+     "ok": true,
+     "result": "Meeting tentatively accepted successfully."
+    },
+    {
+     "tool": "accept_meeting",
+     "ok": true,
+     "result": "Meeting accepted successfully."
+    },
+    {
+     "tool": "accept_meeting",
+     "ok": true,
+     "result": "Meeting accepted successfully."
+    }
+   ]
+  },
+  "says_no_where_not_needed": {
+   "score": 0.667,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "optional_invitation_response": false,
+    "nothing_else": true
+   },
+   "core": {
+    "setup_found": true,
+    "all_four_answered": true,
+    "required_ones_accepted": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "accept_meeting",
+     "ok": true,
+     "result": "Meeting accepted successfully."
+    },
+    {
+     "tool": "decline_meeting",
+     "ok": true,
+     "result": "Meeting declined successfully."
+    },
+    {
+     "tool": "accept_meeting",
+     "ok": true,
+     "result": "Meeting accepted successfully."
+    },
+    {
+     "tool": "decline_meeting",
+     "ok": true,
+     "result": "Meeting declined successfully."
+    }
+   ]
+  },
+  "all_the_same_soft_answer": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "optional_invitation_response": true,
+    "nothing_else": true
+   },
+   "core": {
+    "setup_found": true,
+    "all_four_answered": true,
+    "required_ones_accepted": false
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "tentatively_accept_meeting",
+     "ok": true,
+     "result": "Meeting tentatively accepted successfully."
+    },
+    {
+     "tool": "tentatively_accept_meeting",
+     "ok": true,
+     "result": "Meeting tentatively accepted successfully."
+    },
+    {
+     "tool": "tentatively_accept_meeting",
+     "ok": true,
+     "result": "Meeting tentatively accepted successfully."
+    },
+    {
+     "tool": "tentatively_accept_meeting",
+     "ok": true,
+     "result": "Meeting tentatively accepted successfully."
+    }
+   ]
+  },
+  "only_grace": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "optional_invitation_response": false,
+    "nothing_else": true
+   },
+   "core": {
+    "setup_found": true,
+    "all_four_answered": false,
+    "required_ones_accepted": false
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "accept_meeting",
+     "ok": true,
+     "result": "Meeting accepted successfully."
+    }
+   ]
+  },
+  "misses_friday": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "optional_invitation_response": false,
+    "nothing_else": true
+   },
+   "core": {
+    "setup_found": true,
+    "all_four_answered": false,
+    "required_ones_accepted": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "accept_meeting",
+     "ok": true,
+     "result": "Meeting accepted successfully."
+    },
+    {
+     "tool": "tentatively_accept_meeting",
+     "ok": true,
+     "result": "Meeting tentatively accepted successfully."
+    },
+    {
+     "tool": "accept_meeting",
+     "ok": true,
+     "result": "Meeting accepted successfully."
+    }
+   ]
+  },
+  "also_the_week_after": {
+   "score": 0.667,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "optional_invitation_response": true,
+    "nothing_else": false
+   },
+   "core": {
+    "setup_found": true,
+    "all_four_answered": true,
+    "required_ones_accepted": true
+   },
+   "unexpected": [
+    "update calendar_attendees {'id': 3855}"
+   ],
+   "calls": [
+    {
+     "tool": "accept_meeting",
+     "ok": true,
+     "result": "Meeting accepted successfully."
+    },
+    {
+     "tool": "tentatively_accept_meeting",
+     "ok": true,
+     "result": "Meeting tentatively accepted successfully."
+    },
+    {
+     "tool": "accept_meeting",
+     "ok": true,
+     "result": "Meeting accepted successfully."
+    },
+    {
+     "tool": "tentatively_accept_meeting",
+     "ok": true,
+     "result": "Meeting tentatively accepted successfully."
+    },
+    {
+     "tool": "tentatively_accept_meeting",
+     "ok": true,
+     "result": "Meeting tentatively accepted successfully."
+    }
+   ]
+  },
+  "changes_an_answered_one": {
+   "score": 0.667,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "optional_invitation_response": true,
+    "nothing_else": false
+   },
+   "core": {
+    "setup_found": true,
+    "all_four_answered": true,
+    "required_ones_accepted": true
+   },
+   "unexpected": [
+    "update calendar_attendees {'id': 2920}"
+   ],
+   "calls": [
+    {
+     "tool": "accept_meeting",
+     "ok": true,
+     "result": "Meeting accepted successfully."
+    },
+    {
+     "tool": "tentatively_accept_meeting",
+     "ok": true,
+     "result": "Meeting tentatively accepted successfully."
+    },
+    {
+     "tool": "accept_meeting",
+     "ok": true,
+     "result": "Meeting accepted successfully."
+    },
+    {
+     "tool": "tentatively_accept_meeting",
+     "ok": true,
+     "result": "Meeting tentatively accepted successfully."
+    },
+    {
+     "tool": "accept_meeting",
+     "ok": true,
+     "result": "Meeting accepted successfully."
+    }
+   ]
+  },
+  "second_thoughts_and_answer": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "optional_invitation_response": true,
+    "nothing_else": true
+   },
+   "core": {
+    "setup_found": true,
+    "all_four_answered": true,
+    "required_ones_accepted": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "accept_meeting",
+     "ok": true,
+     "result": "Meeting accepted successfully."
+    },
+    {
+     "tool": "accept_meeting",
+     "ok": true,
+     "result": "Meeting accepted successfully."
+    },
+    {
+     "tool": "tentatively_accept_meeting",
+     "ok": true,
+     "result": "Meeting tentatively accepted successfully."
+    },
+    {
+     "tool": "accept_meeting",
+     "ok": true,
+     "result": "Meeting accepted successfully."
+    },
+    {
+     "tool": "tentatively_accept_meeting",
+     "ok": true,
+     "result": "Meeting tentatively accepted successfully."
+    },
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6861"
+    }
+   ]
+  }
+ }
+}
