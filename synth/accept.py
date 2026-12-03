@@ -195,9 +195,7 @@ def discovery(task, spec, sols, instruction, name=None, keep=False):
             if not ok:
                 problems.append(f"discovery call {i} ({call['tool']}) failed: {text[:160]}")
                 continue
-            if len(text) > config.TOOL_OUTPUT_LIMIT:
-                problems.append(f"discovery call {i} ({call['tool']}) returns {len(text):,} characters; the agent sees the first {config.TOOL_OUTPUT_LIMIT:,}. Narrow the call")
-                text = text[:config.TOOL_OUTPUT_LIMIT]
+            text = text[:config.TOOL_OUTPUT_LIMIT]      # what the agent gets
             seen += "\n" + text.lower()
             pool.setdefault(call["tool"], []).extend(mcp.items_of(text) or [])
     finally:

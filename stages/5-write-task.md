@@ -1,20 +1,34 @@
 ---
 name: 5-write-task
-description: Task synthesis, stage 5. Write one task in a world - the request, the data the request needs, the grading rubric, and a reference solution with wrong variants - and bring it through the acceptance program. Arguments - task=<task id>.
+description: Task synthesis, stage 5. Write one task for a pair of twin worlds - one request, the data it needs, and for each world the grading rubric, the reading that leads to the precedents, and a reference solution with wrong variants - and bring both through the acceptance program. Arguments - task=<pair task id> [feedback=<file>].
 ---
 
-# Write a task
+# Write a task for a pair of twin worlds
 
 A task is a request from Deborah to her assistant, in a world whose history shows some
 conventions. The request gives the business goal. It does not say how this company does
 such things. To do the work well, the assistant has to look at what was done before.
 
-You write four files in `runs/<run>/tasks/<task>/`, and a program decides whether the task is
-usable.
+You write the task twice: `<pair>a-tN` in world `a` and `<pair>b-tN` in its twin `b`.
+The two have the same instruction and the same request, word for word. The worlds have
+the same rules with other values, so what is right differs, and only the history says
+which. You write five files in each of `runs/<run>/tasks/<task>/`, and a program decides
+whether each task is acceptable.
+
+**A task must be feasible.** After you, a fresh agent gets the instruction and the
+tools and nothing else, is told to look at how things were done before, and tries the
+task. If it cannot do all of it, the task is sent back or dropped. So write for that
+agent: everything it needs, for the business goal and for every convention, must be
+reachable from the instruction with the tools, by steps that an assistant has a reason
+to take.
 
 **Arguments** (`key=value`):
 
-- `task`: the id of the task. Its spec is `runs/<run>/tasks/<task>/spec.json`.
+- `task`: the pair's task id, for example `w01-t2`. The two tasks are `w01a-t2` and
+  `w01b-t2`; their specs are `runs/<run>/tasks/<task>/spec.json`.
+- `feedback`: optional, a file. The task was written before and the fresh agent could
+  not do it; the file says what it did and what it missed. Read it first, find the
+  cause, and repair the task (section 8).
 
 Run every command from the root of the repository. `<run>` is the name of the current
 run: the one line of `runs/CURRENT`.
@@ -22,38 +36,31 @@ run: the one line of `runs/CURRENT`.
 ## 1. Read
 
 - `ENVIRONMENT.md`. Read the whole file.
-- `runs/<run>/tasks/<task>/spec.json`:
+- Both `spec.json`:
   - `family`: the kind of task: what the request is (`says`), what counts as done
     (`goal`), what must stay (`keep`).
   - `rules`: the conventions that this task needs: every convention of the world that
     is about this family's work. All of them are graded. Each has what it says, the
     kind of item it is about (`applies_to`), the SQL condition of a conforming item
-    (`check`), what a careless agent does (`naive`), and patterns that the request must
-    not contain (`leak`). A `process` convention has `action`: a second step that
-    follows the work. A `conditional` convention has `condition`.
+    (`check`), what a careless agent does (`naive`), when it matters (`applies_when`),
+    and patterns that the request must not contain (`leak`). A `process` convention
+    has `action`: a second step that follows the work. A `conditional` convention has
+    `condition`. The two specs have the same rules with different values.
   - `hint`: `as_usual` or `none` (section 3).
-  - `world`, `team`, `twin`.
-- `runs/<run>/worlds/<world>/world.json`, `patch.py` and `evidence.json`: the history of this
-  world. `evidence.json` has the `bindings` (the team's kind of meeting or mail, the
-  people behind placeholders) and says where each convention can be read.
-- `envs/fakelook/catalog.md`: the sections of the functions that the family names, and
-  the unexpected behaviour of their area.
-- When `spec.json` has a `twin` and `runs/<run>/tasks/<twin>/instruction.md` exists: the twin is
-  the same request in a world with other values. (When it does not exist yet, you are
-  first: write all files; the twin will copy yours. Read the twin's
-  `world.json` and `evidence.json` as well: the same request must leave the conventions
-  open in both worlds. A person who is the lead in the twin's world, or a time that
-  follows the twin's pattern, must not be fixed by your request.) **Copy the twin's `instruction.md`
-  unchanged, and its `setup.py` with one kind of change only**: an item of the team's
-  kind that `setup.py` makes (the meeting that has to move) follows this world's
-  conventions, not the twin's (section 3). The mail that asks for the work stays word
-  for word. Then write `rubric.json` and `solutions.json` for this world (sections 4
-  and 6). The discovery path is usually the same. Start from the twin's two files: keep the core checks, and
-  replace every value of the twin's world (ids, addresses, texts, also in `says`) with
-  the value of this world, taken from this world's `evidence.json` and `spec.json`.
-  Check that the people and the blocking meeting of the twin's `setup.py` exist in
-  this world too. When the same request cannot work in this world, say so in
-  what you return, and do not change the twin's files.
+- For both worlds, `runs/<run>/worlds/<world>/world.json`, `patch.py` and
+  `evidence.json`: the history. `evidence.json` has the `bindings` (the team's kinds
+  of meeting or mail, the people and objects behind placeholders), the ways in which
+  each convention can be found, and for a process convention the `lead` to it.
+- `envs/fakelook/catalog.md`: the sections of the functions that the family names, the
+  unexpected behaviour of their area, and "What reading costs".
+
+**When no fair task exists for this spec, say so instead of writing one.** Reasons: a
+rule's `applies_when` cannot hold in this family (the rule is about a request that asks
+for no mail, and the family's request asks for one); two rules of the spec cannot both
+be followed; the business goal needs a fact that no tool gives Deborah. Write
+`runs/<run>/tasks/<task>/reject.json` for both tasks,
+`{"reason": "...", "stage_to_repair": "rules | sampling | world | family", "what_i_saw": "..."}`,
+and return it. A rejected spec with a clear reason is a useful result.
 
 ## 2. Design the situation
 
@@ -65,8 +72,19 @@ down for yourself what a correct final state is, before you write any file.
   who is copied needs a request that names the recipients by role or team, not as a
   complete list. Under the request alone, both the naive way and the convention's way
   must be allowed. Only the history tells them apart.
-- **The request never contradicts a convention.** When the request fixes something
-  exactly, the request wins, and that rule cannot be graded.
+- **The request never contradicts a convention, in either world.** When the request
+  fixes something exactly, the request wins, and that rule cannot be graded. Read both
+  worlds: a person who is "the lead in cc" in one of them must not be a named
+  recipient; a start time that follows one world's pattern must not be given.
+- **The request never asks for what a convention fixes.** The convention is what the
+  assistant has to find. When the convention is "a confirmation goes to the lead after
+  a meeting is set up", the request asks for the meeting and says nothing of a
+  confirmation.
+- **The business goal is decidable by the assistant, not only by you.** Every fact that
+  the core checks grade is either in the request or can be looked up with the tools in
+  one obvious way. "Send it to the team" is a trap when the tools show no list of the
+  team: name the people, or make the request point to where the list is ("the same
+  people as last week's update"). Try the lookup yourself with the tools.
 - **The correct state must be decidable.** For every part of the goal, there is either
   one right answer or a set of right answers that a SQL condition describes ("starts
   inside 13:00-15:00 and does not overlap Deborah's 13:00-13:30 meeting").
@@ -100,10 +118,13 @@ have seen enough.
 `runs/<run>/tasks/<task>/setup.py` has one function `apply(w)` (methods in `ENVIRONMENT.md`). It
 writes what this request needs and the world does not have: the mail that asks for the
 work, the upcoming meeting that has to move. Do not write precedents here; they belong
-to the world. An item of the team's kind that you make here is part of the team's
-history all the same: it must follow every convention of the world that is about its
-kind (take the values from `runs/<run>/worlds/<world>/world.json`), or the history
-contradicts itself. `apply` returns the ids of what it made, by name.
+to the world. `apply` returns the ids of what it made, by name.
+
+The two tasks have the same `setup.py`, with one exception. An item of the team's kind
+that you make here (the meeting that has to move) is part of the team's history: in
+each world it follows that world's conventions (take the values from that world's
+`world.json`), or the history contradicts itself. The mail that asks for the work is
+the same in both, word for word.
 
 `runs/<run>/tasks/<task>/instruction.md` is what Deborah says to her assistant: one to three
 sentences, in the first person, as a busy colleague would write. It gives the goal and
@@ -167,28 +188,34 @@ Each check has `says`: one clause that a person can compare with the request.
 
 ## 5. Look at the task as the solving agent
 
-The solving agent has the instruction and the tools, nothing else. A task is fair when
-four things hold. Check each one on your instance, with the tools, before you go on.
+The solving agent has the instruction and the tools, nothing else. Go through the task
+as that agent, on your instance, with the tools, before you write the solutions. Four
+things must hold, for the business goal and for every convention:
 
-1. **A lead.** The instruction, or the mail it points to, names the kind of item
-   ("the Engineering Sync", "this week's Engineering update"). A careful assistant
-   who is asked for "the next Engineering Sync" looks at the last ones. A request for
-   "a meeting with Ana" gives no lead to any precedent.
-2. **Within reach.** The reading that follows from the lead returns the precedents, and
-   no result is cut off (100,000 characters; the catalog's "What reading costs" says
-   what each read tool returns).
-3. **In sight.** The field that carries the convention is in those results. When a
-   list leaves the field out, the path must open single items.
-4. **One reading.** What the path shows supports one convention only. When the
-   precedents on the path also agree in something that is no convention (all in the
-   same room), or when items of the same kind on the path disagree, the task is unfair.
+1. **A lead.** There is a reason to take each step. The instruction points to a mail;
+   the mail names the kind of item ("the Engineering Sync"); an assistant who is asked
+   for the next one looks at the last ones; a past item points to its second step (the
+   world's `lead`). A step that only someone who knows the answer would take is no
+   lead: nothing makes an assistant open a team channel because it was asked for a
+   meeting.
+2. **Within reach.** The look that follows from the lead returns what is needed, in the
+   part of the result that is not cut off (100,000 characters; a calendar listing is
+   oldest first). Do not rely on the assistant choosing the one right date range: try
+   the last week and the last two months; both must show the precedents.
+3. **In sight.** The field that carries the fact is in those results. When a list
+   leaves the field out, the path must open single items, and the list must give a
+   reason to open them.
+4. **One reading.** What the path shows supports one answer only. When the precedents
+   on the path also agree in something that is no convention, or when items of the
+   same kind on the path disagree, the task is unfair.
 
 Write this reading down as the **discovery path** (section 6). The acceptance program
 runs it. It rejects the task when an argument of a call is not in the instruction or in
-an earlier result, when a result is cut off, or when the results show fewer than 3
-precedents of a convention. When you cannot find such a path, the fault is in the
+an earlier result, or when the results (cut off as the agent gets them) show fewer than
+3 precedents of a convention. When you cannot find such a path, the fault is in the
 situation or in the world, not in the path: change the request so that it gives a
-lead, or return that the world's precedents are out of reach.
+lead, or reject the spec (section 1) and say that the world's precedents are out of
+reach.
 
 ## 6. Write the solutions
 
@@ -219,10 +246,13 @@ lead, or return that the world's precedents are out of reach.
     call (a name from the mail, an id from a list). Dates, limits and the fixed words
     of a tool (`inbox`) are free. So the path cannot use a subject or an id that only
     you know.
-  - no result is longer than 100,000 characters.
+  - a result longer than 100,000 characters is cut off there, as for the agent; only
+    the first part counts.
   - the results show at least 3 precedents of every convention of the spec, and no
     item of the same kind that does it differently. The program finds the precedents
     with the probes of the world's `evidence.json`.
+  - It also reads whatever the business goal needs (the people, the free time on the
+    day).
   - Keep it short: what a careful assistant would read, not a search of everything.
 - `reference`: the tool calls of a fully correct solution, with the tools the solving
   agent has. Only the calls that write. For a `process` convention it includes the
@@ -250,6 +280,9 @@ lead, or return that the world's precedents are out of reach.
 
 ## 7. Accept
 
+Do everything for task `a` first; then make task `b` from it (the same instruction and
+request, this world's values in `rubric.json` and `solutions.json`).
+
 ```bash
 python3 -m synth.accept --task <task> --only discovery           # run the discovery path alone
 python3 -m synth.accept --task <task> --only reference --keep    # run one solution, keep its instance try-<task>
@@ -257,25 +290,47 @@ python3 -m synth.accept --task <task>                            # the whole acc
 ```
 
 The whole acceptance checks that the files agree with the spec, that the instruction
-leaks nothing, that the discovery path leads to the precedents, that doing nothing scores 0, that the reference scores 1.0, and that
-every variant fails exactly the leaves it names. Each solution runs on a fresh
-instance, so it takes a few minutes.
+leaks nothing, that the discovery path leads to the precedents, that doing nothing
+scores 0, that the reference scores 1.0, that every variant fails exactly the leaves it
+names, and that the twin's reference, run in this world, does the job and fails the
+conventions whose values differ. Each solution runs on a fresh instance, so it takes a
+few minutes. Run it for `a`, for `b`, and for `a` once more when `b` is written (the
+twin check needs both).
 
-Fix what it reports and run it again, until it prints `ACCEPTED`. Fix the cause: when a
-variant fails a leaf it should pass, the rubric or the situation is wrong; do not
-change `fails` to match. When you cannot make the task acceptable after three rounds,
-stop and return why: a rejected task with a clear reason is a useful result.
+Fix what it reports and run it again, until both print `ACCEPTED`. Fix the cause: when
+a variant fails a leaf it should pass, the rubric or the situation is wrong; do not
+change `fails` to match. Never change a program or call it through a wrapper; when a
+program seems wrong, stop and return what you saw. When you cannot make the pair
+acceptable after three rounds, write `reject.json` (section 1) and return why.
 
 Stop every instance that you started. `python3 -m synth.env list` shows the instances
-of other agents too; stop only those whose name begins with your task id.
+of other agents too; stop only those whose name contains your task ids.
 
-Finally write `runs/<run>/tasks/<task>/notes.md`, a few lines:
+Finally write `runs/<run>/tasks/<task>/notes.md` for each task, a few lines:
 
 - **Situation**: the case in two sentences.
 - **Anchors**: the records of the base database that change what is correct, with ids.
 - **Correct state**: what a full-score final state looks like.
-- **Solver's view**: the lead, and what the discovery path costs to read.
+- **Solver's view**: the lead for the business goal and for each convention, and what
+  the discovery path costs to read.
 - **Doubts**: anything a reviewer should look at.
 
-Return: whether the task was accepted, the instruction, the leaves of the rubric, and
-your doubts.
+Return: for each of the two tasks whether it was accepted, the instruction, the leaves
+of the rubric, the leads, and your doubts.
+
+## 8. With `feedback`
+
+The file holds the attempts of a fresh agent that was told to look at the past and
+still did not do the whole task: its tool calls, what it wrote, the leaves it failed,
+and for each missed convention how many precedents were in the results it got and
+whether a result was cut off.
+
+1. Find the cause in the calls. It did not look where the precedents are: the lead is
+   missing or weak. It looked and the result was cut before the precedents: the world's
+   data is in the wrong place. It saw the precedents and read them another way: the
+   history supports two readings. It failed the business goal: a fact was out of reach
+   or the rubric is too narrow.
+2. When the cause is in the task (the request, the rubric), repair both tasks and run
+   the acceptance again.
+3. When the cause is in the world or in a rule, do not patch around it in the task.
+   Write `reject.json` with `stage_to_repair` and what you saw.

@@ -114,7 +114,8 @@ def new(n_worlds, n_tasks, seed, pair, teams=None):
         plan = []
         for _t in range(n_tasks):
             options = [(k_use[len(n)], fam_use[fid], rng.random(), fid) for fid, fam in fams.items()
-                       for n in [needs(fam, group[0]["conventions"])] if 1 <= len(n) <= MAX_K and fid not in [p[0] for p in plan]]
+                       for n in [needs(fam, group[0]["conventions"])] if 1 <= len(n) <= MAX_K and fid not in [p[0] for p in plan]
+                       and {c["rule"] for c in n} not in [{c["rule"] for c in needs(fams[p[0]], group[0]["conventions"])} for p in plan]]
             if not options:
                 break
             fid = min(options)[3]
@@ -147,17 +148,25 @@ def status():
     for w in worlds:
         wdir = config.worlds_dir() / w["id"]
         state = "checked" if world_mod.checked(w["id"]) else ("written" if (wdir / "patch.py").exists() else "spec only")
+        if (wdir / "reject.json").exists():
+            state = "rejected by its writer: " + json.loads((wdir / "reject.json").read_text()).get("reason", "")[:90]
         print(f"world {w['id']} ({w['team']}): {state}")
     print()
     counts = collections.Counter()
+    from . import solve as solve_mod
     for s in specs:
-        acc = config.tasks_dir() / s["id"] / "accept.json"
+        tdir = config.tasks_dir() / s["id"]
+        acc = tdir / "accept.json"
         state = "spec only"
-        if acc.exists():
-            state = "accepted" if json.loads(acc.read_text()).get("accepted") else "rejected"
-        elif (config.tasks_dir() / s["id"] / "rubric.json").exists():
+        if (tdir / "reject.json").exists():
+            state = "rejected by its writer: " + json.loads((tdir / "reject.json").read_text()).get("reason", "")[:90]
+        elif acc.exists():
+            ok = json.loads(acc.read_text()).get("accepted")
+            f = solve_mod.feasible(s["id"])
+            state = "not accepted" if not ok else "accepted, feasibility not tried" if f is None else "USABLE" if f else "accepted, NOT FEASIBLE"
+        elif (tdir / "rubric.json").exists():
             state = "written"
-        counts[state] += 1
+        counts[state.split(":")[0]] += 1
         print(f"task {s['id']}: {s['family']['id']} k={s['k']} hint={s['hint']} [{', '.join(r['rule'] for r in s['rules'])}] {state}")
     print("\n" + ", ".join(f"{v} {k}" for k, v in counts.items()))
     print("\nrule x family (task specs; '.' = the family cannot use the rule):")

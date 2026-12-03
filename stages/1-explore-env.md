@@ -131,6 +131,12 @@ the area costs. For every read tool that you put under `read_with`:
    (try a range or a limit four times as large).
 3. Note the verified fields that this tool does **not** return although the item has
    them (a list of mails without the cc line): an agent must open each item to see them.
+4. Note the order in which a list returns its items (oldest first, newest first), and
+   which end is lost when a result is cut off or limited. Ask for a long range and
+   compare the first and the last item.
+5. Note what Deborah's account cannot reach at all, **by name**: the teams whose
+   channels she can read and write and those she cannot, calendars or folders that are
+   closed to her. Later stages choose teams and places by name, not by id.
 
 These calls count toward `max_calls`; five to eight are enough for an area.
 
@@ -172,6 +178,7 @@ Write `envs/fakelook/catalog/<area>.json` in this form:
       "tool": "list_calendar_events",
       "finds_by": ["a date range", "calendar ids"],
       "limit": "none; returns every event in the range, in full",
+      "order": "oldest first; a result that is cut off keeps the start of the range",
       "item_chars": 5000,
       "typical": "one week: 12 events, 65,000 characters; four weeks: 55 events, 320,000 characters",
       "not_returned": [],
@@ -194,11 +201,15 @@ Write `envs/fakelook/catalog/<area>.json` in this form:
     only what you saw.
   - `read` and `db`: required for `verified`. `note`: required for `write-only` and
     `unusable`, it says what went wrong.
-- `reading`: one entry for every tool in a `read_with` list. `item_chars`: the size of
-  one item in this tool's result, a number. `typical`: the calls you made, with items
+- `reading`: one entry for every tool in a `read_with` list. `order`: the order of the
+  items and which end a cut keeps. `item_chars`: the size of one item in this tool's
+  result, a number. `typical`: the calls you made, with items
   and characters. `not_returned`: verified fields that this tool leaves out.
 - `skipped`: every tool of the area that is in no `tools` list and no `read_with` list,
   with the reason.
+- `access`: what Deborah's account can and cannot reach in this area, by name
+  (`{"can": ["channels of the teams Product and All Company"], "cannot": ["channels of the teams Engineering, Sales, ..."]}`).
+  Write `{"can": ["everything in this area"], "cannot": []}` when you found no limit.
 - `behaviours`: everything the application did that a reader of the tool descriptions
   would not expect. For each one, say what you did and what happened.
 

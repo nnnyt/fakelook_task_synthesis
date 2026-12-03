@@ -289,24 +289,24 @@ def run_probe(client, probe, reads=None):
     `reads` collects {call: characters returned}: what an agent has to read to see this evidence."""
     if not probe.get("select"):
         return False, f"{probe.get('tool')}: the probe has no 'select'. It must pick the precedents by what they are (a word of the subject), because the same probe is later applied to whatever a solving agent reads"
-    items = []
+    items, cut = [], 0
     for arguments in probe_calls(probe):
         ok, text = client.call(probe["tool"], arguments)
         if not ok:
             return False, f"{probe['tool']} failed: {text[:200]}"
         if reads is not None:
             reads[probe["tool"] + " " + json.dumps(arguments, sort_keys=True)] = len(text)
-        if len(text) > config.TOOL_OUTPUT_LIMIT:
-            return False, (f"{probe['tool']} {json.dumps(arguments)} returns {len(text):,} characters; a solving agent sees only the "
-                           f"first {config.TOOL_OUTPUT_LIMIT:,}. Narrow the call (a shorter date range, a query, a smaller limit) "
-                           f"or use several calls: 'arguments' may be a list")
+        if len(text) > config.TOOL_OUTPUT_LIMIT:      # the agent gets the first part only; so does the probe
+            cut += 1
+            text = text[:config.TOOL_OUTPUT_LIMIT]
         data = mcp.items_of(text)
         if data is None:
             return False, f"{probe['tool']} did not return JSON items: {text[:120]}"
         items += data
     chosen, good = evaluate(probe, items)
     need = probe.get("min", 3)
-    label = f"{probe['tool']} select {probe.get('select', {})}: {len(chosen)} items (min {need}), {len(good)} with {probe['field']} as expected"
+    label = (f"{probe['tool']} {json.dumps(probe.get('arguments', {}))[:110]} select {probe.get('select', {})}: {len(chosen)} items (min {need}), "
+             f"{len(good)} with {probe['field']} as expected" + (f" [{cut} result(s) cut off at {config.TOOL_OUTPUT_LIMIT:,} characters; only the first part counts]" if cut else ""))
     if len(chosen) < need:
         return False, label + f" (need at least {need} items; the tool returned {len(items)} in all)"
     if len(good) != len(chosen):
@@ -329,6 +329,28 @@ def precedents_seen(spec, pool):
             good_ids |= {json.dumps(i.get("id", i), sort_keys=True, default=str) for i in good}
             bad += len(chosen) - len(good)
         out[r["rule"]] = (len(good_ids), bad)
+    return out
+
+
+def span_days(arguments):
+    """The length in days of the date range in a call's arguments, or None when it has no range."""
+    days = sorted(datetime.strptime(v[:10], "%Y-%m-%d") for v in arguments.values() if isinstance(v, str) and re.match(r"\d{4}-\d{2}-\d{2}", v))
+    return (days[-1] - days[0]).days if len(days) >= 2 else None
+
+
+def ways_problems(rule, probes):
+    """A convention must be visible in more than one way of looking, because nobody knows how a
+    solving agent will look. With a tool that lists a date range: a short look back and a long one."""
+    out = []
+    if len(probes) < 2:
+        out.append(f"{rule}: give at least 2 probes: two different ways in which an agent might look for these items")
+    spans = [d for p in probes for a in probe_calls(p)[:1] for d in [span_days(a)] if d is not None and not isinstance(p.get("arguments"), list) and not p.get("each")]
+    if any(span_days(a) is not None for p in probes for a in probe_calls(p)):
+        if not any(d <= 8 for d in spans):
+            out.append(f"{rule}: add a probe that is one call for the last week (a range of at most 8 days that ends today)")
+        if not any(d >= 50 for d in spans):
+            out.append(f"{rule}: add a probe that is one call for the last two months (a range of at least 50 days that ends today). "
+                       "Its result is cut off, and the precedents must be in the part that is left")
     return out
 
 
@@ -356,6 +378,7 @@ def check(world, keep=None):
                 problems.append(f"{conv['rule']}: its scope is {conv['scope']}, so it needs a contrast probe: items of the same kind outside the scope that do it differently")
             if conv.get("condition") and not entry.get("unless"):
                 problems.append(f"{conv['rule']}: it is conditional, so it needs an 'unless' probe: items of the same kind in the scope that do not meet the condition and are done the ordinary way")
+            problems += ways_problems(conv["rule"], entry.get("probes", []))
             mine = reads[conv["rule"]] = {}
             for kind in ("probes", "contrast", "unless"):
                 for probe in entry.get(kind, []):

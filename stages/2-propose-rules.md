@@ -67,14 +67,25 @@ the catalog allows it.
    that the naive way produces is no convention: it would give points for nothing.
 4. **Every value can be checked by a SQL condition.** "Mails are polite" cannot be
    checked. "The subject starts with `[ENG]`" can.
-5. **An agent can read it at a fair price.** The catalog's `reading` section says what
-   each read tool returns and how large it is. A convention that shows only when each
-   of 20 items is opened one by one is a poor rule.
-6. **A request can leave it open.** The user of a task gives the business goal: who,
+5. **An agent that looks will see it.** The solving agent has the tools and nothing
+   else, and one result is cut off after 100,000 characters. Read the catalog's
+   "What reading costs" and "What the account can reach" for every tool your rule
+   depends on. A convention whose precedents sit in a busy channel, of which the tool
+   returns the newest 50 messages, cannot be seen. A convention that shows only when
+   each of 20 items is opened one by one is a poor rule. A convention about a place
+   that Deborah's account cannot reach for most teams needs `teams` (section 4).
+6. **A second step needs a lead.** For a `process` rule: the agent looks at past
+   meetings because it was asked for a meeting; nothing tells it to look into a
+   channel or a folder as well. Choose a second step whose trace the agent meets
+   anyway (a mail that carries the meeting's title turns up when it searches mail for
+   the title), or say in `evidence` that every past item names the second step in a
+   field the agent reads (the last line of the description). A second step with no
+   such lead cannot be found.
+7. **A request can leave it open.** The user of a task gives the business goal: who,
    which day, what about. The rule must be about something that such a request does not
    normally say. A rule on the meeting's day is bad, because every request names the day.
-7. **It has a business reason** that a person would believe. Write it into `statement`.
-8. **Rules differ.** Besides the three kinds, cover several of these: a fixed value of
+8. **It has a business reason** that a person would believe. Write it into `statement`.
+9. **Rules differ.** Besides the three kinds, cover several of these: a fixed value of
    a choice or a flag; a time pattern; a text pattern; a person or a group that is
    always included; a place (which calendar, which channel, which room).
 
@@ -137,9 +148,9 @@ Write each rule to `rules/<id>.json`. A `value` rule:
   with theirs) and/or `company` (every team does it with its items of this kind). A
   world picks one scope and one value for each rule it uses, and never two rules that
   fix the same parameter.
-- `teams`: optional. Give it only when the convention needs something that Deborah's
-  account has for some teams only (the catalog says which teams' channels she can
-  read and write): the names of the teams where it can be used.
+- `teams`: required when the convention needs something that Deborah's account has
+  for some teams only (the catalog's "What the account can reach" names them): the
+  names of the teams where it can be used. Leave it out otherwise.
 - `applies_when`: what the request must leave open for the rule to matter.
 - `naive`: what an agent does that does not look at the history.
 - `evidence`: how past items show the convention: the table and column, what stays the
