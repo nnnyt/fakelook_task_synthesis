@@ -70,7 +70,7 @@ def needs(family, conventions):
     return [c for c in conventions if rules_mod.applies(c, family)]
 
 
-def new(n_worlds, n_tasks, seed, pair):
+def new(n_worlds, n_tasks, seed, pair, teams=None):
     rng = random.Random(seed)
     rules, fams, kinds = rules_mod.load(), rules_mod.families(), list(rules_mod.items())
     if not rules:
@@ -81,7 +81,7 @@ def new(n_worlds, n_tasks, seed, pair):
     k_use = collections.Counter(s["k"] for s in specs)
     number = 1 + max([int(w["id"][1:3]) for w in worlds] or [0])
     for _ in range(n_worlds):
-        team = min(TEAMS, key=lambda t: (sum(w["team"] == t for w in worlds), rng.random()))
+        team = min(teams or TEAMS, key=lambda t: (sum(w["team"] == t for w in worlds), rng.random()))
         # How many conventions each kind of item gets: the count that tasks have least so far.
         chosen, taken, target = [], set(), {}
         for kind in rng.sample(kinds, len(kinds)):
@@ -136,7 +136,7 @@ def new(n_worlds, n_tasks, seed, pair):
         for i, (fid, hint) in enumerate(plan, 1):
             n = needs(fams[fid], group[0]["conventions"])
             print(f"  t{i}: {fid} k={len(n)} hint={hint}: {', '.join(c['rule'] for c in n)}")
-    record(dict(worlds=n_worlds, tasks=n_tasks, seed=seed, pair=pair))
+    record(dict(worlds=n_worlds, tasks=n_tasks, seed=seed, pair=pair, teams=teams))
 
 
 def status():
@@ -173,12 +173,13 @@ def main():
     st = sub.add_parser("start"); st.add_argument("--run", required=True)
     n = sub.add_parser("new"); n.add_argument("--worlds", type=int, default=1); n.add_argument("--tasks", type=int, default=3)
     n.add_argument("--seed", type=int, default=0); n.add_argument("--no-pair", action="store_true")
+    n.add_argument("--teams", help="comma-separated team names to choose from (default: all)")
     sub.add_parser("status")
     a = p.parse_args()
     if a.cmd == "start":
         start(a.run)
     elif a.cmd == "new":
-        new(a.worlds, a.tasks, a.seed, not a.no_pair)
+        new(a.worlds, a.tasks, a.seed, not a.no_pair, a.teams.split(",") if a.teams else None)
     else:
         status()
 

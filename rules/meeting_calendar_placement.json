@@ -1,0 +1,60 @@
+{
+ "id": "meeting_calendar_placement",
+ "kind": "value",
+ "statement": "Team meetings are kept in a calendar of their own, not in the organizer's personal calendar, so that the whole team sees them.",
+ "applies_to": {
+  "items": [
+   "team_meeting"
+  ],
+  "kind": "the regular meetings of a team (its sync, its review, its planning)",
+  "not": "one-to-one meetings, meetings with customers, company-wide meetings"
+ },
+ "functions": [
+  "schedule_meeting"
+ ],
+ "parameters": [
+  "calendarId"
+ ],
+ "scopes": [
+  "team",
+  "company"
+ ],
+ "applies_when": "The request does not name a calendar.",
+ "naive": "Creates the meeting in the default personal calendar (no calendarId).",
+ "evidence": "calendar_events.calendarId of past meetings of the kind is always the same calendar (list_calendar_events with calendarIds; get_calendar_event returns calendarId); meetings of other kinds are in the personal calendar.",
+ "values": [
+  {
+   "id": "team_calendar",
+   "says": "meetings go on the team's own calendar, bound as {team_calendar_id}",
+   "check": "calendarId = '{team_calendar_id}'",
+   "leak": [
+    "team calendar",
+    "shared calendar",
+    "calendar of the team"
+   ],
+   "scopes": [
+    "team"
+   ]
+  },
+  {
+   "id": "shared_work",
+   "says": "meetings go on the company's shared work calendar, bound as {work_calendar_id}",
+   "check": "calendarId = '{work_calendar_id}'",
+   "leak": [
+    "work calendar",
+    "shared calendar",
+    "company calendar"
+   ]
+  },
+  {
+   "id": "shared_team",
+   "says": "meetings go on the company's shared team calendar, bound as {shared_team_calendar_id}",
+   "check": "calendarId = '{shared_team_calendar_id}'",
+   "leak": [
+    "team calendar",
+    "shared calendar",
+    "company calendar"
+   ]
+  }
+ ]
+}

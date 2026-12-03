@@ -1,0 +1,48 @@
+{
+ "id": "routine_mail_subject_tag",
+ "kind": "value",
+ "statement": "Routine mails of a team carry the team's tag in the subject, so that members can filter them.",
+ "applies_to": {
+  "items": [
+   "team_routine_mail"
+  ],
+  "kind": "the routine mails of a team to its members (weekly update, reminder, summary)",
+  "not": "mails to single persons, mails to customers or other teams, meeting announcements"
+ },
+ "functions": [
+  "send_mail"
+ ],
+ "parameters": [
+  "subject"
+ ],
+ "scopes": [
+  "team",
+  "company"
+ ],
+ "applies_when": "The request gives the content and the kind of mail, not its exact subject line.",
+ "naive": "Writes a plain subject such as 'Weekly update', without a tag.",
+ "evidence": "messages.subject of past routine mails of the team (list_emails on the Sent folder, search_emails) share one tag pattern; mails of other kinds from the same sender do not.",
+ "values": [
+  {
+   "id": "prefix",
+   "says": "subjects start with the team tag in square brackets, e.g. [{team_tag}] Weekly update",
+   "check": "subject like '[{team_tag}] %'",
+   "leak": [
+    "square bracket",
+    "tag in the subject",
+    "prefix the subject",
+    "\\[[A-Za-z]+\\]"
+   ]
+  },
+  {
+   "id": "colon",
+   "says": "subjects start with the team tag in capitals and a colon, e.g. {team_tag}: Weekly update",
+   "check": "subject like '{team_tag}: %'",
+   "leak": [
+    "capitals and a colon",
+    "tag and a colon",
+    "start the subject with the team"
+   ]
+  }
+ ]
+}

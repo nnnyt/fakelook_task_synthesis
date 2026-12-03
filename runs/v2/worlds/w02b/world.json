@@ -1,0 +1,218 @@
+{
+ "id": "w02b",
+ "team": "Product",
+ "twin": "w02a",
+ "conventions": [
+  {
+   "rule": "reminder_mail_importance",
+   "kind": "conditional",
+   "scope": "company",
+   "value": "low",
+   "says": "In every team, for the routine mails of a team to its members (weekly update, reminder, summary): when the routine mail is a reminder, reminders are sent with low importance",
+   "applies_to": {
+    "items": [
+     "team_routine_mail"
+    ],
+    "kind": "the routine mails of a team to its members (weekly update, reminder, summary)",
+    "not": "mails to single persons, mails to customers or other teams, meeting announcements"
+   },
+   "parameters": [
+    "importance"
+   ],
+   "functions": [
+    "send_mail"
+   ],
+   "tools": [
+    "send_email"
+   ],
+   "check": "importance = 'low'",
+   "leak": [
+    "low importance",
+    "low priority",
+    "not urgent"
+   ],
+   "naive": "Leaves importance out, so the app stores normal.",
+   "evidence": "messages.importance of past reminder mails of the team is the value (view_email, which also shows importance; list_emails shows the subject); the team's updates and summaries are normal.",
+   "applies_when": "The request asks for a reminder mail and gives its content, without saying how important it is.",
+   "condition": {
+    "says": "when the routine mail is a reminder",
+    "holds_when": "the subject of the mail starts with or contains 'Reminder' (the request asks for a reminder)",
+    "else": "weekly updates and summaries of the team are sent with normal importance"
+   }
+  },
+  {
+   "rule": "routine_mail_cc_lead",
+   "kind": "value",
+   "scope": "company",
+   "value": "lead",
+   "says": "In every team, for the routine mails of a team to its members (weekly update, reminder, summary): the team's lead is in cc",
+   "applies_to": {
+    "items": [
+     "team_routine_mail"
+    ],
+    "kind": "the routine mails of a team to its members (weekly update, reminder, summary)",
+    "not": "mails to single persons, mails to customers or other teams, meeting announcements"
+   },
+   "parameters": [
+    "cc"
+   ],
+   "functions": [
+    "send_mail"
+   ],
+   "tools": [
+    "send_email"
+   ],
+   "check": "ccRecipients like '%{lead_email}%'",
+   "leak": [
+    "\\bcc\\b.*lead",
+    "copy (the )?(lead|manager)",
+    "lead in copy"
+   ],
+   "naive": "Sends the mail to the recipients only, with no cc.",
+   "evidence": "messages.ccRecipients of past routine mails of the team always contain the same address; read with view_email (list_emails and search_emails leave cc out, so an agent must open a few mails; one or two are enough since the pattern is constant). Other mails of the sender have no cc.",
+   "applies_when": "The request names the recipients (the members) and does not say who is in copy."
+  },
+  {
+   "rule": "routine_mail_subject_tag",
+   "kind": "value",
+   "scope": "company",
+   "value": "prefix",
+   "says": "In every team, for the routine mails of a team to its members (weekly update, reminder, summary): subjects start with the team tag in square brackets, e.g. [{team_tag}] Weekly update",
+   "applies_to": {
+    "items": [
+     "team_routine_mail"
+    ],
+    "kind": "the routine mails of a team to its members (weekly update, reminder, summary)",
+    "not": "mails to single persons, mails to customers or other teams, meeting announcements"
+   },
+   "parameters": [
+    "subject"
+   ],
+   "functions": [
+    "send_mail"
+   ],
+   "tools": [
+    "send_email"
+   ],
+   "check": "subject like '[{team_tag}] %'",
+   "leak": [
+    "square bracket",
+    "tag in the subject",
+    "prefix the subject",
+    "\\[[A-Za-z]+\\]"
+   ],
+   "naive": "Writes a plain subject such as 'Weekly update', without a tag.",
+   "evidence": "messages.subject of past routine mails of the team (list_emails on the Sent folder, search_emails) share one tag pattern; mails of other kinds from the same sender do not.",
+   "applies_when": "The request gives the content and the kind of mail, not its exact subject line."
+  },
+  {
+   "rule": "long_meeting_reminder",
+   "kind": "conditional",
+   "scope": "company",
+   "value": "hour",
+   "says": "In every team, for the regular meetings of a team (its sync, its review, its planning): when the meeting lasts 90 minutes or longer, long meetings remind 60 minutes before",
+   "applies_to": {
+    "items": [
+     "team_meeting"
+    ],
+    "kind": "the regular meetings of a team (its sync, its review, its planning)",
+    "not": "one-to-one meetings, meetings with customers, company-wide meetings"
+   },
+   "parameters": [
+    "reminderMinutesBeforeStart"
+   ],
+   "functions": [
+    "schedule_meeting"
+   ],
+   "tools": [
+    "create_calendar_event"
+   ],
+   "check": "reminderMinutes = 60",
+   "leak": [
+    "60 min",
+    "an hour before",
+    "one hour before",
+    "reminder"
+   ],
+   "naive": "Leaves the reminder out, so the app stores 15 minutes.",
+   "evidence": "Past meetings of the team of 90 minutes or more have calendar_events.reminderMinutes of the value (get_calendar_event); shorter meetings of the team have 15.",
+   "applies_when": "The request gives a length of 90 minutes or more (a workshop, a planning day) and says nothing of reminders.",
+   "condition": {
+    "says": "when the meeting lasts 90 minutes or longer",
+    "holds_when": "endDateTime minus startDateTime is at least 90 minutes",
+    "else": "shorter meetings keep the application's default reminder (15 minutes)"
+   }
+  },
+  {
+   "rule": "meeting_calendar_placement",
+   "kind": "value",
+   "scope": "company",
+   "value": "shared_team",
+   "says": "In every team, for the regular meetings of a team (its sync, its review, its planning): meetings go on the company's shared team calendar, bound as {shared_team_calendar_id}",
+   "applies_to": {
+    "items": [
+     "team_meeting"
+    ],
+    "kind": "the regular meetings of a team (its sync, its review, its planning)",
+    "not": "one-to-one meetings, meetings with customers, company-wide meetings"
+   },
+   "parameters": [
+    "calendarId"
+   ],
+   "functions": [
+    "schedule_meeting"
+   ],
+   "tools": [
+    "create_calendar_event"
+   ],
+   "check": "calendarId = '{shared_team_calendar_id}'",
+   "leak": [
+    "team calendar",
+    "shared calendar",
+    "company calendar"
+   ],
+   "naive": "Creates the meeting in the default personal calendar (no calendarId).",
+   "evidence": "calendar_events.calendarId of past meetings of the kind is always the same calendar (list_calendar_events with calendarIds; get_calendar_event returns calendarId); meetings of other kinds are in the personal calendar.",
+   "applies_when": "The request does not name a calendar."
+  },
+  {
+   "rule": "meeting_announced_in_channel",
+   "kind": "process",
+   "scope": "team",
+   "value": "general",
+   "says": "In the Product team, for the regular meetings of a team (its sync, its review, its planning): the announcement goes to the team's general channel, bound as {general_channel_id}",
+   "applies_to": {
+    "items": [
+     "team_meeting"
+    ],
+    "kind": "the regular meetings of a team (its sync, its review, its planning)",
+    "not": "one-to-one meetings, meetings with customers, company-wide meetings"
+   },
+   "parameters": [],
+   "functions": [
+    "schedule_meeting"
+   ],
+   "tools": [
+    "create_calendar_event"
+   ],
+   "check": "exists (select 1 from channel_messages m where m.channelId = '{general_channel_id}' and m.bodyContent like '%{item_title}%')",
+   "leak": [
+    "channel",
+    "post it",
+    "announce in",
+    "teams"
+   ],
+   "naive": "Creates the meeting and does nothing else.",
+   "evidence": "For past meetings of the team, channel_messages of the team's channel hold a post from the organizer around the time the event was created; its text names the meeting's title (get_channel_messages shows only the newest 50 messages, so older posts are out of reach; the connection is the title in the message).",
+   "applies_when": "The request asks to set up the meeting only and does not mention the channel.",
+   "action": {
+    "function": "post_channel_message",
+    "parameters": [
+     "message",
+     "channelId",
+     "teamId"
+    ]
+   }
+  }
+ ]
+}

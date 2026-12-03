@@ -119,7 +119,14 @@ Write each rule to `rules/<id>.json`. A `value` rule:
   - `kind`: the same in words, as exact as a new colleague would need it.
   - `not`: similar items that it is not about. The stage that writes a world leaves
     those untouched.
-- `functions`: function ids of the catalog; the work that the convention is about.
+- `functions`: function ids of the catalog; the work that puts the convention at stake.
+  List a function only when doing it decides the thing the convention fixes. Creating
+  a meeting decides its start, calendar, title and attendees. Moving a meeting to
+  another day decides its start again, so a start-time rule lists the function that
+  changes a meeting; it does not decide the calendar, the title or the attendees, which
+  the meeting already has, so those rules do not list it. A task is graded on every
+  rule that lists its function: a rule listed where nothing is at stake gives a task
+  that the careless way already passes.
   `parameters`: the parameters it fixes, by the names the catalog uses; each must be
   `verified` in every function you list.
 - `scopes`: who does it. `team` (one team does it with its items, other teams do not

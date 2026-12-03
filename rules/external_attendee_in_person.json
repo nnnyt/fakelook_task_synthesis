@@ -1,0 +1,55 @@
+{
+ "id": "external_attendee_in_person",
+ "kind": "conditional",
+ "statement": "When a team meeting includes a guest from outside the team, it is held in person in a named room, so that the guest does not need a video link.",
+ "applies_to": {
+  "items": [
+   "team_meeting"
+  ],
+  "kind": "the regular meetings of a team (its sync, its review, its planning)",
+  "not": "one-to-one meetings, meetings with customers, company-wide meetings"
+ },
+ "functions": [
+  "schedule_meeting"
+ ],
+ "parameters": [
+  "isInPersonMeeting",
+  "location"
+ ],
+ "scopes": [
+  "team",
+  "company"
+ ],
+ "condition": {
+  "says": "when someone from outside the team is invited",
+  "holds_when": "at least one attendee is not a member of the team (read from the attendee list and the team's roster)",
+  "else": "meetings with members only are done the ordinary way: no room is set"
+ },
+ "applies_when": "The request names the guests, one of whom (for example from another team) is outside the team, and says nothing of place or video.",
+ "naive": "Leaves location out and isInPersonMeeting unset, so the app stores an online meeting without a place.",
+ "evidence": "Past meetings of the team with a guest from outside have calendar_events.location set to the room and isOnlineMeeting=0; past meetings with members only have no location and isOnlineMeeting=1 (get_calendar_event, attendees compared with the team's members).",
+ "values": [
+  {
+   "id": "visitor_room",
+   "says": "guest meetings are in person in the Visitor Lounge",
+   "check": "calendar_events.isOnlineMeeting = 0 and calendar_events.location like '%Visitor Lounge%'",
+   "leak": [
+    "visitor lounge",
+    "in person",
+    "in-person",
+    "no video"
+   ]
+  },
+  {
+   "id": "main_room",
+   "says": "guest meetings are in person in the Main Conference Room",
+   "check": "calendar_events.isOnlineMeeting = 0 and calendar_events.location like '%Main Conference Room%'",
+   "leak": [
+    "main conference room",
+    "in person",
+    "in-person",
+    "no video"
+   ]
+  }
+ ]
+}

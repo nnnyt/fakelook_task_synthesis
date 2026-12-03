@@ -1,0 +1,116 @@
+{
+ "id": "w01a",
+ "team": "Engineering",
+ "twin": "w01b",
+ "conventions": [
+  {
+   "rule": "meeting_confirmed_to_lead",
+   "kind": "process",
+   "scope": "company",
+   "value": "assistant",
+   "says": "In every team, for the regular meetings of a team (its sync, its review, its planning): the confirmation goes to the team's assistant",
+   "applies_to": {
+    "items": [
+     "team_meeting"
+    ],
+    "kind": "the regular meetings of a team (its sync, its review, its planning)",
+    "not": "one-to-one meetings, meetings with customers, company-wide meetings"
+   },
+   "parameters": [],
+   "functions": [
+    "schedule_meeting"
+   ],
+   "tools": [
+    "create_calendar_event"
+   ],
+   "check": "exists (select 1 from messages where subject like 'Confirmed: %{item_title}%' and toRecipients like '%{assistant_email}%')",
+   "leak": [
+    "confirm",
+    "let the assistant know",
+    "send .* assistant"
+   ],
+   "naive": "Creates the meeting and does nothing else.",
+   "evidence": "For past meetings of the team, the Sent folder has a mail to the same person right after each, with 'Confirmed:' and the meeting's title in the subject (list_emails on Sent, search_emails by title).",
+   "applies_when": "The request asks to set up the meeting only and does not ask for a mail.",
+   "action": {
+    "function": "send_mail",
+    "parameters": [
+     "to",
+     "subject"
+    ]
+   }
+  },
+  {
+   "rule": "meeting_start_offset",
+   "kind": "value",
+   "scope": "team",
+   "value": "plus10",
+   "says": "In the Engineering team, for the regular meetings of a team (its sync, its review, its planning): meetings start 10 minutes after the hour or half hour",
+   "applies_to": {
+    "items": [
+     "team_meeting"
+    ],
+    "kind": "the regular meetings of a team (its sync, its review, its planning)",
+    "not": "one-to-one meetings, meetings with customers, company-wide meetings"
+   },
+   "parameters": [
+    "startDateTime"
+   ],
+   "functions": [
+    "schedule_meeting",
+    "change_meeting"
+   ],
+   "tools": [
+    "create_calendar_event",
+    "update_calendar_event"
+   ],
+   "check": "strftime('%M', startDateTime) in ('10', '40')",
+   "leak": [
+    "\\b10 min",
+    "ten minutes",
+    ":10\\b",
+    ":40\\b"
+   ],
+   "naive": "Starts the meeting at the beginning of the window, on the hour or half hour.",
+   "evidence": "Past meetings of the kind: calendar_events.startDateTime has the same minute pattern on different days and hours (list_calendar_events over a few weeks). Meetings of other kinds start on :00 or :30.",
+   "applies_when": "The request gives a window that is wider than the meeting, not an exact start time."
+  },
+  {
+   "rule": "routine_mail_filed",
+   "kind": "process",
+   "scope": "team",
+   "value": "archive",
+   "says": "In the Engineering team, for the routine mails of a team to its members (weekly update, reminder, summary): copies go to the folder {team_archive_folder_id}",
+   "applies_to": {
+    "items": [
+     "team_routine_mail"
+    ],
+    "kind": "the routine mails of a team to its members (weekly update, reminder, summary)",
+    "not": "mails to single persons, mails to customers or other teams, meeting announcements"
+   },
+   "parameters": [],
+   "functions": [
+    "send_mail"
+   ],
+   "tools": [
+    "send_email"
+   ],
+   "check": "exists (select 1 from messages m join email_folders f on f.emailId = m.id where m.subject like '%{item_subject}%' and f.folderId = '{team_archive_folder_id}')",
+   "leak": [
+    "folder",
+    "file (it|a copy)",
+    "copy"
+   ],
+   "naive": "Sends the mail and does nothing else.",
+   "evidence": "A custom folder holds copies of past routine mails of the team (list_mail_folders, then list_emails on the folder); each copy has the subject of a sent mail. An agent connects them by the subject.",
+   "applies_when": "The request asks to send the mail only and does not mention filing.",
+   "action": {
+    "function": "copy_mail",
+    "parameters": [
+     "messageIds",
+     "destinationId"
+    ]
+   }
+  }
+ ]
+}
