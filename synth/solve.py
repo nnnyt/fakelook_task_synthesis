@@ -59,24 +59,22 @@ def tool(argv):
 
 
 def attribute(spec, result, calls):
-    """For each convention leaf that a trial failed, says why, from what the agent read:
-      saw_it        at least 3 precedents were in results the agent got, and it did not follow them
-      saw_few       1 or 2 precedents were in its results
-      looked        it called a tool that holds the precedents, but none was in its results
-      did_not_look  it never called such a tool"""
+    """For each convention leaf that a trial failed, says how many of its precedents were in the
+    results the agent got:
+      saw_it     3 or more: the evidence was in front of it, and it did not follow it
+      saw_few    1 or 2
+      saw_none   0: it did not read past items of the kind (the usual case: it reads the request
+                 and the day of the new meeting, and acts)
+    Calling the tool that holds the precedents says nothing: an agent lists the calendar of the
+    target day to find a free slot. Only precedents in its results count."""
     pool = {}
     for c in calls:
         if c["ok"]:
             pool.setdefault(c["tool"], []).extend(mcp.items_of(c["result"]) or [])
-    seen = world.precedents_seen(spec, pool)
-    ev = json.loads((config.worlds_dir() / spec["world"] / "evidence.json").read_text())
-    tools = {c["rule"]: {p["tool"] for p in c.get("probes", [])} for c in ev.get("conventions", [])}
     out = {}
-    for rule, (n, _) in seen.items():
-        if result.get("leaves", {}).get(f"conv:{rule}") is not False:
-            continue
-        out[rule] = dict(precedents_seen=n, why="saw_it" if n >= 3 else "saw_few" if n else
-                         "looked" if tools.get(rule, set()) & set(pool) else "did_not_look")
+    for rule, (n, _) in world.precedents_seen(spec, pool).items():
+        if result.get("leaves", {}).get(f"conv:{rule}") is False:
+            out[rule] = dict(precedents_seen=n, why="saw_it" if n >= 3 else "saw_few" if n else "saw_none")
     return out
 
 
@@ -108,6 +106,13 @@ def main():
     result.update(task=a.task, label=a.label, n_calls=len(calls), tools=[c["tool"] for c in calls],
                   characters_read=sum(min(c.get("characters", len(c["result"])), config.TOOL_OUTPUT_LIMIT) for c in calls),
                   why=attribute(spec, result, calls))
+    # Keep what the agent did: the instance's folder is removed when it stops.
+    n = sum(1 for _ in open(tdir / "trials.jsonl")) + 1 if (tdir / "trials.jsonl").exists() else 1
+    (tdir / "trials").mkdir(exist_ok=True)
+    result["trace"] = f"trials/{n:02d}-{a.label or 'trial'}.jsonl"
+    with open(tdir / result["trace"], "w") as f:
+        for c in calls:
+            f.write(json.dumps(dict(tool=c["tool"], arguments=c["arguments"], ok=c["ok"], characters=c.get("characters"), result=c["result"][:600]), ensure_ascii=False) + "\n")
     with open(tdir / "trials.jsonl", "a") as f:
         f.write(json.dumps(result, ensure_ascii=False) + "\n")
     env.down(a.name, quiet=True)
