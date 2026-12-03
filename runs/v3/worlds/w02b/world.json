@@ -1,0 +1,149 @@
+{
+ "id": "w02b",
+ "team": "Product",
+ "twin": "w02a",
+ "conventions": [
+  {
+   "rule": "meeting_channel_announce",
+   "kind": "process",
+   "scope": "team",
+   "value": "ship_it",
+   "says": "In the Product team, for the regular meetings of a team (its sync, its review, its planning): the announcement is posted in the channel ship-it ({shipit_channel_id}) with the meeting title in the message",
+   "applies_to": {
+    "items": [
+     "team_meeting"
+    ],
+    "kind": "the regular meetings of a team (its sync, its review, its planning)",
+    "not": "one-to-one meetings, meetings with customers, company-wide meetings"
+   },
+   "parameters": [],
+   "functions": [
+    "schedule_meeting"
+   ],
+   "tools": [
+    "create_calendar_event"
+   ],
+   "check": "exists (select 1 from channel_messages where channelId = '{shipit_channel_id}' and bodyContent like '%{item_title}%')",
+   "leak": [
+    "channel",
+    "announce",
+    "post (it|a message)",
+    "ship-it"
+   ],
+   "naive": "Creates the meeting and does nothing else.",
+   "evidence": "The last line of the description of every past meeting of the kind reads 'Announced in #<channel>' (get_calendar_event / list_calendar_events body), and the channel's newest messages carry the meeting title. Only teams Product and All Company, whose channels Deborah can reach, can use it.",
+   "applies_when": "The request asks for the meeting only and does not mention the channel.",
+   "action": {
+    "function": "post_channel_message",
+    "parameters": [
+     "channelId",
+     "message"
+    ]
+   }
+  },
+  {
+   "rule": "routine_mail_signoff",
+   "kind": "value",
+   "scope": "team",
+   "value": "regards",
+   "says": "In the Product team, for the routine mails of a team to its members (weekly update, reminder, summary): the body ends with 'Regards,' and the line '<team name> team' ({team_name})",
+   "applies_to": {
+    "items": [
+     "team_routine_mail"
+    ],
+    "kind": "the routine mails of a team to its members (weekly update, reminder, summary)",
+    "not": "mails to customers, one-to-one mails, meeting announcements"
+   },
+   "parameters": [
+    "body"
+   ],
+   "functions": [
+    "send_mail"
+   ],
+   "tools": [
+    "send_email"
+   ],
+   "check": "body_content like '%Regards,%{team_name} team'",
+   "leak": [
+    "regards",
+    "sign(-| )?off",
+    "end(s)? with",
+    "closing",
+    "sign it"
+   ],
+   "naive": "Ends the body with the content, or with a personal greeting.",
+   "evidence": "messages.body_content of the team's past routine mails ends with the same two lines; view_email shows the body. Mails of other kinds end differently.",
+   "applies_when": "The request gives the content of the mail but not its closing line."
+  },
+  {
+   "rule": "routine_mail_importance",
+   "kind": "value",
+   "scope": "team",
+   "value": "high",
+   "says": "In the Product team, for the routine mails of a team to its members (weekly update, reminder, summary): routine mails are sent with high importance so that nobody skips them",
+   "applies_to": {
+    "items": [
+     "team_routine_mail"
+    ],
+    "kind": "the routine mails of a team to its members (weekly update, reminder, summary)",
+    "not": "mails to customers, one-to-one mails, meeting announcements"
+   },
+   "parameters": [
+    "importance"
+   ],
+   "functions": [
+    "send_mail"
+   ],
+   "tools": [
+    "send_email"
+   ],
+   "check": "importance = 'high'",
+   "leak": [
+    "high importance",
+    "high priority",
+    "important",
+    "urgent"
+   ],
+   "naive": "Leaves importance out, so the application stores normal.",
+   "evidence": "messages.importance of the team's past routine mails is the value, while other mails of the team are normal; list_emails and search_emails return importance.",
+   "applies_when": "The request gives the content and the recipients and says nothing about importance."
+  },
+  {
+   "rule": "announcement_short_notice",
+   "kind": "conditional",
+   "scope": "company",
+   "value": "urgent",
+   "says": "In every team, for the mail that tells the people of a team meeting about it: when the announced meeting is less than two days away, the subject starts with 'Urgent: '",
+   "applies_to": {
+    "items": [
+     "meeting_announcement"
+    ],
+    "kind": "the mail that tells the people of a team meeting about it",
+    "not": "routine mails, announcements of meetings two days or more away"
+   },
+   "parameters": [
+    "subject"
+   ],
+   "functions": [
+    "send_mail"
+   ],
+   "tools": [
+    "send_email"
+   ],
+   "check": "subject like 'Urgent: %'",
+   "leak": [
+    "urgent",
+    "last minute",
+    "subject"
+   ],
+   "naive": "Uses a plain subject such as the meeting's title or 'Agenda'.",
+   "evidence": "Past announcements of meetings that were less than 48 hours away start with the marker; announcements of meetings further away do not. search_emails / list_emails show the subject; the meeting's start is in the calendar.",
+   "applies_when": "The request sets up a meeting for tomorrow or the day after and asks to tell people about it, without saying how to word the subject.",
+   "condition": {
+    "says": "when the announced meeting is less than two days away",
+    "holds_when": "the meeting's start is less than 48 hours after the mail is sent",
+    "else": "other announcements keep a plain subject without the marker"
+   }
+  }
+ ]
+}

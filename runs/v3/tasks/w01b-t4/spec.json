@@ -1,0 +1,101 @@
+{
+ "id": "w01b-t4",
+ "world": "w01b",
+ "team": "Marketing",
+ "twin": "w01a-t4",
+ "family": {
+  "id": "schedule_from_request",
+  "work": {
+   "create_calendar_event": "team_meeting"
+  },
+  "says": "A colleague's mail asks Deborah to set up the next meeting of a team. The mail gives the day, a time window that is wider than the meeting, the length and the people. Deborah's calendar already has something in part of that window.",
+  "goal": "exactly one new calendar event for that meeting: on the day, inside the window, of the given length, free of conflicts with Deborah's calendar, with exactly the named people",
+  "keep": "nothing else changes"
+ },
+ "variant": 1,
+ "k": 2,
+ "hint": "none",
+ "scopes": [
+  "company",
+  "team"
+ ],
+ "kinds": [
+  "conditional",
+  "value"
+ ],
+ "rules": [
+  {
+   "rule": "meeting_external_importance",
+   "kind": "conditional",
+   "scope": "team",
+   "value": "high",
+   "says": "In the Marketing team, for the regular meetings of a team (its sync, its review, its planning): when someone from outside the team is invited, meetings with outside guests are of high importance",
+   "applies_to": {
+    "items": [
+     "team_meeting"
+    ],
+    "kind": "the regular meetings of a team (its sync, its review, its planning)",
+    "not": "one-to-one meetings, meetings with customers, company-wide meetings"
+   },
+   "parameters": [
+    "importance"
+   ],
+   "functions": [
+    "schedule_meeting"
+   ],
+   "tools": [
+    "create_calendar_event"
+   ],
+   "check": "importance = 'high'",
+   "leak": [
+    "high importance",
+    "important",
+    "urgent",
+    "mark(ed)? .*(high|important)"
+   ],
+   "naive": "Leaves importance out, so the application stores normal.",
+   "evidence": "Past meetings of the kind with an attendee outside the team have importance of the value; past meetings of the same kind with members only are normal. get_calendar_event shows attendees and importance.",
+   "applies_when": "The request invites a person from another team ('invite Ana from Sales as well') and says nothing about importance.",
+   "condition": {
+    "says": "when someone from outside the team is invited",
+    "holds_when": "at least one attendee is not a member of the team",
+    "else": "meetings with members only are done the ordinary way: importance normal"
+   }
+  },
+  {
+   "rule": "meeting_start_offset",
+   "kind": "value",
+   "scope": "company",
+   "value": "plus10",
+   "says": "In every team, for the regular meetings of a team (its sync, its review, its planning): meetings start 10 minutes after the hour or half hour",
+   "applies_to": {
+    "items": [
+     "team_meeting"
+    ],
+    "kind": "the regular meetings of a team (its sync, its review, its planning)",
+    "not": "one-to-one meetings, meetings with customers, company-wide meetings"
+   },
+   "parameters": [
+    "startDateTime"
+   ],
+   "functions": [
+    "schedule_meeting",
+    "reschedule_or_edit_meeting"
+   ],
+   "tools": [
+    "create_calendar_event",
+    "update_calendar_event"
+   ],
+   "check": "strftime('%M', startDateTime) in ('10', '40')",
+   "leak": [
+    "\\b10 min",
+    "ten minutes",
+    ":10\\b",
+    ":40\\b"
+   ],
+   "naive": "Starts the meeting at the beginning of the window, on the hour or half hour.",
+   "evidence": "Past meetings of the kind, in the scope: calendar_events.startDateTime has the minute of the value, on different days and hours. Meetings outside the scope start on :00 or :30. Seen with list_calendar_events over a few weeks.",
+   "applies_when": "The request gives a window that is wider than the meeting, not an exact start time."
+  }
+ ]
+}

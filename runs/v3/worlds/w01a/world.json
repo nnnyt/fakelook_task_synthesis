@@ -1,0 +1,182 @@
+{
+ "id": "w01a",
+ "team": "Marketing",
+ "twin": "w01b",
+ "conventions": [
+  {
+   "rule": "routine_mail_signoff",
+   "kind": "value",
+   "scope": "team",
+   "value": "cheers",
+   "says": "In the Marketing team, for the routine mails of a team to its members (weekly update, reminder, summary): the body ends with 'Cheers,' and the line '<team name> team' ({team_name})",
+   "applies_to": {
+    "items": [
+     "team_routine_mail"
+    ],
+    "kind": "the routine mails of a team to its members (weekly update, reminder, summary)",
+    "not": "mails to customers, one-to-one mails, meeting announcements"
+   },
+   "parameters": [
+    "body"
+   ],
+   "functions": [
+    "send_mail"
+   ],
+   "tools": [
+    "send_email"
+   ],
+   "check": "body_content like '%Cheers,%{team_name} team'",
+   "leak": [
+    "cheers",
+    "sign(-| )?off",
+    "end(s)? with",
+    "closing",
+    "sign it"
+   ],
+   "naive": "Ends the body with the content, or with a personal greeting.",
+   "evidence": "messages.body_content of the team's past routine mails ends with the same two lines; view_email shows the body. Mails of other kinds end differently.",
+   "applies_when": "The request gives the content of the mail but not its closing line."
+  },
+  {
+   "rule": "routine_mail_importance",
+   "kind": "value",
+   "scope": "company",
+   "value": "low",
+   "says": "In every team, for the routine mails of a team to its members (weekly update, reminder, summary): routine mails are sent with low importance",
+   "applies_to": {
+    "items": [
+     "team_routine_mail"
+    ],
+    "kind": "the routine mails of a team to its members (weekly update, reminder, summary)",
+    "not": "mails to customers, one-to-one mails, meeting announcements"
+   },
+   "parameters": [
+    "importance"
+   ],
+   "functions": [
+    "send_mail"
+   ],
+   "tools": [
+    "send_email"
+   ],
+   "check": "importance = 'low'",
+   "leak": [
+    "low importance",
+    "low priority",
+    "unimportant"
+   ],
+   "naive": "Leaves importance out, so the application stores normal.",
+   "evidence": "messages.importance of the team's past routine mails is the value, while other mails of the team are normal; list_emails and search_emails return importance.",
+   "applies_when": "The request gives the content and the recipients and says nothing about importance."
+  },
+  {
+   "rule": "announcement_short_notice",
+   "kind": "conditional",
+   "scope": "team",
+   "value": "urgent",
+   "says": "In the Marketing team, for the mail that tells the people of a team meeting about it: when the announced meeting is less than two days away, the subject starts with 'Urgent: '",
+   "applies_to": {
+    "items": [
+     "meeting_announcement"
+    ],
+    "kind": "the mail that tells the people of a team meeting about it",
+    "not": "routine mails, announcements of meetings two days or more away"
+   },
+   "parameters": [
+    "subject"
+   ],
+   "functions": [
+    "send_mail"
+   ],
+   "tools": [
+    "send_email"
+   ],
+   "check": "subject like 'Urgent: %'",
+   "leak": [
+    "urgent",
+    "last minute",
+    "subject"
+   ],
+   "naive": "Uses a plain subject such as the meeting's title or 'Agenda'.",
+   "evidence": "Past announcements of meetings that were less than 48 hours away start with the marker; announcements of meetings further away do not. search_emails / list_emails show the subject; the meeting's start is in the calendar.",
+   "applies_when": "The request sets up a meeting for tomorrow or the day after and asks to tell people about it, without saying how to word the subject.",
+   "condition": {
+    "says": "when the announced meeting is less than two days away",
+    "holds_when": "the meeting's start is less than 48 hours after the mail is sent",
+    "else": "other announcements keep a plain subject without the marker"
+   }
+  },
+  {
+   "rule": "meeting_external_importance",
+   "kind": "conditional",
+   "scope": "team",
+   "value": "low",
+   "says": "In the Marketing team, for the regular meetings of a team (its sync, its review, its planning): when someone from outside the team is invited, meetings with outside guests are of low importance",
+   "applies_to": {
+    "items": [
+     "team_meeting"
+    ],
+    "kind": "the regular meetings of a team (its sync, its review, its planning)",
+    "not": "one-to-one meetings, meetings with customers, company-wide meetings"
+   },
+   "parameters": [
+    "importance"
+   ],
+   "functions": [
+    "schedule_meeting"
+   ],
+   "tools": [
+    "create_calendar_event"
+   ],
+   "check": "importance = 'low'",
+   "leak": [
+    "low importance",
+    "unimportant",
+    "low priority"
+   ],
+   "naive": "Leaves importance out, so the application stores normal.",
+   "evidence": "Past meetings of the kind with an attendee outside the team have importance of the value; past meetings of the same kind with members only are normal. get_calendar_event shows attendees and importance.",
+   "applies_when": "The request invites a person from another team ('invite Ana from Sales as well') and says nothing about importance.",
+   "condition": {
+    "says": "when someone from outside the team is invited",
+    "holds_when": "at least one attendee is not a member of the team",
+    "else": "meetings with members only are done the ordinary way: importance normal"
+   }
+  },
+  {
+   "rule": "meeting_start_offset",
+   "kind": "value",
+   "scope": "company",
+   "value": "plus5",
+   "says": "In every team, for the regular meetings of a team (its sync, its review, its planning): meetings start 5 minutes after the hour or half hour",
+   "applies_to": {
+    "items": [
+     "team_meeting"
+    ],
+    "kind": "the regular meetings of a team (its sync, its review, its planning)",
+    "not": "one-to-one meetings, meetings with customers, company-wide meetings"
+   },
+   "parameters": [
+    "startDateTime"
+   ],
+   "functions": [
+    "schedule_meeting",
+    "reschedule_or_edit_meeting"
+   ],
+   "tools": [
+    "create_calendar_event",
+    "update_calendar_event"
+   ],
+   "check": "strftime('%M', startDateTime) in ('05', '35')",
+   "leak": [
+    "\\b5 min",
+    "five minutes",
+    ":05\\b",
+    ":35\\b"
+   ],
+   "naive": "Starts the meeting at the beginning of the window, on the hour or half hour.",
+   "evidence": "Past meetings of the kind, in the scope: calendar_events.startDateTime has the minute of the value, on different days and hours. Meetings outside the scope start on :00 or :30. Seen with list_calendar_events over a few weeks.",
+   "applies_when": "The request gives a window that is wider than the meeting, not an exact start time."
+  }
+ ]
+}

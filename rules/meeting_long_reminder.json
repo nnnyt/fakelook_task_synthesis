@@ -1,0 +1,53 @@
+{
+ "id": "meeting_long_reminder",
+ "kind": "conditional",
+ "statement": "Long team meetings (90 minutes or more) are workshops that need preparation, so their reminder comes early.",
+ "applies_to": {
+  "items": [
+   "team_meeting"
+  ],
+  "kind": "the regular meetings of a team (its sync, its review, its planning)",
+  "not": "one-to-one meetings, meetings with customers, company-wide meetings"
+ },
+ "functions": [
+  "schedule_meeting"
+ ],
+ "parameters": [
+  "reminderMinutesBeforeStart"
+ ],
+ "scopes": [
+  "team",
+  "company"
+ ],
+ "condition": {
+  "says": "when the meeting is 90 minutes or longer",
+  "holds_when": "endDateTime minus startDateTime is at least 90 minutes",
+  "else": "shorter meetings keep the ordinary reminder of 15 minutes"
+ },
+ "applies_when": "The request gives a length of 90 minutes or more and says nothing about reminders.",
+ "naive": "Leaves the reminder out, so the application stores 15 minutes.",
+ "evidence": "Past meetings of the kind with a length of 90 minutes or more have reminderMinutes of the value; past meetings of the same kind and under 90 minutes have 15. Seen in get_calendar_event / list_calendar_events (start, end, reminderMinutesBeforeStart).",
+ "values": [
+  {
+   "id": "min60",
+   "says": "the reminder is 60 minutes before the start",
+   "check": "reminderMinutes = 60",
+   "leak": [
+    "60 min",
+    "one hour before",
+    "an hour before",
+    "reminder"
+   ]
+  },
+  {
+   "id": "min120",
+   "says": "the reminder is 120 minutes before the start",
+   "check": "reminderMinutes = 120",
+   "leak": [
+    "120 min",
+    "two hours before",
+    "reminder"
+   ]
+  }
+ ]
+}

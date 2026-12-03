@@ -1,0 +1,49 @@
+{
+ "id": "meeting_calendar",
+ "kind": "value",
+ "statement": "Team meetings are kept on a shared calendar, not on Deborah's own, so that the whole team and the assistant see them in one place.",
+ "applies_to": {
+  "items": [
+   "team_meeting"
+  ],
+  "kind": "the regular meetings of a team (its sync, its review, its planning)",
+  "not": "one-to-one meetings, meetings with customers, company-wide meetings"
+ },
+ "functions": [
+  "schedule_meeting"
+ ],
+ "parameters": [
+  "calendarId"
+ ],
+ "scopes": [
+  "team",
+  "company"
+ ],
+ "applies_when": "The request does not say which calendar to use.",
+ "naive": "Leaves calendarId out, so the event goes to Deborah's default calendar (Calendar).",
+ "evidence": "calendar_events.calendarId of past meetings of the kind is the shared calendar, never the default calendar 1; calendarIds must be given to list_calendar_events to see them (catalog: shared calendars add events she does not attend). get_calendar_event shows calendarId; list_calendars gives the names.",
+ "values": [
+  {
+   "id": "team_calendar",
+   "says": "meetings go on the calendar named Team Calendar ({team_calendar_id})",
+   "check": "calendarId = '{team_calendar_id}'",
+   "leak": [
+    "team calendar",
+    "shared calendar",
+    "which calendar",
+    "calendar named"
+   ]
+  },
+  {
+   "id": "work_calendar",
+   "says": "meetings go on the calendar named Work Calendar ({work_calendar_id})",
+   "check": "calendarId = '{work_calendar_id}'",
+   "leak": [
+    "work calendar",
+    "shared calendar",
+    "which calendar",
+    "calendar named"
+   ]
+  }
+ ]
+}

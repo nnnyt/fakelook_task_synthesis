@@ -1,0 +1,48 @@
+{
+ "id": "routine_mail_importance",
+ "kind": "value",
+ "statement": "Routine team mails are sent with low importance so that they do not compete with urgent mails in the inbox.",
+ "applies_to": {
+  "items": [
+   "team_routine_mail"
+  ],
+  "kind": "the routine mails of a team to its members (weekly update, reminder, summary)",
+  "not": "mails to customers, one-to-one mails, meeting announcements"
+ },
+ "functions": [
+  "send_mail"
+ ],
+ "parameters": [
+  "importance"
+ ],
+ "scopes": [
+  "team",
+  "company"
+ ],
+ "applies_when": "The request gives the content and the recipients and says nothing about importance.",
+ "naive": "Leaves importance out, so the application stores normal.",
+ "evidence": "messages.importance of the team's past routine mails is the value, while other mails of the team are normal; list_emails and search_emails return importance.",
+ "values": [
+  {
+   "id": "low",
+   "says": "routine mails are sent with low importance",
+   "check": "importance = 'low'",
+   "leak": [
+    "low importance",
+    "low priority",
+    "unimportant"
+   ]
+  },
+  {
+   "id": "high",
+   "says": "routine mails are sent with high importance so that nobody skips them",
+   "check": "importance = 'high'",
+   "leak": [
+    "high importance",
+    "high priority",
+    "important",
+    "urgent"
+   ]
+  }
+ ]
+}

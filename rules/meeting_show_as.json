@@ -1,0 +1,48 @@
+{
+ "id": "meeting_show_as",
+ "kind": "value",
+ "statement": "Team meetings are shown as tentative on the calendar, because members often join only part of them and the slot should stay bookable for urgent matters.",
+ "applies_to": {
+  "items": [
+   "team_meeting"
+  ],
+  "kind": "the regular meetings of a team (its sync, its review, its planning)",
+  "not": "one-to-one meetings, meetings with customers, company-wide meetings"
+ },
+ "functions": [
+  "schedule_meeting"
+ ],
+ "parameters": [
+  "showAs"
+ ],
+ "scopes": [
+  "team",
+  "company"
+ ],
+ "applies_when": "The request names day, window, length and people, and says nothing about how the slot is shown.",
+ "naive": "Leaves showAs out, so the application stores busy.",
+ "evidence": "calendar_events.showAs of past meetings of the kind is the value, while other events (one-to-ones, customer meetings) are busy. get_calendar_event and list_calendar_events return showAs.",
+ "values": [
+  {
+   "id": "tentative",
+   "says": "team meetings are shown as tentative",
+   "check": "showAs = 'tentative'",
+   "leak": [
+    "tentative",
+    "show(n)? as",
+    "free/busy",
+    "mark(ed)? as"
+   ]
+  },
+  {
+   "id": "free",
+   "says": "team meetings are shown as free",
+   "check": "showAs = 'free'",
+   "leak": [
+    "show(n)? as free",
+    "\\bas free\\b",
+    "mark(ed)? .*free"
+   ]
+  }
+ ]
+}

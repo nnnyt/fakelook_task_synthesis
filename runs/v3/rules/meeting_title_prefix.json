@@ -1,0 +1,48 @@
+{
+ "id": "meeting_title_prefix",
+ "kind": "value",
+ "statement": "Meeting titles carry the team's tag in front so that they sort and filter by team in everyone's calendar.",
+ "applies_to": {
+  "items": [
+   "team_meeting"
+  ],
+  "kind": "the regular meetings of a team (its sync, its review, its planning)",
+  "not": "one-to-one meetings, meetings with customers, company-wide meetings"
+ },
+ "functions": [
+  "schedule_meeting"
+ ],
+ "parameters": [
+  "subject"
+ ],
+ "scopes": [
+  "team",
+  "company"
+ ],
+ "applies_when": "The request names the meeting (the sync, the review) but not its exact calendar title.",
+ "naive": "Uses the plain name, e.g. 'Weekly sync'.",
+ "evidence": "calendar_events.title of past meetings of the kind starts with the same prefix; the title shows in list_calendar_events and get_calendar_event. Titles of other kinds of meeting have no prefix.",
+ "values": [
+  {
+   "id": "bracket_tag",
+   "says": "titles start with the team tag in square brackets, e.g. '[ENG] Weekly sync' ({team_tag})",
+   "check": "title like '[{team_tag}] %'",
+   "leak": [
+    "square bracket",
+    "\\[[A-Z]{2,5}\\]",
+    "tag",
+    "prefix"
+   ]
+  },
+  {
+   "id": "tag_dash",
+   "says": "titles start with the team name and a dash, e.g. 'Engineering - Weekly sync' ({team_name})",
+   "check": "title like '{team_name} - %'",
+   "leak": [
+    "team name .*(front|start|prefix)",
+    "prefix",
+    "start(s)? with the team"
+   ]
+  }
+ ]
+}

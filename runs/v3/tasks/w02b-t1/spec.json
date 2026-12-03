@@ -1,0 +1,64 @@
+{
+ "id": "w02b-t1",
+ "world": "w02b",
+ "team": "Product",
+ "twin": "w02a-t1",
+ "family": {
+  "id": "schedule_from_request",
+  "work": {
+   "create_calendar_event": "team_meeting"
+  },
+  "says": "A colleague's mail asks Deborah to set up the next meeting of a team. The mail gives the day, a time window that is wider than the meeting, the length and the people. Deborah's calendar already has something in part of that window.",
+  "goal": "exactly one new calendar event for that meeting: on the day, inside the window, of the given length, free of conflicts with Deborah's calendar, with exactly the named people",
+  "keep": "nothing else changes"
+ },
+ "variant": 1,
+ "k": 1,
+ "hint": "as_usual",
+ "scopes": [
+  "team"
+ ],
+ "kinds": [
+  "process"
+ ],
+ "rules": [
+  {
+   "rule": "meeting_channel_announce",
+   "kind": "process",
+   "scope": "team",
+   "value": "ship_it",
+   "says": "In the Product team, for the regular meetings of a team (its sync, its review, its planning): the announcement is posted in the channel ship-it ({shipit_channel_id}) with the meeting title in the message",
+   "applies_to": {
+    "items": [
+     "team_meeting"
+    ],
+    "kind": "the regular meetings of a team (its sync, its review, its planning)",
+    "not": "one-to-one meetings, meetings with customers, company-wide meetings"
+   },
+   "parameters": [],
+   "functions": [
+    "schedule_meeting"
+   ],
+   "tools": [
+    "create_calendar_event"
+   ],
+   "check": "exists (select 1 from channel_messages where channelId = '{shipit_channel_id}' and bodyContent like '%{item_title}%')",
+   "leak": [
+    "channel",
+    "announce",
+    "post (it|a message)",
+    "ship-it"
+   ],
+   "naive": "Creates the meeting and does nothing else.",
+   "evidence": "The last line of the description of every past meeting of the kind reads 'Announced in #<channel>' (get_calendar_event / list_calendar_events body), and the channel's newest messages carry the meeting title. Only teams Product and All Company, whose channels Deborah can reach, can use it.",
+   "applies_when": "The request asks for the meeting only and does not mention the channel.",
+   "action": {
+    "function": "post_channel_message",
+    "parameters": [
+     "channelId",
+     "message"
+    ]
+   }
+  }
+ ]
+}

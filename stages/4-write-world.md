@@ -249,8 +249,12 @@ Write `runs/<run>/worlds/<world>/evidence.json`:
 - `unless`: required for a `conditional` convention. A probe on the team's items of the
   kind that do not meet the condition; its `expect` is the ordinary way. The `select`
   of `probes` must then pick only the items that meet the condition.
-- For a `process` convention, the probe is on the second step: the messages or mails
-  that followed the items (`select` by the title of the kind of item, `min` 4).
+- For a `process` convention, the probes are on what the agent meets. When the lead is
+  "the same look finds it", they are on the second steps (the mails with the title in
+  the subject). When the lead is a pointer on the items, they are on the pointer (the
+  description of the past meetings ends with "Announced in ..."): the agent learns the
+  convention there, whether or not it can read the place it points to. The second
+  steps themselves must exist all the same.
 - Use the arguments an agent would use. Do not pass `calendarIds` unless a task could
   expect the agent to look into a shared calendar.
 
