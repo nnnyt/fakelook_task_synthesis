@@ -7,7 +7,7 @@ def apply(w):
         "Please invite Dorothy Bryant (dorothy.bryant@cultivacore.com), Lisa White "
         "(lisa.white@cultivacore.com) and Aria Cooper (aria.cooper@cultivacore.com) from "
         "the team, and Ethan Coleman (ethan.coleman@cultivacore.com) from Sales, who is "
-        "joining us for this one. I am travelling that day, so leave me off.\n\n"
+        "joining us for this one, the way Mary Williams from Sales joined the Marketing Campaign Review last Thursday. I am travelling that day, so leave me off.\n\n"
         "Once it is booked, please send those four a mail about it with the agenda: "
         "(1) launch dates for the autumn campaign, (2) the November newsletter calendar.\n\n"
         "Thanks,\nCaleb"

@@ -20,17 +20,22 @@ a program that checks the agent's output.
 | 3. Sample worlds and task specs | program | `python3 -m synth.sample new` | `runs/<run>/worlds/<w>/world.json`, `runs/<run>/tasks/<t>/spec.json` |
 | 4. Write a world | agent, one per world | `stages/4-write-world.md` | `runs/<run>/worlds/<w>/patch.py`, `evidence.json` |
 | 5. Write a task | agent, one per task | `stages/5-write-task.md` | `runs/<run>/tasks/<t>/setup.py`, `instruction.md`, `rubric.json`, `solutions.json` |
-| 6. Try a task | a solving model | `python3 -m synth.solve` | `runs/<run>/tasks/<t>/trials.jsonl`, `trials/` |
+| 6. Feasibility attempt | a fresh agent that is told to look | `python3 -m synth.solve start --diligent` | `runs/<run>/tasks/<t>/trials.jsonl`, `trials/` |
 
 Every agent stage ends with a program that checks its output (`synth.catalog check`,
 `synth.rules check`, `synth.world check`, `synth.accept`). `python3 -m synth.sample status`
 shows where every world and task stands.
 
 What one generation run produces is in `runs/<run>/`; `runs/CURRENT` names the run the
-programs work on. Run `v2` has 12 rules (value, process and conditional conventions),
-two pairs of twin worlds and 12 accepted tasks; run `v1` is the first build. What was
-built, what the runs showed, the decisions taken on the way and the open problems are
-in [docs/BUILD_LOG.md](docs/BUILD_LOG.md).
+programs work on. Run `v3` is the current one: 12 rules (value, process and conditional
+conventions), two pairs of twin worlds and 16 tasks, all accepted and all done in full
+by a fresh agent in the feasibility attempt ([runs/v3/report.md](runs/v3/report.md)).
+Runs `v1` and `v2` are the earlier builds; [docs/BUILD_LOG.md](docs/BUILD_LOG.md) says
+what each showed and what was changed because of it.
+
+`stages/0-orchestrate.md` is how a run is driven. `python3 docs/build_page.py` builds
+one page with every stage, its inputs and outputs, and the full text of every skill
+and program.
 
 To give a stage to an agent:
 

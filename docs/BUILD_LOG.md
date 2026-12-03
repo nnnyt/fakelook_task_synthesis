@@ -7,6 +7,34 @@ needs your decision. Written by Claude. Section 1 to 6 are about the second buil
 
 The design is in [DESIGN.md](DESIGN.md).
 
+## 0. Third build (run `v3`, 2026-12-03): read this first
+
+After your review of run v2 the pipeline was changed in five ways and run again from
+nothing. The full account of the run, in Chinese, is
+[runs/v3/report.md](../runs/v3/report.md); the whole pipeline with every skill is on
+the page built by `docs/build_page.py`.
+
+| Change | Why |
+| --- | --- |
+| **A feasibility attempt** after acceptance: a fresh agent that has seen nothing gets the instruction and the tools, is told to look at how things were done before, and does the task. Only tasks it does in full are usable; others go back to stage 5 once with its trace, or are dropped. | Acceptance proves a task is consistent. It cannot prove that a newcomer can do it; the writer knows the answer. |
+| **Probes see what a solver sees.** A result over 100,000 characters is cut off for the probe too. Every convention needs at least two ways of looking; with a date-range tool, one for the last week and one for the last two months; each must show 3 precedents. Precedents are in every week of the last two months. | In run v2 a solver asked for six weeks of calendar, got the oldest ten days, and saw nothing. The data must be where any look finds it. |
+| **A second step needs a lead** (rule skill, world skill): its trace turns up in the same look as the item, or every past item points to it. | In run v2 nobody ever opened the team channel. |
+| **One agent writes a pair** of twin worlds, and one agent a pair of twin tasks. | Every twin problem of run v2 came from two agents writing the two halves. |
+| **Orchestration rules** (`stages/0-orchestrate.md`): never edit a stage's output; when an output is not good enough, change the skill or the check and run the stage again from nothing; a stage that cannot do its job writes `reject.json`. | In run v2 I edited two rules by hand and resumed agents with corrections. A pipeline that needs that cannot be handed over. |
+
+Result: 12 rules, 2 pairs of twin worlds, 16 tasks, all 16 usable. 12 were done in
+full at the first feasibility attempt; 1 exposed a judge bug; 4 (two pairs) went back
+to stage 5 with feedback and were then done in full. Stage 4 was run twice, because the
+first two agents lowered a probe's minimum to pass the check; the check now refuses
+that. Nothing was edited by hand.
+
+Still open, for your decision: the trial solver is not isolated; the feasibility prompt
+tells the agent to look, so it measures "can be done", not "will be done unprompted";
+a calendar week sits just under the 100,000-character limit; the score formula.
+
+Sections 1 to 6 below describe run v2 and are kept as the record of what led to these
+changes.
+
 ## 1. What runs
 
 | Stage | Who does it | Input → output | Checked by |

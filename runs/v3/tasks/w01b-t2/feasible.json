@@ -1,5 +1,5 @@
 {
- "feasible": false,
+ "feasible": true,
  "attempts": [
   {
    "label": "opus",
@@ -56,7 +56,29 @@
    },
    "trace": "trials/02-opus-2.jsonl",
    "characters_read": 949052
+  },
+  {
+   "label": "opus-after-repair",
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "conv:announcement_short_notice": true,
+    "conv:meeting_external_importance": true,
+    "conv:meeting_start_offset": true,
+    "no_collateral": true
+   },
+   "core": {
+    "one_meeting": true,
+    "in_window": true,
+    "no_conflict": true,
+    "attendees": true,
+    "one_mail": true
+   },
+   "why": {},
+   "trace": "trials/03-opus-after-repair.jsonl",
+   "characters_read": 224726
   }
  ],
- "digest": "9b4985c0578836ec"
+ "digest": "d9bca493a90eb8ad"
 }

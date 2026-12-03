@@ -41,6 +41,8 @@
  ],
  "allowed_changes": {
   "calendar_events": "any",
-  "calendar_attendees": "any"
+  "calendar_attendees": "any",
+  "messages": "insert",
+  "email_folders": "insert"
  }
 }
