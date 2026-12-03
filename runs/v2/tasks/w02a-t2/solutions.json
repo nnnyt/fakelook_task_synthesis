@@ -10,7 +10,7 @@
   {
    "tool": "view_email",
    "arguments": {
-    "messageId": "6898"
+    "messageId": "$request"
    }
   },
   {
@@ -50,7 +50,6 @@
    "tool": "send_email",
    "arguments": {
     "to": [
-     "gabriel.lopez@cultivacore.com",
      "richard.bennett@cultivacore.com",
      "emily.bailey@cultivacore.com",
      "lisa.lewis@cultivacore.com",
@@ -141,7 +140,6 @@
      "call": 0,
      "set": {
       "to": [
-       "gabriel.lopez@cultivacore.com",
        "richard.bennett@cultivacore.com",
        "emily.bailey@cultivacore.com",
        "lisa.lewis@cultivacore.com",

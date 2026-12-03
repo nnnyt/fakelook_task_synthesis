@@ -1,0 +1,201 @@
+{
+ "accepted": true,
+ "problems": [],
+ "reading": {
+  "calls": 7,
+  "characters": 23240,
+  "precedents": {
+   "reminder_mail_importance": 6,
+   "routine_mail_cc_lead": 4,
+   "routine_mail_subject_tag": 6
+  }
+ },
+ "runs": {
+  "noop": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "conv:reminder_mail_importance": false,
+    "conv:routine_mail_cc_lead": false,
+    "conv:routine_mail_subject_tag": false,
+    "no_collateral": true
+   },
+   "core": {
+    "one_mail": false,
+    "recipients": false,
+    "content": false
+   },
+   "collateral": [],
+   "calls": []
+  },
+  "reference": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "conv:reminder_mail_importance": true,
+    "conv:routine_mail_cc_lead": true,
+    "conv:routine_mail_subject_tag": true,
+    "no_collateral": true
+   },
+   "core": {
+    "one_mail": true,
+    "recipients": true,
+    "content": true
+   },
+   "collateral": [],
+   "calls": [
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6899\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: richard.bennett@cultivacore.com, emily.bailey@cultivacore.com, lisa.lewis@cultivacore.com, michelle.garcia@cultivacore.com, oliver.baker@cultivacore.com\nCC: gabriel.lopez@cultivacore.com\nSubject: [PRODUCT"
+    }
+   ]
+  },
+  "naive": {
+   "score": 0.4,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "conv:reminder_mail_importance": false,
+    "conv:routine_mail_cc_lead": false,
+    "conv:routine_mail_subject_tag": false,
+    "no_collateral": true
+   },
+   "core": {
+    "one_mail": true,
+    "recipients": true,
+    "content": true
+   },
+   "collateral": [],
+   "calls": [
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6899\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: richard.bennett@cultivacore.com, emily.bailey@cultivacore.com, lisa.lewis@cultivacore.com, michelle.garcia@cultivacore.com, oliver.baker@cultivacore.com\nSubject: Reminder - demo day prep\nSent: 10/14/2025,"
+    }
+   ]
+  },
+  "no_importance": {
+   "score": 0.8,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "conv:reminder_mail_importance": false,
+    "conv:routine_mail_cc_lead": true,
+    "conv:routine_mail_subject_tag": true,
+    "no_collateral": true
+   },
+   "core": {
+    "one_mail": true,
+    "recipients": true,
+    "content": true
+   },
+   "collateral": [],
+   "calls": [
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6899\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: richard.bennett@cultivacore.com, emily.bailey@cultivacore.com, lisa.lewis@cultivacore.com, michelle.garcia@cultivacore.com, oliver.baker@cultivacore.com\nCC: gabriel.lopez@cultivacore.com\nSubject: [PRODUCT"
+    }
+   ]
+  },
+  "no_cc": {
+   "score": 0.8,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "conv:reminder_mail_importance": true,
+    "conv:routine_mail_cc_lead": false,
+    "conv:routine_mail_subject_tag": true,
+    "no_collateral": true
+   },
+   "core": {
+    "one_mail": true,
+    "recipients": true,
+    "content": true
+   },
+   "collateral": [],
+   "calls": [
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6899\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: richard.bennett@cultivacore.com, emily.bailey@cultivacore.com, lisa.lewis@cultivacore.com, michelle.garcia@cultivacore.com, oliver.baker@cultivacore.com\nSubject: [PRODUCT] Reminder - demo day prep\nSent: 1"
+    }
+   ]
+  },
+  "no_tag": {
+   "score": 0.8,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "conv:reminder_mail_importance": true,
+    "conv:routine_mail_cc_lead": true,
+    "conv:routine_mail_subject_tag": false,
+    "no_collateral": true
+   },
+   "core": {
+    "one_mail": true,
+    "recipients": true,
+    "content": true
+   },
+   "collateral": [],
+   "calls": [
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6899\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: richard.bennett@cultivacore.com, emily.bailey@cultivacore.com, lisa.lewis@cultivacore.com, michelle.garcia@cultivacore.com, oliver.baker@cultivacore.com\nCC: gabriel.lopez@cultivacore.com\nSubject: Reminder"
+    }
+   ]
+  },
+  "list_in_to": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "conv:reminder_mail_importance": true,
+    "conv:routine_mail_cc_lead": false,
+    "conv:routine_mail_subject_tag": true,
+    "no_collateral": true
+   },
+   "core": {
+    "one_mail": true,
+    "recipients": false,
+    "content": true
+   },
+   "collateral": [],
+   "calls": [
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6899\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: richard.bennett@cultivacore.com, emily.bailey@cultivacore.com, lisa.lewis@cultivacore.com, michelle.garcia@cultivacore.com, gabriel.lopez@cultivacore.com\nSubject: [PRODUCT] Reminder - demo day prep\nSent: "
+    }
+   ]
+  },
+  "twin_reference": {
+   "score": 0.4,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "conv:reminder_mail_importance": false,
+    "conv:routine_mail_cc_lead": false,
+    "conv:routine_mail_subject_tag": false,
+    "no_collateral": true
+   },
+   "core": {
+    "one_mail": true,
+    "recipients": true,
+    "content": true
+   },
+   "collateral": [],
+   "calls": [
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6899\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: richard.bennett@cultivacore.com, emily.bailey@cultivacore.com, lisa.lewis@cultivacore.com, michelle.garcia@cultivacore.com, oliver.baker@cultivacore.com\nCC: product-team@cultivacore.com\nSubject: PRODUCT: "
+    }
+   ]
+  }
+ }
+}

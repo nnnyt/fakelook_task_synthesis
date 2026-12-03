@@ -1,8 +1,6 @@
 {
- "accepted": false,
- "problems": [
-  "the twin's reference solution should fail exactly ['conv:meeting_start_offset'] in this world, but it fails ['core']"
- ],
+ "accepted": true,
+ "problems": [],
  "reading": {
   "calls": 5,
   "characters": 214859,
@@ -126,16 +124,16 @@
    ]
   },
   "twin_reference": {
-   "score": 0.0,
+   "score": 0.667,
    "success": false,
    "leaves": {
-    "core": false,
-    "conv:meeting_start_offset": true,
+    "core": true,
+    "conv:meeting_start_offset": false,
     "no_collateral": true
    },
    "core": {
-    "same_row_moved": false,
-    "in_window": false,
+    "same_row_moved": true,
+    "in_window": true,
     "same_length": true,
     "keeps_attendees": true,
     "keeps_description": true
@@ -144,8 +142,8 @@
    "calls": [
     {
      "tool": "update_calendar_event",
-     "ok": false,
-     "result": "Error updating calendar event: ItemNotFound: The specified event was not found."
+     "ok": true,
+     "result": "Calendar event updated successfully. Event ID: 848"
     }
    ]
   }

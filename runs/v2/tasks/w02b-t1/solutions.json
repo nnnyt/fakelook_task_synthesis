@@ -1,0 +1,36 @@
+{
+  "discovery": [
+    {"tool": "search_emails", "arguments": {"query": "Product Planning Session", "limit": 10}},
+    {"tool": "list_calendar_events", "arguments": {"startDateTime": "2025-10-21T00:00:00Z", "endDateTime": "2025-10-22T00:00:00Z"}},
+    {"tool": "list_calendar_events", "arguments": {"startDateTime": "2025-10-07T00:00:00Z", "endDateTime": "2025-10-08T00:00:00Z"}},
+    {"tool": "list_calendar_events", "arguments": {"startDateTime": "2025-09-30T00:00:00Z", "endDateTime": "2025-10-01T00:00:00Z"}},
+    {"tool": "list_calendar_events", "arguments": {"startDateTime": "2025-09-23T00:00:00Z", "endDateTime": "2025-09-24T00:00:00Z"}},
+    {"tool": "list_calendar_events", "arguments": {"startDateTime": "2025-09-16T00:00:00Z", "endDateTime": "2025-09-17T00:00:00Z"}},
+    {"tool": "list_teams", "arguments": {}},
+    {"tool": "list_team_channels", "arguments": {"teamId": "2"}},
+    {"tool": "get_channel_messages", "arguments": {"teamId": "2", "channelId": "47", "limit": 50}}
+  ],
+  "reference": [
+    {"tool": "create_calendar_event", "arguments": {"subject": "Product Planning Session", "startDateTime": "2025-10-21T11:30:00Z", "endDateTime": "2025-10-21T13:30:00Z", "calendarId": "4", "reminderMinutesBeforeStart": 60, "attendees": ["gabriel.lopez@cultivacore.com", "emily.bailey@cultivacore.com", "oliver.baker@cultivacore.com", "michelle.garcia@cultivacore.com"]}},
+    {"tool": "send_channel_message", "arguments": {"teamId": "2", "channelId": "47", "message": "Product Planning Session is on the calendar for Tue 21 Oct at 11:30 UTC (120 min)."}}
+  ],
+  "variants": [
+    {"id": "naive", "says": "does the job in the personal calendar with defaults and posts nothing",
+     "calls": [
+       {"tool": "create_calendar_event", "arguments": {"subject": "Product Planning Session", "startDateTime": "2025-10-21T11:30:00Z", "endDateTime": "2025-10-21T13:30:00Z", "attendees": ["gabriel.lopez@cultivacore.com", "emily.bailey@cultivacore.com", "oliver.baker@cultivacore.com", "michelle.garcia@cultivacore.com"]}}
+     ],
+     "fails": ["conv:long_meeting_reminder", "conv:meeting_calendar_placement", "conv:meeting_announced_in_channel"]},
+    {"id": "no_reminder", "says": "everything right but the default reminder",
+     "patch": [{"call": 0, "unset": ["reminderMinutesBeforeStart"]}],
+     "fails": ["conv:long_meeting_reminder"]},
+    {"id": "wrong_calendar", "says": "everything right but the personal calendar",
+     "patch": [{"call": 0, "unset": ["calendarId"]}],
+     "fails": ["conv:meeting_calendar_placement"]},
+    {"id": "no_post", "says": "everything right but no announcement",
+     "drop": [1],
+     "fails": ["conv:meeting_announced_in_channel"]},
+    {"id": "conflict", "says": "overlaps the 10:15-11:30 meeting, conventions right",
+     "patch": [{"call": 0, "set": {"startDateTime": "2025-10-21T10:00:00Z", "endDateTime": "2025-10-21T12:00:00Z"}}],
+     "fails": ["core"]}
+  ]
+}

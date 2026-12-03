@@ -55,7 +55,7 @@
    "tool": "get_channel_messages",
    "arguments": {
     "teamId": "2",
-    "channelId": "46",
+    "channelId": "47",
     "limit": 50
    }
   }
@@ -67,8 +67,8 @@
     "subject": "Product Planning Session",
     "startDateTime": "2025-10-21T11:30:00Z",
     "endDateTime": "2025-10-21T13:30:00Z",
-    "calendarId": "5",
-    "reminderMinutesBeforeStart": 1440,
+    "calendarId": "4",
+    "reminderMinutesBeforeStart": 60,
     "attendees": [
      "richard.bennett@cultivacore.com",
      "emily.bailey@cultivacore.com",
@@ -94,7 +94,7 @@
    "tool": "send_channel_message",
    "arguments": {
     "teamId": "2",
-    "channelId": "46",
+    "channelId": "47",
     "message": "Product Planning Session is on the calendar for Tue 21 Oct at 11:30 UTC (120 min)."
    }
   }

@@ -1,8 +1,6 @@
 {
- "accepted": false,
- "problems": [
-  "the twin's reference solution should fail exactly ['conv:routine_mail_filed'] in this world, but it fails []"
- ],
+ "accepted": true,
+ "problems": [],
  "reading": {
   "calls": 4,
   "characters": 24273,
@@ -77,11 +75,11 @@
    ]
   },
   "twin_reference": {
-   "score": 1.0,
-   "success": true,
+   "score": 0.667,
+   "success": false,
    "leaves": {
     "core": true,
-    "conv:routine_mail_filed": true,
+    "conv:routine_mail_filed": false,
     "no_collateral": true
    },
    "core": {
@@ -99,7 +97,7 @@
     {
      "tool": "copy_email",
      "ok": true,
-     "result": "Processed 1 email(s): 1 copied to 526, 0 failed\n✓ 6913"
+     "result": "Processed 1 email(s): 1 copied to 527, 0 failed\n✓ 6913"
     }
    ]
   }

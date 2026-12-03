@@ -13,8 +13,8 @@
   },
   {
    "id": "recipients",
-   "says": "addressed to exactly the six people Oliver names: Gabriel Lopez, Richard Bennett, Emily Bailey, Lisa Lewis, Michelle Garcia and Oliver Baker",
-   "sql": "select (select count(distinct a) from to_addrs) = 6 and (select count(distinct a) from to_addrs where a in ('gabriel.lopez@cultivacore.com', 'richard.bennett@cultivacore.com', 'emily.bailey@cultivacore.com', 'lisa.lewis@cultivacore.com', 'michelle.garcia@cultivacore.com', 'oliver.baker@cultivacore.com')) = 6"
+   "says": "addressed to exactly the five people Oliver names: Richard Bennett, Emily Bailey, Lisa Lewis, Michelle Garcia and Oliver Baker",
+   "sql": "select (select count(distinct a) from to_addrs) = 5 and (select count(distinct a) from to_addrs where a in ('richard.bennett@cultivacore.com', 'emily.bailey@cultivacore.com', 'lisa.lewis@cultivacore.com', 'michelle.garcia@cultivacore.com', 'oliver.baker@cultivacore.com')) = 5"
   },
   {
    "id": "content",

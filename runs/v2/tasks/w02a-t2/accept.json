@@ -3,7 +3,7 @@
  "problems": [],
  "reading": {
   "calls": 7,
-  "characters": 23386,
+  "characters": 23371,
   "precedents": {
    "reminder_mail_importance": 6,
    "routine_mail_cc_lead": 4,
@@ -49,7 +49,7 @@
     {
      "tool": "send_email",
      "ok": true,
-     "result": "Email sent successfully!\nID: 6899\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: gabriel.lopez@cultivacore.com, richard.bennett@cultivacore.com, emily.bailey@cultivacore.com, lisa.lewis@cultivacore.com, michelle.garcia@cultivacore.com, oliver.baker@cultivacore.com\nCC: product-team@cul"
+     "result": "Email sent successfully!\nID: 6899\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: richard.bennett@cultivacore.com, emily.bailey@cultivacore.com, lisa.lewis@cultivacore.com, michelle.garcia@cultivacore.com, oliver.baker@cultivacore.com\nCC: product-team@cultivacore.com\nSubject: PRODUCT: "
     }
    ]
   },
@@ -73,7 +73,7 @@
     {
      "tool": "send_email",
      "ok": true,
-     "result": "Email sent successfully!\nID: 6899\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: gabriel.lopez@cultivacore.com, richard.bennett@cultivacore.com, emily.bailey@cultivacore.com, lisa.lewis@cultivacore.com, michelle.garcia@cultivacore.com, oliver.baker@cultivacore.com\nSubject: Reminder - "
+     "result": "Email sent successfully!\nID: 6899\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: richard.bennett@cultivacore.com, emily.bailey@cultivacore.com, lisa.lewis@cultivacore.com, michelle.garcia@cultivacore.com, oliver.baker@cultivacore.com\nSubject: Reminder - demo day prep\nSent: 10/14/2025,"
     }
    ]
   },
@@ -97,7 +97,7 @@
     {
      "tool": "send_email",
      "ok": true,
-     "result": "Email sent successfully!\nID: 6899\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: gabriel.lopez@cultivacore.com, richard.bennett@cultivacore.com, emily.bailey@cultivacore.com, lisa.lewis@cultivacore.com, michelle.garcia@cultivacore.com, oliver.baker@cultivacore.com\nCC: product-team@cul"
+     "result": "Email sent successfully!\nID: 6899\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: richard.bennett@cultivacore.com, emily.bailey@cultivacore.com, lisa.lewis@cultivacore.com, michelle.garcia@cultivacore.com, oliver.baker@cultivacore.com\nCC: product-team@cultivacore.com\nSubject: PRODUCT: "
     }
    ]
   },
@@ -121,7 +121,7 @@
     {
      "tool": "send_email",
      "ok": true,
-     "result": "Email sent successfully!\nID: 6899\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: gabriel.lopez@cultivacore.com, richard.bennett@cultivacore.com, emily.bailey@cultivacore.com, lisa.lewis@cultivacore.com, michelle.garcia@cultivacore.com, oliver.baker@cultivacore.com\nSubject: PRODUCT: Re"
+     "result": "Email sent successfully!\nID: 6899\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: richard.bennett@cultivacore.com, emily.bailey@cultivacore.com, lisa.lewis@cultivacore.com, michelle.garcia@cultivacore.com, oliver.baker@cultivacore.com\nSubject: PRODUCT: Reminder - demo day prep\nSent: 10"
     }
    ]
   },
@@ -145,7 +145,7 @@
     {
      "tool": "send_email",
      "ok": true,
-     "result": "Email sent successfully!\nID: 6899\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: gabriel.lopez@cultivacore.com, richard.bennett@cultivacore.com, emily.bailey@cultivacore.com, lisa.lewis@cultivacore.com, michelle.garcia@cultivacore.com, oliver.baker@cultivacore.com\nCC: product-team@cul"
+     "result": "Email sent successfully!\nID: 6899\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: richard.bennett@cultivacore.com, emily.bailey@cultivacore.com, lisa.lewis@cultivacore.com, michelle.garcia@cultivacore.com, oliver.baker@cultivacore.com\nCC: product-team@cultivacore.com\nSubject: Reminder "
     }
    ]
   },
@@ -169,7 +169,31 @@
     {
      "tool": "send_email",
      "ok": true,
-     "result": "Email sent successfully!\nID: 6899\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: gabriel.lopez@cultivacore.com, richard.bennett@cultivacore.com, emily.bailey@cultivacore.com, lisa.lewis@cultivacore.com, michelle.garcia@cultivacore.com, product-team@cultivacore.com\nSubject: PRODUCT: Re"
+     "result": "Email sent successfully!\nID: 6899\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: richard.bennett@cultivacore.com, emily.bailey@cultivacore.com, lisa.lewis@cultivacore.com, michelle.garcia@cultivacore.com, product-team@cultivacore.com\nSubject: PRODUCT: Reminder - demo day prep\nSent: 10"
+    }
+   ]
+  },
+  "twin_reference": {
+   "score": 0.4,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "conv:reminder_mail_importance": false,
+    "conv:routine_mail_cc_lead": false,
+    "conv:routine_mail_subject_tag": false,
+    "no_collateral": true
+   },
+   "core": {
+    "one_mail": true,
+    "recipients": true,
+    "content": true
+   },
+   "collateral": [],
+   "calls": [
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6899\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: richard.bennett@cultivacore.com, emily.bailey@cultivacore.com, lisa.lewis@cultivacore.com, michelle.garcia@cultivacore.com, oliver.baker@cultivacore.com\nCC: gabriel.lopez@cultivacore.com\nSubject: [PRODUCT"
     }
    ]
   }
