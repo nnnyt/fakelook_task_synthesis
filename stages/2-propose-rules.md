@@ -78,6 +78,10 @@ the catalog allows it.
    a choice or a flag; a time pattern; a text pattern; a person or a group that is
    always included; a place (which calendar, which channel, which room).
 
+A value may name only things that the environment has or that a world can create as
+real objects: a user, a calendar, a channel, a mail folder. A mailing-list address that
+belongs to nobody is not one.
+
 Rules that involve a particular person or name must not fix that person in the rule:
 say "the team's lead", and let the world decide who that is.
 

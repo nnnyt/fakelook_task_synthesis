@@ -186,7 +186,7 @@ Write `runs/<run>/worlds/<world>/evidence.json`:
   negative lookahead, `{"regex": "^(?!Agenda:)"}`.
 - When a list tool does not return the field (the mail lists do not return
   `ccRecipients`), read the items one by one: add
-  `"each": {"argument": "emailId", "values": ["6861", "6862", "6863", "6864"]}`. The
+  `"each": {"argument": "messageId", "values": ["6861", "6862", "6863", "6864"]}`. The
   program calls the tool once for each value and treats the results as one list.
 - `contrast`: required for a `team` convention. A probe on items of the same kind
   outside the scope; its `expect` is what those items have instead.

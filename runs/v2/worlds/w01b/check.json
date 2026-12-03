@@ -1,0 +1,35 @@
+{
+ "ok": false,
+ "digest": "de00bbea0eee82a6",
+ "problems": [
+  "meeting_start_offset probes: list_calendar_events {\"startDateTime\": \"2025-10-07T00:00:00Z\", \"endDateTime\": \"2025-10-14T00:00:00Z\"} returns 100,649 characters; a solving agent sees only the first 100,000. Narrow the call (a shorter date range, a query, a smaller limit) or use several calls: 'arguments' may be a list",
+  "meeting_start_offset contrast: list_calendar_events {\"startDateTime\": \"2025-10-07T00:00:00Z\", \"endDateTime\": \"2025-10-14T00:00:00Z\"} returns 100,649 characters; a solving agent sees only the first 100,000. Narrow the call (a shorter date range, a query, a smaller limit) or use several calls: 'arguments' may be a list"
+ ],
+ "probes": [
+  "ok  meeting_confirmed_to_lead probes: search_emails select {'subject': 'Confirmed: Engineering'}: 22 items (min 4), 22 with toRecipients as expected",
+  "ok  meeting_confirmed_to_lead probes: search_emails select {'subject': 'Confirmed: Sales Pipeline Review'}: 5 items (min 3), 5 with toRecipients as expected",
+  "ok  meeting_confirmed_to_lead probes: search_emails select {'subject': 'Confirmed: Marketing Campaign Review'}: 5 items (min 3), 5 with toRecipients as expected",
+  "    meeting_confirmed_to_lead: 3 calls, 25,940 characters to read",
+  "BAD meeting_start_offset probes: list_calendar_events {\"startDateTime\": \"2025-10-07T00:00:00Z\", \"endDateTime\": \"2025-10-14T00:00:00Z\"} returns 100,649 characters; a solving agent sees only the first 100,000. Narrow the call (a shorter date range, a query, a smaller limit) or use several calls: 'arguments' may be a list",
+  "BAD meeting_start_offset contrast: list_calendar_events {\"startDateTime\": \"2025-10-07T00:00:00Z\", \"endDateTime\": \"2025-10-14T00:00:00Z\"} returns 100,649 characters; a solving agent sees only the first 100,000. Narrow the call (a shorter date range, a query, a smaller limit) or use several calls: 'arguments' may be a list",
+  "    meeting_start_offset: 2 calls, 197,822 characters to read",
+  "ok  routine_mail_filed probes: list_emails select {'subject': '[ENG]'}: 11 items (min 4), 11 with subject as expected",
+  "ok  routine_mail_filed contrast: search_emails select {'subject': '[PRD]'}: 6 items (min 3), 6 with parentFolderId as expected",
+  "ok  routine_mail_filed contrast: list_emails select {'subject': '[PRD]'}: 0 items (min 0), 0 with subject as expected",
+  "    routine_mail_filed: 1 calls, 17,125 characters to read"
+ ],
+ "reads": {
+  "meeting_confirmed_to_lead": {
+   "search_emails {\"folder\": \"sent\", \"limit\": 30, \"query\": \"Confirmed: Engineering\"}": 17806,
+   "search_emails {\"folder\": \"sent\", \"limit\": 30, \"query\": \"Confirmed: Sales Pipeline Review\"}": 4057,
+   "search_emails {\"folder\": \"sent\", \"limit\": 30, \"query\": \"Confirmed: Marketing Campaign Review\"}": 4077
+  },
+  "meeting_start_offset": {
+   "list_calendar_events {\"endDateTime\": \"2025-10-07T00:00:00Z\", \"startDateTime\": \"2025-09-30T00:00:00Z\"}": 97173,
+   "list_calendar_events {\"endDateTime\": \"2025-10-14T00:00:00Z\", \"startDateTime\": \"2025-10-07T00:00:00Z\"}": 100649
+  },
+  "routine_mail_filed": {
+   "list_emails {\"folder\": \"Engineering Updates\", \"limit\": 30}": 17125
+  }
+ }
+}
