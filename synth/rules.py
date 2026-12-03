@@ -1,64 +1,42 @@
-"""Check the rule library that stage 2 writes.
+"""Check a rule set that stage 2 writes.
 
-    python3 -m synth.rules check [--rule <id>]     # check rules/*.json against the catalog
-    python3 -m synth.rules list
+    python3 -m synth.rules check --set <set> [--area <area>] [--rule <id>]
+    python3 -m synth.rules list  --set <set>
+
+A rule set is a folder `rules/<set>/` with one file per rule. Sets are versions: a new
+round of stage 2 writes a new set, and a run records which set it sampled from.
 """
 import argparse, json, re, sys
 from . import config
 
-RULES = config.REPO / "rules"
-SCOPES = {"company", "team"}
+SCOPES = {"company", "team", "user"}
+KINDS = {"value", "process", "conditional"}
 
 
 def catalog():
+    """{function id: its catalog entry, with 'area' added}."""
     out = {}
-    for path in sorted((config.REPO / "envs" / "fakelook" / "catalog").glob("*.json")):
-        for f in json.loads(path.read_text()).get("functions", []):
-            out[f["id"]] = f
+    for path in sorted(config.CATALOG.glob("*.json")):
+        cat = json.loads(path.read_text())
+        for f in cat.get("functions", []):
+            out[f["id"]] = dict(f, area=cat.get("area", path.stem))
     return out
 
 
-def load():
-    rules = {}
-    for path in sorted(RULES.glob("*.json")):
-        rules[path.stem] = json.loads(path.read_text())
-    return rules
-
-
-def families():
-    return {p.stem: json.loads(p.read_text()) for p in sorted((config.REPO / "families").glob("[a-z]*.json"))}
-
-
-def items():
-    """The kinds of item a task can be about: {id: description}."""
-    return json.loads((config.REPO / "families" / "_items.json").read_text())
-
-
-def tools_of(rule, cat=None):
-    """The write tools behind a rule's functions. A family names its work by tool, because tool
-    names are the environment's; function ids are chosen by the stage that explores it."""
-    if "tools" in rule:
-        return rule["tools"]
-    cat = cat or catalog()
-    return sorted({t for fn in rule["functions"] for t in cat.get(fn, {}).get("tools", [])})
-
-
-def applies(rule, family, cat=None):
-    """True when a task of this family needs the rule: the family does one of the rule's functions
-    on a kind of item that the rule is about. `family["work"]` is {tool: kind of item}."""
-    kinds = set(rule["applies_to"]["items"])
-    return any(family["work"].get(t) in kinds for t in tools_of(rule, cat))
+def load(name):
+    d = config.RULES / name
+    if not d.is_dir():
+        raise SystemExit(f"no rule set {d}")
+    return {p.stem: json.loads(p.read_text()) for p in sorted(d.glob("*.json"))}
 
 
 def slots(rule):
-    """What the rule decides: (function, parameter) pairs. Two conventions of one world may not share one."""
+    """What the rule decides: (function, parameter) pairs, and for a process rule its second
+    step. Two conventions of one world may not share one: they would contradict."""
     out = {(fn, p) for fn in rule["functions"] for p in rule.get("parameters", [])}
     if rule.get("action"):
         out.add(("action", rule["action"]["function"]))
     return out
-
-
-KINDS = {"value", "process", "conditional"}
 
 
 def verified(cat, fn, params, e, what):
@@ -82,26 +60,24 @@ def check_rule(rid, rule, cat):
         if not isinstance(rule.get(key), str) or len(rule.get(key, "")) < 15:
             e.append(f"'{key}' is missing or too short to be useful")
     at = rule.get("applies_to") or {}
-    known = items()
-    if not at.get("items") or set(at.get("items", [])) - set(known):
-        e.append(f"'applies_to.items' must name one or more of {sorted(known)} (families/_items.json)")
     for key in ("kind", "not"):
         if not isinstance(at.get(key), str) or len(at.get(key, "")) < 10:
             e.append(f"'applies_to.{key}' is missing: say in words which items the convention is about" + (" and which it is not about" if key == "not" else ""))
-    params = rule.get("parameters") or []
-    fns = rule.get("functions") or []
+    params, fns = rule.get("parameters") or [], rule.get("functions") or []
     if not fns:
         e.append("'functions' is empty")
     for fn in fns:
         verified(cat, fn, params, e, "functions")
+        if fn in cat and cat[fn]["area"] != rule.get("area"):
+            e.append(f"'area' is {rule.get('area')!r}, but the function {fn} belongs to the area {cat[fn]['area']}. A rule belongs to the area of the work that puts it at stake")
     action = rule.get("action")
     if kind == "process":
         if not (isinstance(action, dict) and action.get("function") and action.get("parameters")):
-            e.append("a process rule needs 'action': {function, parameters}: the extra step that the convention asks for")
+            e.append("a process rule needs 'action': {function, parameters}: the second step that the convention asks for")
         else:
             verified(cat, action["function"], action["parameters"], e, "action")
             if action["function"] in fns:
-                e.append("'action.function' is the step that follows; it must differ from the functions that trigger the rule")
+                e.append("'action.function' is the step that follows; it must differ from the functions that put the rule at stake")
     else:
         if action:
             e.append("only a process rule has 'action'")
@@ -115,17 +91,15 @@ def check_rule(rid, rule, cat):
             e.append("a conditional rule needs 'condition': {says, holds_when, else}")
     elif cond:
         e.append("only a conditional rule has 'condition'")
-    if "applies_to" in rule and at.get("items") and not set(at["items"]) - set(known):
-        if not any(applies(rule, f, cat) for f in families().values() if fns):
-            e.append("no task family does one of its functions on one of its items (see families/*.json)")
-    if not set(rule.get("scopes", [])) or set(rule.get("scopes", [])) - SCOPES:
+    scopes = set(rule.get("scopes") or [])
+    if not scopes or scopes - SCOPES:
         e.append(f"'scopes' must be a non-empty subset of {sorted(SCOPES)}")
     values = rule.get("values") or []
     if len(values) < 2:
         e.append("give at least 2 values: two companies that do it differently, both unlike the naive way")
-    for scope in rule.get("scopes", []):
-        if sum(scope in v.get("scopes", rule["scopes"]) for v in values) < 2 and len(values) >= 2:
-            e.append(f"scope {scope!r} has fewer than 2 values that allow it; a twin world needs a second value")
+    for scope in scopes & SCOPES:
+        if values and not any(scope in v.get("scopes", scopes) for v in values):
+            e.append(f"scope {scope!r} has no value that allows it")
     seen = set()
     for v in values:
         vid = v.get("id", "?")
@@ -148,31 +122,31 @@ def check_rule(rid, rule, cat):
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="cmd", required=True)
-    c = sub.add_parser("check"); c.add_argument("--rule")
-    sub.add_parser("list")
+    c = sub.add_parser("check"); c.add_argument("--set", required=True); c.add_argument("--area"); c.add_argument("--rule")
+    l = sub.add_parser("list"); l.add_argument("--set", required=True)
     a = p.parse_args()
     cat = catalog()
     try:
-        rules = load()
+        rules = load(a.set)
     except ValueError as x:
         raise SystemExit(f"a rule file is not valid JSON: {x}")
     if a.cmd == "list":
         for rid, r in rules.items():
-            print(f"{rid} [{r['kind']}]: {', '.join(r['functions'])} / {', '.join(r.get('parameters', []))}{' -> ' + r['action']['function'] if r.get('action') else ''} / "
-                  f"{', '.join(r['applies_to']['items'])} / {', '.join(v['id'] for v in r['values'])} / {', '.join(r['scopes'])}")
+            print(f"{rid} [{r.get('area')}, {r['kind']}]: {', '.join(r['functions'])} / {', '.join(r.get('parameters', []))}{' -> ' + r['action']['function'] if r.get('action') else ''} / "
+                  f"{', '.join(v['id'] for v in r['values'])} / {', '.join(r['scopes'])}")
         return
-    total = 0
+    total = shown = 0
     for rid, r in rules.items():
-        if a.rule and rid != a.rule:
+        if (a.rule and rid != a.rule) or (a.area and r.get("area") != a.area):
             continue
         errors = check_rule(rid, r, cat)
-        total += len(errors)
+        total += len(errors); shown += 1
         print(f"{rid}: " + ("ok" if not errors else f"{len(errors)} problems"))
         for x in errors:
             print("  - " + x)
     if a.rule and a.rule not in rules:
-        raise SystemExit(f"rules/{a.rule}.json does not exist")
-    print(f"\n{len(rules)} rules, {total} problems")
+        raise SystemExit(f"rules/{a.set}/{a.rule}.json does not exist")
+    print(f"\n{shown} rules, {total} problems")
     sys.exit(1 if total else 0)
 
 

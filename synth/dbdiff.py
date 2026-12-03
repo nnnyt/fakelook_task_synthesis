@@ -4,7 +4,7 @@
 """
 import json, sqlite3, sys
 
-SKIP = {"sqlite_sequence", "search_history", "login_activities"}
+SKIP = {"sqlite_sequence"}
 
 
 def diff(before, after, max_rows=20):

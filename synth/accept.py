@@ -3,31 +3,31 @@
     python3 -m synth.accept --task <task> [--only <solution>] [--keep]
 
 Checks, in order:
-  1. the files exist and agree with spec.json;
-  2. the instruction does not give a convention away;
-  3. the task's world passed `synth.world check` (every convention is readable through the tools),
-     and the task's discovery path - reading that starts from the request alone - shows at least
-     3 precedents of every convention without a result that is cut off;
+  1. the files exist;
+  2. the instruction does not hint at a convention (the `leak` patterns of every value of its rules);
+  3. the task's world passed `synth.world check`, and the task's discovery path - reading that starts
+     from the request alone, with results cut off as a solving agent gets them - shows at least
+     3 precedents of every convention and no item of the kind that does it differently;
   4. doing nothing scores 0;
   5. the reference solution scores 1.0 with every leaf passed;
-  6. the `naive` variant (the job done without looking at precedents) passes the core and fails
-     every convention leaf;
-  7. for each convention, some variant fails exactly that leaf;
-  8. when the twin task is written: the twin's reference solution, run in this world, does the job
-     and fails every convention whose value differs between the two worlds.
+  6. the `naive` variant (the work done without looking at the past) passes the core and fails
+     every convention;
+  7. for each convention, some variant fails exactly that leaf.
 
-Solutions are run through the tools, each on a fresh instance. The result is written to
-tasks/<task>/accept.json. `--only reference --keep` runs one solution and leaves its instance
-(named try-<task>) running, to look at what it did.
+Checks 3 to 7 run through the tools the solving agent has, each solution on a fresh instance.
+The result is written to tasks/<task>/accept.json. `--only reference --keep` runs one solution
+and leaves its instance (named try-<task>) running, to look at what it did.
 """
 import argparse, copy, json, re, sys, time
-from . import config, env, judge, mcp, world
+from . import config, env, grade, mcp, world
 
 
 def load_task(task):
     tdir = config.tasks_dir() / task
     problems, files = [], {}
-    for name in ("spec.json", "rubric.json", "solutions.json"):
+    if not (tdir / "verify.py").exists():
+        problems.append("verify.py does not exist")
+    for name in ("spec.json", "solutions.json"):
         try:
             files[name] = json.loads((tdir / name).read_text())
         except (OSError, ValueError) as e:
@@ -42,32 +42,24 @@ def load_task(task):
 
 
 def static_checks(files):
-    spec, rubric, sols, text = files["spec.json"], files["rubric.json"], files["solutions.json"], files["instruction.md"]
+    spec, sols, text = files["spec.json"], files["solutions.json"], files["instruction.md"]
     problems = []
-    want = {f"conv:{r['rule']}" for r in spec["rules"]}
-    have = {c.get("id") for c in rubric.get("conventions", [])}
-    if want != have:
-        problems.append(f"rubric conventions are {sorted(have)}, but the spec asks for exactly {sorted(want)}")
-    if not rubric.get("core"):
-        problems.append("rubric has no core check")
-    for c in rubric.get("core", []) + rubric.get("conventions", []):
-        if not c.get("says") or not c.get("sql"):
-            problems.append(f"rubric check {c.get('id')}: needs 'says' and 'sql'")
-    for r in spec["rules"]:
-        for pattern in r.get("leak", []):
+    rules = {c["rule"] for c in spec["conventions"]}
+    for c in spec["conventions"]:
+        for pattern in c.get("leak", []):
             m = re.search(pattern, text, re.I)
             if m:
-                problems.append(f"the instruction gives away {r['rule']}: it contains {m.group(0)!r}")
+                problems.append(f"the instruction hints at {c['rule']}: it contains {m.group(0)!r}")
     if not sols.get("reference"):
         problems.append("solutions.json has no reference")
     ids = [v.get("id") for v in sols.get("variants", [])]
     if "naive" not in ids:
         problems.append("solutions.json has no variant with id 'naive'")
     for v in sols.get("variants", []):
-        unknown = set(v.get("fails", [])) - have - {"core", "no_collateral"}
+        unknown = set(v.get("fails", [])) - rules - {"core", "nothing_else"}
         if unknown:
             problems.append(f"variant {v.get('id')}: 'fails' names unknown leaves {sorted(unknown)}")
-    for leaf in sorted(want):
+    for leaf in sorted(rules):
         if not any(v.get("fails") == [leaf] for v in sols.get("variants", [])):
             problems.append(f"no variant fails exactly ['{leaf}']")
     return problems
@@ -130,7 +122,7 @@ def run_solution(task, spec, sols, solution, name, keep=False):
         home = config.WORK / name
         mcp.backup(meta["baseline"], home / "before.sqlite")
         mcp.backup(meta["db"], home / "after.sqlite")
-        result = judge.judge(task, home / "before.sqlite", home / "after.sqlite")
+        result = grade.grade(task, home / "before.sqlite", home / "after.sqlite")
     finally:
         if not keep:
             env.down(name, quiet=True)
@@ -231,13 +223,16 @@ def accept(task, only=None, keep=False):
         return dict(accepted=False, problems=problems)
     found, reading = discovery(task, spec, sols, files["instruction.md"])
     problems += found
-    conv = {f"conv:{r['rule']}" for r in spec["rules"]}
+    conv = {c["rule"] for c in spec["conventions"]}
     plan = ["noop", "reference"] + [v["id"] for v in sols.get("variants", [])]
     for sol in plan:
         r = runs[sol] = run_solution(task, spec, sols, sol, f"acc-{task}-{sol}"[:40].replace(":", "-"))
         if r["score"] is None:
-            problems.append(f"{sol}: the judge failed: {r['error']}")
+            problems.append(f"{sol}: {r['error']}")
             continue
+        if set(r["leaves"]) != conv | {"core", "nothing_else"}:
+            problems.append(f"verify.py grades the conventions {sorted(set(r['leaves']) - {'core', 'nothing_else'})}, but the spec has exactly {sorted(conv)}")
+            break
         failed = sorted(k for k, ok in r["leaves"].items() if not ok)
         bad_calls = [c for c in r["calls"] if not c["ok"]]
         if bad_calls:
@@ -247,31 +242,13 @@ def accept(task, only=None, keep=False):
                 problems.append(f"doing nothing scores {r['score']}, not 0")
         elif sol == "reference":
             if not r["success"]:
-                problems.append(f"the reference solution fails {failed} (collateral: {r['collateral']})")
+                problems.append(f"the reference solution fails {failed} (unexpected changes: {r['unexpected']})")
         else:
             v = next(x for x in sols["variants"] if x["id"] == sol)
             if sol == "naive" and (not r["leaves"]["core"] or not conv <= set(failed)):
                 problems.append(f"naive must pass the core and fail every convention leaf; it fails {failed}")
             if failed != sorted(v.get("fails", [])):
                 problems.append(f"variant {sol} says it fails {sorted(v.get('fails', []))}, but it fails {failed}")
-    # The twin's reference solution is right in the twin's world. Here, where the same rules have
-    # other values, it must still do the job and fail every convention whose value differs.
-    twin = spec.get("twin")
-    tdir2 = config.tasks_dir() / str(twin)
-    if twin and (tdir2 / "solutions.json").exists():
-        other = json.loads((tdir2 / "spec.json").read_text())
-        theirs = {r["rule"]: r["value"] for r in other["rules"]}
-        want = sorted(f"conv:{r['rule']}" for r in spec["rules"] if theirs.get(r["rule"]) != r["value"])
-        r = runs["twin_reference"] = run_solution(task, spec, json.loads((tdir2 / "solutions.json").read_text()), "reference", f"acc-{task}-twin")
-        if r["score"] is None:
-            problems.append(f"twin_reference: the judge failed: {r['error']}")
-        else:
-            failed = sorted(k for k, ok in r["leaves"].items() if not ok)
-            # A value of the twin's world may not exist here at all (a calendar that only the twin
-            # has): then the tool refuses the call and the job is not done, which is a failure too.
-            refused = any(not c["ok"] for c in r["calls"])
-            if failed != want and not (refused and set(want) <= set(failed)):
-                problems.append(f"the twin's reference solution should fail exactly {want} in this world, but it fails {failed}")
     return dict(accepted=not problems, problems=problems, reading=reading, runs=runs)
 
 
@@ -284,10 +261,10 @@ def main():
         (config.tasks_dir() / a.task / "accept.json").write_text(json.dumps(out, indent=1, ensure_ascii=False))
     for sol, r in out.get("runs", {}).items():
         if r["score"] is None:
-            print(f"{sol}: judge error: {r['error']}")
+            print(f"{sol}: {r['error']}")
         else:
             failed = [k for k, ok in r["leaves"].items() if not ok]
-            print(f"{sol}: score {r['score']}" + (f", fails {failed}" if failed else "") + (f", collateral {r['collateral']}" if r["collateral"] else ""))
+            print(f"{sol}: score {r['score']}" + (f", fails {failed}" if failed else "") + (f", unexpected {r['unexpected']}" if r["unexpected"] else ""))
             if a.only:
                 print(json.dumps(dict(core=r["core"], calls=r["calls"]), indent=1, ensure_ascii=False))
     if out.get("reading"):

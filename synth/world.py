@@ -1,5 +1,6 @@
-"""Build a world: the base database plus the precedents that carry a set of conventions.
+"""Build a world: the base database plus the history that shows a set of conventions.
 
+    python3 -m synth.world recipes [--area <area>]                # the recipes stage 1 wrote, with their arguments
     python3 -m synth.world build --world <world> [--task <task>] [--out <seed.db>]
     python3 -m synth.world check --world <world> [--keep <instance>]
 
@@ -7,21 +8,23 @@ A world is `worlds/<world>/patch.py` with a function `apply(w)`. `w` is a `World
 writes into a copy of the base database, before any instance starts. A task may add its
 own `tasks/<task>/setup.py` with the same `apply(w)`; it runs after the world's patch.
 
+`World` knows nothing of calendars, mails or channels. It has general methods for rows,
+and it loads the recipes of each area (`envs/<env>/recipes/<area>.py`, written and tested
+by stage 1): `w.calendar.add_event(...)`.
+
 `check` builds the world, starts an instance from it and runs the probes of
 `worlds/<world>/evidence.json` through the tools the solving agent has.
 """
-import argparse, hashlib, importlib.util, json, os, re, shutil, sqlite3, sys, time
+import argparse, hashlib, importlib.util, inspect, json, os, re, shutil, sqlite3, sys, types
 from datetime import datetime, timedelta
 from . import config, env, mcp
-
-ME = "deborah.hamilton@cultivacore.com"
-ME_ID = 24
-NOW = "2025-10-14T00:00:00Z"          # the date inside the application
 
 
 def iso(value):
     """'2025-09-18 14:05' or '2025-09-18T14:05:00Z' -> '2025-09-18T14:05:00Z'."""
     s = value.strip().replace(" ", "T").rstrip("Z")
+    if len(s) == 10:
+        s += "T00:00"
     if len(s) == 16:
         s += ":00"
     datetime.strptime(s, "%Y-%m-%dT%H:%M:%S")
@@ -29,23 +32,73 @@ def iso(value):
 
 
 def shift(value, minutes=0, days=0):
+    """A time moved by minutes and days, in the same form as `iso`."""
     d = datetime.strptime(iso(value), "%Y-%m-%dT%H:%M:%SZ") + timedelta(minutes=minutes, days=days)
     return d.strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+def recipe_modules():
+    """{area: module} for every recipes file of the environment."""
+    out = {}
+    for path in sorted(config.RECIPES.glob("[a-z]*.py")):
+        spec = importlib.util.spec_from_file_location(f"recipes_{path.stem}", path)
+        mod = importlib.util.module_from_spec(spec)
+        try:
+            spec.loader.exec_module(mod)
+        except Exception as e:            # another area's file may be half written; fail only when it is used
+            mod = types.ModuleType(spec.name)
+            mod.broken = f"{path.name} does not load: {type(e).__name__}: {e}"
+        out[path.stem] = mod
+    return out
+
+
+def recipes_of(mod):
+    return {n: f for n, f in vars(mod).items() if inspect.isfunction(f) and not n.startswith("_") and f.__module__ == mod.__name__}
+
+
 class World:
-    """Writes precedents into a database file. Every method checks what it is given and
-    raises ValueError with the reason, so a wrong patch fails when it is built."""
+    """Writes into a database file. Every method checks what it is given and raises ValueError
+    with the reason, so a wrong patch fails when it is built."""
+
+    today = config.TODAY          # the date inside the application
+    me = config.ME                # the logged-in user: {id, email, name}
+    iso, shift = staticmethod(iso), staticmethod(shift)
 
     def __init__(self, path):
         self.db = sqlite3.connect(path)
         self.db.row_factory = sqlite3.Row
         self.log = []
+        self._broken = {}
+        for area, mod in recipe_modules().items():       # w.<area>.<recipe>(...)
+            if hasattr(mod, "broken"):
+                self._broken[area] = mod.broken
+            else:
+                setattr(self, area, types.SimpleNamespace(**{n: self._bound(area, n, f) for n, f in recipes_of(mod).items()}))
+
+    def __getattr__(self, name):
+        if name in self.__dict__.get("_broken", {}):
+            raise ValueError(self._broken[name])
+        raise AttributeError(f"World has no method or area {name!r}; areas with recipes: {sorted(k for k, v in self.__dict__.items() if isinstance(v, types.SimpleNamespace))}")
+
+    def _bound(self, area, name, f):
+        def call(*args, **kwargs):
+            out = f(self, *args, **kwargs)
+            self.log.append(f"{area}.{name} -> {out}")
+            return out
+        call.__doc__ = f.__doc__
+        return call
 
     # ---- reading -------------------------------------------------------------
     def q(self, sql, *params):
         """Rows of a query, as dicts."""
         return [dict(r) for r in self.db.execute(sql, params)]
+
+    def one(self, sql, *params):
+        """The single row of a query; raises when the query returns none or several."""
+        rows = self.q(sql, *params)
+        if len(rows) != 1:
+            raise ValueError(f"{len(rows)} rows, not 1, for: {sql} {params}")
+        return rows[0]
 
     def columns(self, table):
         cols = [r[1] for r in self.db.execute(f'pragma table_info("{table}")')]
@@ -53,152 +106,56 @@ class World:
             raise ValueError(f"no table named {table}")
         return cols
 
-    def person(self, who):
-        """A user of the company by mail address or exact name: {id, displayName, email, department, jobTitle}."""
-        rows = self.q("select id, displayName, email, department, jobTitle from users where lower(email)=lower(?) or displayName=?", who, who)
-        if len(rows) != 1:
-            raise ValueError(f"{len(rows)} users match {who!r}; give the mail address of an existing user")
-        return rows[0]
-
-    def team(self, name):
-        """Members of a team: list of {id, displayName, email, roles}."""
-        rows = self.q("select m.userId id, m.displayName, m.email, m.roles from team_members m join teams t on t.id=m.teamId where t.displayName=?", name)
-        if not rows:
-            raise ValueError(f"no team named {name!r}: " + ", ".join(r["displayName"] for r in self.q("select displayName from teams")))
-        return rows
-
     # ---- writing -------------------------------------------------------------
-    def _check_fields(self, table, fields):
-        bad = set(fields) - set(self.columns(table))
+    def _check(self, table, columns):
+        bad = set(columns) - set(self.columns(table))
         if bad:
             raise ValueError(f"{table} has no column {sorted(bad)}; its columns are {self.columns(table)}")
 
-    def rewrite(self, table, where, params=(), **fields):
-        """UPDATE rows of an existing table. Returns the number of rows changed; raises when it is 0."""
-        self._check_fields(table, fields)
-        sets = ", ".join(f'"{k}"=?' for k in fields)
-        n = self.db.execute(f'update "{table}" set {sets} where {where}', [*fields.values(), *params]).rowcount
+    def insert(self, table, like=None, **columns):
+        """A new row. `like` is the id of an existing row of the table (or a SQL condition that
+        matches one): the new row is a copy of it with `columns` changed and a new id. Without
+        `like`, columns you do not give get the table's defaults. Returns the new id."""
+        self._check(table, columns)
+        info = list(self.db.execute(f'pragma table_info("{table}")'))
+        pk = [r[1] for r in info if r[5]]
+        row = {}
+        if like is not None:
+            by_id = not isinstance(like, str) or like.isdigit()
+            src = self.q(f'select * from "{table}" where {pk[0] + " = ?" if by_id else like} limit 2', *([like] if by_id else []))
+            if len(src) != 1:
+                raise ValueError(f"insert({table}, like={like!r}): {len(src)} rows match, need exactly 1")
+            row = {k: v for k, v in src[0].items() if not (len(pk) == 1 and k == pk[0])}
+        row.update(columns)
+        cols = ", ".join(f'"{c}"' for c in row)
+        try:
+            rid = self.db.execute(f'insert into "{table}" ({cols}) values ({", ".join("?" * len(row))})', list(row.values())).lastrowid
+        except sqlite3.Error as e:
+            raise ValueError(f"insert({table}): {e}")
+        return rid
+
+    def update(self, table, where, params=(), **columns):
+        """Change columns of existing rows (`where` may use `?` with `params`). Returns the number
+        of rows; raises when no row matches."""
+        self._check(table, columns)
+        sets = ", ".join(f'"{k}"=?' for k in columns)
+        n = self.db.execute(f'update "{table}" set {sets} where {where}', [*columns.values(), *params]).rowcount
         if n == 0:
-            raise ValueError(f"rewrite({table}, {where!r}) matched no row")
-        self.log.append(f"rewrite {table} where {where}: {n} rows, {fields}")
+            raise ValueError(f"update({table}, {where!r}) matched no row")
+        self.log.append(f"update {table} where {where}: {n} rows, {str(columns)[:120]}")
+        return n
+
+    def delete(self, table, where, params=()):
+        """Delete rows. Returns the number of rows."""
+        n = self.db.execute(f'delete from "{table}" where {where}', list(params)).rowcount
+        self.log.append(f"delete {table} where {where}: {n} rows")
         return n
 
     def run(self, sql, *params):
-        """Any other SQL statement (for example an UPDATE that computes the new value). Returns the row count."""
+        """Any other SQL statement (an UPDATE that computes the new value). Returns the row count."""
         n = self.db.execute(sql, params).rowcount
         self.log.append(f"run {sql[:120]}: {n} rows")
         return n
-
-    def shift_events(self, where, minutes, params=()):
-        """Move the start and the end of the matching events by some minutes. Returns the number of events."""
-        rows = self.q(f"select id, startDateTime, endDateTime from calendar_events where {where}", *params)
-        if not rows:
-            raise ValueError(f"shift_events({where!r}) matched no event")
-        for r in rows:
-            self.db.execute("update calendar_events set startDateTime=?, endDateTime=? where id=?",
-                            (shift(r["startDateTime"], minutes), shift(r["endDateTime"], minutes), r["id"]))
-        self.log.append(f"shift_events where {where}: {len(rows)} events by {minutes} min")
-        return len(rows)
-
-    def _insert(self, table, row):
-        self._check_fields(table, row)
-        cols = ", ".join(f'"{c}"' for c in row)
-        return self.db.execute(f'insert into "{table}" ({cols}) values ({", ".join("?" * len(row))})', list(row.values())).lastrowid
-
-    def set_attendees(self, event_id, attendees, when=NOW, include_me=True):
-        """Replace the attendees of an event. `attendees` are mail addresses of existing users."""
-        people = [self.person(a) for a in attendees]
-        if include_me and ME not in [p["email"] for p in people]:
-            people.insert(0, self.person(ME))
-        self.db.execute("delete from calendar_attendees where eventId=?", (event_id,))
-        for p in people:
-            self._insert("calendar_attendees", dict(eventId=event_id, name=p["displayName"], email=p["email"],
-                                                    type="required", status="accepted", responseDateTime=when))
-
-    def add_event(self, title, start, end, attendees=(), organizer=ME, calendar_id=1, include_me=True, **fields):
-        """A new calendar event with its attendee rows, as the application would have written it.
-        `fields` are columns of calendar_events (showAs, responseRequested, reminderMinutes, importance,
-        location, description, categories, isOnlineMeeting ...). With include_me (the default) Deborah
-        attends, so the event is in her default listing. Returns the event id."""
-        start, end = iso(start), iso(end)
-        if end <= start:
-            raise ValueError(f"event {title!r} ends before it starts")
-        org = self.person(organizer)
-        created = shift(start, days=-7)
-        row = dict(calendarId=calendar_id, title=title, startDateTime=start, endDateTime=end, isAllDay=0,
-                   organizer=json.dumps(dict(name=org["displayName"], address=org["email"])),
-                   importance="normal", sensitivity="normal", showAs="busy", isOnlineMeeting=1, reminderMinutes=15,
-                   responseRequested=1, allowNewTimeProposals=0, hideAttendees=0, isAllowForwarding=0, isRecurring=0,
-                   createdDateTime=created, lastModifiedDateTime=created, changeKey=created)
-        if "description" in fields and "bodyHtml" not in fields:
-            fields["bodyHtml"] = fields["description"]
-        row.update(fields)
-        if not self.q("select 1 from calendars where id=?", calendar_id):
-            raise ValueError(f"no calendar with id {calendar_id}")
-        eid = self._insert("calendar_events", row)
-        self.set_attendees(eid, [org["email"], *attendees], when=created, include_me=include_me)
-        self.log.append(f"add_event {eid} {title!r} {start}")
-        return eid
-
-    def add_calendar(self, name, color="#0078d4", owner=None):
-        """A new calendar. owner=None makes it Deborah's own; owner='shared' makes it a shared calendar."""
-        cid = self._insert("calendars", dict(name=name, color=color, isDefault=0, canEdit=1, canShare=1, isRemovable=1,
-                                             isHidden=0, owner=owner, createdDateTime=NOW, lastModifiedDateTime=NOW))
-        self.log.append(f"add_calendar {cid} {name!r}")
-        return cid
-
-    def add_mail(self, sender, subject, body, received, to=(ME,), cc=(), folder="Inbox", read=True,
-                 importance="normal", conversation=None, categories=()):
-        """A mail in one of Deborah's folders (Inbox, Sent Items, Archive ...). `sender`, `to` and `cc` are
-        mail addresses; a sender outside the company is allowed. `received` must be before 2025-10-14,
-        because the mail tools hide mail that is later than the application's clock. `conversation` is
-        the id that an earlier add_mail returned, to put this mail in the same thread. `body` is HTML or
-        plain text. Returns the message id; its thread id is in .conversation_of(id)."""
-        received = iso(received)
-        if received >= NOW:
-            raise ValueError(f"mail {subject!r}: received {received} is not before {NOW}; the mail tools would hide it")
-        fid = self.q("select id from folders where userId=? and displayName=?", ME_ID, folder)
-        if not fid:
-            raise ValueError(f"Deborah has no folder {folder!r}: " + ", ".join(r["displayName"] for r in self.q("select displayName from folders where userId=?", ME_ID)))
-
-        def addr(a):
-            rows = self.q("select displayName from users where lower(email)=lower(?)", a)
-            return dict(emailAddress=dict(name=rows[0]["displayName"] if rows else a.split("@")[0], address=a))
-        s = addr(sender)["emailAddress"]
-        conv = conversation if conversation is not None else self.q("select max(conversationId)+1 n from messages")[0]["n"]
-        html = body if "<" in body else "".join(f"<p>{line}</p>" for line in body.split("\n") if line.strip())
-        text = re.sub(r"<[^>]+>", " ", html)
-        text = re.sub(r"\s+", " ", text).strip()
-        nid = self.q("select max(id)+1 n from messages")[0]["n"]
-        mid = self._insert("messages", dict(
-            id=nid, odata_etag=f'W/"{nid}"', changeKey=f"ck-{nid}", createdDateTime=received, lastModifiedDateTime=received,
-            receivedDateTime=received, sentDateTime=shift(received, minutes=-1), hasAttachments=0,
-            isDeliveryReceiptRequested=0, isReadReceiptRequested=0, isRead=int(read), isDraft=0,
-            categories=json.dumps(list(categories)), importance=importance, internetMessageId=f"<{nid}@cultivacore.com>",
-            subject=subject, bodyPreview=text[:250], parentFolderId=fid[0]["id"], conversationId=conv,
-            conversationIndex=received, inferenceClassification="focused", flagStatus="notFlagged",
-            body_contentType="html", body_content=html, sender_name=s["name"], sender_address=s["address"],
-            from_name=s["name"], from_address=s["address"], toRecipients=json.dumps([addr(a) for a in to]),
-            ccRecipients=json.dumps([addr(a) for a in cc]), bccRecipients="[]", replyTo="[]"))
-        self._insert("email_folders", dict(userId=ME_ID, emailId=mid, folderId=fid[0]["id"], isRead=int(read)))
-        self.log.append(f"add_mail {mid} {subject!r} {received} in {folder}")
-        return mid
-
-    def conversation_of(self, message_id):
-        return self.q("select conversationId from messages where id=?", message_id)[0]["conversationId"]
-
-    def add_channel_message(self, team, channel, sender, text, when, subject=None):
-        """A message in a team channel, from an existing user, at a time before 2025-10-14."""
-        when = iso(when)
-        ch = self.q("select c.id, c.teamId from channels c join teams t on t.id=c.teamId where t.displayName=? and c.displayName=?", team, channel)
-        if not ch:
-            raise ValueError(f"team {team!r} has no channel {channel!r}")
-        p = self.person(sender)
-        mid = self._insert("channel_messages", dict(channelId=ch[0]["id"], teamId=ch[0]["teamId"], createdDateTime=when,
-                           lastModifiedDateTime=when, subject=subject, bodyContentType="text", bodyContent=text,
-                           fromUserId=p["id"], fromDisplayName=p["displayName"], fromEmail=p["email"], messageType="message", importance="normal"))
-        self.log.append(f"add_channel_message {mid} in {team}/{channel}")
-        return mid
 
     def close(self):
         self.db.commit()
@@ -218,15 +175,23 @@ def load(path):
     return mod.apply
 
 
+def base_copy(name):
+    """A fresh copy of the base database, to write into. Several agents build at the same time."""
+    out = config.WORK / "_seeds" / f"{name}-{os.getpid()}.db"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(config.BASE_WORLD / "seed.db", out)
+    return out
+
+
 def build(world, task=None, out=None, quiet=False):
     """Returns the path of the built seed database."""
     patches = [config.worlds_dir() / world / "patch.py"]
     if task and (config.tasks_dir() / task / "setup.py").exists():
         patches.append(config.tasks_dir() / task / "setup.py")
-    # A fresh file for every build: several agents build the same world at the same time.
-    out = out or config.WORK / "_seeds" / f"{world}{'__' + task if task else ''}-{os.getpid()}.db"
-    out.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(config.BASE_WORLD / "seed.db", out)
+    if out:
+        shutil.copyfile(config.BASE_WORLD / "seed.db", out)
+    else:
+        out = base_copy(f"{world}{'__' + task if task else ''}")
     w = World(out)
     for p in patches:
         if not p.exists():
@@ -322,7 +287,7 @@ def precedents_seen(spec, pool):
     ev = json.loads((config.worlds_dir() / spec["world"] / "evidence.json").read_text())
     by_rule = {c["rule"]: c for c in ev.get("conventions", [])}
     out = {}
-    for r in spec["rules"]:
+    for r in spec["conventions"]:
         good_ids, bad = set(), 0
         for probe in by_rule.get(r["rule"], {}).get("probes", []):
             chosen, good = evaluate(probe, pool.get(probe["tool"], []))
@@ -357,6 +322,23 @@ def ways_problems(rule, probes):
     return out
 
 
+def kinds_problems(spec, ev):
+    """`kinds` names the kinds of item that tasks can ask for, and for each the conventions that
+    cover it. Stage 5 plans the tasks from it."""
+    out, rules = [], {c["rule"] for c in spec["conventions"]}
+    kinds = ev.get("kinds") or []
+    if not kinds:
+        out.append("evidence.json has no 'kinds': the named kinds of item that a task can ask for, each with the conventions that cover it")
+    for k in kinds:
+        if not (isinstance(k.get("name"), str) and isinstance(k.get("is"), str) and k.get("conventions")):
+            out.append(f"kind {k.get('name')!r}: needs name, is (one sentence) and conventions (rule ids)")
+        elif set(k["conventions"]) - rules:
+            out.append(f"kind {k['name']!r}: {sorted(set(k['conventions']) - rules)} are not conventions of this world")
+    for r in sorted(rules - {c for k in kinds for c in k.get("conventions", [])}):
+        out.append(f"{r}: no kind in 'kinds' is covered by it, so no task could need it")
+    return out
+
+
 def check(world, keep=None):
     wdir = config.worlds_dir() / world
     spec = json.loads((wdir / "world.json").read_text())
@@ -372,13 +354,14 @@ def check(world, keep=None):
     try:
         client = mcp.Client(env.info(name)["mcp_url"])
         by_rule = {c["rule"]: c for c in ev.get("conventions", [])}
+        problems += kinds_problems(spec, ev)
         for conv in spec["conventions"]:
             entry = by_rule.get(conv["rule"])
             if not entry or not entry.get("probes"):
                 problems.append(f"{conv['rule']}: evidence.json has no probes for it")
                 continue
-            if conv["scope"] != "company" and not entry.get("contrast"):
-                problems.append(f"{conv['rule']}: its scope is {conv['scope']}, so it needs a contrast probe: items of the same kind outside the scope that do it differently")
+            if conv["scope"] == "team" and not entry.get("contrast"):
+                problems.append(f"{conv['rule']}: its scope is team, so it needs a contrast probe: items of the same kind in another team that do it differently")
             if conv.get("condition") and not entry.get("unless"):
                 problems.append(f"{conv['rule']}: it is conditional, so it needs an 'unless' probe: items of the same kind in the scope that do not meet the condition and are done the ordinary way")
             problems += ways_problems(conv["rule"], entry.get("probes", []))
@@ -419,10 +402,17 @@ def checked(world):
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="cmd", required=True)
+    r = sub.add_parser("recipes"); r.add_argument("--area")
     b = sub.add_parser("build"); b.add_argument("--world", required=True); b.add_argument("--task"); b.add_argument("--out")
     c = sub.add_parser("check"); c.add_argument("--world", required=True); c.add_argument("--keep")
     a = p.parse_args()
-    if a.cmd == "build":
+    if a.cmd == "recipes":
+        for area, mod in recipe_modules().items():
+            if a.area in (None, area):
+                for n, f in recipes_of(mod).items():
+                    print(f"w.{area}.{n}{inspect.signature(f)}".replace("(w, ", "(").replace("(w)", "()"))
+                    print("    " + inspect.cleandoc(f.__doc__ or "(no description)").replace("\n", "\n    ") + "\n")
+    elif a.cmd == "build":
         from pathlib import Path
         build(a.world, a.task, Path(a.out) if a.out else None)
     else:

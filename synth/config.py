@@ -18,8 +18,19 @@ APP_ENV = {
     "SNAPSHOT_INTERVAL_MINUTES": "0",
 }
 
-# What one generation run produces lives in runs/<run>/: worlds/, tasks/, a copy of the rules
-# it used, run.json. The run that the programs work on is named in runs/CURRENT (or SYNTH_RUN).
+ME = dict(id=24, email="deborah.hamilton@cultivacore.com", name="Deborah Hamilton")      # the logged-in user
+TODAY = "2025-10-14T00:00:00Z"                                                             # the date inside the application
+
+# What stage 1 writes about the environment: one catalog and one file of recipes per area.
+ENV_DIR = REPO / "envs" / "fakelook"
+CATALOG = ENV_DIR / "catalog"
+RECIPES = ENV_DIR / "recipes"
+
+# Rule sets are versioned: rules/<set>/<rule>.json. A set is not changed after a run used it.
+RULES = REPO / "rules"
+
+# What one generation run produces is in runs/<run>/: worlds/, tasks/, run.json. The run that
+# the programs work on is named in runs/CURRENT (or SYNTH_RUN).
 RUNS = REPO / "runs"
 
 
@@ -39,6 +50,6 @@ def tasks_dir():
     return run_dir() / "tasks"
 
 
-# One tool result longer than this is cut off for a solving agent. It is the stock limit of the
-# Kimi CLI that runs the isolated trials (MCP_MAX_OUTPUT_CHARS); synth.solve cuts at the same place.
+# One tool result longer than this is cut off for a solving agent (the stock limit of the Kimi
+# CLI, MCP_MAX_OUTPUT_CHARS). Every check that reads through the tools cuts at the same place.
 TOOL_OUTPUT_LIMIT = int(os.environ.get("SYNTH_TOOL_OUTPUT_LIMIT", 100_000))

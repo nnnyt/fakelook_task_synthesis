@@ -1,30 +1,38 @@
-"""Stage 3. Sample worlds and task specs from the rule library and the task families.
+"""Stages 3 and 5. Sample worlds from a rule set, and plan tasks for the worlds that are written.
 
-    python3 -m synth.sample start --run <name>      # a new run folder runs/<name>/, made the current one
-    python3 -m synth.sample new --worlds 2 --tasks 3 [--seed 0] [--no-pair]
+    python3 -m synth.sample start --run <name> --rules <set>      # a new run folder, made the current one
+    python3 -m synth.sample worlds --n 3 [--conventions 2-5] [--areas calendar,mail] [--kinds value,process]
+                                   [--only <rule>,<rule>] [--teams Sales,Product] [--cohesion 0.6] [--seed 0]
+    python3 -m synth.sample tasks  --per-world 4 [--world w01] [--k 1-4] [--compound 0.2] [--hint-rate 0.5] [--seed 0]
     python3 -m synth.sample status
 
-A world is a team plus a set of conventions (rule, value, scope). By default each world
-comes with a twin: the same rules with other values, and twin tasks with the same request.
+Everything is drawn at random; the options only narrow what is drawn from.
 
-A task is one family in one world. It needs every convention of the world that is about
-the family's work: the family does one of the rule's functions on one of the rule's kinds
-of item. k is the number of these conventions, and all of them are graded. So k is set
-when the world is sampled: the sampler decides how many conventions each kind of item
-gets (1, 2 or 3, the count that tasks so far have least), then fills them with the rules
-that worlds so far use least.
+A **world** is a team and a set of conventions. The team is drawn from the teams of the
+base database. The number of conventions is drawn from --conventions. Each convention is
+a rule, drawn from the rules that pass --areas, --kinds and --only and that this team can
+use, with one of its scopes and one of its values. Two rules that decide the same thing
+are never in one world. With probability --cohesion a rule is drawn from those that share
+a function with a rule already chosen, so that several conventions meet in one piece of
+work; otherwise from all.
 
-A world is the costly part of a run, so it carries several tasks: each family that needs
-conventions there, and the same family again with another case (`variant` 1, 2, ...) until
---tasks are planned. All of them share the world's precedents.
+A **task** is planned after its world is written, because only then is it known which
+kinds of item the world has and which conventions cover each (`kinds` in the world's
+evidence.json). A task is a piece of work: one function done on one kind of item. It
+needs every convention that covers the kind and lists the function; k is their number.
+All (kind, function) pairs with k in --k are candidates; tasks are drawn from them
+without repeating one until all were used (a repeat gets the next `variant` number).
+With probability --compound a task is two pieces of work in one request.
 
 Nothing existing is overwritten.
 """
-import argparse, collections, hashlib, json, random, shutil, subprocess, sys
+import argparse, collections, hashlib, json, random, sqlite3, subprocess, sys
 from . import config, rules as rules_mod
 
-TEAMS = ["Engineering", "Product", "Sales", "Marketing", "Operations"]
-MAX_K = 4
+
+def span(text):
+    lo, _, hi = text.partition("-")
+    return int(lo), int(hi or lo)
 
 
 def existing():
@@ -33,35 +41,44 @@ def existing():
     return worlds, specs
 
 
-def start(run):
+def meta(update=None):
+    path = config.run_dir() / "run.json"
+    m = json.loads(path.read_text())
+    if update:
+        m["samples"].append(update)
+        path.write_text(json.dumps(m, indent=1) + "\n")
+    return m
+
+
+def start(run, rules_set):
     d = config.RUNS / run
     if d.exists():
         raise SystemExit(f"{d} exists")
+    rules = rules_mod.load(rules_set)
+    if not rules:
+        raise SystemExit(f"rule set {rules_set} is empty; run stage 2 first")
     (d / "worlds").mkdir(parents=True); (d / "tasks").mkdir()
-    (d / "run.json").write_text(json.dumps(dict(run=run, samples=[]), indent=1) + "\n")
+    hashes = {rid: hashlib.sha256((config.RULES / rules_set / f"{rid}.json").read_bytes()).hexdigest()[:12] for rid in rules}
+    (d / "run.json").write_text(json.dumps(dict(run=run, rules=rules_set, rule_hashes=hashes, tool_output_limit=config.TOOL_OUTPUT_LIMIT, samples=[]), indent=1) + "\n")
     (config.RUNS / "CURRENT").write_text(run + "\n")
-    print(f"run {run}: {d} (now the current run)")
+    print(f"run {run}: {d} (now the current run), rule set {rules_set} with {len(rules)} rules")
 
 
-def record(args):
-    """Keeps what the run was made from: the commit, the arguments, and a copy of the rules."""
-    d = config.run_dir()
-    (d / "rules").mkdir(exist_ok=True)
-    hashes = {}
-    for path in sorted((config.REPO / "rules").glob("*.json")):
-        shutil.copyfile(path, d / "rules" / path.name)
-        hashes[path.stem] = hashlib.sha256(path.read_bytes()).hexdigest()[:12]
-    commit = subprocess.run(["git", "-C", str(config.REPO), "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
-    meta = json.loads((d / "run.json").read_text()) if (d / "run.json").exists() else dict(run=config.run_name(), samples=[])
-    meta["samples"].append(dict(commit=commit, arguments=args, rules=hashes, tool_output_limit=config.TOOL_OUTPUT_LIMIT))
-    (d / "run.json").write_text(json.dumps(meta, indent=1) + "\n")
+def commit():
+    return subprocess.run(["git", "-C", str(config.REPO), "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
+
+
+def teams_of_base():
+    db = sqlite3.connect(f"file:{config.BASE_WORLD / 'seed.db'}?mode=ro", uri=True)
+    return [r[0] for r in db.execute("select displayName from teams order by id")]
 
 
 def convention(rule, value, scope, team):
-    where = "every team" if scope == "company" else f"the {team} team"
+    where = {"company": "every team", "team": f"the {team} team", "user": f"{config.ME['name']}'s own work"}[scope]
     says = f"In {where}, for {rule['applies_to']['kind']}: " + (rule["condition"]["says"] + ", " if rule.get("condition") else "") + value["says"]
-    c = dict(rule=rule["id"], kind=rule["kind"], scope=scope, value=value["id"], says=says, applies_to=rule["applies_to"],
-             parameters=rule.get("parameters", []), functions=rule["functions"], tools=rules_mod.tools_of(rule), check=value["check"], leak=value["leak"],
+    c = dict(rule=rule["id"], area=rule["area"], kind=rule["kind"], scope=scope, value=value["id"], says=says, applies_to=rule["applies_to"],
+             functions=rule["functions"], parameters=rule.get("parameters", []), check=value["check"],
+             leak=sorted({p for v in rule["values"] for p in v["leak"]}),      # the patterns of every value: a request may not hint at any
              naive=rule["naive"], evidence=rule["evidence"], applies_when=rule["applies_when"])
     for key in ("action", "condition"):
         if rule.get(key):
@@ -69,135 +86,126 @@ def convention(rule, value, scope, team):
     return c
 
 
-def needs(family, conventions):
-    """The conventions that a task of this family needs."""
-    return [c for c in conventions if rules_mod.applies(c, family)]
-
-
-def new(n_worlds, n_tasks, seed, pair, teams=None):
-    rng = random.Random(seed)
-    rules, fams, kinds = rules_mod.load(), rules_mod.families(), list(rules_mod.items())
-    if not rules:
-        raise SystemExit("rules/ is empty; run stage 2 first")
-    worlds, specs = existing()
-    rule_use = collections.Counter(c["rule"] for w in worlds for c in w["conventions"])
-    fam_use = collections.Counter(s["family"]["id"] for s in specs)
-    k_use = collections.Counter(s["k"] for s in specs)
-    number = 1 + max([int(w["id"][1:3]) for w in worlds] or [0])
-    for _ in range(n_worlds):
-        team = min(teams or TEAMS, key=lambda t: (sum(w["team"] == t for w in worlds), rng.random()))
-        # How many conventions each kind of item gets: the count that tasks have least so far.
-        chosen, taken, target = [], set(), {}
-        for kind in rng.sample(kinds, len(kinds)):
-            target[kind] = min((1, 2, 3), key=lambda x: (k_use[x] + sum(v == x for v in target.values()), rng.random()))
-        for kind in target:
-            for rid in sorted(rules, key=lambda r: (rule_use[r], rng.random())):
-                r = rules[rid]
-                have = sum(kind in c["applies_to"]["items"] for c in chosen)
-                if have >= target[kind]:
-                    break
-                over = any(sum(k2 in c["applies_to"]["items"] for c in chosen) >= target[k2] for k2 in r["applies_to"]["items"])
-                if r in chosen or kind not in r["applies_to"]["items"] or over or rules_mod.slots(r) & taken or team not in r.get("teams", [team]):
-                    continue                  # two conventions on one parameter would contradict
-                chosen.append(r); taken |= rules_mod.slots(r); rule_use[rid] += 1
-        letters = "ab" if pair else "a"
-        # A value may limit the scopes it makes sense in ("the team's own calendar" is a team
-        # convention). Pick the scope first, then values that allow it; twins share the scope.
-        scopes = {r["id"]: rng.choice(sorted(r["scopes"])) for r in chosen}
-        fit = {r["id"]: [v for v in r["values"] if scopes[r["id"]] in v.get("scopes", r["scopes"])] or r["values"] for r in chosen}
-        first = {r["id"]: rng.randrange(len(fit[r["id"]])) for r in chosen}
-        group = []
-        for li, letter in enumerate(letters):
-            wid = f"w{number:02d}{letter}"
-            convs = [convention(r, fit[r["id"]][(first[r["id"]] + li) % len(fit[r["id"]])], scopes[r["id"]], team) for r in chosen]
-            w = dict(id=wid, team=team, twin=(f"w{number:02d}{'b' if letter == 'a' else 'a'}" if pair else None), conventions=convs)
-            (config.worlds_dir() / wid).mkdir(parents=True)
-            (config.worlds_dir() / wid / "world.json").write_text(json.dumps(w, indent=1) + "\n")
-            worlds.append(w); group.append(w)
-        # Tasks. A world is the costly part, so it carries several tasks: every family that needs
-        # 1..MAX_K conventions here, and the same family again with another case (`variant`) until
-        # n_tasks are planned. Two families that need the same conventions count as one.
-        usable, seen = [], []
-        for fid, fam in fams.items():
-            n = {c["rule"] for c in needs(fam, group[0]["conventions"])}
-            if 1 <= len(n) <= MAX_K and n not in seen:
-                usable.append(fid); seen.append(n)
-        plan, times = [], collections.Counter()
-        for _t in range(n_tasks if usable else 0):
-            fid = min(usable, key=lambda f: (times[f], k_use[len(needs(fams[f], group[0]["conventions"]))], fam_use[f], rng.random()))
-            times[fid] += 1
-            k = len(needs(fams[fid], group[0]["conventions"]))
-            plan.append((fid, "as_usual" if (len(specs) // len(letters) + len(plan)) % 2 == 0 else "none", times[fid]))
-            fam_use[fid] += 1; k_use[k] += 1
-        for w in group:
-            for i, (fid, hint, variant) in enumerate(plan, 1):
-                tid = f"{w['id']}-t{i}"
-                mine = needs(fams[fid], w["conventions"])
-                spec = dict(id=tid, world=w["id"], team=w["team"], twin=(f"{w['twin']}-t{i}" if w["twin"] else None),
-                            family=fams[fid], variant=variant, k=len(mine), hint=hint, scopes=sorted({c["scope"] for c in mine}),
-                            kinds=sorted({c["kind"] for c in mine}), rules=mine)
-                (config.tasks_dir() / tid).mkdir(parents=True)
-                (config.tasks_dir() / tid / "spec.json").write_text(json.dumps(spec, indent=1) + "\n")
-                specs.append(spec)
+def worlds(a):
+    rng = random.Random(a.seed)
+    m = meta()
+    rules = rules_mod.load(m["rules"])
+    lo, hi = span(a.conventions)
+    areas, kinds, only = (set(x.split(",")) if x else None for x in (a.areas, a.kinds, a.only))
+    pool = [r for r in rules.values() if (not areas or r["area"] in areas) and (not kinds or r["kind"] in kinds) and (not only or r["id"] in only)]
+    if not pool:
+        raise SystemExit("no rule passes --areas, --kinds and --only")
+    teams = a.teams.split(",") if a.teams else teams_of_base()
+    done, _ = existing()
+    number = 1 + max([int(w["id"][1:]) for w in done] or [0])
+    for _ in range(a.n):
+        team = rng.choice(teams)
+        mine = [r for r in pool if team in r.get("teams", [team])]
+        chosen, taken = [], set()
+        for _ in range(rng.randint(lo, hi)):
+            free = [r for r in mine if r not in chosen and not rules_mod.slots(r) & taken]
+            near = [r for r in free if any(set(r["functions"]) & set(c["functions"]) for c in chosen)]
+            if not free:
+                break
+            r = rng.choice(near if near and rng.random() < a.cohesion else free)
+            chosen.append(r); taken |= rules_mod.slots(r)
+        convs = []
+        for r in chosen:
+            scope = rng.choice(sorted(r["scopes"]))
+            value = rng.choice([v for v in r["values"] if scope in v.get("scopes", r["scopes"])])
+            convs.append(convention(r, value, scope, team))
+        wid = f"w{number:02d}"
+        (config.worlds_dir() / wid).mkdir(parents=True)
+        (config.worlds_dir() / wid / "world.json").write_text(json.dumps(dict(id=wid, team=team, rules=m["rules"], conventions=convs), indent=1) + "\n")
         number += 1
-        print(f"world {' / '.join(w['id'] for w in group)} ({team}): " + ", ".join(f"{c['rule']}[{c['kind']}, {c['scope']}]" for c in group[0]["conventions"]))
-        for i, (fid, hint, variant) in enumerate(plan, 1):
-            n = needs(fams[fid], group[0]["conventions"])
-            print(f"  t{i}: {fid} (case {variant}) k={len(n)} hint={hint}: {', '.join(c['rule'] for c in n)}")
-    record(dict(worlds=n_worlds, tasks=n_tasks, seed=seed, pair=pair, teams=teams))
+        print(f"world {wid} ({team}): " + ", ".join(f"{c['rule']}={c['value']}[{c['kind']}, {c['scope']}]" for c in convs))
+    meta(dict(command="worlds", commit=commit(), arguments=vars(a)))
+
+
+def tasks(a):
+    from . import world as world_mod
+    rng = random.Random(a.seed)
+    cat = rules_mod.catalog()
+    lo, hi = span(a.k)
+    done, specs = existing()
+    for w in done:
+        wid = w["id"]
+        if (a.world and wid != a.world) or any(s["world"] == wid for s in specs):
+            continue
+        if not world_mod.checked(wid):
+            print(f"world {wid}: not checked; no tasks planned")
+            continue
+        ev = json.loads((config.worlds_dir() / wid / "evidence.json").read_text())
+        by_rule = {c["rule"]: c for c in w["conventions"]}
+        cands = []
+        for kind in ev["kinds"]:
+            mine = [by_rule[r] for r in kind["conventions"]]
+            for fn in sorted({f for c in mine for f in c["functions"]}):
+                need = [c for c in mine if fn in c["functions"]]
+                if lo <= len(need) <= hi:
+                    cands.append(({"kind": kind["name"], "is": kind["is"], "function": fn, "tools": cat.get(fn, {}).get("tools", [])}, need))
+        if not cands:
+            print(f"world {wid}: no piece of work needs between {lo} and {hi} conventions; no tasks planned")
+            continue
+        order, used = [], collections.Counter()
+        while len(order) < a.per_world:                # every candidate once before any twice
+            order += rng.sample(cands, len(cands))
+        for i, (work, need) in enumerate(order[:a.per_world], 1):
+            works, convs = [work], list(need)
+            other = [c for c in cands if c[0]["kind"] != work["kind"]]
+            if other and rng.random() < a.compound:
+                w2, n2 = rng.choice(other)
+                works.append(w2); convs += [c for c in n2 if c not in convs]
+            key = tuple((x["kind"], x["function"]) for x in works)
+            used[key] += 1
+            tid = f"{wid}-t{i}"
+            spec = dict(id=tid, world=wid, team=w["team"], work=works,
+                        variant=used[key], hint="as_usual" if rng.random() < a.hint_rate else "none", k=len(convs), conventions=convs)
+            (config.tasks_dir() / tid).mkdir(parents=True)
+            (config.tasks_dir() / tid / "spec.json").write_text(json.dumps(spec, indent=1) + "\n")
+            print(f"task {tid}: " + " + ".join(f"{x['function']} on {x['kind']!r}" for x in works) + f" (case {used[key]}) k={len(convs)} hint={spec['hint']}: {', '.join(c['rule'] for c in convs)}")
+    meta(dict(command="tasks", commit=commit(), arguments=vars(a)))
 
 
 def status():
-    worlds, specs = existing()
-    rules, fams = rules_mod.load(), rules_mod.families()
     from . import world as world_mod
-    print(f"run {config.run_name()} ({config.run_dir()}): {len(rules)} rules, {len(fams)} families, {len(worlds)} worlds, {len(specs)} task specs\n")
-    for w in worlds:
+    done, specs = existing()
+    m = meta()
+    print(f"run {config.run_name()} ({config.run_dir()}): rule set {m['rules']}, {len(done)} worlds, {len(specs)} task specs\n")
+    for w in done:
         wdir = config.worlds_dir() / w["id"]
-        state = "checked" if world_mod.checked(w["id"]) else ("written" if (wdir / "patch.py").exists() else "spec only")
+        state = "checked" if world_mod.checked(w["id"]) else ("written, not checked" if (wdir / "patch.py").exists() else "spec only")
         if (wdir / "reject.json").exists():
             state = "rejected by its writer: " + json.loads((wdir / "reject.json").read_text()).get("reason", "")[:90]
-        print(f"world {w['id']} ({w['team']}): {state}")
+        print(f"world {w['id']} ({w['team']}, {len(w['conventions'])} conventions): {state}")
     print()
     counts = collections.Counter()
-    from . import solve as solve_mod
     for s in specs:
         tdir = config.tasks_dir() / s["id"]
-        acc = tdir / "accept.json"
         state = "spec only"
         if (tdir / "reject.json").exists():
             state = "rejected by its writer: " + json.loads((tdir / "reject.json").read_text()).get("reason", "")[:90]
-        elif acc.exists():
-            ok = json.loads(acc.read_text()).get("accepted")
-            f = solve_mod.feasible(s["id"])
-            state = "not accepted" if not ok else "accepted, feasibility not tried" if f is None else "USABLE" if f else "accepted, NOT FEASIBLE"
-        elif (tdir / "rubric.json").exists():
-            state = "written"
+        elif (tdir / "accept.json").exists():
+            state = "ACCEPTED" if json.loads((tdir / "accept.json").read_text()).get("accepted") else "not accepted"
+        elif (tdir / "verify.py").exists():
+            state = "written, not checked"
         counts[state.split(":")[0]] += 1
-        print(f"task {s['id']}: {s['family']['id']} k={s['k']} hint={s['hint']} [{', '.join(r['rule'] for r in s['rules'])}] {state}")
+        print(f"task {s['id']}: " + " + ".join(f"{x['function']} on {x['kind']!r}" for x in s["work"]) + f" k={s['k']} [{', '.join(c['rule'] for c in s['conventions'])}] {state}")
     print("\n" + ", ".join(f"{v} {k}" for k, v in counts.items()))
-    print("\nrule x family (task specs; '.' = the family cannot use the rule):")
-    use = collections.Counter((r["rule"], s["family"]["id"]) for s in specs for r in s["rules"])
-    for rid, r in rules.items():
-        cells = [(str(use[(rid, fid)]) if rules_mod.applies(r, f) else ".") for fid, f in fams.items()]
-        print(f"  {rid:32s} " + "  ".join(f"{fid[:14]}={c}" for fid, c in zip(fams, cells)))
 
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="cmd", required=True)
-    st = sub.add_parser("start"); st.add_argument("--run", required=True)
-    n = sub.add_parser("new"); n.add_argument("--worlds", type=int, default=1); n.add_argument("--tasks", type=int, default=3)
-    n.add_argument("--seed", type=int, default=0); n.add_argument("--no-pair", action="store_true")
-    n.add_argument("--teams", help="comma-separated team names to choose from (default: all)")
+    st = sub.add_parser("start"); st.add_argument("--run", required=True); st.add_argument("--rules", required=True)
+    w = sub.add_parser("worlds"); w.add_argument("--n", type=int, default=1); w.add_argument("--conventions", default="2-5")
+    w.add_argument("--areas"); w.add_argument("--kinds"); w.add_argument("--only"); w.add_argument("--teams")
+    w.add_argument("--cohesion", type=float, default=0.6); w.add_argument("--seed", type=int, default=0)
+    t = sub.add_parser("tasks"); t.add_argument("--per-world", type=int, default=3); t.add_argument("--world"); t.add_argument("--k", default="1-4")
+    t.add_argument("--compound", type=float, default=0.2); t.add_argument("--hint-rate", type=float, default=0.5); t.add_argument("--seed", type=int, default=0)
     sub.add_parser("status")
     a = p.parse_args()
-    if a.cmd == "start":
-        start(a.run)
-    elif a.cmd == "new":
-        new(a.worlds, a.tasks, a.seed, not a.no_pair, a.teams.split(",") if a.teams else None)
-    else:
-        status()
+    {"start": lambda: start(a.run, a.rules), "worlds": lambda: worlds(a), "tasks": lambda: tasks(a), "status": status}[a.cmd]()
 
 
 if __name__ == "__main__":
