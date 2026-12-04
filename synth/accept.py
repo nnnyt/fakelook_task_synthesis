@@ -5,7 +5,7 @@
 Checks, in order:
   1. the files exist;
   2. the instruction does not hint at a convention (the `leak` patterns of every value of its rules);
-  3. the task's world passed `synth.world check`, and the task's discovery path - reading that starts
+  3. the task's world passed `synth.world check --task`, and the task's discovery path - reading that starts
      from the request alone, with results cut off as a solving agent gets them - shows at least
      3 precedents of every convention and no item of the kind that does it differently;
   4. doing nothing scores 0;
@@ -27,6 +27,9 @@ def load_task(task):
     problems, files = [], {}
     if not (tdir / "verify.py").exists():
         problems.append("verify.py does not exist")
+    for name in ("patch.py", "evidence.json"):
+        if not (tdir / name).exists():
+            problems.append(f"{name} does not exist")
     for name in ("spec.json", "solutions.json"):
         try:
             files[name] = json.loads((tdir / name).read_text())
@@ -87,8 +90,8 @@ def calls_of(sols, solution):
 
 
 def setup_ids(task):
-    """{"$name": "id"} for the items that the task's setup.py made in the world that was just built."""
-    path = config.tasks_dir() / task / "setup_ids.json"
+    """{"$name": "id"} for the items that the task's patch.py named in the world that was just built."""
+    path = config.tasks_dir() / task / "ids.json"
     return {f"${k}": str(v) for k, v in json.loads(path.read_text()).items()} if path.exists() else {}
 
 
@@ -105,7 +108,7 @@ def substitute(value, ids):
 
 
 def run_solution(task, spec, sols, solution, name, keep=False):
-    seed = world.build(spec["world"], task, quiet=True)
+    seed = world.build(task, quiet=True)
     env.down(name, quiet=True)
     meta = env.up(name, seed, quiet=True)
     log = []
@@ -168,7 +171,7 @@ def discovery(task, spec, sols, instruction, name=None, keep=False):
     if not path:
         return ["solutions.json has no 'discovery': the reading that leads from the request to the precedents"], {}
     name = name or f"acc-{task}-disc"[:40]
-    seed = world.build(spec["world"], task, quiet=True)
+    seed = world.build(task, quiet=True)
     env.down(name, quiet=True)
     meta = env.up(name, seed, quiet=True)
     try:
@@ -199,7 +202,7 @@ def discovery(task, spec, sols, instruction, name=None, keep=False):
             problems.append(f"discovery: for {rule} the path shows {n} precedents and {other} items of the same kind that do it differently; the agent cannot tell which is the convention")
         elif n < 3:
             problems.append(f"discovery: the path shows {n} precedents of {rule}; an agent needs at least 3 to see a convention. "
-                            "Add the reading that a careful assistant would do (and see worlds/<world>/evidence.json for where the precedents are)")
+                            "Add the reading that a careful assistant would do, or put the precedents where that reading finds them")
     return problems, dict(calls=len(path), characters=sum(sizes), precedents={r: n for r, (n, _) in counts.items()})
 
 
@@ -209,8 +212,8 @@ def accept(task, only=None, keep=False):
         return dict(accepted=False, problems=problems)
     spec, sols = files["spec.json"], files["solutions.json"]
     problems = static_checks(files)
-    if not world.checked(spec["world"]):
-        problems.append(f"world {spec['world']} has not passed `python3 -m synth.world check --world {spec['world']}` since its files last changed")
+    if not world.checked(task):
+        problems.append(f"the world has not passed `python3 -m synth.world check --task {task}` since patch.py or evidence.json last changed")
     runs = {}
     if only == "discovery":
         found, reading = discovery(task, spec, sols, files["instruction.md"], f"try-{task}", keep)

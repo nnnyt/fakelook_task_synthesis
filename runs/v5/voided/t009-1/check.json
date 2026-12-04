@@ -1,0 +1,39 @@
+{
+ "ok": true,
+ "digest": "0a67a12577b39c35",
+ "problems": [],
+ "probes": [
+  "ok  previous_version_put_away probes: list_drive_items {\"driveId\": 9, \"folderId\": 1674} select {'name': '_v1.'}: 5 items (min 3), 5 with name as expected",
+  "ok  previous_version_put_away probes: list_drive_items [{\"driveId\": 9}, {\"driveId\": 9, \"folderId\": 41}, {\"driveId\": 9, \"folderId\": 1674, \"top\": 250}] select {'name': '_v1.'}: 5 items (min 3), 5 with name as expected",
+  "ok  previous_version_put_away probes: list_drive_items [{\"driveId\": 2}, {\"driveId\": 2, \"folderId\": 1676}] select {'name': '_v1.'}: 3 items (min 3), 3 with name as expected",
+  "    previous_version_put_away: 6 calls, 16,782 characters to read",
+  "ok  project_list_name_prefix probes: list_todo_lists {} select {'displayName': ' ', 'wellknownListName': 'none'}: 6 items (min 5), 6 with displayName as expected",
+  "ok  project_list_name_prefix probes: list_todo_lists {\"limit\": 200} select {'displayName': ' ', 'wellknownListName': 'none'}: 6 items (min 5), 6 with displayName as expected",
+  "    project_list_name_prefix: 2 calls, 3,678 characters to read",
+  "ok  meeting_notes_file_name probes: list_drive_items {\"driveId\": 9, \"folderId\": 158} select {'name': 'Notes'}: 7 items (min 3), 7 with name as expected",
+  "ok  meeting_notes_file_name probes: list_drive_items {\"driveId\": 9, \"folderId\": 158, \"top\": 10} select {'name': 'Notes'}: 7 items (min 3), 7 with name as expected",
+  "ok  meeting_notes_file_name probes: list_drive_items [{\"driveId\": 9, \"folderId\": 41}, {\"driveId\": 9, \"folderId\": 158, \"top\": 250}] select {'name': 'Notes'}: 8 items (min 3), 8 with name as expected",
+  "ok  meeting_notes_file_name contrast: get_drive_item {\"driveId\": 2} select {'name': 'Notes', 'webUrl': '/drive/2/'}: 4 items (min 4), 4 with name as expected",
+  "    meeting_notes_file_name: 4 calls, 21,615 characters to read"
+ ],
+ "reads": {
+  "previous_version_put_away": {
+   "list_drive_items {\"driveId\": 9, \"folderId\": 1674}": 2091,
+   "list_drive_items {\"driveId\": 9}": 1237,
+   "list_drive_items {\"driveId\": 9, \"folderId\": 41}": 8843,
+   "list_drive_items {\"driveId\": 9, \"folderId\": 1674, \"top\": 250}": 2091,
+   "list_drive_items {\"driveId\": 2}": 1235,
+   "list_drive_items {\"driveId\": 2, \"folderId\": 1676}": 1285
+  },
+  "project_list_name_prefix": {
+   "list_todo_lists {}": 1838,
+   "list_todo_lists {\"limit\": 200}": 1840
+  },
+  "meeting_notes_file_name": {
+   "list_drive_items {\"driveId\": 9, \"folderId\": 158}": 4877,
+   "list_drive_items {\"driveId\": 9, \"folderId\": 158, \"top\": 10}": 3018,
+   "list_drive_items {\"driveId\": 9, \"folderId\": 41}": 8843,
+   "list_drive_items {\"driveId\": 9, \"folderId\": 158, \"top\": 250}": 4877
+  }
+ }
+}

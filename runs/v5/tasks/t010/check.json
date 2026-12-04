@@ -1,0 +1,31 @@
+{
+ "ok": true,
+ "digest": "9034837717fb23f2",
+ "problems": [],
+ "probes": [
+  "ok  series_end_date probes: get_calendar_event {} select {'recurrence.pattern.type': 'weekly'}: 6 items (min 5), 6 with recurrence.range.type as expected",
+  "ok  series_end_date probes: get_calendar_event {} select {'recurrence.pattern.type': 'weekly'}: 4 items (min 4), 4 with recurrence.range.type as expected",
+  "    series_end_date: 10 calls, 39,486 characters to read",
+  "ok  external_contact_display_name probes: list_contacts {\"search\": \"Healthcare Solutions\"} select {'department': 'External'}: 11 items (min 8), 11 with displayName as expected",
+  "ok  external_contact_display_name probes: list_contacts {} select {'department': 'External'}: 23 items (min 10), 23 with displayName as expected",
+  "    external_contact_display_name: 2 calls, 74,415 characters to read"
+ ],
+ "reads": {
+  "series_end_date": {
+   "get_calendar_event {\"eventId\": 830}": 2574,
+   "get_calendar_event {\"eventId\": 831}": 2049,
+   "get_calendar_event {\"eventId\": 832}": 1822,
+   "get_calendar_event {\"eventId\": 833}": 2062,
+   "get_calendar_event {\"eventId\": 834}": 2297,
+   "get_calendar_event {\"eventId\": 4}": 19986,
+   "get_calendar_event {\"eventId\": 826}": 2317,
+   "get_calendar_event {\"eventId\": 827}": 2047,
+   "get_calendar_event {\"eventId\": 828}": 2288,
+   "get_calendar_event {\"eventId\": 829}": 2044
+  },
+  "external_contact_display_name": {
+   "list_contacts {\"search\": \"Healthcare Solutions\"}": 13531,
+   "list_contacts {}": 60884
+  }
+ }
+}

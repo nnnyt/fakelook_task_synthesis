@@ -1,0 +1,106 @@
+{
+ "id": "t009",
+ "team": "All Company",
+ "rules": "v1",
+ "k": 3,
+ "hint": "as_usual",
+ "conventions": [
+  {
+   "rule": "previous_version_put_away",
+   "area": "drive",
+   "kind": "process",
+   "scope": "company",
+   "value": "drive_wide_folder",
+   "says": "In every team, for a document whose file name carries a version number (Pricing_Proposal_v3.docx), uploaded to a working folder of a team drive where the version before it (\u2026_v2) lies: the version before is moved into the one folder for superseded versions that the drive has directly below its root; {superseded_folder_id} is the id of that folder, {previous_version_id} the id of the file with the version before, {item_title} the file name of the new version",
+   "applies_to": {
+    "kind": "a document whose file name carries a version number (Pricing_Proposal_v3.docx), uploaded to a working folder of a team drive where the version before it (\u2026_v2) lies",
+    "not": "files without a version number; the first version of a document; dated files such as meeting notes or monthly reports, of which all stay; code files and pictures"
+   },
+   "functions": [
+    "upload_file"
+   ],
+   "parameters": [],
+   "check": "exists (select 1 from drive_items o where o.id = {previous_version_id} and o.deletedDateTime is null and o.parentId = {superseded_folder_id} and exists (select 1 from drive_items n where n.driveId = o.driveId and n.itemType = 'file' and n.name = '{item_title}' and n.deletedDateTime is null))",
+   "leak": [
+    "(old|older|previous|earlier|prior|last|current) version",
+    "\\bmov(e|ed|ing)\\b",
+    "archiv",
+    "clean ?up",
+    "only one version",
+    "put away",
+    "supersed"
+   ],
+   "naive": "Uploads the new version next to the old one and does nothing else: both versions lie in the working folder.",
+   "evidence": "In the scope's drive each working folder holds only the highest version of every versioned document (drive_items.name ends in _v<n> before the extension; no folder has two versions of one document), except the one document of the task; all lower versions (\u2026_v1, \u2026_v2 of several documents) lie in the folder of the value, with a lastModifiedDateTime on the day the next version was created. The lead: the agent lists the root and the working folder to find the parent id and the old version's name; list_drive_items puts folders first, so the folder of the value is at the top of one of these two results, and one more list_drive_items call on it (a few items) shows the earlier versions of the documents it has just seen.",
+   "applies_when": "The request asks to upload the new version of a document and says nothing about the version that is there.",
+   "action": {
+    "function": "rename_or_move_item",
+    "parameters": [
+     "newParentId"
+    ]
+   }
+  },
+  {
+   "rule": "project_list_name_prefix",
+   "area": "todo",
+   "kind": "value",
+   "scope": "user",
+   "value": "year_month",
+   "says": "In Deborah Hamilton's own work, for a to-do list of the logged-in user that holds the tasks of one project or initiative (a launch, a migration, a customer rollout): the name starts with the year and month, as in '2025-10 Onboarding revamp'; {period_prefix} is the prefix the list must carry ('2025-10' for a list opened now, the list's old prefix on a rename)",
+   "applies_to": {
+    "kind": "a to-do list of the logged-in user that holds the tasks of one project or initiative (a launch, a migration, a customer rollout)",
+    "not": "her standing lists that belong to no project (the default list 'Tasks', lists such as 'Errands', 'Reading', 'Someday'): they have a plain name"
+   },
+   "functions": [
+    "make_list",
+    "rename_list"
+   ],
+   "parameters": [
+    "displayName"
+   ],
+   "check": "displayName glob '20[0-9][0-9]-[01][0-9] ?*' and displayName like '{period_prefix} %'",
+   "leak": [
+    "20\\d\\d-\\d\\d(?!-?\\d)",
+    "\\bQ[1-4]\\b",
+    "prefix",
+    "quarter",
+    "start(s|ing)? with",
+    "year and month"
+   ],
+   "naive": "Names the list with the project's name alone, as the request says it; on a rename, replaces the whole name with the new project name and loses the prefix.",
+   "evidence": "todo_task_lists of the user: every project list has displayName = <period prefix> + space + <project name>, with different periods and different projects (at least five lists over three or more periods), and the prefix agrees with the time the list was started; the standing lists have no prefix, which shows that the prefix belongs to projects. list_todo_lists returns all names in one small result (185 characters a list). For a new list the period is that of the application's date, 2025-10-14; for a rename the list keeps the prefix it has.",
+   "applies_when": "The request names the project the list is for (or the project's new name, for a rename) and does not give the literal name of the list."
+  },
+  {
+   "rule": "meeting_notes_file_name",
+   "area": "drive",
+   "kind": "value",
+   "scope": "team",
+   "value": "compact_suffix",
+   "says": "In the All Company team, for the notes or minutes of one meeting (a sync, a review, a planning session), uploaded as a file to a team drive: the name ends, before the extension, with an underscore and the day of the meeting as YYYYMMDD (Planning_Sync_Notes_20251013.docx); {meeting_date_compact} is that day as YYYYMMDD",
+   "applies_to": {
+    "kind": "the notes or minutes of one meeting (a sync, a review, a planning session), uploaded as a file to a team drive",
+    "not": "agendas, reports, plans, specifications, policies, data exports, code files and pictures; folders"
+   },
+   "functions": [
+    "upload_file"
+   ],
+   "parameters": [
+    "fileName"
+   ],
+   "check": "name glob '?*_{meeting_date_compact}.?*'",
+   "leak": [
+    "\\b20\\d{6}\\b",
+    "\\bnamed?\\s+(it|the file)",
+    "\\d{4}-\\d{2}-\\d{2}",
+    "date (first|in front|at the (start|end))",
+    "file ?name",
+    "prefix",
+    "suffix"
+   ],
+   "naive": "Names the file after the meeting in the style of the other files of the drive, without a date or with a month word (Planning_Sync_Notes.docx, Planning_Sync_Notes_Oct2025.docx).",
+   "evidence": "Past meeting notes in the scope's drive, in the folder where notes are kept: drive_items.name of each has the day of its meeting in the form and place of the value, for several different meetings and days and for more than one extension; the other files of the same folder (agendas, reports) have no such date. One list_drive_items call on the folder returns every name (at most 74 items, under 20,000 characters).",
+   "applies_when": "The request says which meeting the notes are of and on which day it was, and gives no file name."
+  }
+ ]
+}

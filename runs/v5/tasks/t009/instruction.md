@@ -1,0 +1,1 @@
+Grace Watson wrote yesterday with the notes and the revised plan from the office relocation kickoff. Please put both on the company drive where she wants them, and open a to-do list for the project with my three points from her mail, the way we usually do.

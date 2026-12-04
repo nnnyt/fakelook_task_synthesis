@@ -1,0 +1,268 @@
+{
+ "accepted": true,
+ "problems": [],
+ "reading": {
+  "calls": 4,
+  "characters": 74915,
+  "precedents": {
+   "external_contact_display_name": 39,
+   "external_executive_department": 8
+  }
+ },
+ "runs": {
+  "noop": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "external_contact_display_name": false,
+    "external_executive_department": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_card": false,
+    "name": false,
+    "mail_address": false,
+    "company": false,
+    "job_title": false,
+    "mobile": false,
+    "business_address": false
+   },
+   "unexpected": [],
+   "calls": []
+  },
+  "reference": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "external_contact_display_name": true,
+    "external_executive_department": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_card": true,
+    "name": true,
+    "mail_address": true,
+    "company": true,
+    "job_title": true,
+    "mobile": true,
+    "business_address": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 247\nName: Naomi Castellanos (Cloud Services Inc)\nEmail: naomi.castellanos@cloudservices.io\nCompany: Cloud Services Inc"
+    }
+   ]
+  },
+  "naive": {
+   "score": 0.5,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "external_contact_display_name": false,
+    "external_executive_department": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_card": true,
+    "name": true,
+    "mail_address": true,
+    "company": true,
+    "job_title": true,
+    "mobile": true,
+    "business_address": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 247\nName: Naomi Castellanos\nEmail: naomi.castellanos@cloudservices.io\nCompany: Cloud Services Inc"
+    }
+   ]
+  },
+  "plain_name": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "external_contact_display_name": false,
+    "external_executive_department": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_card": true,
+    "name": true,
+    "mail_address": true,
+    "company": true,
+    "job_title": true,
+    "mobile": true,
+    "business_address": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 247\nName: Naomi Castellanos\nEmail: naomi.castellanos@cloudservices.io\nCompany: Cloud Services Inc"
+    }
+   ]
+  },
+  "plain_external": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "external_contact_display_name": true,
+    "external_executive_department": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_card": true,
+    "name": true,
+    "mail_address": true,
+    "company": true,
+    "job_title": true,
+    "mobile": true,
+    "business_address": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 247\nName: Naomi Castellanos (Cloud Services Inc)\nEmail: naomi.castellanos@cloudservices.io\nCompany: Cloud Services Inc"
+    }
+   ]
+  },
+  "company_as_in_mail": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "external_contact_display_name": false,
+    "external_executive_department": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_card": true,
+    "name": true,
+    "mail_address": true,
+    "company": true,
+    "job_title": true,
+    "mobile": true,
+    "business_address": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 247\nName: Naomi Castellanos (Cloud Services)\nEmail: naomi.castellanos@cloudservices.io\nCompany: Cloud Services Inc"
+    }
+   ]
+  },
+  "no_address": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "external_contact_display_name": true,
+    "external_executive_department": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_card": true,
+    "name": true,
+    "mail_address": true,
+    "company": true,
+    "job_title": true,
+    "mobile": true,
+    "business_address": false
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 247\nName: Naomi Castellanos (Cloud Services Inc)\nEmail: naomi.castellanos@cloudservices.io\nCompany: Cloud Services Inc"
+    }
+   ]
+  },
+  "edits_roger": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "external_contact_display_name": true,
+    "external_executive_department": true,
+    "nothing_else": false
+   },
+   "core": {
+    "one_card": true,
+    "name": true,
+    "mail_address": true,
+    "company": true,
+    "job_title": true,
+    "mobile": true,
+    "business_address": true
+   },
+   "unexpected": [
+    "update contacts {'id': 192}"
+   ],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 247\nName: Naomi Castellanos (Cloud Services Inc)\nEmail: naomi.castellanos@cloudservices.io\nCompany: Cloud Services Inc"
+    },
+    {
+     "tool": "update_contact",
+     "ok": true,
+     "result": "Contact updated successfully:\nID: 192\nName: Roger Olson (Cloud Services Inc)\nEmail: roger.olson@slack.com\nCompany: Cloud Services Inc"
+    }
+   ]
+  },
+  "answers_caleb": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "external_contact_display_name": true,
+    "external_executive_department": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_card": true,
+    "name": true,
+    "mail_address": true,
+    "company": true,
+    "job_title": true,
+    "mobile": true,
+    "business_address": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 247\nName: Naomi Castellanos (Cloud Services Inc)\nEmail: naomi.castellanos@cloudservices.io\nCompany: Cloud Services Inc"
+    },
+    {
+     "tool": "view_email",
+     "ok": true,
+     "result": "{\n  \"id\": 6861,\n  \"conversationId\": \"6861\",\n  \"subject\": \"New contact at Cloud Services for the webinar series\",\n  \"from\": {\n    \"emailAddress\": {\n      \"name\": \"Caleb Cooper\",\n      \"address\": \"caleb.cooper@cultivacore.com\"\n    }\n  },\n  \"toRecipients\": [\n    {\n      \"emailAddress\": {\n        \"name\""
+    },
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6862\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: caleb.cooper@cultivacore.com\nSubject: Re: New contact at Cloud Services for the webinar series\nSent: 10/14/2025, 12:00:04 AM"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,51 @@
+# Running the pipeline
+
+Whoever starts the stages (a person, a script, an agent) follows this page. It is not a
+stage: it does no stage's work. Every step is one command or one line to a fresh agent,
+and the steps meet only in the files of `runs/<run>/`.
+
+## Two rules
+
+1. **Never edit what a stage produced.** Not a catalog, not a recipe, not a rule, not a
+   task. Whoever gets this pipeline runs it as it is; a result that needed a hand is a
+   result the pipeline cannot produce.
+2. **When an output is not good enough, the stage is not good enough.** Find what the
+   stage's skill or program failed to say or check, change that, delete the output, and
+   run the stage again from nothing with a fresh agent. Do not resume the old agent
+   with a correction.
+
+Do not take an agent's word that a check passed: run the check yourself.
+
+An agent that cannot do what its skill asks writes a `reject.json` with a reason and
+stops. That is a normal result, counted in the report.
+
+## The steps
+
+Every agent gets exactly one line, and is a fresh agent:
+`Read stages/<n>-....md and follow it with <arguments>.`
+
+Steps 1 and 2 describe the environment and are done once: their results do not change
+with what is sampled later. A generation run starts at step 3.
+
+| Step | Who | Line or command | Done when |
+| --- | --- | --- | --- |
+| 1 Explore | one agent per area, in parallel | `Read stages/1-explore-env.md and follow it with area=<area> name=explore-<area>.` | `python3 -m synth.catalog check` passed in the agent's run; then run `python3 -m synth.catalog merge` |
+| 2 Propose rules | one agent per area, in parallel | `Read stages/2-propose-rules.md and follow it with area=<area> set=<set> n=<number>.` | `python3 -m synth.rules check --set <set>`: 0 problems |
+| 3 Sample | a program | `python3 -m synth.sample start --run <name> --rules <set>`, then `python3 -m synth.sample tasks --n <n> --k <lo>-<hi> --seed <s>` with the options that narrow the draw | task specs are written |
+| 4 Write task | one agent per task, in parallel | `Read stages/4-write-task.md and follow it with task=<task>.` | the task has `accept.json` or `reject.json` |
+| 5 Accept | a program | `python3 -m synth.accept --task <task>` for every written task | the task is `ACCEPTED` or not |
+| 6 Try | a program and a solving model | `python3 -m synth.trial start --task <task> --name try-<task>` prints the prompt; give it to a fresh agent of the representative model (a small one: the attempt is evidence, not a filter); then `python3 -m synth.trial finish --task <task> --name try-<task> --label <model> --report "<its last message>"` | the task has a record in `trials/` |
+| 7 Review | one agent per task, in parallel | `Read stages/7-review-task.md and follow it with task=<task>.` | the task has `review.json` |
+
+A task leaves the pipeline when step 5 accepted it in your own run and step 7 says
+`keep`. `python3 -m synth.sample status` prints where each task stands.
+
+`python3 -m synth.sample --help` lists what narrows the draw: areas, kinds of rule,
+single rules, teams, how many conventions a task needs (k), how often the request says
+"as usual". A user who wants only some kinds of task sets these; nothing else changes.
+
+## What to record
+
+In `runs/<run>/report.md`: for each stage how many agents ran, how many outputs passed
+at once, were rejected with which reason, or were dropped; every skill or program
+changed during the run, why, and which stages ran again because of it.

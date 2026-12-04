@@ -1,0 +1,359 @@
+{
+ "discovery": [
+  {
+   "tool": "search_emails",
+   "arguments": {
+    "query": "intranet migration",
+    "limit": 10
+   }
+  },
+  {
+   "tool": "view_email",
+   "arguments": {
+    "messageId": "$request"
+   }
+  },
+  {
+   "tool": "list_email_attachments",
+   "arguments": {
+    "messageId": "$request"
+   }
+  },
+  {
+   "tool": "get_email_attachment",
+   "arguments": {
+    "messageId": "$request",
+    "attachmentName": "Kickoff notes.docx"
+   }
+  },
+  {
+   "tool": "get_email_attachment",
+   "arguments": {
+    "messageId": "$request",
+    "attachmentName": "Intranet_Migration_Plan_v3.docx"
+   }
+  },
+  {
+   "tool": "list_drives",
+   "arguments": {}
+  },
+  {
+   "tool": "list_drive_items",
+   "arguments": {
+    "driveId": 2
+   }
+  },
+  {
+   "tool": "list_drive_items",
+   "arguments": {
+    "driveId": 9
+   }
+  },
+  {
+   "tool": "list_drive_items",
+   "arguments": {
+    "driveId": 9,
+    "folderId": "$general"
+   }
+  },
+  {
+   "tool": "list_drive_items",
+   "arguments": {
+    "driveId": 9,
+    "folderId": "$meetings"
+   }
+  },
+  {
+   "tool": "list_drive_items",
+   "arguments": {
+    "driveId": 9,
+    "folderId": "$old_versions"
+   }
+  },
+  {
+   "tool": "list_todo_lists",
+   "arguments": {}
+  }
+ ],
+ "reference": [
+  {
+   "tool": "upload_drive_item",
+   "arguments": {
+    "driveId": 9,
+    "parentId": "$general",
+    "fileName": "Intranet_Migration_Plan_v3.docx",
+    "content": "SW50cmFuZXQgTWlncmF0aW9uIFBsYW4gLSB2ZXJzaW9uIDMgKHJldmlzZWQgYXQgdGhlIGtpY2tvZmYpCgpQaGFzZSAxICBDb250ZW50IGF1ZGl0IGFuZCBvd25lcnMgcGVyIHNlY3Rpb24gICAgICB1bnRpbCAzMSBPY3RvYmVyClBoYXNlIDIgIENvbnRlbnQgZnJlZXplIG9uIHRoZSBvbGQgaW50cmFuZXQgICAgICAgIDEwIHRvIDE0IE5vdmVtYmVyClBoYXNlIDMgIFBpbG90IHdhdmUgKHR3byB1c2VycyBwZXIgZGVwYXJ0bWVudCkgICAgIDE3IHRvIDIxIE5vdmVtYmVyClBoYXNlIDQgIEN1dG92ZXIgdG8gdGhlIG5ldyBwbGF0Zm9ybSAgICAgICAgICAgICAgIE1vbmRheSAyNCBOb3ZlbWJlcgpQaGFzZSA1ICBPbGQgaW50cmFuZXQgcmVhZC1vbmx5LCB0aGVuIHN3aXRjaGVkIG9mZiAxOSBEZWNlbWJlcgoKQ2hhbmdlcyB0byB0aGUgcGxhbiBiZWZvcmU6IGN1dG92ZXIgb25lIHdlZWsgbGF0ZXIsIHBpbG90IHdhdmUgYWRkZWQuCg==",
+    "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+   }
+  },
+  {
+   "tool": "upload_drive_item",
+   "arguments": {
+    "driveId": 9,
+    "parentId": "$meetings",
+    "fileName": "Intranet_Migration_Kickoff_Notes_20251013.docx",
+    "content": "SW50cmFuZXQgbWlncmF0aW9uIGtpY2tvZmYKClByZXNlbnQ6IEdyYWNlIFdhdHNvbiwgRGVib3JhaCBIYW1pbHRvbiwgRXRoYW4gTXVycGh5LCBPbGl2aWEgQW5kZXJzb24KCjEuIFNjb3BlOiBhbGwgZGVwYXJ0bWVudCBwYWdlcyBhbmQgdGhlIGRvY3VtZW50IGxpYnJhcnkgZ28gb3ZlcjsgdGhlIG9sZCB3aWtpIGRvZXMgbm90LgoyLiBUaW1lbGluZTogY3V0b3ZlciBpcyBub3cgTW9uZGF5IDI0IE5vdmVtYmVyLCBvbmUgd2VlayBsYXRlciB0aGFuIHBsYW5uZWQsIHdpdGggYSBwaWxvdCB3YXZlIHRoZSB3ZWVrIGJlZm9yZS4KMy4gRWFjaCBkZXBhcnRtZW50IG5hbWVzIHR3byBwaWxvdCB1c2Vycy4KCkFjdGlvbiBpdGVtcwotIERlYm9yYWggSGFtaWx0b246IGNvbmZpcm0gdGhlIGNvbnRlbnQgZnJlZXplIHdpbmRvdyB3aXRoIHRoZSBQcm9kdWN0IFBNcwotIERlYm9yYWggSGFtaWx0b246IHJldmlldyB0aGUgbmF2aWdhdGlvbiBzdHJ1Y3R1cmUgZHJhZnQgdGhhdCBFdGhhbiBzZW5kcyByb3VuZAotIERlYm9yYWggSGFtaWx0b246IG5vbWluYXRlIHR3byBQcm9kdWN0IHBpbG90IHVzZXJzIGZvciB0aGUgZmlyc3Qgd2F2ZQotIEV0aGFuIE11cnBoeTogc2VuZCByb3VuZCB0aGUgbmF2aWdhdGlvbiBzdHJ1Y3R1cmUgZHJhZnQKLSBPbGl2aWEgQW5kZXJzb246IGRyYWZ0IHRoZSBzdGFmZiBhbm5vdW5jZW1lbnQKLSBHcmFjZSBXYXRzb246IGJvb2sgdGhlIHRyYWluaW5nIHJvb21zIGZvciBjdXRvdmVyIHdlZWsK",
+    "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+   }
+  },
+  {
+   "tool": "create_todo_list",
+   "arguments": {
+    "displayName": "2025-10 Intranet migration"
+   }
+  },
+  {
+   "tool": "create_todo_task",
+   "arguments": {
+    "listId": "$id2",
+    "title": "Confirm the content freeze window with the Product PMs"
+   }
+  },
+  {
+   "tool": "create_todo_task",
+   "arguments": {
+    "listId": "$id2",
+    "title": "Review the navigation structure draft that Ethan sends round"
+   }
+  },
+  {
+   "tool": "create_todo_task",
+   "arguments": {
+    "listId": "$id2",
+    "title": "Nominate two Product pilot users for the first wave"
+   }
+  },
+  {
+   "tool": "update_drive_item",
+   "arguments": {
+    "driveId": 9,
+    "itemId": "$plan_v2",
+    "newParentId": "$old_versions"
+   }
+  }
+ ],
+ "variants": [
+  {
+   "id": "naive",
+   "says": "uploads both attachments (the notes under the meeting's name without the day), leaves v2 of the plan next to v3, and names the list with the project's name alone",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "fileName": "Intranet_Migration_Kickoff_Notes.docx"
+     }
+    },
+    {
+     "call": 2,
+     "set": {
+      "displayName": "Intranet migration"
+     }
+    }
+   ],
+   "drop": [
+    6
+   ],
+   "fails": [
+    "previous_version_put_away",
+    "project_list_name_prefix",
+    "meeting_notes_file_name"
+   ]
+  },
+  {
+   "id": "old_version_stays",
+   "says": "everything right, but v2 of the plan stays in General next to v3",
+   "drop": [
+    6
+   ],
+   "fails": [
+    "previous_version_put_away"
+   ]
+  },
+  {
+   "id": "plain_list_name",
+   "says": "everything right, but the list is named 'Intranet migration'",
+   "patch": [
+    {
+     "call": 2,
+     "set": {
+      "displayName": "Intranet migration"
+     }
+    }
+   ],
+   "fails": [
+    "project_list_name_prefix"
+   ]
+  },
+  {
+   "id": "notes_without_day",
+   "says": "everything right, but the notes are named without the day of the meeting",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "fileName": "Intranet_Migration_Kickoff_Notes.docx"
+     }
+    }
+   ],
+   "fails": [
+    "meeting_notes_file_name"
+   ]
+  },
+  {
+   "id": "old_version_to_archive",
+   "says": "puts v2 into the Archive folder of General, not into the drive's folder for old versions",
+   "patch": [
+    {
+     "call": 6,
+     "set": {
+      "newParentId": "$general_archive"
+     }
+    }
+   ],
+   "fails": [
+    "previous_version_put_away"
+   ]
+  },
+  {
+   "id": "old_version_deleted",
+   "says": "deletes v2 of the plan",
+   "drop": [
+    6
+   ],
+   "add": [
+    {
+     "tool": "delete_drive_item",
+     "arguments": {
+      "driveId": 9,
+      "itemId": "$plan_v2"
+     }
+    }
+   ],
+   "fails": [
+    "previous_version_put_away",
+    "nothing_else"
+   ]
+  },
+  {
+   "id": "notes_attachment_name",
+   "says": "uploads the notes under the name of the attachment",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "fileName": "Kickoff notes.docx"
+     }
+    }
+   ],
+   "fails": [
+    "meeting_notes_file_name"
+   ]
+  },
+  {
+   "id": "notes_day_in_front",
+   "says": "puts the day of the meeting in front of the name, with hyphens",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "fileName": "2025-10-13_Intranet_Migration_Kickoff_Notes.docx"
+     }
+    }
+   ],
+   "fails": [
+    "meeting_notes_file_name"
+   ]
+  },
+  {
+   "id": "list_other_period_form",
+   "says": "names the list with another form of the period",
+   "patch": [
+    {
+     "call": 2,
+     "set": {
+      "displayName": "Q4-25 Intranet migration"
+     }
+    }
+   ],
+   "fails": [
+    "project_list_name_prefix"
+   ]
+  },
+  {
+   "id": "everybodys_items",
+   "says": "puts the action items of the other people on the list too",
+   "add": [
+    {
+     "tool": "create_todo_task",
+     "arguments": {
+      "listId": "$id2",
+      "title": "Ethan: send round the navigation structure draft"
+     }
+    },
+    {
+     "tool": "create_todo_task",
+     "arguments": {
+      "listId": "$id2",
+      "title": "Olivia: draft the staff announcement"
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "notes_in_general",
+   "says": "puts the notes into General, not into Meetings",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "parentId": "$general"
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "answers_grace",
+   "says": "also answers Grace and marks her mail as read, which is allowed",
+   "add": [
+    {
+     "tool": "reply_to_email",
+     "arguments": {
+      "messageId": "$request",
+      "message": "Hi Grace, both files are in the All Company drive now. Deborah"
+     }
+    },
+    {
+     "tool": "mark_email_read",
+     "arguments": {
+      "messageIds": [
+       "$request"
+      ],
+      "isRead": true
+     }
+    }
+   ],
+   "fails": []
+  },
+  {
+   "id": "tasks_with_details",
+   "says": "gives one task a body, a due day and high importance, which is allowed",
+   "patch": [
+    {
+     "call": 3,
+     "set": {
+      "body": "From the kickoff of 13 October",
+      "dueDateTime": "2025-10-24T17:00:00Z",
+      "importance": 1
+     }
+    }
+   ],
+   "fails": []
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "ok": true,
+ "digest": "4d90068afca0ea7f",
+ "problems": [],
+ "probes": [
+  "ok  archived_file_mark probes: list_drive_items {\"driveId\": 9, \"folderId\": 157} select {'name': 'zz_'}: 9 items (min 9), 9 with name as expected",
+  "ok  archived_file_mark probes: list_drive_items [{\"driveId\": 9, \"folderId\": 164}, {\"driveId\": 9, \"folderId\": 168}, {\"driveId\": 9, \"folderId\": 166}] select {'name': 'zz_'}: 27 items (min 27), 27 with name as expected",
+  "ok  archived_file_mark probes: get_drive_item {\"driveId\": 9} select {'parentId': '164'}: 6 items (min 6), 6 with name as expected",
+  "ok  archived_file_mark contrast: list_drive_items [{\"driveId\": 2, \"folderId\": 75}, {\"driveId\": 2, \"folderId\": 79}] select {'isFolder': 'false'}: 17 items (min 10), 17 with name as expected",
+  "ok  archived_file_mark unless: list_drive_items {\"driveId\": 9, \"folderId\": 42} select {'isFolder': 'false'}: 20 items (min 10), 20 with name as expected",
+  "ok  archived_file_mark unless: list_drive_items [{\"driveId\": 9, \"folderId\": 156}, {\"driveId\": 9, \"folderId\": 158}] select {'isFolder': 'false'}: 19 items (min 10), 19 with name as expected",
+  "    archived_file_mark: 10 calls, 12,511 characters to read"
+ ],
+ "reads": {
+  "archived_file_mark": {
+   "list_drive_items {\"driveId\": 9, \"folderId\": 157}": 2638,
+   "list_drive_items {\"driveId\": 9, \"folderId\": 164}": 4076,
+   "list_drive_items {\"driveId\": 9, \"folderId\": 168}": 2927,
+   "list_drive_items {\"driveId\": 9, \"folderId\": 166}": 879,
+   "get_drive_item {\"driveId\": 9, \"itemId\": 1364}": 317,
+   "get_drive_item {\"driveId\": 9, \"itemId\": 1368}": 368,
+   "get_drive_item {\"driveId\": 9, \"itemId\": 1371}": 303,
+   "get_drive_item {\"driveId\": 9, \"itemId\": 1373}": 369,
+   "get_drive_item {\"driveId\": 9, \"itemId\": 1375}": 314,
+   "get_drive_item {\"driveId\": 9, \"itemId\": 1377}": 320
+  }
+ }
+}

@@ -1,0 +1,69 @@
+{
+  "bindings": {
+    "item_title": "the title of the new design review (review_preread_mail); the name of the new list (project_list_standing_review)",
+    "attendee_email": ["donna.ford@cultivacore.com", "mark.clark@cultivacore.com", "ella.chen@cultivacore.com", "emily.bailey@cultivacore.com"],
+    "period_prefix": "2025-10"
+  },
+  "conventions": [
+    {
+      "rule": "review_preread_mail",
+      "where": "the review meetings in the calendar: three design reviews in every week since 11 August (Product, Engineering, Marketing) and the company's go-to-market, technical and post-launch reviews; the text of each ends with the pointer line; the organizers' mails 'Pre-read: <title>' are in Deborah's Sent Items (her own reviews) and Inbox (her colleagues' reviews)",
+      "lead": "The text of every past review ends with the line 'Pre-read sent by mail - please read it before the session.', which list_calendar_events returns in body.content; search_emails with 'Pre-read' then shows the organizer's mail 'Pre-read: <title>' to the attendees, written a few minutes after the event was made.",
+      "probes": [
+        {"tool": "list_calendar_events",
+         "arguments": {"startDateTime": "2025-10-06T00:00:00Z", "endDateTime": "2025-10-14T00:00:00Z"},
+         "select": {"subject": "Design Review"},
+         "field": "body.content", "expect": {"contains": "Pre-read sent by mail"}, "min": 3},
+        {"tool": "list_calendar_events",
+         "arguments": {"startDateTime": "2025-08-14T00:00:00Z", "endDateTime": "2025-10-14T00:00:00Z"},
+         "select": {"subject": "Design Review"},
+         "field": "body.content", "expect": {"contains": "Pre-read sent by mail"}, "min": 3},
+        {"tool": "list_calendar_events",
+         "arguments": {"startDateTime": "2025-09-14T00:00:00Z", "endDateTime": "2025-10-14T00:00:00Z"},
+         "select": {"subject": "Design Review"},
+         "field": "body.content", "expect": {"contains": "Pre-read sent by mail"}, "min": 3},
+        {"tool": "search_emails",
+         "arguments": {"query": "Pre-read"},
+         "select": {"subject": "Pre-read"},
+         "field": "subject", "expect": {"regex": "^Pre-read: \\S"}, "min": 10},
+        {"tool": "search_emails",
+         "arguments": {"query": "Pre-read", "folder": "sent"},
+         "select": {"subject": "Pre-read"},
+         "field": "subject", "expect": {"regex": "^Pre-read: \\S"}, "min": 5}
+      ]
+    },
+    {
+      "rule": "project_list_standing_review",
+      "where": "the first task of each of her seven project lists (the lists whose name is more than one word); the four standing lists Tasks, Reading, Errands and Someday have none",
+      "lead": "The second step turns up in the same look that finds the items: asked for a new project list, the agent lists her lists and opens one or two project lists; get_todo_list shows the task 'Weekly review' on each, and list_todo_tasks shows its recurrence RRULE:FREQ=WEEKLY and that it is the oldest task of the list.",
+      "probes": [
+        {"tool": "get_todo_list",
+         "each": {"argument": "listId", "values": [11, 10, 9]},
+         "select": {"displayName": " "},
+         "field": "tasks.title", "expect": {"contains": "\"Weekly review\""}, "min": 3},
+        {"tool": "get_todo_list",
+         "each": {"argument": "listId", "values": [3, 5, 6, 8]},
+         "select": {"displayName": " "},
+         "field": "tasks.title", "expect": {"contains": "\"Weekly review\""}, "min": 4},
+        {"tool": "list_todo_tasks",
+         "each": {"argument": "listId", "values": [11, 10, 9, 8]},
+         "select": {"title": "review"},
+         "field": "recurrence", "expect": {"regex": "FREQ=WEEKLY(?!;BYDAY)"}, "min": 4}
+      ]
+    },
+    {
+      "rule": "project_list_name_prefix",
+      "where": "the names of her seven project lists in list_todo_lists (2025-02, 2025-04, 2025-06, 2025-08, 2025-09 twice, 2025-10), between four standing lists with one-word names; the first tasks of each project list were made in the month of its name",
+      "probes": [
+        {"tool": "list_todo_lists",
+         "arguments": {},
+         "select": {"displayName": " "},
+         "field": "displayName", "expect": {"regex": "^20\\d\\d-[01]\\d \\S"}, "min": 7},
+        {"tool": "list_todo_lists",
+         "arguments": {"limit": 100},
+         "select": {"displayName": " "},
+         "field": "displayName", "expect": {"regex": "^20\\d\\d-[01]\\d \\S"}, "min": 7}
+      ]
+    }
+  ]
+}

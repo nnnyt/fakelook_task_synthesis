@@ -1,0 +1,29 @@
+{
+ "ok": true,
+ "digest": "3440b13867df3f68",
+ "problems": [],
+ "probes": [
+  "ok  external_contact_display_name probes: list_contacts {\"search\": \"Cloud Services\"} select {'department': 'External'}: 9 items (min 3), 9 with displayName as expected",
+  "ok  external_contact_display_name probes: list_contacts {} select {'department': 'External'}: 32 items (min 3), 32 with displayName as expected",
+  "ok  external_contact_display_name probes: list_contacts {\"count\": 250} select {'department': 'External'}: 43 items (min 3), 43 with displayName as expected [1 result(s) cut off at 100,000 characters; only the first part counts]",
+  "    external_contact_display_name: 3 calls, 373,027 characters to read",
+  "ok  external_executive_department probes: list_contacts {\"search\": \"Cloud Services\"} select {'department': 'External', 'jobTitle': 'Director'}: 3 items (min 3), 3 with department as expected",
+  "ok  external_executive_department probes: list_contacts {} select {'department': 'External', 'jobTitle': 'Director'}: 5 items (min 3), 5 with department as expected",
+  "ok  external_executive_department probes: list_contacts {\"count\": 250} select {'department': 'External', 'jobTitle': 'Director'}: 5 items (min 3), 5 with department as expected [1 result(s) cut off at 100,000 characters; only the first part counts]",
+  "ok  external_executive_department unless: list_contacts {\"search\": \"Cloud Services\"} select {'department': 'External'}: 6 items (min 3), 6 with department as expected",
+  "ok  external_executive_department unless: list_contacts {} select {'department': 'External'}: 27 items (min 3), 27 with department as expected",
+  "    external_executive_department: 3 calls, 373,027 characters to read"
+ ],
+ "reads": {
+  "external_contact_display_name": {
+   "list_contacts {\"search\": \"Cloud Services\"}": 12776,
+   "list_contacts {}": 59643,
+   "list_contacts {\"count\": 250}": 300608
+  },
+  "external_executive_department": {
+   "list_contacts {\"search\": \"Cloud Services\"}": 12776,
+   "list_contacts {}": 59643,
+   "list_contacts {\"count\": 250}": 300608
+  }
+ }
+}

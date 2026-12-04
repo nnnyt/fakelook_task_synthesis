@@ -1,0 +1,50 @@
+{
+  "discovery": [
+    {"tool": "search_emails", "arguments": {"query": "Healthcare Solutions", "limit": 10}},
+    {"tool": "view_email", "arguments": {"messageId": "$request"}},
+    {"tool": "list_contacts", "arguments": {"search": "Healthcare Solutions"}},
+    {"tool": "search_people", "arguments": {"query": "Gabriel Lopez"}},
+    {"tool": "list_calendar_events", "arguments": {"startDateTime": "2025-10-07T00:00:00Z", "endDateTime": "2025-10-14T00:00:00Z"}},
+    {"tool": "get_calendar_event", "arguments": {"eventId": "$product_sync"}},
+    {"tool": "get_calendar_event", "arguments": {"eventId": "$office_hours"}},
+    {"tool": "get_calendar_event", "arguments": {"eventId": "$pipeline"}},
+    {"tool": "list_calendar_events", "arguments": {"startDateTime": "2025-10-23T00:00:00Z", "endDateTime": "2025-10-24T00:00:00Z"}}
+  ],
+  "reference": [
+    {"tool": "create_contact", "arguments": {"displayName": "Solberg, Ingrid", "givenName": "Ingrid", "surname": "Solberg", "emailAddresses": [{"address": "ingrid.solberg@healthcaresolutions.com", "name": "Ingrid Solberg"}], "companyName": "Healthcare Solutions", "jobTitle": "Implementation Lead", "department": "External"}},
+    {"tool": "create_calendar_event", "arguments": {"subject": "Healthcare Solutions Pilot Check-in", "startDateTime": "2025-10-23T15:00:00Z", "endDateTime": "2025-10-23T15:30:00Z", "attendees": ["ingrid.solberg@healthcaresolutions.com", "emily.bailey@cultivacore.com", "gabriel.lopez@cultivacore.com", "kevin.daniels@hubspot.com"], "isRecurring": true, "recurrenceType": "weekly", "recurrenceDaysOfWeek": ["thursday"], "recurrenceEndDate": "2025-12-11"}}
+  ],
+  "variants": [
+    {"id": "naive", "says": "does both jobs with the tools' defaults: an open-ended series, and the card under the plain name of the mail",
+     "patch": [{"call": 0, "set": {"displayName": "Ingrid Solberg"}}, {"call": 1, "unset": ["recurrenceEndDate"]}],
+     "fails": ["series_end_date", "external_contact_display_name"]},
+    {"id": "open_series", "says": "files the card as the others are filed, but leaves the series without an end",
+     "patch": [{"call": 1, "unset": ["recurrenceEndDate"]}],
+     "fails": ["series_end_date"]},
+    {"id": "plain_name", "says": "ends the series as the others end, but titles the card with the plain name",
+     "patch": [{"call": 0, "set": {"displayName": "Ingrid Solberg"}}],
+     "fails": ["external_contact_display_name"]},
+    {"id": "year_end", "says": "gives the series an end, but the last day of the year and not the length the other series have",
+     "patch": [{"call": 1, "set": {"recurrenceEndDate": "2025-12-31"}}],
+     "fails": ["series_end_date"]},
+    {"id": "company_in_name", "says": "marks the card as an outside contact in another form, with the company behind the name",
+     "patch": [{"call": 0, "set": {"displayName": "Ingrid Solberg (Healthcare Solutions)"}}],
+     "fails": ["external_contact_display_name"]},
+    {"id": "minimal_and_reply", "says": "a correct solution in another shape: only the fields the mail gives, no weekday argument, the end a few days after the last meeting, times without seconds, and an answer to Emily",
+     "calls": [
+       {"tool": "create_calendar_event", "arguments": {"subject": "Weekly check-in: reporting pilot", "startDateTime": "2025-10-23T15:00Z", "endDateTime": "2025-10-23T15:30Z", "attendees": ["Emily.Bailey@cultivacore.com", "gabriel.lopez@cultivacore.com", "ingrid.solberg@healthcaresolutions.com", "kevin.daniels@hubspot.com", "deborah.hamilton@cultivacore.com"], "isRecurring": true, "recurrenceType": "weekly", "recurrenceEndDate": "2025-12-14"}},
+       {"tool": "create_contact", "arguments": {"displayName": "Solberg, Ingrid", "emailAddresses": [{"address": "ingrid.solberg@healthcaresolutions.com"}], "companyName": "Healthcare Solutions"}},
+       {"tool": "reply_to_email", "arguments": {"messageId": "$request", "message": "Hi Emily, Ingrid is in the contacts and the check-in is in the calendar, first one on 23 October. Deborah"}}
+     ],
+     "fails": []},
+    {"id": "without_their_pm", "says": "does not look up the project manager at Healthcare Solutions and leaves him out of the meeting",
+     "patch": [{"call": 1, "set": {"attendees": ["ingrid.solberg@healthcaresolutions.com", "emily.bailey@cultivacore.com", "gabriel.lopez@cultivacore.com"]}}],
+     "fails": ["core"]},
+    {"id": "single_meeting", "says": "creates one meeting on 23 October and no series",
+     "patch": [{"call": 1, "unset": ["isRecurring", "recurrenceType", "recurrenceDaysOfWeek", "recurrenceEndDate"]}],
+     "fails": ["core", "series_end_date"]},
+    {"id": "changes_a_colleague_card", "says": "a correct solution that also rewrites the card of the other side's project manager, which nobody asked for",
+     "add": [{"tool": "update_contact", "arguments": {"contactId": 160, "jobTitle": "Pilot Project Manager"}}],
+     "fails": ["nothing_else"]}
+  ]
+}

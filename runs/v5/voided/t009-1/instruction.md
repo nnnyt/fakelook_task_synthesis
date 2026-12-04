@@ -1,0 +1,1 @@
+Grace sent her notes and the revised plan from yesterday's intranet migration kickoff. Please file both in the All Company drive the usual way, and open a to-do list for the project with my action items from the notes.

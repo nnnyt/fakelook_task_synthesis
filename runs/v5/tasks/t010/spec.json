@@ -1,0 +1,76 @@
+{
+ "id": "t010",
+ "team": "Product",
+ "rules": "v1",
+ "k": 2,
+ "hint": "as_usual",
+ "conventions": [
+  {
+   "rule": "series_end_date",
+   "area": "calendar",
+   "kind": "value",
+   "scope": "company",
+   "value": "eight_weeks",
+   "says": "In every team, for weekly recurring meetings that are newly set up (a weekly sync, a standup, office hours, a recurring check-in): a series runs for eight weeks: its end date is the day of the eighth meeting, 49 days after the first (any day before a ninth meeting would take place is accepted, 49 to 55 days after the first). A task must start its series on a day for which this differs from the end of the quarter",
+   "applies_to": {
+    "kind": "weekly recurring meetings that are newly set up (a weekly sync, a standup, office hours, a recurring check-in)",
+    "not": "single meetings; series that exist already; daily, monthly and yearly series; all-day absences"
+   },
+   "functions": [
+    "schedule_meeting"
+   ],
+   "parameters": [
+    "recurrenceEndDate"
+   ],
+   "check": "exists (select 1 from recurrence_rules r where r.eventId = calendar_events.id and json_extract(r.range, '$.type') = 'endDate' and json_extract(r.range, '$.endDate') between date(substr(calendar_events.startDateTime, 1, 10), '+49 days') and date(substr(calendar_events.startDateTime, 1, 10), '+55 days'))",
+   "leak": [
+    "\\b8 (weeks|times|occurrences|sessions)",
+    "\\bQ[1-4]\\b",
+    "\\b\\d+ (weeks|times|occurrences|sessions)",
+    "\\buntil\\b",
+    "eight",
+    "end date",
+    "end of (the )?(year|december)",
+    "quarter",
+    "through (the )?end",
+    "two months"
+   ],
+   "naive": "Creates the series without recurrenceEndDate; the application stores a range of type noEnd.",
+   "evidence": "The series of the scope, ended ones and running ones: recurrence_rules.range has type 'endDate' and an endDate that follows the value, for series that start on different dates and weekdays (for quarter_end: series that started early and late in a quarter, so that their lengths differ and only the end is the same; for eight_weeks: ends that are not the end of a quarter). An agent sees it in two ways: get_calendar_event on the series (the id is seriesMasterId of any occurrence in list_calendar_events) returns recurrence.range.endDate, which list_calendar_events does not; and in the list the occurrences of an ended series stop after its end. Two or three series are enough to open. The two series of the base data (events 1 and 4) are numbered with 50 occurrences and belong to the scope only if the world rewrites them.",
+   "applies_when": "The request asks for a weekly meeting and does not say until when it runs or how many times it takes place."
+  },
+  {
+   "rule": "external_contact_display_name",
+   "area": "contacts",
+   "kind": "value",
+   "scope": "company",
+   "value": "surname_first",
+   "says": "In every team, for the contact card of a person who works at an outside company (a customer, vendor or partner): the cards with department 'External': the display name of an outside contact is 'Surname, Given' ({surname} and {given_name} are the surname and the given name of the person the task adds)",
+   "applies_to": {
+    "kind": "the contact card of a person who works at an outside company (a customer, vendor or partner): the cards with department 'External'",
+    "not": "the cards of CultivaCore colleagues, and the employee cards without a department that carry another company's name; their display name stays 'Given Surname'"
+   },
+   "functions": [
+    "add_contact"
+   ],
+   "parameters": [
+    "displayName"
+   ],
+   "check": "displayName = '{surname}, {given_name}'",
+   "leak": [
+    "(listed|shown|filed|titled) (as|under)",
+    "\\w+ \\w+ \\([^)]*(inc|llc|ltd|co|corp|group|studio|firm|agency|solutions|partners)\\b[^)]*\\)",
+    "company (name )?(behind|after|in) the name",
+    "display(ed)? name",
+    "family name first",
+    "in (brackets|parentheses)",
+    "last name first",
+    "sort(ed|s)? by (sur|last )name",
+    "surname first"
+   ],
+   "naive": "Writes displayName as the plain name of the request, 'Given Surname', as create_contact suggests.",
+   "evidence": "contacts.displayName of every card with department 'External' has the form of the value, across all outside companies, job titles and surnames, while givenName and surname hold the plain parts; the cards of CultivaCore colleagues keep 'Given Surname'. An agent sees it with list_contacts search=<the company of the new person> (4 to 11 cards in full, under 20,000 characters) or with list_contacts without arguments (the first 50 cards mix colleagues and outside people); get_contact and search_people return displayName too. The cards must differ in company and surname so that the form is not taken for a property of one company.",
+   "applies_when": "The request names the person, the company and how to reach her, in running text, and does not say how the card is to be titled."
+  }
+ ]
+}

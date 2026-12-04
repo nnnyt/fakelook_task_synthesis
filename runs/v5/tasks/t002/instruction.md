@@ -1,0 +1,1 @@
+Caleb is waiting for my answer on the launch video brief: tell him I approve it, Option B as he suggests. Then answer William Wilson's brief with that and with whichever of his two kickoff slots I'm free for. After that I'm done with William's mail, so get it out of my inbox - all the usual way.

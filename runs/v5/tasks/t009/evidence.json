@@ -1,0 +1,70 @@
+{
+  "bindings": {
+    "superseded_folder_id": 1674,
+    "previous_version_id": 1722,
+    "item_title": "Office_Relocation_Plan_v3.docx",
+    "period_prefix": "2025-10",
+    "meeting_date_compact": "20251010"
+  },
+  "conventions": [
+    {
+      "rule": "previous_version_put_away",
+      "where": "the folder Superseded directly below the root of the All Company drive (9 files: every version before the newest of 7 documents, among them version 1 of the relocation plan) and the same folder of the Product drive (5 files); each working folder holds only the newest version of a document",
+      "lead": "The agent lists the root of the drive to find Announcements and General, and the folder Superseded is in that result between the two; the listing of Announcements shows Travel_Expense_Policy_v3, Brand_Guidelines_v2 and Office_Relocation_Plan_v2 without any version before them, and one list_drive_items call on Superseded (9 files, 2,700 characters) shows those earlier versions, each last modified a few minutes after the next version was made.",
+      "probes": [
+        {"tool": "list_drive_items",
+         "arguments": {"driveId": 9, "folderId": 1674},
+         "select": {"name": "_v1."},
+         "field": "name", "expect": {"regex": "_v1\\.[a-z]+$"}, "min": 7},
+        {"tool": "list_drive_items",
+         "arguments": {"driveId": 2, "folderId": 1675},
+         "select": {"name": "_v1."},
+         "field": "name", "expect": {"regex": "_v1\\.[a-z]+$"}, "min": 4},
+        {"tool": "get_drive_item",
+         "arguments": {"driveId": 9},
+         "each": {"argument": "itemId", "values": [1678, 1681, 1683, 1686, 1688, 1721, 1560]},
+         "select": {"name": "_v1."},
+         "field": "parentId", "expect": {"equals": 1674}, "min": 7}
+      ]
+    },
+    {
+      "rule": "project_list_name_prefix",
+      "where": "the names of her eight project lists in list_todo_lists (2024-11, 2025-01, 2025-03, 2025-06, 2025-08, 2025-09 twice, 2025-10), between four standing lists with one-word names; the first task of each project list was made in the month of its name",
+      "probes": [
+        {"tool": "list_todo_lists",
+         "arguments": {},
+         "select": {"displayName": " "},
+         "field": "displayName", "expect": {"regex": "^20\\d\\d-[01]\\d \\S"}, "min": 8},
+        {"tool": "list_todo_lists",
+         "arguments": {"limit": 100},
+         "select": {"displayName": " "},
+         "field": "displayName", "expect": {"regex": "^20\\d\\d-[01]\\d \\S"}, "min": 8}
+      ]
+    },
+    {
+      "rule": "meeting_notes_file_name",
+      "where": "the notes in General/Meetings of the All Company drive (11 files of 8 different meetings, July to October 2025, as docx, pdf and txt), and the notes that lie in General, General/Resources and System Announcements/Maintenance",
+      "probes": [
+        {"tool": "list_drive_items",
+         "arguments": {"driveId": 9, "folderId": 158},
+         "select": {"name": "Notes"},
+         "field": "name", "expect": {"regex": "_20\\d{6}\\.[A-Za-z]+$"}, "min": 11},
+        {"tool": "list_drive_items",
+         "arguments": {"driveId": 9, "folderId": 158, "top": 250},
+         "select": {"name": "Notes"},
+         "field": "name", "expect": {"regex": "_20\\d{6}\\.[A-Za-z]+$"}, "min": 11},
+        {"tool": "list_drive_items",
+         "arguments": [{"driveId": 9, "folderId": 41}, {"driveId": 9, "folderId": 161}, {"driveId": 9, "folderId": 163}],
+         "select": {"name": "Notes"},
+         "field": "name", "expect": {"regex": "_20\\d{6}\\.[A-Za-z]+$"}, "min": 3}
+      ],
+      "contrast": [
+        {"tool": "get_drive_item",
+         "arguments": {"driveId": 2},
+         "each": {"argument": "itemId", "values": [1716, 1717, 1718, 1719, 1720, 327]},
+         "select": {"name": "Notes"},
+         "field": "name", "expect": {"regex": "^(?!\\d{4}-\\d{2}-\\d{2}_)(?!.*_?20\\d{6}\\.)"}, "min": 6}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "bindings": {"item_title": "Campus Hiring"},
+  "conventions": [
+    {
+      "rule": "task_reminder_before_due",
+      "where": "every task with a due time on Deborah's to-do lists (29 tasks on 7 lists, created June to October): the default list, the planned smart list, and each project list",
+      "probes": [
+        {"tool": "list_todo_tasks", "arguments": {},
+         "select": {"dueDateTime.timeZone": "UTC"},
+         "field": "reminderDateTime.dateTime", "expect": {"regex": "T09:00:00"}, "min": 5},
+        {"tool": "list_todo_tasks", "arguments": [{"listId": 4}, {"listId": 5}, {"listId": 6}, {"listId": 7}],
+         "select": {"dueDateTime.timeZone": "UTC"},
+         "field": "reminderDateTime.dateTime", "expect": {"regex": "T09:00:00"}, "min": 12},
+        {"tool": "list_todo_smart_list_tasks", "arguments": {"smartListType": "planned"},
+         "select": {"tasks.dueDateTime.timeZone": "UTC"},
+         "field": "tasks.reminderDateTime.dateTime", "expect": {"regex": "^\\[(\"\\d{4}-\\d\\d-\\d\\dT09:00:00Z\"(, )?)+\\]$"}, "min": 3}
+      ]
+    },
+    {
+      "rule": "recurring_task_colour",
+      "where": "the tasks with a recurrence on her lists (13: daily, weekdays, weekly, monthly; standing lists and project lists), next to the tasks without one on the same lists",
+      "probes": [
+        {"tool": "list_todo_tasks", "arguments": {},
+         "select": {"recurrence": "RRULE"},
+         "field": "categories", "expect": {"contains": "Orange category"}, "min": 3},
+        {"tool": "list_todo_tasks", "arguments": [{"listId": 4}, {"listId": 5}, {"listId": 6}, {"listId": 7}],
+         "select": {"recurrence": "RRULE"},
+         "field": "categories", "expect": {"contains": "Orange category"}, "min": 8}
+      ],
+      "unless": [
+        {"tool": "list_todo_tasks", "arguments": {},
+         "select": {"createdDateTime": "2025"}, "exclude": {"recurrence": "RRULE"},
+         "field": "categories", "expect": {"equals": null}, "min": 5},
+        {"tool": "list_todo_tasks", "arguments": [{"listId": 4}, {"listId": 5}, {"listId": 6}, {"listId": 7}],
+         "select": {"createdDateTime": "2025"}, "exclude": {"recurrence": "RRULE"},
+         "field": "categories", "expect": {"equals": null}, "min": 12}
+      ]
+    },
+    {
+      "rule": "project_list_standing_review",
+      "where": "the oldest task of each of her four project lists (Admin Portal Launch, Recommendation Engine Release, Notification Service Rollout, Pricing Page Redesign); the standing lists Tasks, Errands and Reading have no such task",
+      "lead": "Asked for a new project list, the agent lists her lists (list_todo_lists) and reads the project lists among them; the same look that shows their tasks (list_todo_tasks, or get_todo_list by title) shows the second step: one task of the same title on each, the first one made, with its recurrence.",
+      "probes": [
+        {"tool": "list_todo_tasks", "arguments": [{"listId": 4}, {"listId": 5}, {"listId": 6}, {"listId": 7}],
+         "select": {"title": "Monthly status report"},
+         "field": "recurrence", "expect": {"contains": "FREQ=MONTHLY"}, "min": 4},
+        {"tool": "list_todo_tasks", "arguments": [{"listId": 5, "sortBy": "createdDateTime", "sortDirection": "asc", "limit": 5}, {"listId": 6, "sortBy": "createdDateTime", "sortDirection": "asc", "limit": 5}, {"listId": 7, "sortBy": "createdDateTime", "sortDirection": "asc", "limit": 5}],
+         "select": {"title": "Monthly status report"},
+         "field": "recurrence", "expect": {"contains": "FREQ=MONTHLY"}, "min": 3}
+      ]
+    }
+  ]
+}

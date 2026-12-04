@@ -1,0 +1,1 @@
+David Washington is out until Thursday and asked me to send the first Finance status mail on SmartBudget Billing Readiness in his place. His mail from yesterday evening says what goes in and who gets it; please send it today from my account, the way these always go out.

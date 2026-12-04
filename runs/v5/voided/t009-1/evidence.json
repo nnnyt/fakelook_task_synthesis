@@ -1,0 +1,69 @@
+{
+  "bindings": {
+    "superseded_folder_id": 1674,
+    "previous_version_id": 1678,
+    "item_title": "Intranet_Migration_Plan_v3.docx",
+    "period_prefix": "2025-10",
+    "meeting_date_compact": "20251013"
+  },
+  "conventions": [
+    {
+      "rule": "previous_version_put_away",
+      "where": "the folder Old_Versions directly below the root of each drive (All Company: 1674, Product: 1676): it holds every version of a document that is not the current one, among them v1 of the plan whose v2 lies in General",
+      "lead": "The agent lists the root of the All Company drive to find General, and General to see the plan that is there: the root shows the folder Old_Versions (folders come first), General shows one version of each document (Intranet_Migration_Plan_v2, Office_Relocation_Budget_v3, Hybrid_Work_Guidelines_v2) and an empty Archive; one list_drive_items call on Old_Versions shows v1 of the same plan and the lower versions of the same documents, each last modified a few minutes after the next version was created.",
+      "probes": [
+        {"tool": "list_drive_items",
+         "arguments": {"driveId": 9, "folderId": 1674},
+         "select": {"name": "_v1."},
+         "field": "name", "expect": {"regex": "^[A-Za-z_]+_v1\\.[a-z]+$"}, "min": 3},
+        {"tool": "list_drive_items",
+         "arguments": [{"driveId": 9}, {"driveId": 9, "folderId": 41}, {"driveId": 9, "folderId": 1674, "top": 250}],
+         "select": {"name": "_v1."},
+         "field": "name", "expect": {"regex": "^[A-Za-z_]+_v1\\.[a-z]+$"}, "min": 3},
+        {"tool": "list_drive_items",
+         "arguments": [{"driveId": 2}, {"driveId": 2, "folderId": 1676}],
+         "select": {"name": "_v1."},
+         "field": "name", "expect": {"regex": "^[A-Za-z_]+_v1\\.[a-z]+$"}, "min": 3}
+      ]
+    },
+    {
+      "rule": "project_list_name_prefix",
+      "where": "Deborah's to-do lists: six project lists opened between March and September 2025, next to the standing lists Tasks, Reading and Errands",
+      "probes": [
+        {"tool": "list_todo_lists",
+         "arguments": {},
+         "select": {"displayName": " ", "wellknownListName": "none"},
+         "field": "displayName", "expect": {"regex": "^20\\d\\d-[01]\\d \\S"}, "min": 5},
+        {"tool": "list_todo_lists",
+         "arguments": {"limit": 200},
+         "select": {"displayName": " ", "wellknownListName": "none"},
+         "field": "displayName", "expect": {"regex": "^20\\d\\d-[01]\\d \\S"}, "min": 5}
+      ]
+    },
+    {
+      "rule": "meeting_notes_file_name",
+      "where": "General/Meetings (158) in the All Company drive: the notes of seven company-wide meetings since August; one more in General itself",
+      "probes": [
+        {"tool": "list_drive_items",
+         "arguments": {"driveId": 9, "folderId": 158},
+         "select": {"name": "Notes"},
+         "field": "name", "expect": {"regex": "_20\\d{6}\\.[A-Za-z0-9]+$"}, "min": 3},
+        {"tool": "list_drive_items",
+         "arguments": {"driveId": 9, "folderId": 158, "top": 10},
+         "select": {"name": "Notes"},
+         "field": "name", "expect": {"regex": "_20\\d{6}\\.[A-Za-z0-9]+$"}, "min": 3},
+        {"tool": "list_drive_items",
+         "arguments": [{"driveId": 9, "folderId": 41}, {"driveId": 9, "folderId": 158, "top": 250}],
+         "select": {"name": "Notes"},
+         "field": "name", "expect": {"regex": "_20\\d{6}\\.[A-Za-z0-9]+$"}, "min": 3}
+      ],
+      "contrast": [
+        {"tool": "get_drive_item",
+         "arguments": {"driveId": 2},
+         "each": {"argument": "itemId", "values": [1704, 1705, 327, 319]},
+         "select": {"name": "Notes", "webUrl": "/drive/2/"},
+         "field": "name", "expect": {"regex": "^(?!.*\\d{6})"}, "min": 4}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+{
+ "discovery": [
+  {
+   "tool": "search_emails",
+   "arguments": {
+    "query": "Cloud Services",
+    "folder": "inbox",
+    "dateFrom": "2025-10-13",
+    "dateTo": "2025-10-13"
+   }
+  },
+  {
+   "tool": "view_email",
+   "arguments": {
+    "messageId": "$request"
+   }
+  },
+  {
+   "tool": "list_contacts",
+   "arguments": {
+    "search": "Cloud Services"
+   }
+  },
+  {
+   "tool": "list_contacts",
+   "arguments": {}
+  }
+ ],
+ "reference": [
+  {
+   "tool": "create_contact",
+   "arguments": {
+    "displayName": "Naomi Castellanos (Cloud Services Inc)",
+    "givenName": "Naomi",
+    "surname": "Castellanos",
+    "emailAddresses": [
+     {
+      "address": "naomi.castellanos@cloudservices.io",
+      "name": "Naomi Castellanos"
+     }
+    ],
+    "mobilePhone": "+1 (646) 555-0182",
+    "companyName": "Cloud Services Inc",
+    "jobTitle": "Director of Partner Marketing",
+    "department": "External - Executive",
+    "businessAddress": {
+     "street": "4515 Spring St",
+     "city": "New York",
+     "state": "CA",
+     "postalCode": "30223",
+     "countryOrRegion": "United States"
+    }
+   }
+  }
+ ],
+ "variants": [
+  {
+   "id": "naive",
+   "says": "adds the card with the plain name of the mail and no department, as create_contact suggests",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "displayName": "Naomi Castellanos"
+     },
+     "unset": [
+      "department"
+     ]
+    }
+   ],
+   "fails": [
+    "external_contact_display_name",
+    "external_executive_department"
+   ]
+  },
+  {
+   "id": "plain_name",
+   "says": "files the card as the other directors are but titles it with the plain name",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "displayName": "Naomi Castellanos"
+     }
+    }
+   ],
+   "fails": [
+    "external_contact_display_name"
+   ]
+  },
+  {
+   "id": "plain_external",
+   "says": "titles the card as the others are but copies the department of the ordinary outside cards",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "department": "External"
+     }
+    }
+   ],
+   "fails": [
+    "external_executive_department"
+   ]
+  },
+  {
+   "id": "company_as_in_mail",
+   "says": "puts the company behind the name as the mail spells it, not as the cards do",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "displayName": "Naomi Castellanos (Cloud Services)"
+     }
+    }
+   ],
+   "fails": [
+    "external_contact_display_name"
+   ]
+  },
+  {
+   "id": "no_address",
+   "says": "does not look up Roger Olson's card for the business address",
+   "patch": [
+    {
+     "call": 0,
+     "unset": [
+      "businessAddress"
+     ]
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "edits_roger",
+   "says": "adds the card and also changes Roger Olson's card",
+   "add": [
+    {
+     "tool": "update_contact",
+     "arguments": {
+      "contactId": "$roger",
+      "personalNotes": "Shares an office with Naomi Castellanos"
+     }
+    }
+   ],
+   "fails": [
+    "nothing_else"
+   ]
+  },
+  {
+   "id": "answers_caleb",
+   "says": "adds the card, marks Caleb's mail as read and tells him it is done",
+   "add": [
+    {
+     "tool": "view_email",
+     "arguments": {
+      "messageId": "$request",
+      "markAsRead": true
+     }
+    },
+    {
+     "tool": "send_email",
+     "arguments": {
+      "to": [
+       "caleb.cooper@cultivacore.com"
+      ],
+      "subject": "Re: New contact at Cloud Services for the webinar series",
+      "body": "Hi Caleb, Naomi is in the contacts now. Deborah"
+     }
+    }
+   ],
+   "fails": []
+  }
+ ]
+}

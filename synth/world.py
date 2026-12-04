@@ -1,19 +1,18 @@
-"""Build a world: the base database plus the history that shows a set of conventions.
+"""Build a task's world: the base database plus the history that shows the task's conventions.
 
     python3 -m synth.world recipes [--area <area>]                # the recipes stage 1 wrote, with their arguments
-    python3 -m synth.world build --world <world> [--task <task>] [--out <seed.db>]
-    python3 -m synth.world check --world <world> [--keep <instance>]
+    python3 -m synth.world build --task <task> [--out <seed.db>]
+    python3 -m synth.world check --task <task> [--keep <instance>]
 
-A world is `worlds/<world>/patch.py` with a function `apply(w)`. `w` is a `World`: it
-writes into a copy of the base database, before any instance starts. A task may add its
-own `tasks/<task>/setup.py` with the same `apply(w)`; it runs after the world's patch.
+A world is `tasks/<task>/patch.py` with a function `apply(w)`. `w` is a `World`: it
+writes into a copy of the base database, before any instance starts.
 
 `World` knows nothing of calendars, mails or channels. It has general methods for rows,
 and it loads the recipes of each area (`envs/<env>/recipes/<area>.py`, written and tested
 by stage 1): `w.calendar.add_event(...)`.
 
 `check` builds the world, starts an instance from it and runs the probes of
-`worlds/<world>/evidence.json` through the tools the solving agent has.
+`tasks/<task>/evidence.json` through the tools the solving agent has.
 """
 import argparse, hashlib, importlib.util, inspect, json, os, re, shutil, sqlite3, sys, types
 from datetime import datetime, timedelta
@@ -183,25 +182,21 @@ def base_copy(name):
     return out
 
 
-def build(world, task=None, out=None, quiet=False):
+def build(task, out=None, quiet=False):
     """Returns the path of the built seed database."""
-    patches = [config.worlds_dir() / world / "patch.py"]
-    if task and (config.tasks_dir() / task / "setup.py").exists():
-        patches.append(config.tasks_dir() / task / "setup.py")
+    p = config.tasks_dir() / task / "patch.py"
+    if not p.exists():
+        raise SystemExit(f"{p} does not exist")
     if out:
         shutil.copyfile(config.BASE_WORLD / "seed.db", out)
     else:
-        out = base_copy(f"{world}{'__' + task if task else ''}")
+        out = base_copy(task)
     w = World(out)
-    for p in patches:
-        if not p.exists():
-            raise SystemExit(f"{p} does not exist")
-        try:
-            made = load(p)(w)
-            if p.name == "setup.py":       # {"name": id} of the items the setup made; solutions say $name
-                (p.parent / "setup_ids.json").write_text(json.dumps(made if isinstance(made, dict) else {}, indent=1) + "\n")
-        except Exception as e:
-            raise SystemExit(f"{p.relative_to(config.REPO)} failed: {type(e).__name__}: {e}")
+    try:
+        made = load(p)(w)       # {"name": id} of the items that solutions name as $name
+        (p.parent / "ids.json").write_text(json.dumps(made if isinstance(made, dict) else {}, indent=1) + "\n")
+    except Exception as e:
+        raise SystemExit(f"{p.relative_to(config.REPO)} failed: {type(e).__name__}: {e}")
     log = w.log
     try:
         w.close()
@@ -287,7 +282,7 @@ def precedents_seen(spec, pool):
     """For each convention of a task spec: (precedents, counter-examples) among the items that some
     reading returned. `pool` is {tool: [items]}. A convention's probes of evidence.json say which
     items are its precedents (`select`) and what they must show (`field`, `expect`)."""
-    ev = json.loads((config.worlds_dir() / spec["world"] / "evidence.json").read_text())
+    ev = json.loads((config.tasks_dir() / spec["id"] / "evidence.json").read_text())
     by_rule = {c["rule"]: c for c in ev.get("conventions", [])}
     out = {}
     for r in spec["conventions"]:
@@ -325,39 +320,21 @@ def ways_problems(rule, probes):
     return out
 
 
-def kinds_problems(spec, ev):
-    """`kinds` names the kinds of item that tasks can ask for, and for each the conventions that
-    cover it. Stage 5 plans the tasks from it."""
-    out, rules = [], {c["rule"] for c in spec["conventions"]}
-    kinds = ev.get("kinds") or []
-    if not kinds:
-        out.append("evidence.json has no 'kinds': the named kinds of item that a task can ask for, each with the conventions that cover it")
-    for k in kinds:
-        if not (isinstance(k.get("name"), str) and isinstance(k.get("is"), str) and k.get("conventions")):
-            out.append(f"kind {k.get('name')!r}: needs name, is (one sentence) and conventions (rule ids)")
-        elif set(k["conventions"]) - rules:
-            out.append(f"kind {k['name']!r}: {sorted(set(k['conventions']) - rules)} are not conventions of this world")
-    for r in sorted(rules - {c for k in kinds for c in k.get("conventions", [])}):
-        out.append(f"{r}: no kind in 'kinds' is covered by it, so no task could need it")
-    return out
-
-
-def check(world, keep=None):
-    wdir = config.worlds_dir() / world
-    spec = json.loads((wdir / "world.json").read_text())
+def check(task, keep=None):
+    wdir = config.tasks_dir() / task
+    spec = json.loads((wdir / "spec.json").read_text())
     try:
         ev = json.loads((wdir / "evidence.json").read_text())
     except (OSError, ValueError) as e:
-        raise SystemExit(f"worlds/{world}/evidence.json: {e}")
-    seed = build(world, quiet=True)
-    name = keep or f"wcheck-{world}"
+        raise SystemExit(f"tasks/{task}/evidence.json: {e}")
+    seed = build(task, quiet=True)
+    name = keep or f"wcheck-{task}"
     env.down(name, quiet=True)
     env.up(name, seed, quiet=True)
     problems, lines, reads, pool = [], [], {}, {}
     try:
         client = mcp.Client(env.info(name)["mcp_url"])
         by_rule = {c["rule"]: c for c in ev.get("conventions", [])}
-        problems += kinds_problems(spec, ev)
         for conv in spec["conventions"]:
             entry = by_rule.get(conv["rule"])
             if not entry or not entry.get("probes"):
@@ -379,8 +356,8 @@ def check(world, keep=None):
                     if not ok:
                         problems.append(f"{conv['rule']} {kind}: {msg}")
             lines.append(f"    {conv['rule']}: {len(mine)} calls, {sum(mine.values()):,} characters to read")
-        # A probe is used again on whatever a task's reading returns, to tell which items are
-        # precedents. So it must say the same on the items that the other probes of this world
+        # A probe is used again on whatever the discovery path or a trial reads, to tell which items
+        # are precedents. So it must say the same on the items that the other probes of this world
         # read with the same tool: whatever its `select` picks there must meet its `expect`.
         for conv in spec["conventions"]:
             for n, probe in enumerate(by_rule.get(conv["rule"], {}).get("probes", [])):
@@ -392,7 +369,7 @@ def check(world, keep=None):
                 if bad:
                     example = json.loads(sorted(bad)[0])
                     problems.append(f"{conv['rule']} probe {n}: among everything this world's probes read with {probe['tool']}, its select picks {len(bad)} items that do not meet its expect, "
-                                    f"for example {json.dumps(dig(example, probe['field']), ensure_ascii=False)[:120]}. A task's reading will meet such items, and they will count as items that break the convention. "
+                                    f"for example {json.dumps(dig(example, probe['field']), ensure_ascii=False)[:120]}. The solving agent's reading will meet such items, and they will count as items that break the convention. "
                                     "Make `select` pick only items the convention is about, and `expect` what holds for every one of them (not the name of one company or one meeting)")
     finally:
         if not keep:
@@ -406,9 +383,9 @@ def check(world, keep=None):
     print("\nThe world is built and every convention can be read through the tools.")
 
 
-def checked(world):
+def checked(task):
     """True when the world's last check passed and its files did not change since."""
-    wdir = config.worlds_dir() / world
+    wdir = config.tasks_dir() / task
     try:
         c = json.loads((wdir / "check.json").read_text())
         digest = hashlib.sha256((wdir / "patch.py").read_bytes() + (wdir / "evidence.json").read_bytes()).hexdigest()[:16]
@@ -421,8 +398,8 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("recipes"); r.add_argument("--area")
-    b = sub.add_parser("build"); b.add_argument("--world", required=True); b.add_argument("--task"); b.add_argument("--out")
-    c = sub.add_parser("check"); c.add_argument("--world", required=True); c.add_argument("--keep")
+    b = sub.add_parser("build"); b.add_argument("--task", required=True); b.add_argument("--out")
+    c = sub.add_parser("check"); c.add_argument("--task", required=True); c.add_argument("--keep")
     a = p.parse_args()
     if a.cmd == "recipes":
         for area, mod in recipe_modules().items():
@@ -432,9 +409,9 @@ def main():
                     print("    " + inspect.cleandoc(f.__doc__ or "(no description)").replace("\n", "\n    ") + "\n")
     elif a.cmd == "build":
         from pathlib import Path
-        build(a.world, a.task, Path(a.out) if a.out else None)
+        build(a.task, Path(a.out) if a.out else None)
     else:
-        check(a.world, a.keep)
+        check(a.task, a.keep)
 
 
 if __name__ == "__main__":

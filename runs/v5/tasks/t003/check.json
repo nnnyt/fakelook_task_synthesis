@@ -1,0 +1,35 @@
+{
+ "ok": true,
+ "digest": "666a8ea057f011b3",
+ "problems": [],
+ "probes": [
+  "ok  optional_invitation_response probes: list_calendar_events {\"startDateTime\": \"2025-10-07T00:00:00Z\", \"endDateTime\": \"2025-10-14T00:00:00Z\"} select {'attendees': '\"address\": \"deborah.hamilton@cultivacore.com\"}, \"type\": \"optional\"'}: 4 items (min 3), 4 with attendees as expected [1 result(s) cut off at 100,000 characters; only the first part counts]",
+  "ok  optional_invitation_response probes: list_calendar_events {\"startDateTime\": \"2025-08-14T00:00:00Z\", \"endDateTime\": \"2025-10-14T00:00:00Z\"} select {'attendees': '\"address\": \"deborah.hamilton@cultivacore.com\"}, \"type\": \"optional\"'}: 6 items (min 3), 6 with attendees as expected [1 result(s) cut off at 100,000 characters; only the first part counts]",
+  "ok  optional_invitation_response probes: list_calendar_events {\"startDateTime\": \"2025-09-14T00:00:00Z\", \"endDateTime\": \"2025-10-14T00:00:00Z\"} select {'attendees': '\"address\": \"deborah.hamilton@cultivacore.com\"}, \"type\": \"optional\"'}: 4 items (min 3), 4 with attendees as expected [1 result(s) cut off at 100,000 characters; only the first part counts]",
+  "ok  optional_invitation_response probes: list_calendar_events {} select {'attendees': '\"address\": \"deborah.hamilton@cultivacore.com\"}, \"type\": \"optional\"'}: 5 items (min 3), 5 with attendees as expected",
+  "ok  optional_invitation_response unless: list_calendar_events {\"startDateTime\": \"2025-10-07T00:00:00Z\", \"endDateTime\": \"2025-10-14T00:00:00Z\"} select {'attendees': '\"address\": \"deborah.hamilton@cultivacore.com\"}, \"type\": \"required\"'}: 5 items (min 3), 5 with attendees as expected [1 result(s) cut off at 100,000 characters; only the first part counts]",
+  "ok  optional_invitation_response unless: list_calendar_events {\"startDateTime\": \"2025-08-14T00:00:00Z\", \"endDateTime\": \"2025-10-14T00:00:00Z\"} select {'attendees': '\"address\": \"deborah.hamilton@cultivacore.com\"}, \"type\": \"required\"'}: 7 items (min 3), 7 with attendees as expected [1 result(s) cut off at 100,000 characters; only the first part counts]",
+  "ok  optional_invitation_response unless: list_calendar_events {} select {'attendees': '\"address\": \"deborah.hamilton@cultivacore.com\"}, \"type\": \"required\"'}: 6 items (min 3), 6 with attendees as expected",
+  "    optional_invitation_response: 4 calls, 1,491,581 characters to read",
+  "ok  large_meeting_room probes: list_calendar_events {\"startDateTime\": \"2025-10-07T00:00:00Z\", \"endDateTime\": \"2025-10-14T00:00:00Z\"} select {'subject': 'HR: ', 'attendees.type': '\"required\", \"required\", \"required\", \"required\", \"required\", \"required\", \"required\", \"required\"'}: 3 items (min 3), 3 with location.displayName as expected [1 result(s) cut off at 100,000 characters; only the first part counts]",
+  "ok  large_meeting_room probes: list_calendar_events {\"startDateTime\": \"2025-08-14T00:00:00Z\", \"endDateTime\": \"2025-10-14T00:00:00Z\"} select {'subject': 'HR: ', 'attendees.type': '\"required\", \"required\", \"required\", \"required\", \"required\", \"required\", \"required\", \"required\"'}: 5 items (min 3), 5 with location.displayName as expected [1 result(s) cut off at 100,000 characters; only the first part counts]",
+  "ok  large_meeting_room probes: list_calendar_events {\"startDateTime\": \"2025-09-14T00:00:00Z\", \"endDateTime\": \"2025-10-14T00:00:00Z\"} select {'subject': 'HR: ', 'attendees.type': '\"required\", \"required\", \"required\", \"required\", \"required\", \"required\", \"required\", \"required\"'}: 3 items (min 3), 3 with location.displayName as expected [1 result(s) cut off at 100,000 characters; only the first part counts]",
+  "ok  large_meeting_room contrast: list_calendar_events {\"startDateTime\": \"2025-10-07T00:00:00Z\", \"endDateTime\": \"2025-10-14T00:00:00Z\"} select {'attendees.type': '\"required\", \"required\", \"required\", \"required\", \"required\", \"required\", \"required\", \"required\"'}: 2 items (min 2), 2 with location.displayName as expected [1 result(s) cut off at 100,000 characters; only the first part counts]",
+  "ok  large_meeting_room unless: list_calendar_events {\"startDateTime\": \"2025-10-07T00:00:00Z\", \"endDateTime\": \"2025-10-14T00:00:00Z\"} select {'subject': 'HR: '}: 2 items (min 2), 2 with location as expected [1 result(s) cut off at 100,000 characters; only the first part counts]",
+  "ok  large_meeting_room unless: list_calendar_events {\"startDateTime\": \"2025-08-14T00:00:00Z\", \"endDateTime\": \"2025-10-14T00:00:00Z\"} select {'subject': 'HR: '}: 3 items (min 3), 3 with location as expected [1 result(s) cut off at 100,000 characters; only the first part counts]",
+  "    large_meeting_room: 3 calls, 1,425,326 characters to read"
+ ],
+ "reads": {
+  "optional_invitation_response": {
+   "list_calendar_events {\"endDateTime\": \"2025-10-14T00:00:00Z\", \"startDateTime\": \"2025-10-07T00:00:00Z\"}": 103689,
+   "list_calendar_events {\"endDateTime\": \"2025-10-14T00:00:00Z\", \"startDateTime\": \"2025-08-14T00:00:00Z\"}": 829353,
+   "list_calendar_events {\"endDateTime\": \"2025-10-14T00:00:00Z\", \"startDateTime\": \"2025-09-14T00:00:00Z\"}": 492284,
+   "list_calendar_events {}": 66255
+  },
+  "large_meeting_room": {
+   "list_calendar_events {\"endDateTime\": \"2025-10-14T00:00:00Z\", \"startDateTime\": \"2025-10-07T00:00:00Z\"}": 103689,
+   "list_calendar_events {\"endDateTime\": \"2025-10-14T00:00:00Z\", \"startDateTime\": \"2025-08-14T00:00:00Z\"}": 829353,
+   "list_calendar_events {\"endDateTime\": \"2025-10-14T00:00:00Z\", \"startDateTime\": \"2025-09-14T00:00:00Z\"}": 492284
+  }
+ }
+}

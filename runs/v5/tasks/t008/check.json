@@ -1,0 +1,21 @@
+{
+ "ok": true,
+ "digest": "a908b23f6482a7f2",
+ "problems": [],
+ "probes": [
+  "ok  customer_meeting_category probes: list_calendar_events {\"startDateTime\": \"2025-10-07T00:00:00Z\", \"endDateTime\": \"2025-10-14T00:00:00Z\"} select {'location.displayName': 'Microsoft Teams Meeting'}: 6 items (min 5), 6 with categories as expected",
+  "ok  customer_meeting_category probes: list_calendar_events {\"startDateTime\": \"2025-08-15T00:00:00Z\", \"endDateTime\": \"2025-10-14T00:00:00Z\"} select {'location.displayName': 'Microsoft Teams Meeting'}: 5 items (min 4), 5 with categories as expected [1 result(s) cut off at 100,000 characters; only the first part counts]",
+  "ok  customer_meeting_category probes: list_calendar_events {\"startDateTime\": \"2025-09-14T00:00:00Z\", \"endDateTime\": \"2025-10-14T00:00:00Z\"} select {'location.displayName': 'Microsoft Teams Meeting'}: 4 items (min 3), 4 with categories as expected [1 result(s) cut off at 100,000 characters; only the first part counts]",
+  "ok  customer_meeting_category probes: list_calendar_events [{\"startDateTime\": \"2025-09-22T00:00:00Z\", \"endDateTime\": \"2025-09-23T00:00:00Z\"}, {\"startDateTime\": \"2025-10- select {'location.displayName': 'Microsoft Teams Meeting'}: 3 items (min 3), 3 with categories as expected",
+  "    customer_meeting_category: 5 calls, 1,189,804 characters to read"
+ ],
+ "reads": {
+  "customer_meeting_category": {
+   "list_calendar_events {\"endDateTime\": \"2025-10-14T00:00:00Z\", \"startDateTime\": \"2025-10-07T00:00:00Z\"}": 85912,
+   "list_calendar_events {\"endDateTime\": \"2025-10-14T00:00:00Z\", \"startDateTime\": \"2025-08-15T00:00:00Z\"}": 643644,
+   "list_calendar_events {\"endDateTime\": \"2025-10-14T00:00:00Z\", \"startDateTime\": \"2025-09-14T00:00:00Z\"}": 411305,
+   "list_calendar_events {\"endDateTime\": \"2025-09-23T00:00:00Z\", \"startDateTime\": \"2025-09-22T00:00:00Z\"}": 38444,
+   "list_calendar_events {\"endDateTime\": \"2025-10-22T00:00:00Z\", \"startDateTime\": \"2025-10-21T00:00:00Z\"}": 10499
+  }
+ }
+}

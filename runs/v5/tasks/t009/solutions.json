@@ -1,0 +1,522 @@
+{
+ "discovery": [
+  {
+   "tool": "search_emails",
+   "arguments": {
+    "from": "Grace Watson",
+    "limit": 5
+   }
+  },
+  {
+   "tool": "view_email",
+   "arguments": {
+    "messageId": "$request"
+   }
+  },
+  {
+   "tool": "list_email_attachments",
+   "arguments": {
+    "messageId": "$request"
+   }
+  },
+  {
+   "tool": "list_drives",
+   "arguments": {}
+  },
+  {
+   "tool": "list_drive_items",
+   "arguments": {
+    "driveId": 2
+   }
+  },
+  {
+   "tool": "list_drive_items",
+   "arguments": {
+    "driveId": "$drive"
+   }
+  },
+  {
+   "tool": "list_drive_items",
+   "arguments": {
+    "driveId": "$drive",
+    "folderId": "$announcements"
+   }
+  },
+  {
+   "tool": "list_drive_items",
+   "arguments": {
+    "driveId": "$drive",
+    "folderId": "$general"
+   }
+  },
+  {
+   "tool": "list_drive_items",
+   "arguments": {
+    "driveId": "$drive",
+    "folderId": "$meetings"
+   }
+  },
+  {
+   "tool": "list_drive_items",
+   "arguments": {
+    "driveId": "$drive",
+    "folderId": "$superseded"
+   }
+  },
+  {
+   "tool": "list_todo_lists",
+   "arguments": {}
+  }
+ ],
+ "reference": [
+  {
+   "tool": "upload_drive_item",
+   "arguments": {
+    "driveId": "$drive",
+    "parentId": "$announcements",
+    "fileName": "Office_Relocation_Plan_v3.docx",
+    "content": "T2ZmaWNlIFJlbG9jYXRpb24gUGxhbiAodjMpClJldmlzZWQgaW4gdGhlIGtpY2tvZmYgb2YgMTAgT2N0b2Jlci4KCjEuIE5ldyBvZmZpY2U6IDR0aCBhbmQgNXRoIGZsb29yLCAxOCBIYXJib3VyIFN0cmVldC4gTGVhc2Ugc3RhcnRzIDEgRGVjZW1iZXIuCjIuIEZsb29yIHBsYW46IFByb2R1Y3QgYW5kIEVuZ2luZWVyaW5nIG9uIHRoZSA1dGggZmxvb3IsIGFsbCBvdGhlciB0ZWFtcyBvbiB0aGUgNHRoLiBUd28gZGVtbyByb29tcyBvbiB0aGUgNXRoIGZsb29yLCBvbmUgb2YgdGhlbSBzdGF5cyB3aXRoIFByb2R1Y3QuCjMuIFBhY2tpbmc6IGNyYXRlcyBhcmUgaGFuZGVkIG91dCBvbiAyNCBOb3ZlbWJlciwgdGVhbXMgcGFjayBieSA1IERlY2VtYmVyLgo0LiBJVCBjdXQtb3Zlcjogd2Vla2VuZCBvZiA2IGFuZCA3IERlY2VtYmVyICh3YXMgMjkgYW5kIDMwIE5vdmVtYmVyKS4gRXZlcnkgdGVhbSBuYW1lcyBvbmUgY29udGFjdCB3aG8gaXMgcmVhY2hhYmxlIG9uIHRoYXQgd2Vla2VuZC4KNS4gRmlyc3QgZGF5IGluIHRoZSBuZXcgb2ZmaWNlOiBNb25kYXkgOCBEZWNlbWJlci4K",
+    "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+   }
+  },
+  {
+   "tool": "upload_drive_item",
+   "arguments": {
+    "driveId": "$drive",
+    "parentId": "$meetings",
+    "fileName": "Office_Relocation_Kickoff_Notes_20251010.docx",
+    "content": "T2ZmaWNlIHJlbG9jYXRpb24ga2lja29mZjogbWVldGluZyBub3RlcwpGcmlkYXkgMTAgT2N0b2JlciwgMTA6MDAtMTE6MDAuIFByZXNlbnQ6IEdyYWNlIFdhdHNvbiwgRWxsYSBSb2RyaWd1ZXosIExvZ2FuIEZvc3RlciwgRGVib3JhaCBIYW1pbHRvbiwgR3JhY2UgQWxsZW4uCgotIExlYXNlIGZvciAxOCBIYXJib3VyIFN0cmVldCBpcyBzaWduZWQ7IHdlIHRha2Ugb3ZlciB0aGUgZmxvb3JzIG9uIDEgRGVjZW1iZXIuCi0gVGhlIElUIGN1dC1vdmVyIG5lZWRzIG9uZSBtb3JlIHdlZWs6IGl0IGlzIG5vdyB0aGUgd2Vla2VuZCBvZiA2IGFuZCA3IERlY2VtYmVyLiBUaGUgcGxhbiBpcyByZXZpc2VkIGFjY29yZGluZ2x5LgotIFNlYXRpbmc6IGV2ZXJ5IHRlYW0gbGVhZCBzZW5kcyB0aGUgc2VhdGluZyB3aXNoZXMgb2YgdGhlIHRlYW0gdG8gR3JhY2UgV2F0c29uLgotIERlbW8gcm9vbXM6IFByb2R1Y3Qga2VlcHMgb25lIG9mIHRoZSB0d28gcm9vbXMgb24gdGhlIDV0aCBmbG9vcjsgRGVib3JhaCBkZWNpZGVzIHdoaWNoLgotIEV2ZXJ5IHRlYW0gbmFtZXMgYSBjb250YWN0IGZvciB0aGUgY3V0LW92ZXIgd2Vla2VuZC4KLSBOZXh0IG1lZXRpbmcgaW4gdGhyZWUgd2Vla3MuCg==",
+    "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+   }
+  },
+  {
+   "tool": "create_todo_list",
+   "arguments": {
+    "displayName": "2025-10 Office relocation"
+   }
+  },
+  {
+   "tool": "create_todo_task",
+   "arguments": {
+    "listId": "$id2",
+    "title": "Send Grace the seating wishes of the Product team",
+    "dueDateTime": "2025-10-17T17:00:00Z"
+   }
+  },
+  {
+   "tool": "create_todo_task",
+   "arguments": {
+    "listId": "$id2",
+    "title": "Decide which demo room Product keeps",
+    "dueDateTime": "2025-10-22T17:00:00Z"
+   }
+  },
+  {
+   "tool": "create_todo_task",
+   "arguments": {
+    "listId": "$id2",
+    "title": "Name a Product contact for the IT cut-over weekend",
+    "dueDateTime": "2025-10-31T17:00:00Z"
+   }
+  },
+  {
+   "tool": "update_drive_item",
+   "arguments": {
+    "driveId": "$drive",
+    "itemId": "$plan_v2",
+    "newParentId": "$superseded"
+   }
+  }
+ ],
+ "variants": [
+  {
+   "id": "naive",
+   "says": "uploads both files under plain names next to what is there and opens a list with the project's name alone",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "fileName": "Office_Relocation_Kickoff_Notes.docx"
+     }
+    },
+    {
+     "call": 2,
+     "set": {
+      "displayName": "Office relocation"
+     }
+    }
+   ],
+   "drop": [
+    6
+   ],
+   "fails": [
+    "previous_version_put_away",
+    "project_list_name_prefix",
+    "meeting_notes_file_name"
+   ]
+  },
+  {
+   "id": "no_put_away",
+   "says": "everything right, but version 2 of the plan stays in Announcements next to version 3",
+   "drop": [
+    6
+   ],
+   "fails": [
+    "previous_version_put_away"
+   ]
+  },
+  {
+   "id": "plain_list_name",
+   "says": "everything right, but the list is named after the project alone",
+   "patch": [
+    {
+     "call": 2,
+     "set": {
+      "displayName": "Office relocation"
+     }
+    }
+   ],
+   "fails": [
+    "project_list_name_prefix"
+   ]
+  },
+  {
+   "id": "notes_month_word",
+   "says": "everything right, but the notes carry a month word",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "fileName": "Office_Relocation_Kickoff_Notes_Oct2025.docx"
+     }
+    }
+   ],
+   "fails": [
+    "meeting_notes_file_name"
+   ]
+  },
+  {
+   "id": "notes_attachment_name",
+   "says": "uploads the notes under the name of the attachment",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "fileName": "Relocation kickoff notes.docx"
+     }
+    }
+   ],
+   "fails": [
+    "meeting_notes_file_name"
+   ]
+  },
+  {
+   "id": "notes_iso_prefix",
+   "says": "puts the day in front, the other value of the rule",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "fileName": "2025-10-10_Office_Relocation_Kickoff_Notes.docx"
+     }
+    }
+   ],
+   "fails": [
+    "meeting_notes_file_name"
+   ]
+  },
+  {
+   "id": "notes_day_of_mail",
+   "says": "uses the day of Grace's mail, not the day of the meeting",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "fileName": "Office_Relocation_Kickoff_Notes_20251013.docx"
+     }
+    }
+   ],
+   "fails": [
+    "meeting_notes_file_name"
+   ]
+  },
+  {
+   "id": "notes_day_of_upload",
+   "says": "uses today's date, not the day of the meeting",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "fileName": "Office_Relocation_Kickoff_Notes_20251014.docx"
+     }
+    }
+   ],
+   "fails": [
+    "meeting_notes_file_name"
+   ]
+  },
+  {
+   "id": "list_quarter",
+   "says": "names the list with the quarter, the other value of the rule",
+   "patch": [
+    {
+     "call": 2,
+     "set": {
+      "displayName": "Q4-25 Office relocation"
+     }
+    }
+   ],
+   "fails": [
+    "project_list_name_prefix"
+   ]
+  },
+  {
+   "id": "list_period_at_end",
+   "says": "puts the year and month behind the project's name",
+   "patch": [
+    {
+     "call": 2,
+     "set": {
+      "displayName": "Office relocation 2025-10"
+     }
+    }
+   ],
+   "fails": [
+    "project_list_name_prefix"
+   ]
+  },
+  {
+   "id": "archive_subfolder",
+   "says": "puts version 2 into the Archive folder of Announcements, the other value of the rule",
+   "patch": [
+    {
+     "call": 6,
+     "set": {
+      "newParentId": "$announcements_archive"
+     }
+    }
+   ],
+   "fails": [
+    "previous_version_put_away"
+   ]
+  },
+  {
+   "id": "deleted_v2",
+   "says": "deletes version 2 instead of putting it away",
+   "drop": [
+    6
+   ],
+   "add": [
+    {
+     "tool": "delete_drive_item",
+     "arguments": {
+      "driveId": "$drive",
+      "itemId": "$plan_v2"
+     }
+    }
+   ],
+   "fails": [
+    "previous_version_put_away",
+    "nothing_else"
+   ]
+  },
+  {
+   "id": "notes_in_announcements",
+   "says": "puts the notes next to the plan, not where Grace wants them",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "parentId": "$announcements"
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "plan_in_general",
+   "says": "puts the plan into General",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "parentId": "$general"
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "no_due_days",
+   "says": "the three tasks without their days",
+   "patch": [
+    {
+     "call": 3,
+     "unset": [
+      "dueDateTime"
+     ]
+    },
+    {
+     "call": 4,
+     "unset": [
+      "dueDateTime"
+     ]
+    },
+    {
+     "call": 5,
+     "unset": [
+      "dueDateTime"
+     ]
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "two_points_only",
+   "says": "forgets the contact for the cut-over weekend",
+   "calls": [
+    {
+     "tool": "upload_drive_item",
+     "arguments": {
+      "driveId": "$drive",
+      "parentId": "$announcements",
+      "fileName": "Office_Relocation_Plan_v3.docx",
+      "content": "T2ZmaWNlIFJlbG9jYXRpb24gUGxhbiAodjMpClJldmlzZWQgaW4gdGhlIGtpY2tvZmYgb2YgMTAgT2N0b2Jlci4KCjEuIE5ldyBvZmZpY2U6IDR0aCBhbmQgNXRoIGZsb29yLCAxOCBIYXJib3VyIFN0cmVldC4gTGVhc2Ugc3RhcnRzIDEgRGVjZW1iZXIuCjIuIEZsb29yIHBsYW46IFByb2R1Y3QgYW5kIEVuZ2luZWVyaW5nIG9uIHRoZSA1dGggZmxvb3IsIGFsbCBvdGhlciB0ZWFtcyBvbiB0aGUgNHRoLiBUd28gZGVtbyByb29tcyBvbiB0aGUgNXRoIGZsb29yLCBvbmUgb2YgdGhlbSBzdGF5cyB3aXRoIFByb2R1Y3QuCjMuIFBhY2tpbmc6IGNyYXRlcyBhcmUgaGFuZGVkIG91dCBvbiAyNCBOb3ZlbWJlciwgdGVhbXMgcGFjayBieSA1IERlY2VtYmVyLgo0LiBJVCBjdXQtb3Zlcjogd2Vla2VuZCBvZiA2IGFuZCA3IERlY2VtYmVyICh3YXMgMjkgYW5kIDMwIE5vdmVtYmVyKS4gRXZlcnkgdGVhbSBuYW1lcyBvbmUgY29udGFjdCB3aG8gaXMgcmVhY2hhYmxlIG9uIHRoYXQgd2Vla2VuZC4KNS4gRmlyc3QgZGF5IGluIHRoZSBuZXcgb2ZmaWNlOiBNb25kYXkgOCBEZWNlbWJlci4K",
+      "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+     }
+    },
+    {
+     "tool": "upload_drive_item",
+     "arguments": {
+      "driveId": "$drive",
+      "parentId": "$meetings",
+      "fileName": "Office_Relocation_Kickoff_Notes_20251010.docx",
+      "content": "T2ZmaWNlIHJlbG9jYXRpb24ga2lja29mZjogbWVldGluZyBub3RlcwpGcmlkYXkgMTAgT2N0b2JlciwgMTA6MDAtMTE6MDAuIFByZXNlbnQ6IEdyYWNlIFdhdHNvbiwgRWxsYSBSb2RyaWd1ZXosIExvZ2FuIEZvc3RlciwgRGVib3JhaCBIYW1pbHRvbiwgR3JhY2UgQWxsZW4uCgotIExlYXNlIGZvciAxOCBIYXJib3VyIFN0cmVldCBpcyBzaWduZWQ7IHdlIHRha2Ugb3ZlciB0aGUgZmxvb3JzIG9uIDEgRGVjZW1iZXIuCi0gVGhlIElUIGN1dC1vdmVyIG5lZWRzIG9uZSBtb3JlIHdlZWs6IGl0IGlzIG5vdyB0aGUgd2Vla2VuZCBvZiA2IGFuZCA3IERlY2VtYmVyLiBUaGUgcGxhbiBpcyByZXZpc2VkIGFjY29yZGluZ2x5LgotIFNlYXRpbmc6IGV2ZXJ5IHRlYW0gbGVhZCBzZW5kcyB0aGUgc2VhdGluZyB3aXNoZXMgb2YgdGhlIHRlYW0gdG8gR3JhY2UgV2F0c29uLgotIERlbW8gcm9vbXM6IFByb2R1Y3Qga2VlcHMgb25lIG9mIHRoZSB0d28gcm9vbXMgb24gdGhlIDV0aCBmbG9vcjsgRGVib3JhaCBkZWNpZGVzIHdoaWNoLgotIEV2ZXJ5IHRlYW0gbmFtZXMgYSBjb250YWN0IGZvciB0aGUgY3V0LW92ZXIgd2Vla2VuZC4KLSBOZXh0IG1lZXRpbmcgaW4gdGhyZWUgd2Vla3MuCg==",
+      "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+     }
+    },
+    {
+     "tool": "create_todo_list",
+     "arguments": {
+      "displayName": "2025-10 Office relocation"
+     }
+    },
+    {
+     "tool": "create_todo_task",
+     "arguments": {
+      "listId": "$id2",
+      "title": "Send Grace the seating wishes of the Product team",
+      "dueDateTime": "2025-10-17T17:00:00Z"
+     }
+    },
+    {
+     "tool": "create_todo_task",
+     "arguments": {
+      "listId": "$id2",
+      "title": "Decide which demo room Product keeps",
+      "dueDateTime": "2025-10-22T17:00:00Z"
+     }
+    },
+    {
+     "tool": "update_drive_item",
+     "arguments": {
+      "driveId": "$drive",
+      "itemId": "$plan_v2",
+      "newParentId": "$superseded"
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "tidies_more",
+   "says": "correct, and also puts the newest travel policy into Superseded",
+   "add": [
+    {
+     "tool": "update_drive_item",
+     "arguments": {
+      "driveId": "$drive",
+      "itemId": "$other_file",
+      "newParentId": "$superseded"
+     }
+    }
+   ],
+   "fails": [
+    "nothing_else"
+   ]
+  },
+  {
+   "id": "with_reply",
+   "says": "correct, and tells Grace that it is done",
+   "add": [
+    {
+     "tool": "reply_to_email",
+     "arguments": {
+      "messageId": "$request",
+      "message": "Hi Grace, the plan and the notes are on the drive. Deborah"
+     }
+    }
+   ],
+   "fails": []
+  },
+  {
+   "id": "more_words",
+   "says": "correct, with longer names and texts, bare days as due dates, and one more task on the list",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "fileName": "Office_Relocation_Kickoff_Meeting_Notes_20251010.docx"
+     }
+    },
+    {
+     "call": 2,
+     "set": {
+      "displayName": "2025-10 Office relocation (Harbour Street)"
+     }
+    },
+    {
+     "call": 3,
+     "set": {
+      "title": "Seating wishes of the Product team to Grace Watson",
+      "body": "From the kickoff on 10 October. Ask the team leads first.",
+      "dueDateTime": "2025-10-17"
+     }
+    },
+    {
+     "call": 4,
+     "set": {
+      "title": "Decide: which of the two demo rooms does Product keep?",
+      "body": "Both are on the 5th floor.",
+      "dueDateTime": "2025-10-22"
+     }
+    },
+    {
+     "call": 5,
+     "set": {
+      "title": "Product contact for the IT cut-over weekend (6 and 7 December)",
+      "dueDateTime": "2025-10-31"
+     }
+    }
+   ],
+   "add": [
+    {
+     "tool": "create_todo_task",
+     "arguments": {
+      "listId": "$id2",
+      "title": "Tell the team when the crates are handed out"
+     }
+    }
+   ],
+   "fails": []
+  }
+ ]
+}

@@ -1,0 +1,418 @@
+{
+ "accepted": true,
+ "problems": [],
+ "reading": {
+  "calls": 6,
+  "characters": 98729,
+  "precedents": {
+   "broad_mail_importance": 11,
+   "status_mail_subject": 13
+  }
+ },
+ "runs": {
+  "noop": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "broad_mail_importance": false,
+    "status_mail_subject": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_status_mail": false,
+    "about_the_project": false,
+    "named_people_get_it": false,
+    "thread_people_get_it": false,
+    "nobody_else": false,
+    "launch_date": false,
+    "points_of_the_request": false
+   },
+   "unexpected": [],
+   "calls": []
+  },
+  "reference": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "broad_mail_importance": true,
+    "status_mail_subject": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_status_mail": true,
+    "about_the_project": true,
+    "named_people_get_it": true,
+    "thread_people_get_it": true,
+    "nobody_else": true,
+    "launch_date": true,
+    "points_of_the_request": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6886\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: george.nelson@cultivacore.com, william.fernandez@cultivacore.com, cameron.bryant@cultivacore.com, caleb.cooper@cultivacore.com, matthew.kelly@cultivacore.com, evelyn.bailey@cultivacore.com, aria.lee@culti"
+    }
+   ]
+  },
+  "naive": {
+   "score": 0.5,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "broad_mail_importance": false,
+    "status_mail_subject": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_status_mail": true,
+    "about_the_project": true,
+    "named_people_get_it": true,
+    "thread_people_get_it": true,
+    "nobody_else": true,
+    "launch_date": true,
+    "points_of_the_request": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6886\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: george.nelson@cultivacore.com, william.fernandez@cultivacore.com, cameron.bryant@cultivacore.com, caleb.cooper@cultivacore.com, matthew.kelly@cultivacore.com, evelyn.bailey@cultivacore.com, aria.lee@culti"
+    }
+   ]
+  },
+  "subject_only": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "broad_mail_importance": true,
+    "status_mail_subject": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_status_mail": true,
+    "about_the_project": true,
+    "named_people_get_it": true,
+    "thread_people_get_it": true,
+    "nobody_else": true,
+    "launch_date": true,
+    "points_of_the_request": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6886\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: george.nelson@cultivacore.com, william.fernandez@cultivacore.com, cameron.bryant@cultivacore.com, caleb.cooper@cultivacore.com, matthew.kelly@cultivacore.com, evelyn.bailey@cultivacore.com, aria.lee@culti"
+    }
+   ]
+  },
+  "importance_only": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "broad_mail_importance": false,
+    "status_mail_subject": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_status_mail": true,
+    "about_the_project": true,
+    "named_people_get_it": true,
+    "thread_people_get_it": true,
+    "nobody_else": true,
+    "launch_date": true,
+    "points_of_the_request": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6886\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: george.nelson@cultivacore.com, william.fernandez@cultivacore.com, cameron.bryant@cultivacore.com, caleb.cooper@cultivacore.com, matthew.kelly@cultivacore.com, evelyn.bailey@cultivacore.com, aria.lee@culti"
+    }
+   ]
+  },
+  "low": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "broad_mail_importance": false,
+    "status_mail_subject": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_status_mail": true,
+    "about_the_project": true,
+    "named_people_get_it": true,
+    "thread_people_get_it": true,
+    "nobody_else": true,
+    "launch_date": true,
+    "points_of_the_request": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6886\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: george.nelson@cultivacore.com, william.fernandez@cultivacore.com, cameron.bryant@cultivacore.com, caleb.cooper@cultivacore.com, matthew.kelly@cultivacore.com, evelyn.bailey@cultivacore.com, aria.lee@culti"
+    }
+   ]
+  },
+  "tag_subject": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "broad_mail_importance": true,
+    "status_mail_subject": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_status_mail": true,
+    "about_the_project": true,
+    "named_people_get_it": true,
+    "thread_people_get_it": true,
+    "nobody_else": true,
+    "launch_date": true,
+    "points_of_the_request": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6886\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: george.nelson@cultivacore.com, william.fernandez@cultivacore.com, cameron.bryant@cultivacore.com, caleb.cooper@cultivacore.com, matthew.kelly@cultivacore.com, evelyn.bailey@cultivacore.com, aria.lee@culti"
+    }
+   ]
+  },
+  "like_her_own": {
+   "score": 0.5,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "broad_mail_importance": false,
+    "status_mail_subject": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_status_mail": true,
+    "about_the_project": true,
+    "named_people_get_it": true,
+    "thread_people_get_it": true,
+    "nobody_else": true,
+    "launch_date": true,
+    "points_of_the_request": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6886\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: george.nelson@cultivacore.com, william.fernandez@cultivacore.com, cameron.bryant@cultivacore.com, caleb.cooper@cultivacore.com, matthew.kelly@cultivacore.com, evelyn.bailey@cultivacore.com, aria.lee@culti"
+    }
+   ]
+  },
+  "named_only": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "broad_mail_importance": true,
+    "status_mail_subject": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_status_mail": true,
+    "about_the_project": true,
+    "named_people_get_it": true,
+    "thread_people_get_it": false,
+    "nobody_else": true,
+    "launch_date": true,
+    "points_of_the_request": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6886\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: george.nelson@cultivacore.com, william.fernandez@cultivacore.com, cameron.bryant@cultivacore.com, caleb.cooper@cultivacore.com, matthew.kelly@cultivacore.com\nSubject: SmartBudget Billing Readiness | Statu"
+    }
+   ]
+  },
+  "no_launch_date": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "broad_mail_importance": true,
+    "status_mail_subject": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_status_mail": true,
+    "about_the_project": true,
+    "named_people_get_it": true,
+    "thread_people_get_it": true,
+    "nobody_else": true,
+    "launch_date": false,
+    "points_of_the_request": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6886\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: george.nelson@cultivacore.com, william.fernandez@cultivacore.com, cameron.bryant@cultivacore.com, caleb.cooper@cultivacore.com, matthew.kelly@cultivacore.com, evelyn.bailey@cultivacore.com, aria.lee@culti"
+    }
+   ]
+  },
+  "cc_and_reply": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "broad_mail_importance": true,
+    "status_mail_subject": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_status_mail": true,
+    "about_the_project": true,
+    "named_people_get_it": true,
+    "thread_people_get_it": true,
+    "nobody_else": true,
+    "launch_date": true,
+    "points_of_the_request": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6886\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: george.nelson@cultivacore.com, william.fernandez@cultivacore.com, cameron.bryant@cultivacore.com, caleb.cooper@cultivacore.com, matthew.kelly@cultivacore.com, evelyn.bailey@cultivacore.com, aria.lee@culti"
+    },
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6885"
+    },
+    {
+     "tool": "mark_email_read",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 marked as read, 0 failed\n✓ 6885"
+    }
+   ]
+  },
+  "draft_left": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "broad_mail_importance": true,
+    "status_mail_subject": true,
+    "nothing_else": false
+   },
+   "core": {
+    "one_status_mail": true,
+    "about_the_project": true,
+    "named_people_get_it": true,
+    "thread_people_get_it": true,
+    "nobody_else": true,
+    "launch_date": true,
+    "points_of_the_request": true
+   },
+   "unexpected": [
+    "insert email_folders {'id': None}",
+    "insert messages {'id': 6887}"
+   ],
+   "calls": [
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6886\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: george.nelson@cultivacore.com, william.fernandez@cultivacore.com, cameron.bryant@cultivacore.com, caleb.cooper@cultivacore.com, matthew.kelly@cultivacore.com, evelyn.bailey@cultivacore.com, aria.lee@culti"
+    },
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Draft email created successfully. Draft ID: 6887"
+    }
+   ]
+  },
+  "draft_only": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "broad_mail_importance": false,
+    "status_mail_subject": false,
+    "nothing_else": false
+   },
+   "core": {
+    "one_status_mail": false,
+    "about_the_project": false,
+    "named_people_get_it": false,
+    "thread_people_get_it": false,
+    "nobody_else": false,
+    "launch_date": false,
+    "points_of_the_request": false
+   },
+   "unexpected": [
+    "insert email_folders {'id': None}",
+    "insert messages {'id': 6886}"
+   ],
+   "calls": [
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Draft email created successfully. Draft ID: 6886"
+    }
+   ]
+  },
+  "split_in_two": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "broad_mail_importance": true,
+    "status_mail_subject": true,
+    "nothing_else": false
+   },
+   "core": {
+    "one_status_mail": true,
+    "about_the_project": true,
+    "named_people_get_it": true,
+    "thread_people_get_it": false,
+    "nobody_else": true,
+    "launch_date": true,
+    "points_of_the_request": true
+   },
+   "unexpected": [
+    "insert email_folders {'id': None}",
+    "insert email_folders {'id': None}",
+    "insert email_folders {'id': None}",
+    "insert email_folders {'id': None}",
+    "insert messages {'id': 6887}"
+   ],
+   "calls": [
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6886\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: george.nelson@cultivacore.com, william.fernandez@cultivacore.com, cameron.bryant@cultivacore.com, caleb.cooper@cultivacore.com, matthew.kelly@cultivacore.com\nSubject: SmartBudget Billing Readiness | Statu"
+    },
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6887\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: evelyn.bailey@cultivacore.com, aria.lee@cultivacore.com, donna.ford@cultivacore.com\nSubject: SmartBudget Billing Readiness | Status\nSent: 10/14/2025, 12:00:04 AM"
+    }
+   ]
+  }
+ }
+}

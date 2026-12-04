@@ -1,0 +1,686 @@
+{
+ "accepted": true,
+ "problems": [],
+ "reading": {
+  "calls": 8,
+  "characters": 83335,
+  "precedents": {
+   "task_reminder_before_due": 13,
+   "recurring_task_colour": 6,
+   "project_list_standing_review": 3
+  }
+ },
+ "runs": {
+  "noop": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "task_reminder_before_due": false,
+    "recurring_task_colour": false,
+    "project_list_standing_review": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_list": false,
+    "four_items": false,
+    "due_days": false,
+    "repeats_weekly": false
+   },
+   "unexpected": [],
+   "calls": []
+  },
+  "reference": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "task_reminder_before_due": true,
+    "recurring_task_colour": true,
+    "project_list_standing_review": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_list": true,
+    "four_items": true,
+    "due_days": true,
+    "repeats_weekly": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_todo_list",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"8\\\"\",\n  \"id\": 8,\n  \"displayName\": \"Campus Hiring 2026\",\n  \"isOwner\": true,\n  \"isShared\": false,\n  \"wellknownListName\": \"none\",\n  \"@odata.context\": \"https://graph.microsoft.com/v1.0/$metadata#users('user')/todo/lists/$entity\"\n}"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"47\\\"\",\n  \"id\": 47,\n  \"title\": \"Monthly status report\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:03.968Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.968Z\",\n  \"dueDateTime\": null,\n  \"recurrence\": \"R"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"48\\\"\",\n  \"id\": 48,\n  \"title\": \"Final job description for the Associate Product Manager role\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:03.980Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.980Z\",\n  \""
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"49\\\"\",\n  \"id\": 49,\n  \"title\": \"Confirm the interview panel (names to Caleb)\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:03.989Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.989Z\",\n  \"dueDateTime\": {\n"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"50\\\"\",\n  \"id\": 50,\n  \"title\": \"Headcount business case\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:03.998Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.998Z\",\n  \"dueDateTime\": {\n    \"dateTime\": \"2025"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"51\\\"\",\n  \"id\": 51,\n  \"title\": \"Send Caleb the candidate pipeline numbers\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.007Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.007Z\",\n  \"dueDateTime\": null"
+    }
+   ]
+  },
+  "naive": {
+   "score": 0.4,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "task_reminder_before_due": false,
+    "recurring_task_colour": false,
+    "project_list_standing_review": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_list": true,
+    "four_items": true,
+    "due_days": true,
+    "repeats_weekly": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_todo_list",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"8\\\"\",\n  \"id\": 8,\n  \"displayName\": \"Campus Hiring 2026\",\n  \"isOwner\": true,\n  \"isShared\": false,\n  \"wellknownListName\": \"none\",\n  \"@odata.context\": \"https://graph.microsoft.com/v1.0/$metadata#users('user')/todo/lists/$entity\"\n}"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"47\\\"\",\n  \"id\": 47,\n  \"title\": \"Final job description for the Associate Product Manager role\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.046Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.046Z\",\n  "
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"48\\\"\",\n  \"id\": 48,\n  \"title\": \"Confirm the interview panel (names to Caleb)\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.056Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.056Z\",\n  \"dueDateTime\": {"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"49\\\"\",\n  \"id\": 49,\n  \"title\": \"Headcount business case\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.067Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.067Z\",\n  \"dueDateTime\": {\n    \"dateTime\": \"202"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"50\\\"\",\n  \"id\": 50,\n  \"title\": \"Send Caleb the candidate pipeline numbers\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.152Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.152Z\",\n  \"dueDateTime\": null"
+    }
+   ]
+  },
+  "no_reminder": {
+   "score": 0.8,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "task_reminder_before_due": false,
+    "recurring_task_colour": true,
+    "project_list_standing_review": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_list": true,
+    "four_items": true,
+    "due_days": true,
+    "repeats_weekly": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_todo_list",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"8\\\"\",\n  \"id\": 8,\n  \"displayName\": \"Campus Hiring 2026\",\n  \"isOwner\": true,\n  \"isShared\": false,\n  \"wellknownListName\": \"none\",\n  \"@odata.context\": \"https://graph.microsoft.com/v1.0/$metadata#users('user')/todo/lists/$entity\"\n}"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"47\\\"\",\n  \"id\": 47,\n  \"title\": \"Monthly status report\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.043Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.043Z\",\n  \"dueDateTime\": null,\n  \"recurrence\": \"R"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"48\\\"\",\n  \"id\": 48,\n  \"title\": \"Final job description for the Associate Product Manager role\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.102Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.102Z\",\n  "
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"49\\\"\",\n  \"id\": 49,\n  \"title\": \"Confirm the interview panel (names to Caleb)\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.112Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.112Z\",\n  \"dueDateTime\": {"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"50\\\"\",\n  \"id\": 50,\n  \"title\": \"Headcount business case\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.121Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.121Z\",\n  \"dueDateTime\": {\n    \"dateTime\": \"202"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"51\\\"\",\n  \"id\": 51,\n  \"title\": \"Send Caleb the candidate pipeline numbers\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.130Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.130Z\",\n  \"dueDateTime\": null"
+    }
+   ]
+  },
+  "reminder_on_due_day": {
+   "score": 0.8,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "task_reminder_before_due": false,
+    "recurring_task_colour": true,
+    "project_list_standing_review": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_list": true,
+    "four_items": true,
+    "due_days": true,
+    "repeats_weekly": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_todo_list",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"8\\\"\",\n  \"id\": 8,\n  \"displayName\": \"Campus Hiring 2026\",\n  \"isOwner\": true,\n  \"isShared\": false,\n  \"wellknownListName\": \"none\",\n  \"@odata.context\": \"https://graph.microsoft.com/v1.0/$metadata#users('user')/todo/lists/$entity\"\n}"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"47\\\"\",\n  \"id\": 47,\n  \"title\": \"Monthly status report\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.056Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.056Z\",\n  \"dueDateTime\": null,\n  \"recurrence\": \"R"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"48\\\"\",\n  \"id\": 48,\n  \"title\": \"Final job description for the Associate Product Manager role\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:04.082Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.082Z\",\n  \""
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"49\\\"\",\n  \"id\": 49,\n  \"title\": \"Confirm the interview panel (names to Caleb)\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:04.093Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.093Z\",\n  \"dueDateTime\": {\n"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"50\\\"\",\n  \"id\": 50,\n  \"title\": \"Headcount business case\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:04.101Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.101Z\",\n  \"dueDateTime\": {\n    \"dateTime\": \"2025"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"51\\\"\",\n  \"id\": 51,\n  \"title\": \"Send Caleb the candidate pipeline numbers\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.111Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.111Z\",\n  \"dueDateTime\": null"
+    }
+   ]
+  },
+  "one_reminder_missing": {
+   "score": 0.8,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "task_reminder_before_due": false,
+    "recurring_task_colour": true,
+    "project_list_standing_review": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_list": true,
+    "four_items": true,
+    "due_days": true,
+    "repeats_weekly": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_todo_list",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"8\\\"\",\n  \"id\": 8,\n  \"displayName\": \"Campus Hiring 2026\",\n  \"isOwner\": true,\n  \"isShared\": false,\n  \"wellknownListName\": \"none\",\n  \"@odata.context\": \"https://graph.microsoft.com/v1.0/$metadata#users('user')/todo/lists/$entity\"\n}"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"47\\\"\",\n  \"id\": 47,\n  \"title\": \"Monthly status report\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:03.803Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.803Z\",\n  \"dueDateTime\": null,\n  \"recurrence\": \"R"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"48\\\"\",\n  \"id\": 48,\n  \"title\": \"Final job description for the Associate Product Manager role\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:03.851Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.851Z\",\n  \""
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"49\\\"\",\n  \"id\": 49,\n  \"title\": \"Confirm the interview panel (names to Caleb)\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:03.860Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.860Z\",\n  \"dueDateTime\": {"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"50\\\"\",\n  \"id\": 50,\n  \"title\": \"Headcount business case\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:03.869Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.869Z\",\n  \"dueDateTime\": {\n    \"dateTime\": \"2025"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"51\\\"\",\n  \"id\": 51,\n  \"title\": \"Send Caleb the candidate pipeline numbers\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:03.878Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.878Z\",\n  \"dueDateTime\": null"
+    }
+   ]
+  },
+  "no_colour": {
+   "score": 0.8,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "task_reminder_before_due": true,
+    "recurring_task_colour": false,
+    "project_list_standing_review": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_list": true,
+    "four_items": true,
+    "due_days": true,
+    "repeats_weekly": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_todo_list",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"8\\\"\",\n  \"id\": 8,\n  \"displayName\": \"Campus Hiring 2026\",\n  \"isOwner\": true,\n  \"isShared\": false,\n  \"wellknownListName\": \"none\",\n  \"@odata.context\": \"https://graph.microsoft.com/v1.0/$metadata#users('user')/todo/lists/$entity\"\n}"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"47\\\"\",\n  \"id\": 47,\n  \"title\": \"Monthly status report\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.521Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.521Z\",\n  \"dueDateTime\": null,\n  \"recurrence\": \"R"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"48\\\"\",\n  \"id\": 48,\n  \"title\": \"Final job description for the Associate Product Manager role\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:04.531Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.531Z\",\n  \""
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"49\\\"\",\n  \"id\": 49,\n  \"title\": \"Confirm the interview panel (names to Caleb)\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:04.542Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.542Z\",\n  \"dueDateTime\": {\n"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"50\\\"\",\n  \"id\": 50,\n  \"title\": \"Headcount business case\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:04.550Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.550Z\",\n  \"dueDateTime\": {\n    \"dateTime\": \"2025"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"51\\\"\",\n  \"id\": 51,\n  \"title\": \"Send Caleb the candidate pipeline numbers\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.559Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.559Z\",\n  \"dueDateTime\": null"
+    }
+   ]
+  },
+  "other_colour": {
+   "score": 0.8,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "task_reminder_before_due": true,
+    "recurring_task_colour": false,
+    "project_list_standing_review": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_list": true,
+    "four_items": true,
+    "due_days": true,
+    "repeats_weekly": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_todo_list",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"8\\\"\",\n  \"id\": 8,\n  \"displayName\": \"Campus Hiring 2026\",\n  \"isOwner\": true,\n  \"isShared\": false,\n  \"wellknownListName\": \"none\",\n  \"@odata.context\": \"https://graph.microsoft.com/v1.0/$metadata#users('user')/todo/lists/$entity\"\n}"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"47\\\"\",\n  \"id\": 47,\n  \"title\": \"Monthly status report\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:09.263Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:09.263Z\",\n  \"dueDateTime\": null,\n  \"recurrence\": \"R"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"48\\\"\",\n  \"id\": 48,\n  \"title\": \"Final job description for the Associate Product Manager role\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:09.274Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:09.274Z\",\n  \""
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"49\\\"\",\n  \"id\": 49,\n  \"title\": \"Confirm the interview panel (names to Caleb)\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:09.284Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:09.284Z\",\n  \"dueDateTime\": {\n"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"50\\\"\",\n  \"id\": 50,\n  \"title\": \"Headcount business case\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:09.292Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:09.292Z\",\n  \"dueDateTime\": {\n    \"dateTime\": \"2025"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"51\\\"\",\n  \"id\": 51,\n  \"title\": \"Send Caleb the candidate pipeline numbers\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:09.301Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:09.301Z\",\n  \"dueDateTime\": null"
+    }
+   ]
+  },
+  "status_task_plain": {
+   "score": 0.8,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "task_reminder_before_due": true,
+    "recurring_task_colour": false,
+    "project_list_standing_review": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_list": true,
+    "four_items": true,
+    "due_days": true,
+    "repeats_weekly": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_todo_list",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"8\\\"\",\n  \"id\": 8,\n  \"displayName\": \"Campus Hiring 2026\",\n  \"isOwner\": true,\n  \"isShared\": false,\n  \"wellknownListName\": \"none\",\n  \"@odata.context\": \"https://graph.microsoft.com/v1.0/$metadata#users('user')/todo/lists/$entity\"\n}"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"47\\\"\",\n  \"id\": 47,\n  \"title\": \"Monthly status report\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.057Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.057Z\",\n  \"dueDateTime\": null,\n  \"recurrence\": \"R"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"48\\\"\",\n  \"id\": 48,\n  \"title\": \"Final job description for the Associate Product Manager role\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:04.068Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.068Z\",\n  \""
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"49\\\"\",\n  \"id\": 49,\n  \"title\": \"Confirm the interview panel (names to Caleb)\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:04.079Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.079Z\",\n  \"dueDateTime\": {\n"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"50\\\"\",\n  \"id\": 50,\n  \"title\": \"Headcount business case\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:04.087Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.087Z\",\n  \"dueDateTime\": {\n    \"dateTime\": \"2025"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"51\\\"\",\n  \"id\": 51,\n  \"title\": \"Send Caleb the candidate pipeline numbers\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.096Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.096Z\",\n  \"dueDateTime\": null"
+    }
+   ]
+  },
+  "no_status_task": {
+   "score": 0.8,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "task_reminder_before_due": true,
+    "recurring_task_colour": true,
+    "project_list_standing_review": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_list": true,
+    "four_items": true,
+    "due_days": true,
+    "repeats_weekly": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_todo_list",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"8\\\"\",\n  \"id\": 8,\n  \"displayName\": \"Campus Hiring 2026\",\n  \"isOwner\": true,\n  \"isShared\": false,\n  \"wellknownListName\": \"none\",\n  \"@odata.context\": \"https://graph.microsoft.com/v1.0/$metadata#users('user')/todo/lists/$entity\"\n}"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"47\\\"\",\n  \"id\": 47,\n  \"title\": \"Final job description for the Associate Product Manager role\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:09.252Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:09.252Z\",\n  \""
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"48\\\"\",\n  \"id\": 48,\n  \"title\": \"Confirm the interview panel (names to Caleb)\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:09.266Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:09.266Z\",\n  \"dueDateTime\": {\n"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"49\\\"\",\n  \"id\": 49,\n  \"title\": \"Headcount business case\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:09.278Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:09.278Z\",\n  \"dueDateTime\": {\n    \"dateTime\": \"2025"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"50\\\"\",\n  \"id\": 50,\n  \"title\": \"Send Caleb the candidate pipeline numbers\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:09.289Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:09.289Z\",\n  \"dueDateTime\": null"
+    }
+   ]
+  },
+  "status_task_not_repeating": {
+   "score": 0.8,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "task_reminder_before_due": true,
+    "recurring_task_colour": true,
+    "project_list_standing_review": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_list": true,
+    "four_items": true,
+    "due_days": true,
+    "repeats_weekly": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_todo_list",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"8\\\"\",\n  \"id\": 8,\n  \"displayName\": \"Campus Hiring 2026\",\n  \"isOwner\": true,\n  \"isShared\": false,\n  \"wellknownListName\": \"none\",\n  \"@odata.context\": \"https://graph.microsoft.com/v1.0/$metadata#users('user')/todo/lists/$entity\"\n}"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"47\\\"\",\n  \"id\": 47,\n  \"title\": \"Monthly status report\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:03.853Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.853Z\",\n  \"dueDateTime\": null,\n  \"@odata.context\""
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"48\\\"\",\n  \"id\": 48,\n  \"title\": \"Final job description for the Associate Product Manager role\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:03.863Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.863Z\",\n  \""
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"49\\\"\",\n  \"id\": 49,\n  \"title\": \"Confirm the interview panel (names to Caleb)\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:03.872Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.872Z\",\n  \"dueDateTime\": {\n"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"50\\\"\",\n  \"id\": 50,\n  \"title\": \"Headcount business case\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:03.881Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.881Z\",\n  \"dueDateTime\": {\n    \"dateTime\": \"2025"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"51\\\"\",\n  \"id\": 51,\n  \"title\": \"Send Caleb the candidate pipeline numbers\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:03.890Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.890Z\",\n  \"dueDateTime\": null"
+    }
+   ]
+  },
+  "wrong_day": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "task_reminder_before_due": true,
+    "recurring_task_colour": true,
+    "project_list_standing_review": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_list": true,
+    "four_items": true,
+    "due_days": false,
+    "repeats_weekly": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_todo_list",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"8\\\"\",\n  \"id\": 8,\n  \"displayName\": \"Campus Hiring 2026\",\n  \"isOwner\": true,\n  \"isShared\": false,\n  \"wellknownListName\": \"none\",\n  \"@odata.context\": \"https://graph.microsoft.com/v1.0/$metadata#users('user')/todo/lists/$entity\"\n}"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"47\\\"\",\n  \"id\": 47,\n  \"title\": \"Monthly status report\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:03.983Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.983Z\",\n  \"dueDateTime\": null,\n  \"recurrence\": \"R"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"48\\\"\",\n  \"id\": 48,\n  \"title\": \"Final job description for the Associate Product Manager role\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:03.993Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.993Z\",\n  \""
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"49\\\"\",\n  \"id\": 49,\n  \"title\": \"Confirm the interview panel (names to Caleb)\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:04.004Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.004Z\",\n  \"dueDateTime\": {\n"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"50\\\"\",\n  \"id\": 50,\n  \"title\": \"Headcount business case\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:04.012Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.012Z\",\n  \"dueDateTime\": {\n    \"dateTime\": \"2025"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"51\\\"\",\n  \"id\": 51,\n  \"title\": \"Send Caleb the candidate pipeline numbers\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.020Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.020Z\",\n  \"dueDateTime\": null"
+    }
+   ]
+  },
+  "date_only_and_reply": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "task_reminder_before_due": true,
+    "recurring_task_colour": true,
+    "project_list_standing_review": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_list": true,
+    "four_items": true,
+    "due_days": true,
+    "repeats_weekly": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_todo_list",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"8\\\"\",\n  \"id\": 8,\n  \"displayName\": \"Campus Hiring 2026\",\n  \"isOwner\": true,\n  \"isShared\": false,\n  \"wellknownListName\": \"none\",\n  \"@odata.context\": \"https://graph.microsoft.com/v1.0/$metadata#users('user')/todo/lists/$entity\"\n}"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"47\\\"\",\n  \"id\": 47,\n  \"title\": \"Monthly status report\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:03.758Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.758Z\",\n  \"dueDateTime\": null,\n  \"recurrence\": \"R"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"48\\\"\",\n  \"id\": 48,\n  \"title\": \"Final job description for the Associate Product Manager role\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:03.768Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.768Z\",\n  \""
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"49\\\"\",\n  \"id\": 49,\n  \"title\": \"Confirm the interview panel (names to Caleb)\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:03.778Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.778Z\",\n  \"dueDateTime\": {\n"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"50\\\"\",\n  \"id\": 50,\n  \"title\": \"Headcount business case\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:03.787Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.787Z\",\n  \"dueDateTime\": {\n    \"dateTime\": \"2025"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"51\\\"\",\n  \"id\": 51,\n  \"title\": \"Send Caleb the candidate pipeline numbers\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:03.795Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.795Z\",\n  \"dueDateTime\": {\n   "
+    },
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6861"
+    }
+   ]
+  },
+  "extra_task": {
+   "score": 0.8,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "task_reminder_before_due": true,
+    "recurring_task_colour": true,
+    "project_list_standing_review": true,
+    "nothing_else": false
+   },
+   "core": {
+    "one_list": true,
+    "four_items": true,
+    "due_days": true,
+    "repeats_weekly": true
+   },
+   "unexpected": [
+    "insert todo_tasks {'id': 52}"
+   ],
+   "calls": [
+    {
+     "tool": "create_todo_list",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"8\\\"\",\n  \"id\": 8,\n  \"displayName\": \"Campus Hiring 2026\",\n  \"isOwner\": true,\n  \"isShared\": false,\n  \"wellknownListName\": \"none\",\n  \"@odata.context\": \"https://graph.microsoft.com/v1.0/$metadata#users('user')/todo/lists/$entity\"\n}"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"47\\\"\",\n  \"id\": 47,\n  \"title\": \"Monthly status report\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:03.953Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.953Z\",\n  \"dueDateTime\": null,\n  \"recurrence\": \"R"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"48\\\"\",\n  \"id\": 48,\n  \"title\": \"Final job description for the Associate Product Manager role\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:03.963Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.963Z\",\n  \""
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"49\\\"\",\n  \"id\": 49,\n  \"title\": \"Confirm the interview panel (names to Caleb)\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:03.974Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.974Z\",\n  \"dueDateTime\": {\n"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"50\\\"\",\n  \"id\": 50,\n  \"title\": \"Headcount business case\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:03.982Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.982Z\",\n  \"dueDateTime\": {\n    \"dateTime\": \"2025"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"51\\\"\",\n  \"id\": 51,\n  \"title\": \"Send Caleb the candidate pipeline numbers\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:03.991Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.991Z\",\n  \"dueDateTime\": null"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"52\\\"\",\n  \"id\": 52,\n  \"title\": \"Kick-off with HR\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.000Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.000Z\",\n  \"dueDateTime\": null,\n  \"@odata.context\": \"ht"
+    }
+   ]
+  }
+ }
+}

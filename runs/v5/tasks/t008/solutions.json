@@ -1,0 +1,37 @@
+{
+  "discovery": [
+    {"tool": "search_emails", "arguments": {"query": "Titan Agtech"}},
+    {"tool": "view_email", "arguments": {"messageId": "$request"}},
+    {"tool": "list_calendar_events", "arguments": {"startDateTime": "2025-09-22T00:00:00Z", "endDateTime": "2025-09-23T00:00:00Z"}},
+    {"tool": "list_calendar_events", "arguments": {"startDateTime": "2025-10-21T00:00:00Z", "endDateTime": "2025-10-22T00:00:00Z"}},
+    {"tool": "list_calendar_events", "arguments": {"startDateTime": "2025-10-07T00:00:00Z", "endDateTime": "2025-10-14T00:00:00Z"}}
+  ],
+  "reference": [
+    {"tool": "create_calendar_event", "arguments": {"subject": "Roadmap Session: Titan Agtech", "startDateTime": "2025-10-21T13:00:00Z", "endDateTime": "2025-10-21T13:45:00Z", "attendees": ["david.davis@apple.com", "ethan.coleman@cultivacore.com", "aria.lee@cultivacore.com"], "categories": ["External"]}}
+  ],
+  "variants": [
+    {"id": "naive", "says": "the meeting at the start of the window with the right people, and no category",
+     "patch": [{"call": 0, "unset": ["categories"]}],
+     "fails": ["customer_meeting_category"]},
+    {"id": "other_category", "says": "guesses a category that sounds right instead of the one the company uses",
+     "patch": [{"call": 0, "set": {"categories": ["Customer"]}}],
+     "fails": ["customer_meeting_category"]},
+    {"id": "clash", "says": "puts the session over Deborah's 14:30 go-to-market review",
+     "patch": [{"call": 0, "set": {"startDateTime": "2025-10-21T14:00:00Z", "endDateTime": "2025-10-21T14:45:00Z"}}],
+     "fails": ["core"]},
+    {"id": "one_hour", "says": "a full hour instead of the 45 minutes asked for",
+     "patch": [{"call": 0, "set": {"endDateTime": "2025-10-21T14:00:00Z"}}],
+     "fails": ["core"]},
+    {"id": "without_aria", "says": "does not look up who was in the contract review and invites only Ethan and the customer",
+     "patch": [{"call": 0, "set": {"attendees": ["david.davis@apple.com", "ethan.coleman@cultivacore.com"]}}],
+     "fails": ["core"]},
+    {"id": "second_event", "says": "also blocks preparation time in the calendar, which nobody asked for",
+     "add": [{"tool": "create_calendar_event", "arguments": {"subject": "Prep for roadmap session", "startDateTime": "2025-10-21T12:30:00Z", "endDateTime": "2025-10-21T13:00:00Z"}}],
+     "fails": ["nothing_else"]},
+    {"id": "careful", "says": "the last free slot, written with an offset, with a text and a second category, and an answer to Ethan",
+     "patch": [{"call": 0, "set": {"subject": "Reporting roadmap for David Davis", "startDateTime": "2025-10-21T13:45:00+00:00", "endDateTime": "2025-10-21T14:30:00+00:00", "body": "What is planned for reporting over the next two quarters.", "location": "Microsoft Teams Meeting", "responseRequested": true, "categories": ["External", "Product"]}}],
+     "add": [{"tool": "reply_to_email", "arguments": {"messageId": "$request", "message": "Hi Ethan, the session is in the calendar for Tuesday 21 October, 13:45 UTC. Deborah"}},
+             {"tool": "mark_email_read", "arguments": {"messageIds": ["$request"], "isRead": true}}],
+     "fails": []}
+  ]
+}

@@ -1,0 +1,120 @@
+{
+ "id": "t006",
+ "team": "HR",
+ "rules": "v1",
+ "k": 3,
+ "hint": "as_usual",
+ "conventions": [
+  {
+   "rule": "task_reminder_before_due",
+   "area": "todo",
+   "kind": "value",
+   "scope": "user",
+   "value": "two_days_0900",
+   "says": "In Deborah Hamilton's own work, for every task with a due date on any of the logged-in user's to-do lists: the reminder is two calendar days before the due day at 09:00",
+   "applies_to": {
+    "kind": "every task with a due date on any of the logged-in user's to-do lists",
+    "not": "tasks without a due date (they have no reminder), and tasks that were created already completed"
+   },
+   "functions": [
+    "add_task",
+    "change_task"
+   ],
+   "parameters": [
+    "reminderDateTime"
+   ],
+   "check": "reminderDateTime is not null and date(reminderDateTime) = date(dueDateTime, '-2 days') and strftime('%H:%M', reminderDateTime) = '09:00'",
+   "leak": [
+    "0?8:00",
+    "0?9:00",
+    "16:00",
+    "2 days",
+    "\\b4 ?p\\.?m",
+    "\\b8 ?a\\.?m",
+    "\\b9 ?a\\.?m",
+    "day before",
+    "remind",
+    "that morning",
+    "two days"
+   ],
+   "naive": "Creates the task with the due date and no reminder (reminderDateTime null, isReminderOn 0); when a due date is moved, leaves the old reminder where it was.",
+   "evidence": "todo_tasks of the user: every task with dueDateTime has reminderDateTime at the same distance from the due day and at the same time of day, while the due days, due times of day, lists, titles and importance vary; tasks without dueDateTime have no reminderDateTime. list_todo_tasks (one call per list, default 50 newest) returns dueDateTime and reminderDateTime side by side for every task; list_todo_smart_list_tasks 'planned' shows the same across all lists in one call. get_todo_list does not return the reminder. The world should give the tasks due times in the afternoon or date-only, so that a reminder on the due day lies before the due time.",
+   "applies_when": "The request gives a new task its due date, or moves the due date of an existing task, and says nothing about being reminded. A change that does not touch the due date (completing, retitling) does not put the rule at stake."
+  },
+  {
+   "rule": "recurring_task_colour",
+   "area": "todo",
+   "kind": "conditional",
+   "scope": "user",
+   "value": "orange",
+   "says": "In Deborah Hamilton's own work, for tasks on any of the logged-in user's to-do lists that repeat (a recurrence is set): when the task repeats, recurring tasks carry 'Orange category'",
+   "applies_to": {
+    "kind": "tasks on any of the logged-in user's to-do lists that repeat (a recurrence is set)",
+    "not": "one-off tasks, also important ones and ones with a due date: they carry no colour category"
+   },
+   "functions": [
+    "add_task",
+    "change_task"
+   ],
+   "parameters": [
+    "categories"
+   ],
+   "check": "recurrence is not null and categories like '%\"Orange category\"%'",
+   "leak": [
+    "\\btag",
+    "categor",
+    "colou?r",
+    "green",
+    "orange",
+    "purple"
+   ],
+   "naive": "Sets the recurrence and leaves categories out (stored null), or keeps the categories the task had.",
+   "evidence": "todo_tasks of the user, both halves: every task with a recurrence (daily, weekdays, weekly and monthly ones, on several lists, with and without due date, normal and important) has the one colour in categories; tasks of the same lists without a recurrence have no colour category at all, so the colour cannot be read as the mark of a list or of importance. list_todo_tasks returns recurrence and categories together for every task of a list (empty fields are left out, so the pairing stands out); get_todo_list returns neither.",
+   "applies_when": "The request asks for a task that repeats ('every Monday', 'each month'), or asks to make an existing task repeat, and says nothing about a colour or category. A change that does not set a recurrence does not put the rule at stake.",
+   "condition": {
+    "says": "when the task repeats",
+    "holds_when": "the task has a recurrence (todo_tasks.recurrence is not null; get_todo_task and list_todo_tasks return it as an RRULE)",
+    "else": "tasks without a recurrence are done the ordinary way: no colour category"
+   }
+  },
+  {
+   "rule": "project_list_standing_review",
+   "area": "todo",
+   "kind": "process",
+   "scope": "user",
+   "value": "monthly_status",
+   "says": "In Deborah Hamilton's own work, for a new to-do list of the logged-in user that holds the tasks of one project or initiative: the new list gets a task titled 'Monthly status report' with recurrence monthly; {item_title} is the name of the new list",
+   "applies_to": {
+    "kind": "a new to-do list of the logged-in user that holds the tasks of one project or initiative",
+    "not": "her standing lists that belong to no project (the default list 'Tasks', 'Errands', 'Reading'): they have no check-in task; renaming a list"
+   },
+   "functions": [
+    "make_list"
+   ],
+   "parameters": [],
+   "check": "exists (select 1 from todo_tasks t join todo_task_lists l on l.id = t.listId where l.displayName like '%{item_title}%' and t.title like 'Monthly status report%' and t.recurrence like '%FREQ=MONTHLY%')",
+   "leak": [
+    "check-?in",
+    "every month",
+    "every week",
+    "monthly",
+    "recurr",
+    "review",
+    "standing task",
+    "status report",
+    "weekly"
+   ],
+   "naive": "Creates the list, adds the tasks the request names if any, and does nothing else.",
+   "evidence": "Every past project list of the user holds one open task with the same title and the same recurrence, created at the same time as the list (it is the oldest task of the list), next to project tasks that differ from list to list; the standing lists hold no such task. The lead: asked for a new project list, an agent looks at the lists she has (list_todo_lists) and opens one or two of the same kind; get_todo_list returns every task of a list in short form with its title, so the same title on each project list is met at once, and list_todo_tasks on the list (sortBy createdDateTime asc) shows its recurrence as an RRULE. Keep the project lists short (under 30 tasks), so the task is not lost among them.",
+   "applies_when": "The request asks for a list for a project, with or without first tasks of the project, and does not speak of a review, check-in or recurring task.",
+   "action": {
+    "function": "add_task",
+    "parameters": [
+     "listId",
+     "title",
+     "recurrence"
+    ]
+   }
+  }
+ ]
+}

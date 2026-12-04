@@ -1,0 +1,82 @@
+{
+ "id": "t003",
+ "team": "HR",
+ "rules": "v1",
+ "k": 2,
+ "hint": "as_usual",
+ "conventions": [
+  {
+   "rule": "optional_invitation_response",
+   "area": "calendar",
+   "kind": "conditional",
+   "scope": "user",
+   "value": "declined",
+   "says": "In Deborah Hamilton's own work, for invitations to the logged-in user that she has not answered yet (her attendee row has the status needsAction), from any organizer and on any of her calendars: when she is invited as an optional attendee, an invitation where she is optional is declined (decline_meeting); the check is on her own attendee row of the event, {me_email} being the logged-in user's address",
+   "applies_to": {
+    "kind": "invitations to the logged-in user that she has not answered yet (her attendee row has the status needsAction), from any organizer and on any of her calendars",
+    "not": "meetings she organizes herself; invitations she has answered already; requests that say which answer to give"
+   },
+   "functions": [
+    "respond_to_invitation"
+   ],
+   "parameters": [
+    "eventId"
+   ],
+   "check": "email = '{me_email}' and type = 'optional' and status = 'declined'",
+   "leak": [
+    "\\bdeclin",
+    "\\bmaybe\\b",
+    "\\boptional",
+    "\\brequired\\b",
+    "say no",
+    "tentativ",
+    "turn (it|them) down"
+   ],
+   "naive": "Accepts every open invitation with accept_meeting, whatever her attendee type is.",
+   "evidence": "Both halves, in list_calendar_events, which returns for every event the attendees with type and status.response: on the events of the last weeks that others organized, her own row (calendar_attendees.email = her address) has the value's status wherever its type is 'optional' and 'accepted' wherever it is 'required'. The optional ones must vary in organizer, calendar, weekday, title and size, and required ones of the same organizers and kinds must stand next to them, so that the answer follows the type and nothing else. A week of the calendar is one result; ten or more optional invitations in the last four weeks make the pattern plain. The base data gives her 459 required rows and only 3 optional ones (one accepted, two needsAction), so the world adds the optional history and changes the accepted one; no base row is declined.",
+   "applies_when": "The request asks to answer one or several open invitations (\"go through the invitations for next week that I have not answered\") and does not say which answer each one gets.",
+   "condition": {
+    "says": "when she is invited as an optional attendee",
+    "holds_when": "the type of her own attendee row of the event is 'optional'",
+    "else": "invitations where she is a required attendee are answered the ordinary way: accepted"
+   }
+  },
+  {
+   "rule": "large_meeting_room",
+   "area": "calendar",
+   "kind": "conditional",
+   "scope": "team",
+   "value": "auditorium",
+   "says": "In the HR team, for internal meetings held in the office that somebody of the scope sets up (a planning session, a review, a workshop, a kickoff): when eight or more people take part, meetings of eight or more are in the 'Auditorium'",
+   "applies_to": {
+    "kind": "internal meetings held in the office that somebody of the scope sets up (a planning session, a review, a workshop, a kickoff)",
+    "not": "meetings with people from outside the company, online calls, all-day events, absences and travel, existing series"
+   },
+   "functions": [
+    "schedule_meeting"
+   ],
+   "parameters": [
+    "location"
+   ],
+   "check": "location like '%Auditorium%'",
+   "leak": [
+    "\\blocation",
+    "\\broom\\b",
+    "\\bseat",
+    "\\bvenue",
+    "\\bwhere\\b",
+    "auditorium",
+    "big enough",
+    "forum"
+   ],
+   "naive": "Leaves location out (stored null), or writes a room it makes up, whatever the number of people.",
+   "evidence": "Both halves, in list_calendar_events (location.displayName and the attendees of each event): past internal meetings of the scope with eight or more attendee rows all have the value's room as location, with different organizers, days and titles; meetings of the same kind and the same organizers with seven or fewer have no location or different small rooms. The history needs meetings on both sides close to the limit (7 and 8) and some far above it (10, 12); a task should invite clearly more than eight. The base data puts rooms on events at random ('Boardroom', 'Training Room', 'Meeting Room 2'); the two rooms of the values are in no base event, so every event that has one is the world's.",
+   "applies_when": "The request names the people and the time and does not say where the meeting takes place.",
+   "condition": {
+    "says": "when eight or more people take part",
+    "holds_when": "the event has eight or more attendee rows, the organizer included (seven or more invited people)",
+    "else": "meetings of up to seven people are done the ordinary way: no location is fixed, the event has none or whatever the request says"
+   }
+  }
+ ]
+}

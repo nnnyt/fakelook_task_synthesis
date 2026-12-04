@@ -1,0 +1,43 @@
+{
+ "ok": true,
+ "digest": "bd612238fa5c3123",
+ "problems": [],
+ "probes": [
+  "ok  external_reply_copy probes: view_email {} select {'subject': 'Re:', 'from.emailAddress.address': 'deborah.hamilton'}: 3 items (min 3), 3 with bccRecipients as expected",
+  "ok  external_reply_copy probes: view_email {} select {'subject': 'Re:', 'from.emailAddress.address': 'deborah.hamilton'}: 4 items (min 3), 4 with bccRecipients as expected",
+  "ok  external_reply_copy probes: view_email {} select {'subject': 'Re:', 'from.emailAddress.address': 'deborah.hamilton'}: 3 items (min 3), 3 with ccRecipients as expected",
+  "ok  external_reply_copy unless: view_email {} select {'subject': 'Re:', 'from.emailAddress.address': 'deborah.hamilton', 'toRecipients': '@cultivacore.com'}: 6 items (min 3), 6 with bccRecipients as expected",
+  "    external_reply_copy: 7 calls, 8,359 characters to read",
+  "ok  answered_request_flag probes: list_emails {\"folder\": \"inbox\"} select {'subject': 'sign-off'}: 3 items (min 3), 3 with flag.flagStatus as expected",
+  "ok  answered_request_flag probes: search_emails {\"query\": \"sign-off\"} select {'subject': 'sign-off'}: 11 items (min 3), 11 with flag.flagStatus as expected",
+  "ok  answered_request_flag probes: list_emails {\"folder\": \"inbox\", \"limit\": 50} select {'subject': 'sign-off'}: 3 items (min 3), 3 with flag.flagStatus as expected",
+  "    answered_request_flag: 3 calls, 81,185 characters to read",
+  "ok  handled_mail_folder probes: search_emails {\"folder\": \"2025-09\"} select {'folderId': '530'}: 6 items (min 3), 6 with receivedDateTime as expected",
+  "ok  handled_mail_folder probes: search_emails {\"folder\": \"2025-10\"} select {'folderId': '531'}: 4 items (min 3), 4 with receivedDateTime as expected",
+  "ok  handled_mail_folder probes: search_emails {\"folder\": \"2025-08\"} select {'folderId': '529'}: 4 items (min 3), 4 with receivedDateTime as expected",
+  "ok  handled_mail_folder probes: search_emails {\"from\": \"william.wilson311@slack.com\"} select {'folderId': '530'}: 3 items (min 3), 3 with receivedDateTime as expected",
+  "    handled_mail_folder: 4 calls, 16,695 characters to read"
+ ],
+ "reads": {
+  "external_reply_copy": {
+   "view_email {\"messageId\": 6868}": 1338,
+   "view_email {\"messageId\": 6870}": 1204,
+   "view_email {\"messageId\": 6872}": 1126,
+   "view_email {\"messageId\": 6874}": 1216,
+   "view_email {\"messageId\": 6876}": 1121,
+   "view_email {\"messageId\": 6878}": 1215,
+   "view_email {\"messageId\": 6880}": 1139
+  },
+  "answered_request_flag": {
+   "list_emails {\"folder\": \"inbox\"}": 9828,
+   "search_emails {\"query\": \"sign-off\"}": 19883,
+   "list_emails {\"folder\": \"inbox\", \"limit\": 50}": 51474
+  },
+  "handled_mail_folder": {
+   "search_emails {\"folder\": \"2025-09\"}": 5672,
+   "search_emails {\"folder\": \"2025-10\"}": 3784,
+   "search_emails {\"folder\": \"2025-08\"}": 3502,
+   "search_emails {\"from\": \"william.wilson311@slack.com\"}": 3737
+  }
+ }
+}

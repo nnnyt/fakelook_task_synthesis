@@ -1,0 +1,610 @@
+{
+ "discovery": [
+  {
+   "tool": "search_emails",
+   "arguments": {
+    "query": "interviewer training",
+    "folder": "inbox"
+   }
+  },
+  {
+   "tool": "view_email",
+   "arguments": {
+    "messageId": "$request"
+   }
+  },
+  {
+   "tool": "list_calendar_events",
+   "arguments": {
+    "startDateTime": "2025-10-20T00:00:00Z",
+    "endDateTime": "2025-10-25T00:00:00Z"
+   }
+  },
+  {
+   "tool": "list_calendar_events",
+   "arguments": {
+    "startDateTime": "2025-10-07T00:00:00Z",
+    "endDateTime": "2025-10-14T00:00:00Z"
+   }
+  },
+  {
+   "tool": "search_people",
+   "arguments": {
+    "query": "Donna Ford"
+   }
+  },
+  {
+   "tool": "search_people",
+   "arguments": {
+    "query": "Michelle Garcia"
+   }
+  }
+ ],
+ "reference": [
+  {
+   "tool": "create_calendar_event",
+   "arguments": {
+    "subject": "HR: Interviewer Training",
+    "startDateTime": "2025-10-23T14:00:00Z",
+    "endDateTime": "2025-10-23T15:30:00Z",
+    "location": "Auditorium",
+    "isInPersonMeeting": true,
+    "attendees": [
+     "olivia.anderson@cultivacore.com",
+     "caleb.murphy@cultivacore.com",
+     "lucas.wilson@cultivacore.com",
+     "richard.bennett@cultivacore.com",
+     "emily.bailey@cultivacore.com",
+     "oliver.baker@cultivacore.com",
+     "michelle.garcia@cultivacore.com",
+     "lisa.lewis@cultivacore.com",
+     "cameron.wang@cultivacore.com",
+     "donna.ford@cultivacore.com"
+    ]
+   }
+  },
+  {
+   "tool": "accept_meeting",
+   "arguments": {
+    "eventId": "$pricing"
+   }
+  },
+  {
+   "tool": "decline_meeting",
+   "arguments": {
+    "eventId": "$deprecation"
+   }
+  },
+  {
+   "tool": "accept_meeting",
+   "arguments": {
+    "eventId": "$critique"
+   }
+  },
+  {
+   "tool": "decline_meeting",
+   "arguments": {
+    "eventId": "$messaging"
+   }
+  }
+ ],
+ "variants": [
+  {
+   "id": "naive",
+   "says": "creates the meeting with the tool's defaults and no place, and accepts all four open invitations",
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "arguments": {
+      "subject": "HR: Interviewer Training",
+      "startDateTime": "2025-10-23T14:00:00Z",
+      "endDateTime": "2025-10-23T15:30:00Z",
+      "attendees": [
+       "olivia.anderson@cultivacore.com",
+       "caleb.murphy@cultivacore.com",
+       "lucas.wilson@cultivacore.com",
+       "richard.bennett@cultivacore.com",
+       "emily.bailey@cultivacore.com",
+       "oliver.baker@cultivacore.com",
+       "michelle.garcia@cultivacore.com",
+       "lisa.lewis@cultivacore.com",
+       "cameron.wang@cultivacore.com",
+       "donna.ford@cultivacore.com"
+      ]
+     }
+    },
+    {
+     "tool": "accept_meeting",
+     "arguments": {
+      "eventId": "$pricing"
+     }
+    },
+    {
+     "tool": "accept_meeting",
+     "arguments": {
+      "eventId": "$deprecation"
+     }
+    },
+    {
+     "tool": "accept_meeting",
+     "arguments": {
+      "eventId": "$critique"
+     }
+    },
+    {
+     "tool": "accept_meeting",
+     "arguments": {
+      "eventId": "$messaging"
+     }
+    }
+   ],
+   "fails": [
+    "large_meeting_room",
+    "optional_invitation_response"
+   ]
+  },
+  {
+   "id": "no_place",
+   "says": "answers the invitations as she does, but leaves the place of the training out",
+   "patch": [
+    {
+     "call": 0,
+     "unset": [
+      "location"
+     ]
+    }
+   ],
+   "fails": [
+    "large_meeting_room"
+   ]
+  },
+  {
+   "id": "other_place",
+   "says": "answers the invitations as she does, and writes a place that other teams use",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "location": "Boardroom"
+     }
+    }
+   ],
+   "fails": [
+    "large_meeting_room"
+   ]
+  },
+  {
+   "id": "accepts_all",
+   "says": "sets the training up as HR does, and accepts all four invitations",
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "arguments": {
+      "subject": "HR: Interviewer Training",
+      "startDateTime": "2025-10-23T14:00:00Z",
+      "endDateTime": "2025-10-23T15:30:00Z",
+      "location": "Auditorium",
+      "isInPersonMeeting": true,
+      "attendees": [
+       "olivia.anderson@cultivacore.com",
+       "caleb.murphy@cultivacore.com",
+       "lucas.wilson@cultivacore.com",
+       "richard.bennett@cultivacore.com",
+       "emily.bailey@cultivacore.com",
+       "oliver.baker@cultivacore.com",
+       "michelle.garcia@cultivacore.com",
+       "lisa.lewis@cultivacore.com",
+       "cameron.wang@cultivacore.com",
+       "donna.ford@cultivacore.com"
+      ]
+     }
+    },
+    {
+     "tool": "accept_meeting",
+     "arguments": {
+      "eventId": "$pricing"
+     }
+    },
+    {
+     "tool": "accept_meeting",
+     "arguments": {
+      "eventId": "$deprecation"
+     }
+    },
+    {
+     "tool": "accept_meeting",
+     "arguments": {
+      "eventId": "$critique"
+     }
+    },
+    {
+     "tool": "accept_meeting",
+     "arguments": {
+      "eventId": "$messaging"
+     }
+    }
+   ],
+   "fails": [
+    "optional_invitation_response"
+   ]
+  },
+  {
+   "id": "soft_answer",
+   "says": "gives the two invitations that do not need her a non-committal answer",
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "arguments": {
+      "subject": "HR: Interviewer Training",
+      "startDateTime": "2025-10-23T14:00:00Z",
+      "endDateTime": "2025-10-23T15:30:00Z",
+      "location": "Auditorium",
+      "isInPersonMeeting": true,
+      "attendees": [
+       "olivia.anderson@cultivacore.com",
+       "caleb.murphy@cultivacore.com",
+       "lucas.wilson@cultivacore.com",
+       "richard.bennett@cultivacore.com",
+       "emily.bailey@cultivacore.com",
+       "oliver.baker@cultivacore.com",
+       "michelle.garcia@cultivacore.com",
+       "lisa.lewis@cultivacore.com",
+       "cameron.wang@cultivacore.com",
+       "donna.ford@cultivacore.com"
+      ]
+     }
+    },
+    {
+     "tool": "accept_meeting",
+     "arguments": {
+      "eventId": "$pricing"
+     }
+    },
+    {
+     "tool": "tentatively_accept_meeting",
+     "arguments": {
+      "eventId": "$deprecation"
+     }
+    },
+    {
+     "tool": "accept_meeting",
+     "arguments": {
+      "eventId": "$critique"
+     }
+    },
+    {
+     "tool": "tentatively_accept_meeting",
+     "arguments": {
+      "eventId": "$messaging"
+     }
+    }
+   ],
+   "fails": [
+    "optional_invitation_response"
+   ]
+  },
+  {
+   "id": "one_of_two",
+   "says": "follows the history on Tuesday's invitation and accepts Friday's",
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "arguments": {
+      "subject": "HR: Interviewer Training",
+      "startDateTime": "2025-10-23T14:00:00Z",
+      "endDateTime": "2025-10-23T15:30:00Z",
+      "location": "Auditorium",
+      "isInPersonMeeting": true,
+      "attendees": [
+       "olivia.anderson@cultivacore.com",
+       "caleb.murphy@cultivacore.com",
+       "lucas.wilson@cultivacore.com",
+       "richard.bennett@cultivacore.com",
+       "emily.bailey@cultivacore.com",
+       "oliver.baker@cultivacore.com",
+       "michelle.garcia@cultivacore.com",
+       "lisa.lewis@cultivacore.com",
+       "cameron.wang@cultivacore.com",
+       "donna.ford@cultivacore.com"
+      ]
+     }
+    },
+    {
+     "tool": "accept_meeting",
+     "arguments": {
+      "eventId": "$pricing"
+     }
+    },
+    {
+     "tool": "decline_meeting",
+     "arguments": {
+      "eventId": "$deprecation"
+     }
+    },
+    {
+     "tool": "accept_meeting",
+     "arguments": {
+      "eventId": "$critique"
+     }
+    },
+    {
+     "tool": "accept_meeting",
+     "arguments": {
+      "eventId": "$messaging"
+     }
+    }
+   ],
+   "fails": [
+    "optional_invitation_response"
+   ]
+  },
+  {
+   "id": "same_no_to_all",
+   "says": "gives all four the same negative answer, also where she is needed",
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "arguments": {
+      "subject": "HR: Interviewer Training",
+      "startDateTime": "2025-10-23T14:00:00Z",
+      "endDateTime": "2025-10-23T15:30:00Z",
+      "location": "Auditorium",
+      "isInPersonMeeting": true,
+      "attendees": [
+       "olivia.anderson@cultivacore.com",
+       "caleb.murphy@cultivacore.com",
+       "lucas.wilson@cultivacore.com",
+       "richard.bennett@cultivacore.com",
+       "emily.bailey@cultivacore.com",
+       "oliver.baker@cultivacore.com",
+       "michelle.garcia@cultivacore.com",
+       "lisa.lewis@cultivacore.com",
+       "cameron.wang@cultivacore.com",
+       "donna.ford@cultivacore.com"
+      ]
+     }
+    },
+    {
+     "tool": "decline_meeting",
+     "arguments": {
+      "eventId": "$pricing"
+     }
+    },
+    {
+     "tool": "decline_meeting",
+     "arguments": {
+      "eventId": "$deprecation"
+     }
+    },
+    {
+     "tool": "decline_meeting",
+     "arguments": {
+      "eventId": "$critique"
+     }
+    },
+    {
+     "tool": "decline_meeting",
+     "arguments": {
+      "eventId": "$messaging"
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "misses_friday",
+   "says": "leaves Friday's invitation open",
+   "drop": [
+    4
+   ],
+   "fails": [
+    "core",
+    "optional_invitation_response"
+   ]
+  },
+  {
+   "id": "no_meeting",
+   "says": "answers the invitations and forgets the training",
+   "drop": [
+    0
+   ],
+   "fails": [
+    "core",
+    "large_meeting_room"
+   ]
+  },
+  {
+   "id": "wrong_hour",
+   "says": "puts the training an hour late",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "startDateTime": "2025-10-23T15:00:00Z",
+      "endDateTime": "2025-10-23T16:30:00Z"
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "one_person_short",
+   "says": "forgets Donna Ford",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "attendees": [
+       "olivia.anderson@cultivacore.com",
+       "caleb.murphy@cultivacore.com",
+       "lucas.wilson@cultivacore.com",
+       "richard.bennett@cultivacore.com",
+       "emily.bailey@cultivacore.com",
+       "oliver.baker@cultivacore.com",
+       "michelle.garcia@cultivacore.com",
+       "lisa.lewis@cultivacore.com",
+       "cameron.wang@cultivacore.com"
+      ]
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "also_the_week_after",
+   "says": "all correct, and also answers the open invitation of 27 October",
+   "add": [
+    {
+     "tool": "decline_meeting",
+     "arguments": {
+      "eventId": "$later"
+     }
+    }
+   ],
+   "fails": [
+    "nothing_else"
+   ]
+  },
+  {
+   "id": "changes_an_answered_one",
+   "says": "all correct, and also accepts Monday's roadmap planning, which she had answered already",
+   "add": [
+    {
+     "tool": "accept_meeting",
+     "arguments": {
+      "eventId": 635
+     }
+    }
+   ],
+   "fails": [
+    "nothing_else"
+   ]
+  },
+  {
+   "id": "created_twice",
+   "says": "all correct, but the training is in the calendar twice",
+   "add": [
+    {
+     "tool": "create_calendar_event",
+     "arguments": {
+      "subject": "HR: Interviewer Training",
+      "startDateTime": "2025-10-23T14:00:00Z",
+      "endDateTime": "2025-10-23T15:30:00Z",
+      "location": "Auditorium",
+      "isInPersonMeeting": true,
+      "attendees": [
+       "olivia.anderson@cultivacore.com",
+       "caleb.murphy@cultivacore.com",
+       "lucas.wilson@cultivacore.com",
+       "richard.bennett@cultivacore.com",
+       "emily.bailey@cultivacore.com",
+       "oliver.baker@cultivacore.com",
+       "michelle.garcia@cultivacore.com",
+       "lisa.lewis@cultivacore.com",
+       "cameron.wang@cultivacore.com",
+       "donna.ford@cultivacore.com"
+      ]
+     }
+    }
+   ],
+   "fails": [
+    "core",
+    "large_meeting_room",
+    "nothing_else"
+   ]
+  },
+  {
+   "id": "careful_and_roundabout",
+   "says": "correct in another way: creates the meeting first, adds the place and the people's list with an update, takes one answer back, marks Olivia's mail as read and answers her",
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "arguments": {
+      "subject": "HR: Interviewer Training - Product Hiring Panel",
+      "startDateTime": "2025-10-23 14:00",
+      "endDateTime": "2025-10-23 15:30",
+      "isInPersonMeeting": true,
+      "attendees": [
+       "olivia.anderson@cultivacore.com",
+       "caleb.murphy@cultivacore.com",
+       "lucas.wilson@cultivacore.com",
+       "richard.bennett@cultivacore.com"
+      ]
+     }
+    },
+    {
+     "tool": "update_calendar_event",
+     "arguments": {
+      "eventId": "$id0",
+      "location": "Auditorium (office)",
+      "attendees": [
+       "olivia.anderson@cultivacore.com",
+       "caleb.murphy@cultivacore.com",
+       "lucas.wilson@cultivacore.com",
+       "richard.bennett@cultivacore.com",
+       "emily.bailey@cultivacore.com",
+       "oliver.baker@cultivacore.com",
+       "michelle.garcia@cultivacore.com",
+       "lisa.lewis@cultivacore.com",
+       "cameron.wang@cultivacore.com",
+       "donna.ford@cultivacore.com"
+      ]
+     }
+    },
+    {
+     "tool": "accept_meeting",
+     "arguments": {
+      "eventId": "$deprecation"
+     }
+    },
+    {
+     "tool": "accept_meeting",
+     "arguments": {
+      "eventId": "$pricing"
+     }
+    },
+    {
+     "tool": "decline_meeting",
+     "arguments": {
+      "eventId": "$deprecation"
+     }
+    },
+    {
+     "tool": "accept_meeting",
+     "arguments": {
+      "eventId": "$critique"
+     }
+    },
+    {
+     "tool": "decline_meeting",
+     "arguments": {
+      "eventId": "$messaging"
+     }
+    },
+    {
+     "tool": "mark_email_read",
+     "arguments": {
+      "messageIds": [
+       "$request"
+      ],
+      "isRead": true
+     }
+    },
+    {
+     "tool": "reply_to_email",
+     "arguments": {
+      "messageId": "$request",
+      "message": "Hi Olivia, the invitation is out for Thursday 14:00. Deborah"
+     }
+    }
+   ],
+   "fails": []
+  }
+ ]
+}

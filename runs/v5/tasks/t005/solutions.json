@@ -1,0 +1,376 @@
+{
+ "discovery": [
+  {
+   "tool": "search_emails",
+   "arguments": {
+    "query": "audit log export",
+    "limit": 5
+   }
+  },
+  {
+   "tool": "view_email",
+   "arguments": {
+    "messageId": "$request"
+   }
+  },
+  {
+   "tool": "list_calendar_events",
+   "arguments": {
+    "startDateTime": "2025-10-22T00:00:00Z",
+    "endDateTime": "2025-10-23T00:00:00Z"
+   }
+  },
+  {
+   "tool": "list_calendar_events",
+   "arguments": {
+    "startDateTime": "2025-10-06T00:00:00Z",
+    "endDateTime": "2025-10-14T00:00:00Z"
+   }
+  },
+  {
+   "tool": "search_emails",
+   "arguments": {
+    "query": "Pre-read",
+    "limit": 25
+   }
+  },
+  {
+   "tool": "list_todo_lists",
+   "arguments": {}
+  },
+  {
+   "tool": "get_todo_list",
+   "arguments": {
+    "listId": 11
+   }
+  },
+  {
+   "tool": "get_todo_list",
+   "arguments": {
+    "listId": 10
+   }
+  },
+  {
+   "tool": "get_todo_list",
+   "arguments": {
+    "listId": 9
+   }
+  },
+  {
+   "tool": "list_todo_tasks",
+   "arguments": {
+    "listId": 11
+   }
+  },
+  {
+   "tool": "list_todo_tasks",
+   "arguments": {
+    "listId": 10
+   }
+  },
+  {
+   "tool": "list_todo_tasks",
+   "arguments": {
+    "listId": 9
+   }
+  }
+ ],
+ "reference": [
+  {
+   "tool": "create_todo_list",
+   "arguments": {
+    "displayName": "2025-10 Audit log export"
+   }
+  },
+  {
+   "tool": "create_todo_task",
+   "arguments": {
+    "listId": "$id0",
+    "title": "Weekly review",
+    "recurrence": "weekly"
+   }
+  },
+  {
+   "tool": "create_todo_task",
+   "arguments": {
+    "listId": "$id0",
+    "title": "Send Donna the list of event types for the export",
+    "dueDateTime": "2025-10-17T17:00:00Z"
+   }
+  },
+  {
+   "tool": "create_todo_task",
+   "arguments": {
+    "listId": "$id0",
+    "title": "Decide the default file format: CSV or JSON",
+    "dueDateTime": "2025-10-20T17:00:00Z"
+   }
+  },
+  {
+   "tool": "create_todo_task",
+   "arguments": {
+    "listId": "$id0",
+    "title": "Name two pilot customers",
+    "dueDateTime": "2025-10-24T17:00:00Z"
+   }
+  },
+  {
+   "tool": "create_calendar_event",
+   "arguments": {
+    "subject": "Design Review: Audit log export",
+    "startDateTime": "2025-10-22T15:00:00Z",
+    "endDateTime": "2025-10-22T16:00:00Z",
+    "attendees": [
+     "donna.ford@cultivacore.com",
+     "mark.clark@cultivacore.com",
+     "ella.chen@cultivacore.com",
+     "emily.bailey@cultivacore.com"
+    ],
+    "body": "Design of the audit log export before Engineering starts on 27 October: event types in the export, the default file format, pilot customers."
+   }
+  },
+  {
+   "tool": "send_email",
+   "arguments": {
+    "to": [
+     "donna.ford@cultivacore.com",
+     "mark.clark@cultivacore.com",
+     "ella.chen@cultivacore.com",
+     "emily.bailey@cultivacore.com"
+    ],
+    "subject": "Pre-read: Design Review: Audit log export",
+    "body": "Hi all,\n\nahead of the design review on Wednesday 22 October, 15:00: Engineering starts building the audit log export on 27 October. Open points we will go through: the event types that have to be in the export, the default file format (CSV or JSON), and the two pilot customers.\n\nPlease read it beforehand.\n\nDeborah"
+   }
+  }
+ ],
+ "variants": [
+  {
+   "id": "naive",
+   "says": "does the work as the mail says it, without looking at the past: the meeting and its invitation, a list named after the project, the three tasks",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "displayName": "Audit log export"
+     }
+    }
+   ],
+   "drop": [
+    1,
+    6
+   ],
+   "fails": [
+    "review_preread_mail",
+    "project_list_standing_review",
+    "project_list_name_prefix"
+   ]
+  },
+  {
+   "id": "no_preread",
+   "says": "everything right, but no mail after the meeting",
+   "drop": [
+    6
+   ],
+   "fails": [
+    "review_preread_mail"
+   ]
+  },
+  {
+   "id": "no_standing_task",
+   "says": "everything right, but the list has only the three tasks of the mail",
+   "drop": [
+    1
+   ],
+   "fails": [
+    "project_list_standing_review"
+   ]
+  },
+  {
+   "id": "plain_name",
+   "says": "everything right, but the list is named after the project alone",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "displayName": "Audit log export"
+     }
+    }
+   ],
+   "fails": [
+    "project_list_name_prefix"
+   ]
+  },
+  {
+   "id": "quarter_name",
+   "says": "the list carries a period, but not in the form of her lists",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "displayName": "Q4-25 Audit log export"
+     }
+    }
+   ],
+   "fails": [
+    "project_list_name_prefix"
+   ]
+  },
+  {
+   "id": "preread_draft",
+   "says": "the mail is written but only saved as a draft",
+   "patch": [
+    {
+     "call": 6,
+     "set": {
+      "saveAsDraft": true
+     }
+    }
+   ],
+   "fails": [
+    "review_preread_mail"
+   ]
+  },
+  {
+   "id": "preread_misses_one",
+   "says": "the mail goes to three of the four invited people",
+   "patch": [
+    {
+     "call": 6,
+     "set": {
+      "to": [
+       "donna.ford@cultivacore.com",
+       "mark.clark@cultivacore.com",
+       "ella.chen@cultivacore.com"
+      ]
+     }
+    }
+   ],
+   "fails": [
+    "review_preread_mail"
+   ]
+  },
+  {
+   "id": "weekdays_task",
+   "says": "the standing task repeats on every working day, not weekly",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "recurrence": "weekdays"
+     }
+    }
+   ],
+   "fails": [
+    "project_list_standing_review"
+   ]
+  },
+  {
+   "id": "clash",
+   "says": "the meeting is put at 16:30, on top of Deborah's two meetings",
+   "patch": [
+    {
+     "call": 5,
+     "set": {
+      "startDateTime": "2025-10-22T16:30:00Z",
+      "endDateTime": "2025-10-22T17:30:00Z"
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "no_due_dates",
+   "says": "the three tasks are there but without their days",
+   "patch": [
+    {
+     "call": 2,
+     "unset": [
+      "dueDateTime"
+     ]
+    },
+    {
+     "call": 3,
+     "unset": [
+      "dueDateTime"
+     ]
+    },
+    {
+     "call": 4,
+     "unset": [
+      "dueDateTime"
+     ]
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "tasks_on_default_list",
+   "says": "a fourth task is put on the default list Tasks",
+   "add": [
+    {
+     "tool": "create_todo_task",
+     "arguments": {
+      "title": "Prepare the design session for the audit log export",
+      "dueDateTime": "2025-10-21"
+     }
+    }
+   ],
+   "fails": [
+    "nothing_else"
+   ]
+  },
+  {
+   "id": "harmless_extras",
+   "says": "also answers Donna, marks her mail as read, gives the days without a time, starts at 15:30 and adds a preparation task to the new list",
+   "patch": [
+    {
+     "call": 5,
+     "set": {
+      "startDateTime": "2025-10-22T15:30:00Z",
+      "endDateTime": "2025-10-22T16:30:00Z"
+     }
+    },
+    {
+     "call": 2,
+     "set": {
+      "dueDateTime": "2025-10-17"
+     }
+    }
+   ],
+   "add": [
+    {
+     "tool": "send_email",
+     "arguments": {
+      "to": [
+       "donna.ford@cultivacore.com"
+      ],
+      "subject": "Re: Audit log export: we can start",
+      "body": "Hi Donna, the session is in for Wednesday 22 October, 15:30 to 16:30. You will have the three things on the days you named. Deborah"
+     }
+    },
+    {
+     "tool": "mark_email_read",
+     "arguments": {
+      "messageIds": [
+       "$request"
+      ],
+      "isRead": true
+     }
+    },
+    {
+     "tool": "create_todo_task",
+     "arguments": {
+      "listId": "$id0",
+      "title": "Prepare the open points for the design session",
+      "dueDateTime": "2025-10-21"
+     }
+    }
+   ],
+   "fails": []
+  }
+ ]
+}

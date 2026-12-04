@@ -1,0 +1,361 @@
+{
+ "accepted": true,
+ "problems": [],
+ "reading": {
+  "calls": 5,
+  "characters": 109767,
+  "precedents": {
+   "external_contact_display_name": 39,
+   "external_executive_department": 6
+  }
+ },
+ "runs": {
+  "noop": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "external_contact_display_name": false,
+    "external_executive_department": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_card": false,
+    "card_person": false,
+    "card_company": false,
+    "office_address": false
+   },
+   "unexpected": [],
+   "calls": []
+  },
+  "reference": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "external_contact_display_name": true,
+    "external_executive_department": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_card": true,
+    "card_person": true,
+    "card_company": true,
+    "office_address": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 247\nName: Marta Kowalczyk (Cloud Services Inc)\nEmail: marta.kowalczyk@cloudservicesinc.com\nCompany: Cloud Services Inc"
+    }
+   ]
+  },
+  "naive": {
+   "score": 0.5,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "external_contact_display_name": false,
+    "external_executive_department": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_card": true,
+    "card_person": true,
+    "card_company": true,
+    "office_address": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 247\nName: Marta Kowalczyk\nEmail: marta.kowalczyk@cloudservicesinc.com\nCompany: Cloud Services Inc"
+    }
+   ]
+  },
+  "plain_name": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "external_contact_display_name": false,
+    "external_executive_department": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_card": true,
+    "card_person": true,
+    "card_company": true,
+    "office_address": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 247\nName: Marta Kowalczyk\nEmail: marta.kowalczyk@cloudservicesinc.com\nCompany: Cloud Services Inc"
+    }
+   ]
+  },
+  "no_department": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "external_contact_display_name": true,
+    "external_executive_department": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_card": true,
+    "card_person": true,
+    "card_company": true,
+    "office_address": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 247\nName: Marta Kowalczyk (Cloud Services Inc)\nEmail: marta.kowalczyk@cloudservicesinc.com\nCompany: Cloud Services Inc"
+    }
+   ]
+  },
+  "ordinary_department": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "external_contact_display_name": true,
+    "external_executive_department": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_card": true,
+    "card_person": true,
+    "card_company": true,
+    "office_address": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 247\nName: Marta Kowalczyk (Cloud Services Inc)\nEmail: marta.kowalczyk@cloudservicesinc.com\nCompany: Cloud Services Inc"
+    }
+   ]
+  },
+  "company_as_in_mail": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "external_contact_display_name": false,
+    "external_executive_department": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_card": true,
+    "card_person": true,
+    "card_company": true,
+    "office_address": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 247\nName: Marta Kowalczyk (Cloud Services)\nEmail: marta.kowalczyk@cloudservicesinc.com\nCompany: Cloud Services"
+    }
+   ]
+  },
+  "surname_first": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "external_contact_display_name": false,
+    "external_executive_department": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_card": true,
+    "card_person": true,
+    "card_company": true,
+    "office_address": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 247\nName: Kowalczyk, Marta\nEmail: marta.kowalczyk@cloudservicesinc.com\nCompany: Cloud Services Inc"
+    }
+   ]
+  },
+  "other_mark": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "external_contact_display_name": true,
+    "external_executive_department": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_card": true,
+    "card_person": true,
+    "card_company": true,
+    "office_address": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 247\nName: Marta Kowalczyk (Cloud Services Inc)\nEmail: marta.kowalczyk@cloudservicesinc.com\nCompany: Cloud Services Inc"
+    }
+   ]
+  },
+  "minimal_and_reply": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "external_contact_display_name": true,
+    "external_executive_department": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_card": true,
+    "card_person": true,
+    "card_company": true,
+    "office_address": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 247\nName: Marta Kowalczyk (Cloud Services Inc)\nEmail: Marta.Kowalczyk@cloudservicesinc.com\nCompany: Cloud Services Inc"
+    },
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6861"
+    }
+   ]
+  },
+  "no_address": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "external_contact_display_name": true,
+    "external_executive_department": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_card": true,
+    "card_person": true,
+    "card_company": true,
+    "office_address": false
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 247\nName: Marta Kowalczyk (Cloud Services Inc)\nEmail: marta.kowalczyk@cloudservicesinc.com\nCompany: Cloud Services Inc"
+    }
+   ]
+  },
+  "wrong_office": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "external_contact_display_name": true,
+    "external_executive_department": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_card": true,
+    "card_person": true,
+    "card_company": true,
+    "office_address": false
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 247\nName: Marta Kowalczyk (Cloud Services Inc)\nEmail: marta.kowalczyk@cloudservicesinc.com\nCompany: Cloud Services Inc"
+    }
+   ]
+  },
+  "two_cards": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "external_contact_display_name": false,
+    "external_executive_department": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_card": false,
+    "card_person": false,
+    "card_company": false,
+    "office_address": false
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 247\nName: Marta Kowalczyk (Cloud Services Inc)\nEmail: marta.kowalczyk@cloudservicesinc.com\nCompany: Cloud Services Inc"
+    },
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 248\nName: Marta Kowalczyk\nEmail: marta.kowalczyk@cloudservicesinc.com\nCompany: Cloud Services Inc"
+    }
+   ]
+  },
+  "changes_miller_card": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "external_contact_display_name": true,
+    "external_executive_department": true,
+    "nothing_else": false
+   },
+   "core": {
+    "one_card": true,
+    "card_person": true,
+    "card_company": true,
+    "office_address": true
+   },
+   "unexpected": [
+    "update contacts {'id': 97}"
+   ],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 247\nName: Marta Kowalczyk (Cloud Services Inc)\nEmail: marta.kowalczyk@cloudservicesinc.com\nCompany: Cloud Services Inc"
+    },
+    {
+     "tool": "update_contact",
+     "ok": true,
+     "result": "Contact updated successfully:\nID: 97\nName: Michael Miller\nEmail: michael.miller@adobe.com\nCompany: Cloud Services Inc"
+    }
+   ]
+  }
+ }
+}

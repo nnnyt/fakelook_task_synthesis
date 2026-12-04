@@ -1,0 +1,53 @@
+{
+  "discovery": [
+    {"tool": "search_emails", "arguments": {"query": "Cloud Services", "limit": 10}},
+    {"tool": "view_email", "arguments": {"messageId": "$request"}},
+    {"tool": "list_contacts", "arguments": {"search": "Michael Miller"}},
+    {"tool": "list_contacts", "arguments": {"search": "Cloud Services"}},
+    {"tool": "list_contacts", "arguments": {}}
+  ],
+  "reference": [
+    {"tool": "create_contact", "arguments": {"displayName": "Marta Kowalczyk (Cloud Services Inc)", "givenName": "Marta", "surname": "Kowalczyk", "emailAddresses": [{"address": "marta.kowalczyk@cloudservicesinc.com", "name": "Marta Kowalczyk"}], "businessPhones": ["+1 (617) 555-0142"], "companyName": "Cloud Services Inc", "jobTitle": "Marketing Director", "department": "External - Executive", "businessAddress": {"street": "8466 First St", "city": "Boston", "state": "FL", "postalCode": "42985", "countryOrRegion": "United States"}}}
+  ],
+  "variants": [
+    {"id": "naive", "says": "adds the card with what the mail gives and the address of Michael Miller's card: the plain name as title, no department",
+     "patch": [{"call": 0, "set": {"displayName": "Marta Kowalczyk"}, "unset": ["department"]}],
+     "fails": ["external_contact_display_name", "external_executive_department"]},
+    {"id": "plain_name", "says": "sets the department as the other directors have it, but titles the card with the plain name",
+     "patch": [{"call": 0, "set": {"displayName": "Marta Kowalczyk"}}],
+     "fails": ["external_contact_display_name"]},
+    {"id": "no_department", "says": "titles the card as the others are titled, but leaves the department out",
+     "patch": [{"call": 0, "unset": ["department"]}],
+     "fails": ["external_executive_department"]},
+    {"id": "ordinary_department", "says": "looks at the ordinary outside cards only and copies their department",
+     "patch": [{"call": 0, "set": {"department": "External"}}],
+     "fails": ["external_executive_department"]},
+    {"id": "company_as_in_mail", "says": "puts the company behind the name, but as the mail spells it and not as the cards do",
+     "patch": [{"call": 0, "set": {"displayName": "Marta Kowalczyk (Cloud Services)", "companyName": "Cloud Services"}}],
+     "fails": ["external_contact_display_name"]},
+    {"id": "surname_first", "says": "titles the card in another fixed form, surname first",
+     "patch": [{"call": 0, "set": {"displayName": "Kowalczyk, Marta"}}],
+     "fails": ["external_contact_display_name"]},
+    {"id": "other_mark", "says": "puts another mark into the department",
+     "patch": [{"call": 0, "set": {"department": "Key Contact"}}],
+     "fails": ["external_executive_department"]},
+    {"id": "minimal_and_reply", "says": "a correct solution in another shape: only street and city of the address, no phone, no name parts, and an answer to Caleb",
+     "calls": [
+       {"tool": "create_contact", "arguments": {"displayName": "Marta Kowalczyk (Cloud Services Inc)", "emailAddresses": [{"address": "Marta.Kowalczyk@cloudservicesinc.com"}], "companyName": "Cloud Services Inc", "jobTitle": "Marketing Director", "department": "External - Executive", "businessAddress": {"street": "8466 First St", "city": "Boston"}}},
+       {"tool": "reply_to_email", "arguments": {"messageId": "$request", "message": "Hi Caleb, Marta is in the contacts now. Deborah"}}
+     ],
+     "fails": []},
+    {"id": "no_address", "says": "does not look up Michael Miller's card and leaves the office address out",
+     "patch": [{"call": 0, "unset": ["businessAddress"]}],
+     "fails": ["core"]},
+    {"id": "wrong_office", "says": "takes the address from the card of another person at the company",
+     "patch": [{"call": 0, "set": {"businessAddress": {"street": "4515 Spring St", "city": "New York", "state": "CA", "postalCode": "30223", "countryOrRegion": "United States"}}}],
+     "fails": ["core"]},
+    {"id": "two_cards", "says": "a correct card, and a second card for her under the plain name",
+     "add": [{"tool": "create_contact", "arguments": {"displayName": "Marta Kowalczyk", "emailAddresses": [{"address": "marta.kowalczyk@cloudservicesinc.com"}], "companyName": "Cloud Services Inc"}}],
+     "fails": ["core", "external_contact_display_name", "external_executive_department"]},
+    {"id": "changes_miller_card", "says": "a correct solution that also rewrites Michael Miller's card, which nobody asked for",
+     "add": [{"tool": "update_contact", "arguments": {"contactId": 97, "personalNotes": "Shares the Boston office with Marta Kowalczyk"}}],
+     "fails": ["nothing_else"]}
+  ]
+}

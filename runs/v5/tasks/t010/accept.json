@@ -1,0 +1,367 @@
+{
+ "accepted": true,
+ "problems": [],
+ "reading": {
+  "calls": 9,
+  "characters": 126024,
+  "precedents": {
+   "series_end_date": 3,
+   "external_contact_display_name": 11
+  }
+ },
+ "runs": {
+  "noop": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "series_end_date": false,
+    "external_contact_display_name": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_meeting": false,
+    "weekly_series": false,
+    "time": false,
+    "attendees": false,
+    "one_card": false,
+    "card_person": false,
+    "card_company": false
+   },
+   "unexpected": [],
+   "calls": []
+  },
+  "reference": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "series_end_date": true,
+    "external_contact_display_name": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_meeting": true,
+    "weekly_series": true,
+    "time": true,
+    "attendees": true,
+    "one_card": true,
+    "card_person": true,
+    "card_company": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 247\nName: Solberg, Ingrid\nEmail: ingrid.solberg@healthcaresolutions.com\nCompany: Healthcare Solutions"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 835"
+    }
+   ]
+  },
+  "naive": {
+   "score": 0.5,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "series_end_date": false,
+    "external_contact_display_name": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_meeting": true,
+    "weekly_series": true,
+    "time": true,
+    "attendees": true,
+    "one_card": true,
+    "card_person": true,
+    "card_company": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 247\nName: Ingrid Solberg\nEmail: ingrid.solberg@healthcaresolutions.com\nCompany: Healthcare Solutions"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 835"
+    }
+   ]
+  },
+  "open_series": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "series_end_date": false,
+    "external_contact_display_name": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_meeting": true,
+    "weekly_series": true,
+    "time": true,
+    "attendees": true,
+    "one_card": true,
+    "card_person": true,
+    "card_company": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 247\nName: Solberg, Ingrid\nEmail: ingrid.solberg@healthcaresolutions.com\nCompany: Healthcare Solutions"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 835"
+    }
+   ]
+  },
+  "plain_name": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "series_end_date": true,
+    "external_contact_display_name": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_meeting": true,
+    "weekly_series": true,
+    "time": true,
+    "attendees": true,
+    "one_card": true,
+    "card_person": true,
+    "card_company": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 247\nName: Ingrid Solberg\nEmail: ingrid.solberg@healthcaresolutions.com\nCompany: Healthcare Solutions"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 835"
+    }
+   ]
+  },
+  "year_end": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "series_end_date": false,
+    "external_contact_display_name": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_meeting": true,
+    "weekly_series": true,
+    "time": true,
+    "attendees": true,
+    "one_card": true,
+    "card_person": true,
+    "card_company": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 247\nName: Solberg, Ingrid\nEmail: ingrid.solberg@healthcaresolutions.com\nCompany: Healthcare Solutions"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 835"
+    }
+   ]
+  },
+  "company_in_name": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "series_end_date": true,
+    "external_contact_display_name": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_meeting": true,
+    "weekly_series": true,
+    "time": true,
+    "attendees": true,
+    "one_card": true,
+    "card_person": true,
+    "card_company": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 247\nName: Ingrid Solberg (Healthcare Solutions)\nEmail: ingrid.solberg@healthcaresolutions.com\nCompany: Healthcare Solutions"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 835"
+    }
+   ]
+  },
+  "minimal_and_reply": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "series_end_date": true,
+    "external_contact_display_name": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_meeting": true,
+    "weekly_series": true,
+    "time": true,
+    "attendees": true,
+    "one_card": true,
+    "card_person": true,
+    "card_company": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 835"
+    },
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 247\nName: Solberg, Ingrid\nEmail: ingrid.solberg@healthcaresolutions.com\nCompany: Healthcare Solutions"
+    },
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6861"
+    }
+   ]
+  },
+  "without_their_pm": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "series_end_date": true,
+    "external_contact_display_name": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_meeting": true,
+    "weekly_series": true,
+    "time": true,
+    "attendees": false,
+    "one_card": true,
+    "card_person": true,
+    "card_company": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 247\nName: Solberg, Ingrid\nEmail: ingrid.solberg@healthcaresolutions.com\nCompany: Healthcare Solutions"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 835"
+    }
+   ]
+  },
+  "single_meeting": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "series_end_date": false,
+    "external_contact_display_name": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_meeting": true,
+    "weekly_series": false,
+    "time": true,
+    "attendees": true,
+    "one_card": true,
+    "card_person": true,
+    "card_company": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 247\nName: Solberg, Ingrid\nEmail: ingrid.solberg@healthcaresolutions.com\nCompany: Healthcare Solutions"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 835"
+    }
+   ]
+  },
+  "changes_a_colleague_card": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "series_end_date": true,
+    "external_contact_display_name": true,
+    "nothing_else": false
+   },
+   "core": {
+    "one_meeting": true,
+    "weekly_series": true,
+    "time": true,
+    "attendees": true,
+    "one_card": true,
+    "card_person": true,
+    "card_company": true
+   },
+   "unexpected": [
+    "update contacts {'id': 160}"
+   ],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 247\nName: Solberg, Ingrid\nEmail: ingrid.solberg@healthcaresolutions.com\nCompany: Healthcare Solutions"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 835"
+    },
+    {
+     "tool": "update_contact",
+     "ok": true,
+     "result": "Contact updated successfully:\nID: 160\nName: Daniels, Kevin\nEmail: kevin.daniels@hubspot.com\nCompany: Healthcare Solutions"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "ok": true,
+ "digest": "353bae7e1aefe64b",
+ "problems": [],
+ "probes": [
+  "ok  broad_mail_importance probes: search_emails {\"query\": \"SmartBudget Billing Readiness\"} select {'from.emailAddress.address': 'david.washington@cultivacore.com', 'bodyPreview': ' all,'}: 6 items (min 3), 6 with importance as expected",
+  "ok  broad_mail_importance probes: search_emails {\"from\": \"david.washington@cultivacore.com\"} select {'from.emailAddress.address': 'david.washington@cultivacore.com', 'bodyPreview': ' all,'}: 8 items (min 6), 8 with importance as expected",
+  "ok  broad_mail_importance probes: search_emails {\"from\": \"george.nelson@cultivacore.com\"} select {'from.emailAddress.address': 'george.nelson@cultivacore.com', 'bodyPreview': ' all,'}: 5 items (min 3), 5 with importance as expected",
+  "ok  broad_mail_importance probes: search_emails {\"query\": \"status\"} select {'from.emailAddress.address': 'david.washington@cultivacore.com', 'bodyPreview': ' all,'}: 5 items (min 3), 5 with importance as expected",
+  "ok  broad_mail_importance contrast: search_emails {\"query\": \"Project Status Report\", \"limit\": 20} select {'from.emailAddress.address': 'pm@cultivacore.com', 'subject': 'Project Status Report'}: 20 items (min 3), 20 with importance as expected",
+  "ok  broad_mail_importance contrast: search_emails {\"query\": \"retro\", \"from\": \"deborah.hamilton@cultivacore.com\"} select {'from.emailAddress.address': 'deborah.hamilton@cultivacore.com', 'subject': 'retro'}: 11 items (min 3), 11 with importance as expected",
+  "ok  broad_mail_importance unless: search_emails {\"from\": \"william.fernandez@cultivacore.com\"} select {'from.emailAddress.address': 'william.fernandez@cultivacore.com'}: 5 items (min 3), 5 with importance as expected",
+  "ok  broad_mail_importance unless: search_emails {\"from\": \"david.washington@cultivacore.com\"} select {'from.emailAddress.address': 'david.washington@cultivacore.com'}: 3 items (min 3), 3 with importance as expected",
+  "    broad_mail_importance: 4 calls, 114,891 characters to read",
+  "ok  status_mail_subject probes: search_emails {\"query\": \"SmartBudget Billing Readiness\"} select {'subject': 'status', 'from.emailAddress.address': 'david.washington@cultivacore.com'}: 6 items (min 3), 6 with subject as expected",
+  "ok  status_mail_subject probes: search_emails {\"query\": \"status\"} select {'subject': 'status', 'from.emailAddress.address': 'david.washington@cultivacore.com'}: 5 items (min 3), 5 with subject as expected",
+  "ok  status_mail_subject probes: search_emails {\"from\": \"david.washington@cultivacore.com\"} select {'subject': 'status', 'from.emailAddress.address': 'david.washington@cultivacore.com'}: 6 items (min 3), 6 with subject as expected",
+  "ok  status_mail_subject probes: search_emails {\"from\": \"william.fernandez@cultivacore.com\"} select {'subject': 'status', 'from.emailAddress.address': 'william.fernandez@cultivacore.com'}: 4 items (min 3), 4 with subject as expected",
+  "ok  status_mail_subject probes: search_emails {\"from\": \"george.nelson@cultivacore.com\"} select {'subject': 'status', 'from.emailAddress.address': 'george.nelson@cultivacore.com'}: 4 items (min 3), 4 with subject as expected",
+  "ok  status_mail_subject contrast: search_emails {\"query\": \"status\"} select {'from.emailAddress.address': 'dorothy.bryant@cultivacore.com', 'subject': 'status'}: 10 items (min 3), 10 with subject as expected",
+  "    status_mail_subject: 5 calls, 123,062 characters to read"
+ ],
+ "reads": {
+  "broad_mail_importance": {
+   "search_emails {\"query\": \"SmartBudget Billing Readiness\"}": 12743,
+   "search_emails {\"from\": \"david.washington@cultivacore.com\"}": 18765,
+   "search_emails {\"from\": \"george.nelson@cultivacore.com\"}": 12899,
+   "search_emails {\"query\": \"status\"}": 70484
+  },
+  "status_mail_subject": {
+   "search_emails {\"query\": \"SmartBudget Billing Readiness\"}": 12743,
+   "search_emails {\"query\": \"status\"}": 70484,
+   "search_emails {\"from\": \"david.washington@cultivacore.com\"}": 18765,
+   "search_emails {\"from\": \"william.fernandez@cultivacore.com\"}": 8171,
+   "search_emails {\"from\": \"george.nelson@cultivacore.com\"}": 12899
+  }
+ }
+}

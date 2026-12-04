@@ -1,0 +1,33 @@
+{
+  "bindings": {"surname": "Solberg", "given_name": "Ingrid"},
+  "conventions": [
+    {
+      "rule": "series_end_date",
+      "where": "the weekly series on the default calendar (Product, Engineering, Marketing, Sales, Finance, HR and the company-wide meeting): every week since early August shows occurrences of at least four of them; the rule of a series is read with get_calendar_event on the seriesMasterId of an occurrence",
+      "probes": [
+        {"tool": "get_calendar_event",
+         "each": {"argument": "eventId", "values": [830, 831, 832, 833, 834, 4]},
+         "select": {"recurrence.pattern.type": "weekly"},
+         "field": "recurrence.range.type", "expect": {"equals": "endDate"}, "min": 5},
+        {"tool": "get_calendar_event",
+         "each": {"argument": "eventId", "values": [826, 827, 828, 829]},
+         "select": {"recurrence.pattern.type": "weekly"},
+         "field": "recurrence.range.type", "expect": {"equals": "endDate"}, "min": 4}
+      ]
+    },
+    {
+      "rule": "external_contact_display_name",
+      "where": "the 123 contact cards with department 'External', at all 15 outside companies",
+      "probes": [
+        {"tool": "list_contacts",
+         "arguments": {"search": "Healthcare Solutions"},
+         "select": {"department": "External"},
+         "field": "displayName", "expect": {"regex": "^[^,]+, [^,]+$"}, "min": 8},
+        {"tool": "list_contacts",
+         "arguments": {},
+         "select": {"department": "External"},
+         "field": "displayName", "expect": {"regex": "^[^,]+, [^,]+$"}, "min": 10}
+      ]
+    }
+  ]
+}

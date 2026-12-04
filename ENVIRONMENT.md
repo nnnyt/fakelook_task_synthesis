@@ -7,7 +7,7 @@ application is fixed at **2025-10-14**. The logged-in user is **Deborah Hamilton
 (`deborah.hamilton@cultivacore.com`, user id 24).
 
 The solving agent works only through the MCP tools of the application (93 tools). The
-authors of rules, worlds and tasks (you) may also read the database.
+authors of rules and tasks (you) may also read the database.
 
 This page says how to work with the environment. What the environment does (every
 function, what each read tool returns, how items are stored) is not here: stage 1 found
@@ -28,7 +28,7 @@ python3 -m synth.env list
 
 Starting takes about 10 seconds. Other agents work on the same machine: `list` shows
 their instances too. Start instances only under names that begin with the id you were
-given (your area, world or task), and stop only those.
+given (your area or task), and stop only those.
 
 ## Tools
 
@@ -64,18 +64,17 @@ Never write to the database of a running instance.
 
 - A **rule set** is a folder `rules/<set>/`, one file per rule. Sets are versions; a set
   is not changed after a run used it.
-- Everything that one generation run produces is in `runs/<run>/`: `worlds/`, `tasks/`
-  and `run.json` (the rule set, the sampling commands). The current run is named in
-  `runs/CURRENT`; every program works on it. `python3 -m synth.sample status` prints
-  where each world and task stands.
+- Everything that one generation run produces is in `runs/<run>/`: one folder
+  `tasks/<task>/` for each task, and `run.json` (the rule set, the sampling commands).
+  The current run is named in `runs/CURRENT`; every program works on it.
+  `python3 -m synth.sample status` prints where each task stands.
 
 ## Worlds
 
-A **world** is the base database plus a history that shows a set of conventions. It is
-written as a patch, `runs/<run>/worlds/<world>/patch.py`, with one function `apply(w)`.
-The patch runs on a copy of the base database before an instance starts. A task may add
-`runs/<run>/tasks/<task>/setup.py` with the same `apply(w)`; it runs after the world's
-patch.
+Every task has its own **world**: the base database plus a history that shows the
+task's conventions, and the items its request needs. It is written as a patch,
+`runs/<run>/tasks/<task>/patch.py`, with one function `apply(w)`. The patch runs on a
+copy of the base database before an instance starts.
 
 `w` has general methods for rows:
 
@@ -103,9 +102,9 @@ A patch must give the same result every time it runs: no random numbers, no curr
 time. Times are UTC.
 
 ```bash
-python3 -m synth.world build --world <world> [--task <task>]     # run the patches; prints what they did; the last line is the path of the result
+python3 -m synth.world build --task <task>                       # run the patch; prints what it did; the last line is the path of the result
 python3 -m synth.env up --name <instance> --seed <that path>     # start an instance from it (the built file is moved into the instance; build again for another instance)
-python3 -m synth.world check --world <world>                     # build, start, run the probes of evidence.json through the tools, stop
+python3 -m synth.world check --task <task>                       # build, start, run the probes of evidence.json through the tools, stop
 ```
 
 ## Grading

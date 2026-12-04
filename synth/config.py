@@ -29,7 +29,7 @@ RECIPES = ENV_DIR / "recipes"
 # Rule sets are versioned: rules/<set>/<rule>.json. A set is not changed after a run used it.
 RULES = REPO / "rules"
 
-# What one generation run produces is in runs/<run>/: worlds/, tasks/, run.json. The run that
+# What one generation run produces is in runs/<run>/: tasks/<task>/ and run.json. The run that
 # the programs work on is named in runs/CURRENT (or SYNTH_RUN).
 RUNS = REPO / "runs"
 
@@ -40,10 +40,6 @@ def run_name():
 
 def run_dir():
     return RUNS / run_name()
-
-
-def worlds_dir():
-    return run_dir() / "worlds"
 
 
 def tasks_dir():

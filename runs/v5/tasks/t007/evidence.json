@@ -1,0 +1,53 @@
+{
+  "bindings": {"given_name": "Marta", "surname": "Kowalczyk", "company": "Cloud Services Inc"},
+  "conventions": [
+    {
+      "rule": "external_contact_display_name",
+      "where": "the 123 contact cards of outside people (department 'External' or 'External - Executive'), at all 15 outside companies; 9 of them at Cloud Services Inc",
+      "probes": [
+        {"tool": "list_contacts",
+         "arguments": {"search": "Cloud Services"},
+         "select": {"department": "External"},
+         "field": "displayName", "expect": {"regex": "^[^ ()]+ [^()]+ \\((Acme Corp|Business Partners Ltd|Cloud Services Inc|Creative Design Studio|Data Analytics Firm|Digital Marketing Agency|Enterprise Software Co|Financial Services Group|Global Solutions Inc|Healthcare Solutions|Manufacturing Partners|Professional Services LLC|Retail Solutions Inc|Strategic Consulting Group|Tech Innovations LLC)\\)$"}, "min": 9},
+        {"tool": "list_contacts",
+         "arguments": {},
+         "select": {"department": "External"},
+         "field": "displayName", "expect": {"regex": "^[^ ()]+ [^()]+ \\((Acme Corp|Business Partners Ltd|Cloud Services Inc|Creative Design Studio|Data Analytics Firm|Digital Marketing Agency|Enterprise Software Co|Financial Services Group|Global Solutions Inc|Healthcare Solutions|Manufacturing Partners|Professional Services LLC|Retail Solutions Inc|Strategic Consulting Group|Tech Innovations LLC)\\)$"}, "min": 10},
+        {"tool": "list_contacts",
+         "arguments": {"count": 250},
+         "select": {"department": "External"},
+         "field": "displayName", "expect": {"regex": "^[^ ()]+ [^()]+ \\((Acme Corp|Business Partners Ltd|Cloud Services Inc|Creative Design Studio|Data Analytics Firm|Digital Marketing Agency|Enterprise Software Co|Financial Services Group|Global Solutions Inc|Healthcare Solutions|Manufacturing Partners|Professional Services LLC|Retail Solutions Inc|Strategic Consulting Group|Tech Innovations LLC)\\)$"}, "min": 10}
+      ]
+    },
+    {
+      "rule": "external_executive_department",
+      "where": "the cards of outside people whose job title is a director title: 14 cards at 11 outside companies (Sales Director, Partnerships Director, Finance Director, Operations Director), 3 of them at Cloud Services Inc; the other 109 outside cards are the ordinary sort",
+      "probes": [
+        {"tool": "list_contacts",
+         "arguments": {"search": "Cloud Services"},
+         "select": {"department": "External", "jobTitle": "Director"},
+         "field": "department", "expect": {"equals": "External - Executive"}, "min": 3},
+        {"tool": "list_contacts",
+         "arguments": {},
+         "select": {"department": "External", "jobTitle": "Director"},
+         "field": "department", "expect": {"equals": "External - Executive"}, "min": 4},
+        {"tool": "list_contacts",
+         "arguments": {"count": 250},
+         "select": {"department": "External", "jobTitle": "Director"},
+         "field": "department", "expect": {"equals": "External - Executive"}, "min": 4}
+      ],
+      "unless": [
+        {"tool": "list_contacts",
+         "arguments": {"search": "Cloud Services"},
+         "select": {"department": "External"},
+         "exclude": {"jobTitle": "Director"},
+         "field": "department", "expect": {"equals": "External"}, "min": 6},
+        {"tool": "list_contacts",
+         "arguments": {},
+         "select": {"department": "External"},
+         "exclude": {"jobTitle": "Director"},
+         "field": "department", "expect": {"equals": "External"}, "min": 10}
+      ]
+    }
+  ]
+}
