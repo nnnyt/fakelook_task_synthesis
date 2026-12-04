@@ -1,13 +1,39 @@
 # Build log
 
 What was built, what the runs showed, the decisions I took without asking, and what
-needs your decision. Written by Claude. The first section is the current build. Section 0 is the third build; section 1 to 6 are about the second build
+needs your decision. Written by Claude. The first section is the current build; the sections after it are about earlier pipelines. Section 0 is the third build; section 1 to 6 are about the second build
 (run `v2`, 2026-12-03); section 7 is a short record of the first build (run `v1`,
 2026-12-01), whose full log is in git at commit `225911b`.
 
 The design is in [DESIGN.md](DESIGN.md).
 
-## Fourth build (run `v4`, 2026-12-03): read this first
+## Fifth build (run `v5`, 2026-12-04): read this first
+
+After your review of run v4 the pipeline was restructured and run again from stage 3
+(stages 1 and 2 were not run again: the catalogs, the recipes and rule set `v1` are
+used as they were). The design is [DESIGN.md](DESIGN.md) v0.8; section 9 lists what
+needs your decision and what needs your review. The account of the run is
+[runs/v5/report.md](../runs/v5/report.md). The outputs of run v4 are in
+`archive/pipeline-v4/`.
+
+| Your point | What changed |
+| --- | --- |
+| The default should carry a light hint | `--hint-rate` is 1.0 by default. The hint says that there is a usual way, never what it is. |
+| Planning tasks after the world looks wrong; a k=2 task in a world of 4 conventions may fall under the other two | **One world per task.** Stage 3 draws k and then k rules for each task; the task's world shows exactly these k conventions, and acceptance wants, for every convention, a wrong solution that fails only it. The stages "sample worlds", "write world" and "plan tasks" are gone; one agent writes the history and the task together. Why this and not "one agent writes a world and several tasks": DESIGN.md section 5. |
+| Use a representative model's attempt as evidence, and review the task with it | Two new stages. Stage 6: a small model (Haiku) tries the task once through the tools; the program keeps every call, every changed row and, per convention, how many precedents it saw. Stage 7: a fresh agent reviews the task with that record and rejects only for a fault of the task that the record shows. |
+| Are there more than six areas? | No. 91 of the 93 tools fall into the six areas; the other two are login and logout. The database has tables that no tool reads (storyline posts, sections, presence); they are out of the solver's reach. `areas.json` stays hand-given configuration. |
+| Difficulty is not only k | Agreed and stated in the design; k is the knob used at generation. |
+| Is an orchestrator a stage? | No. `stages/0-orchestrate.md` became `RUNNING.md`: the discipline of whoever starts the stages. |
+
+What the run showed: 10 specs (k 1 to 3), 10 tasks written and accepted at once. The
+review rejected 3 with evidence: two tasks where the one item the request points to
+carries the conventions' answer (one of them had a full score in its trial), and one
+grader that failed a correct answer for one more sentence in a task's body. Each time
+the skill was changed and a fresh agent wrote the task again from its spec. Three tasks
+on which the model scored 0 or 0.2 were kept, because the record showed the model's own
+mistakes.
+
+## Fourth build (run `v4`, 2026-12-03)
 
 After your review of run v3 the pipeline was redesigned and run again from nothing. The
 design is [DESIGN.md](DESIGN.md) (it describes only the current pipeline; section 9 lists

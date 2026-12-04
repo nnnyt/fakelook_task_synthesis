@@ -421,7 +421,12 @@ python3 -m synth.sample status"""))
         '<li><strong>题面不说惯例，不要求惯例规定的那件事，也不暗示规则的任何一个取值。</strong>轻提示只说"有平时的做法"。</li></ul></section>')
 
     body = "\n".join(S)
-    page = HEAD + body + TAIL
+    head, wrap = HEAD.split('<div class="wrap">')
+    page = ('<!DOCTYPE html>\n<html lang="zh-CN"><head><meta charset="utf-8">'
+            '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
+            + head.replace("<style>", "<style>\n:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}\n"
+                           "body{margin:0}img{max-width:100%}[hidden]{display:none!important}", 1)
+            + '</head><body>\n<div class="wrap">' + wrap + body + TAIL + "</body></html>\n")
     out = REPO / "docs" / "pipeline_page.html"
     out.write_text(page)
     print(out, f"{len(page):,} characters")
