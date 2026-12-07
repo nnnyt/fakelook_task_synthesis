@@ -1,0 +1,38 @@
+[
+ {
+  "tool": "create_contact",
+  "arguments": {
+   "displayName": "Solberg, Ingrid",
+   "givenName": "Ingrid",
+   "surname": "Solberg",
+   "emailAddresses": [
+    {
+     "address": "ingrid.solberg@healthcaresolutions.com",
+     "name": "Ingrid Solberg"
+    }
+   ],
+   "companyName": "Healthcare Solutions",
+   "jobTitle": "Implementation Lead",
+   "department": "External"
+  }
+ },
+ {
+  "tool": "create_calendar_event",
+  "arguments": {
+   "subject": "Healthcare Solutions Pilot Check-in",
+   "startDateTime": "2025-10-23T15:00:00Z",
+   "endDateTime": "2025-10-23T15:30:00Z",
+   "attendees": [
+    "ingrid.solberg@healthcaresolutions.com",
+    "emily.bailey@cultivacore.com",
+    "gabriel.lopez@cultivacore.com"
+   ],
+   "isRecurring": true,
+   "recurrenceType": "weekly",
+   "recurrenceDaysOfWeek": [
+    "thursday"
+   ],
+   "recurrenceEndDate": "2025-12-11"
+  }
+ }
+]

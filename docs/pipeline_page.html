@@ -66,17 +66,17 @@ ol{padding-left:1.4em;display:flex;flex-direction:column;gap:6px}
 <header class="top"><p class="eyebrow">Task synthesis · Fakelook 原型</p>
 <h1>隐式惯例任务合成管线：逐阶段说明</h1>
 <p class="lede">这条管线把一个办公环境（Fakelook：邮件、日历、联系人、待办、团队频道、文件，93 个 MCP 工具）变成一批训练任务。任务里用户只说业务目标，公司的做法只留在历史数据里，Agent 要自己用工具查出来并照做。本页按运行顺序列出每个阶段的输入、输出、由谁执行，以及它用到的全部 skill、prompt 和程序原文。</p>
-<p class="prov">内容由 <code>docs/build_page.py</code> 从仓库文件生成，对应提交 <code>23333c2</code>；示例和结果来自批次 <code>v6</code>、规则集 <code>v1</code>。skill 和程序都是原文，没有删节。</p>
+<p class="prov">内容由 <code>docs/build_page.py</code> 从仓库文件生成，对应提交 <code>c009eb3</code>；示例和结果来自批次 <code>v6</code>、规则集 <code>v1</code>。skill 和程序都是原文，没有删节。</p>
 <div class="ctl"><button id="openall" type="button">全部展开</button><button id="closeall" type="button">全部收起</button><span>灰底的块点一下展开，再点一下收起。</span></div></header>
-<nav class="toc" aria-label="目录"><a href="#s1">1. 总览</a><a href="#s2">2. 术语</a><a href="#s3">3. 文件位置</a><a href="#s4">4. 环境说明页与程序</a><a href="#s5">5. 怎么运行</a><a href="#s6">6. 阶段 1：探索环境</a><a href="#s7">7. 阶段 2：提出惯例</a><a href="#s8">8. 阶段 3：采样（程序）</a><a href="#s9">9. 阶段 4：写任务</a><a href="#s10">10. 阶段 5：验收（程序）</a><a href="#s11">11. 阶段 6：试做</a><a href="#s12">12. 阶段 7：评审</a><a href="#s13">13. 本轮结果</a><a href="#s14">14. 设计文档与待你决定的事项</a><a href="#s15">15. 从头跑一遍</a><a href="#s16">16. 关键规则</a></nav>
+<nav class="toc" aria-label="目录"><a href="#s1">1. 总览</a><a href="#s2">2. 术语</a><a href="#s3">3. 文件位置</a><a href="#s4">4. 环境说明页与程序</a><a href="#s5">5. 怎么运行</a><a href="#s6">6. 阶段 1：探索环境</a><a href="#s7">7. 阶段 2：提出惯例</a><a href="#s8">8. 阶段 3：采样（程序）</a><a href="#s9">9. 阶段 4：写任务</a><a href="#s10">10. 阶段 5：验收（程序）</a><a href="#s11">11. 阶段 6：试做</a><a href="#s12">12. 阶段 7：评审</a><a href="#s12b">阶段 8：导出 Harbor 任务</a><a href="#s13">13. 本轮结果</a><a href="#s14">14. 设计文档与待你决定的事项</a><a href="#s15">15. 从头跑一遍</a><a href="#s16">16. 关键规则</a></nav>
 <section id="s1"><h2>1. 总览：这条管线做什么</h2>
 <p>要生成的任务长这样：Deborah 对助理说"Donna 昨天的邮件让我约下周的 Engineering Sync，按平时的做法安排一下"。请求里没有说"团队例会从整点过 5 分开始""建完会要在团队频道里说一声"。这些做法只体现在以前的会议和消息里。做对业务目标但没照惯例做，只能拿部分分。</p>
 <p><strong>一道任务 = k 条惯例 + 只体现这 k 条惯例的历史 + 需要全部 k 条的一件工作。</strong>k 在采样时直接指定，是难度旋钮。每道任务有自己的数据库状态，任务之间互不依赖。</p>
 <p>管线里没有手写的内容清单：环境能做什么来自阶段 1 的实验，惯例来自阶段 2，情境来自阶段 4。生成哪些功能区、哪类惯例、什么难度，由采样命令的参数决定。</p>
-<div class="tw"><table class=""><thead><tr><th>步骤</th><th>做什么</th><th>谁来做</th><th>输入</th><th>输出</th><th>由什么检查</th></tr></thead><tbody><tr><td>1 探索环境</td><td>用实验弄清一个功能区：哪些参数能承载惯例、读取要付出什么、账号够得着什么、事项怎么存；并写出把历史事项写进数据库的配方</td><td>Agent，每个功能区一个</td><td>环境的 MCP 工具和数据库</td><td><code>catalog/&lt;area&gt;.json</code>、<code>recipes/&lt;area&gt;.py</code></td><td><code>synth.catalog check</code>（含在真实实例上试每个配方）</td></tr><tr><td>2 提出惯例</td><td>针对一个功能区自由提出规则：某类事项总是怎么做，每条至少两个取值</td><td>Agent，每个功能区一个</td><td>该功能区的目录</td><td><code>rules/&lt;set&gt;/&lt;rule&gt;.json</code></td><td><code>synth.rules check</code></td></tr><tr><td>3 采样</td><td>为每道任务随机抽团队、k、k 条规则、作用域、取值、是否带轻提示</td><td>程序</td><td>规则集 + 参数</td><td><code>spec.json</code></td><td>无（给定种子可复现）</td></tr><tr><td>4 写任务</td><td>设计情境；把先例写进数据库副本；写出先例识别器；写请求、评分代码、发现路径、参考解和错误解</td><td>Agent，每道任务一个</td><td><code>spec.json</code>、目录、配方</td><td>每道任务 7 个文件</td><td><code>synth.accept</code></td></tr><tr><td>5 验收</td><td>不用解题模型，判定任务是否自洽、证据是否从题面出发读得到、每条惯例是否被单独评分</td><td>程序（发起方亲自跑）</td><td>任务文件</td><td><code>accept.json</code></td><td></td></tr><tr><td>6 试做</td><td>让一个代表性模型只通过工具做一次，留下完整执行记录。分数不决定去留</td><td>程序 + 解题模型</td><td>通过验收的任务</td><td><code>trials/&lt;n&gt;-&lt;模型&gt;.json</code></td><td></td></tr><tr><td>7 评审</td><td>以执行记录为证据，判断任务有没有设计时没预见到的缺陷：评分不公、某个事项把答案给了出来、题面含糊、环境数据碍事</td><td>Agent，每道任务一个</td><td>任务文件 + 执行记录</td><td><code>review.json</code></td><td></td></tr></tbody></table></div>
+<div class="tw"><table class=""><thead><tr><th>步骤</th><th>做什么</th><th>谁来做</th><th>输入</th><th>输出</th><th>由什么检查</th></tr></thead><tbody><tr><td>1 探索环境</td><td>用实验弄清一个功能区：哪些参数能承载惯例、读取要付出什么、账号够得着什么、事项怎么存；并写出把历史事项写进数据库的配方</td><td>Agent，每个功能区一个</td><td>环境的 MCP 工具和数据库</td><td><code>catalog/&lt;area&gt;.json</code>、<code>recipes/&lt;area&gt;.py</code></td><td><code>synth.catalog check</code>（含在真实实例上试每个配方）</td></tr><tr><td>2 提出惯例</td><td>针对一个功能区自由提出规则：某类事项总是怎么做，每条至少两个取值</td><td>Agent，每个功能区一个</td><td>该功能区的目录</td><td><code>rules/&lt;set&gt;/&lt;rule&gt;.json</code></td><td><code>synth.rules check</code></td></tr><tr><td>3 采样</td><td>为每道任务随机抽团队、k、k 条规则、作用域、取值、是否带轻提示</td><td>程序</td><td>规则集 + 参数</td><td><code>spec.json</code></td><td>无（给定种子可复现）</td></tr><tr><td>4 写任务</td><td>设计情境；把先例写进数据库副本；写出先例识别器；写请求、评分代码、发现路径、参考解和错误解</td><td>Agent，每道任务一个</td><td><code>spec.json</code>、目录、配方</td><td>每道任务 7 个文件</td><td><code>synth.accept</code></td></tr><tr><td>5 验收</td><td>不用解题模型，判定任务是否自洽、证据是否从题面出发读得到、每条惯例是否被单独评分</td><td>程序（发起方亲自跑）</td><td>任务文件</td><td><code>accept.json</code></td><td></td></tr><tr><td>6 试做</td><td>让一个代表性模型只通过工具做一次，留下完整执行记录。分数不决定去留</td><td>程序 + 解题模型</td><td>通过验收的任务</td><td><code>trials/&lt;n&gt;-&lt;模型&gt;.json</code></td><td></td></tr><tr><td>7 评审</td><td>以执行记录为证据，判断任务有没有设计时没预见到的缺陷：评分不公、某个事项把答案给了出来、题面含糊、环境数据碍事</td><td>Agent，每道任务一个</td><td>任务文件 + 执行记录</td><td><code>review.json</code></td><td></td></tr><tr><td>8 导出</td><td>把保留的任务写成 Harbor 任务目录</td><td>程序</td><td>保留的任务</td><td><code>harbor/&lt;批次&gt;-&lt;任务&gt;/</code></td><td></td></tr></tbody></table></div>
 <p>步骤 1、2 描述环境，做一次即可：环境和工具不变，它们的产出就不变。一次生成从步骤 3 开始。通过步骤 5 且步骤 7 判为保留的任务才算产出。</p></section>
 <section id="s2"><h2>2. 术语</h2>
-<div class="tw"><table class=""><thead><tr><th>术语</th><th>含义</th><th>例子</th></tr></thead><tbody><tr><td>惯例 / 规则</td><td>某类事项总是同一种做法，没人写下来。规则是惯例的类型，带至少两个取值</td><td>团队例会从整点过 5 分（或过 10 分）开始</td></tr><tr><td>规则种类</td><td>取值类：工作本身的某个参数总是某个值。流程类：做完总要跟一个第二步。条件类：只在看得见的条件下成立</td><td>有团队外的人参会时，重要性标为高</td></tr><tr><td>适用对象</td><td>规则用文字说明它管哪类事项、不管哪类</td><td>团队的例会；不含一对一和客户会议</td></tr><tr><td>功能</td><td>阶段 1 目录里的一件工作（一个或几个写工具）。规则的 <code>functions</code> 列出哪些工作会让它悬而未决</td><td>schedule_meeting</td></tr><tr><td>作用域</td><td>谁这么做：某个团队（team）、每个团队（company）、登录用户本人（user）</td><td></td></tr><tr><td>规则集</td><td>一次阶段 2 产出的一组规则，按版本存放在 <code>rules/&lt;set&gt;/</code>；可以被多个批次复用</td><td><code>rules/v1/</code></td></tr><tr><td>k</td><td>一道任务需要遵守的惯例条数，采样时指定，全部计分</td><td>k = 1、2、3</td></tr><tr><td>世界</td><td>一道任务自己的数据库状态：基础数据库 + 体现它那 k 条惯例的历史 + 请求需要的数据</td><td></td></tr><tr><td>配方</td><td>阶段 1 写的函数：把一条历史事项按应用自己的存法写进数据库，并经实测能被工具读到</td><td><code>w.calendar.add_event(...)</code></td></tr><tr><td>先例</td><td>历史里体现某条惯例的一条记录</td><td>一场以前的 Sales Pipeline Review</td></tr><tr><td>先例识别器</td><td>写在 <code>evidence.json</code> 里：某条惯例的先例在某个工具的返回里长什么样（按什么选出同类事项、看哪个字段、应该是什么值）。程序用它数发现路径或一次试做读到了几条先例、几条反例</td><td>日历列表里标题含 Engineering 的事项，开始时间应为 :05 或 :35</td></tr><tr><td>线索</td><td>让模型有理由走到证据所在处的东西。流程类惯例必须有</td><td>往期会议描述末行写着在哪个频道通知过</td></tr><tr><td>发现路径</td><td>从题面出发的读操作序列；每个参数必须出自题面或之前的返回</td><td>搜请求人的邮件 → 打开 → 列出上周日历</td></tr><tr><td>轻提示</td><td>题面里一句“按平时的做法”。只说有惯例，不说是什么、去哪找。默认带</td><td></td></tr><tr><td>叶子</td><td>评分的一项：core（业务目标）、每条惯例一项、nothing_else（没有不该有的改动）</td><td></td></tr><tr><td>执行记录</td><td>一次试做留下的全部东西：每次调用和返回、每一行改动、每个叶子、每条惯例读到了几条先例</td><td></td></tr></tbody></table></div>
+<div class="tw"><table class=""><thead><tr><th>术语</th><th>含义</th><th>例子</th></tr></thead><tbody><tr><td>惯例 / 规则</td><td>某类事项总是同一种做法，没人写下来。规则是惯例的类型，带至少两个取值</td><td>团队例会从整点过 5 分（或过 10 分）开始</td></tr><tr><td>规则种类</td><td>取值类：工作本身的某个参数总是某个值。流程类：做完总要跟一个第二步。条件类：只在看得见的条件下成立</td><td>有团队外的人参会时，重要性标为高</td></tr><tr><td>适用对象</td><td>规则用文字说明它管哪类事项、不管哪类</td><td>团队的例会；不含一对一和客户会议</td></tr><tr><td>功能</td><td>阶段 1 目录里的一件工作（一个或几个写工具）。规则的 <code>functions</code> 列出哪些工作会让它悬而未决</td><td>schedule_meeting</td></tr><tr><td>作用域</td><td>谁这么做：某个团队（team）、每个团队（company）、登录用户本人（user）</td><td></td></tr><tr><td>规则集</td><td>一次阶段 2 产出的一组规则，按版本存放在 <code>rules/&lt;set&gt;/</code>；可以被多个批次复用</td><td><code>rules/v1/</code></td></tr><tr><td>k</td><td>一道任务需要遵守的惯例条数，采样时指定，全部计分</td><td>k = 1、2、3</td></tr><tr><td>世界</td><td>一道任务自己的数据库状态：基础数据库 + 体现它那 k 条惯例的历史 + 请求需要的数据</td><td></td></tr><tr><td>配方</td><td>阶段 1 写的函数：把一条历史事项按应用自己的存法写进数据库，并经实测能被工具读到</td><td><code>w.calendar.add_event(...)</code></td></tr><tr><td>先例</td><td>历史里体现某条惯例的一条记录</td><td>一场以前的 Sales Pipeline Review</td></tr><tr><td>先例识别器</td><td>写在 <code>evidence.json</code> 里：某条惯例的先例在某个工具的返回里长什么样（按什么选出同类事项、看哪个字段、应该是什么值）。程序用它数发现路径或一次试做读到了几条先例、几条反例</td><td>日历列表里标题含 Engineering 的事项，开始时间应为 :05 或 :35</td></tr><tr><td>线索</td><td>让模型有理由走到证据所在处的东西。流程类惯例必须有</td><td>往期会议描述末行写着在哪个频道通知过</td></tr><tr><td>发现路径</td><td>从题面出发的读操作序列；每个参数必须出自题面或之前的返回</td><td>搜请求人的邮件 → 打开 → 列出上周日历</td></tr><tr><td>轻提示</td><td>题面里一句“按平时的做法”。只说有惯例，不说是什么、去哪找。默认带</td><td></td></tr><tr><td>叶子</td><td>评分的一项：core（业务目标）、每条惯例一项、nothing_else（没有不该有的改动）。得分 = (1 + 遵守的惯例数) ÷ (1 + k)，core 不过为 0，有多余改动减 0.1</td><td></td></tr><tr><td>执行记录</td><td>一次试做留下的全部东西：每次调用和返回、每一行改动、每个叶子、每条惯例读到了几条先例</td><td></td></tr></tbody></table></div>
 </section>
 <section id="s3"><h2>3. 文件位置</h2>
 <pre class="plain"><code>stages/                    每个 Agent 阶段的 skill（Agent 读的全部说明）
@@ -93,6 +93,7 @@ synth/                     程序（只用 Python 标准库）
   world.py                         通用的世界构建层、配方加载、世界检查
   grade.py  accept.py              评分（运行任务的 verify.py）与验收（阶段 5）
   trial.py                         试做（阶段 6）
+  harbor.py                        导出成 Harbor 任务（阶段 8）
 envs/fakelook/             阶段 1 的产出
   areas.json               工具名到功能区的映射（手给的环境配置）
   catalog/&lt;area&gt;.json      功能目录
@@ -107,11 +108,12 @@ runs/&lt;批次&gt;/               一次生成的全部产出
                            trials/&lt;n&gt;-&lt;模型&gt;.json                  阶段 6
                            review.json                            阶段 7
   report.md                本批次运行报告
+harbor/&lt;批次&gt;-&lt;任务&gt;/       保留的任务，Harbor 格式
 runs/CURRENT               程序当前操作的批次名</code></pre>
 </section>
 <section id="s4"><h2>4. 环境说明页与程序</h2>
 <p>每个阶段的 Agent 第一步都读 <code>ENVIRONMENT.md</code>：如何启动实例、调用工具、读数据库、构建世界、评分。它不含任何功能区的知识；那些由阶段 1 实验得出，写在功能目录里。</p>
-<details class="src"><summary><span class="st">环境说明页</span><span class="sm">完整 · 119 行 · 6,030 字符 · <code>ENVIRONMENT.md</code></span></summary><pre><code># The environment
+<details class="src"><summary><span class="st">环境说明页</span><span class="sm">完整 · 120 行 · 6,146 字符 · <code>ENVIRONMENT.md</code></span></summary><pre><code># The environment
 
 Fakelook is an office application with six areas: mail, calendar, contacts, to-do lists,
 team channels and chats, and a file drive. It runs in a container with its own SQLite
@@ -228,7 +230,8 @@ and `after`. The grader of a task is code, `runs/&lt;run&gt;/tasks/&lt;task&gt;/
 `python3 -m synth.accept --task &lt;task&gt;` runs a task&#x27;s solutions through the tools on
 fresh instances and grades them. It takes two to five minutes, and three times that
 when other agents use the machine: run it in the background and wait for it; do not
-put a time limit on it.
+put a time limit on it. Do not wait with a loop on `pgrep -f &quot;&lt;command&gt;&quot;`: the loop&#x27;s
+own command line contains the text, so it never ends.
 </code></pre></details>
 <div class="tw"><table class=""><thead><tr><th>命令</th><th>作用</th></tr></thead><tbody><tr><td><code>python3 -m synth.env up/down/list</code></td><td>启动、停止隔离实例；<code>--seed</code> 从一个构建好的世界启动</td></tr><tr><td><code>python3 -m synth.mcp tools/show/call</code></td><td>实例的工具；<code>call --diff</code> 打印这次调用改了哪些数据库行，并总是打印返回的大小</td></tr><tr><td><code>python3 -m synth.catalog check/merge</code></td><td>检查一个功能区的目录，并在真实实例上试它的每个配方；合并成 <code>catalog.md</code></td></tr><tr><td><code>python3 -m synth.rules check/list --set &lt;set&gt;</code></td><td>对照功能目录检查一个规则集</td></tr><tr><td><code>python3 -m synth.sample start/tasks/status</code></td><td>开一个批次；采样任务规格；显示每道任务走到哪一步</td></tr><tr><td><code>python3 -m synth.world recipes/build</code></td><td>列出配方；把任务的 patch 应用到基础库副本</td></tr><tr><td><code>python3 -m synth.grade</code></td><td>用任务的 <code>verify.py</code> 对前后两份数据库快照评分</td></tr><tr><td><code>python3 -m synth.accept --task &lt;t&gt;</code></td><td>不用解题模型判定一道任务是否可接受</td></tr><tr><td><code>python3 -m synth.trial start/tool/finish</code></td><td>让一个模型实际做一道题，留下执行记录</td></tr></tbody></table></div>
 <details class="src"><summary><span class="st">程序原文：实例</span><span class="sm">完整 · 136 行 · 5,350 字符 · <code>synth/env.py</code></span></summary><pre><code>&quot;&quot;&quot;Start and stop isolated Fakelook instances (rootless podman).
@@ -662,7 +665,7 @@ TOOL_OUTPUT_LIMIT = int(os.environ.get(&quot;SYNTH_TOOL_OUTPUT_LIMIT&quot;, 100_
 </section>
 <section id="s5"><h2>5. 怎么运行</h2>
 <p>管线里<strong>没有"编排者"这个阶段</strong>。每个阶段是一条命令，或给一个全新 Agent 的一句话；阶段之间只通过 <code>runs/&lt;批次&gt;/</code> 下的文件衔接。谁来发起（人、脚本、Agent）结果都一样。<code>RUNNING.md</code> 写的是发起方要守的纪律：不手改阶段产出；不信 Agent 自报，自己重跑检查；产出不够好就修阶段本身，再从零重跑。</p>
-<details class="src"><summary><span class="st">运行说明原文</span><span class="sm">完整 · 53 行 · 3,559 字符 · <code>RUNNING.md</code></span></summary><pre><code># Running the pipeline
+<details class="src"><summary><span class="st">运行说明原文</span><span class="sm">完整 · 55 行 · 3,707 字符 · <code>RUNNING.md</code></span></summary><pre><code># Running the pipeline
 
 Whoever starts the stages (a person, a script, an agent) follows this page. It is not a
 stage: it does no stage&#x27;s work. Every step is one command or one line to a fresh agent,
@@ -702,8 +705,10 @@ with what is sampled later. A generation run starts at step 3.
 | 6 Try | a program and a solving model | `python3 -m synth.trial start --task &lt;task&gt; --name try-&lt;task&gt;` prints the prompt; give it to a fresh agent of the representative model (the attempt is evidence, not a filter); then `python3 -m synth.trial finish --task &lt;task&gt; --name try-&lt;task&gt; --label &lt;model&gt; --report &quot;&lt;its last message&gt;&quot;` | the task has a record in `trials/` |
 | 7 Review | one agent per task, in parallel | `Read stages/7-review-task.md and follow it with task=&lt;task&gt;.` | the task has `review.json` |
 
+| 8 Export | a program | `python3 -m synth.harbor --kept` | every kept task is a Harbor task in `harbor/` |
+
 A task leaves the pipeline when step 5 accepted it in your own run and step 7 says
-`keep`. `python3 -m synth.sample status` prints where each task stands.
+`keep`; step 8 writes it in the Harbor format. `python3 -m synth.sample status` prints where each task stands.
 
 `python3 -m synth.sample --help` lists what narrows the draw: areas, kinds of rule,
 single rules, teams, how many conventions a task needs (k), how often the request says
@@ -6238,7 +6243,7 @@ if __name__ == &quot;__main__&quot;:
 <section id="s10"><h2>10. 阶段 5：验收（程序）</h2>
 <p><strong>目的</strong>：不用解题模型，判定一道写好的任务是否自洽、证据是否读得到。每个解都在全新实例上通过解题模型用的同一套工具真实执行，再由任务的 <code>verify.py</code> 对前后两份数据库快照评分。发起方亲自重跑，不采信写任务的 Agent 自报的结果。</p>
 <div class="tw"><table class=""><thead><tr><th>检查</th><th>防的是什么</th></tr></thead><tbody><tr><td>文件齐全；<code>verify.py</code> 评的惯例与规格完全一致</td><td>漏判或多判</td></tr><tr><td>题面不匹配任何 <code>leak</code> 正则（规则全部取值的模式）</td><td>把惯例说出来，或暗示某个取值</td></tr><tr><td>发现路径：每个参数出自题面或之前的返回；结果按 10 万字符截断后，每条惯例至少看到 3 条先例且没有反例；团队作用域 / 条件类惯例还要看到至少一条按普通做法的同类事项</td><td>先例不存在、读不到，或只有知道答案的人才找得到</td></tr><tr><td>不操作得 0 分</td><td>白送分</td></tr><tr><td>参考解得 1.0</td><td>任务做不成，或评分代码写错</td></tr><tr><td><code>naive</code> 解（完成业务目标、不看先例）通过 core、丢掉全部惯例叶子</td><td>不看先例也能对</td></tr><tr><td>每条惯例有一个只丢该叶子的错误解</td><td>k 是虚的：某条惯例其实不被这件工作需要，或叶子互相牵连</td></tr></tbody></table></div>
-<p><strong>得分</strong>：core 任一项不过得 0 分；否则是 core、各惯例叶子、nothing_else 的平均。<code>success</code> 表示全部通过。<code>s.changes</code> 已去掉应用自己写的东西（各功能区目录的 <code>ignore</code>）。</p>
+<p><strong>得分</strong>：core 任一项不过得 0 分；否则是 (1 + 遵守的惯例数) ÷ (1 + k)，业务目标和每条惯例各占一份；有多余改动再减 0.1（全对但有多余改动是 0.9）。<code>success</code> 表示满分。<code>s.changes</code> 已去掉应用自己写的东西（各功能区目录的 <code>ignore</code>）。</p>
 <details class="src"><summary><span class="st">程序原文：验收</span><span class="sm">完整 · 291 行 · 14,199 字符 · <code>synth/accept.py</code></span></summary><pre><code>&quot;&quot;&quot;Decide whether a written task is usable. No solving model is needed.
 
     python3 -m synth.accept --task &lt;task&gt; [--only &lt;solution&gt;] [--keep]
@@ -6530,7 +6535,7 @@ def main():
 if __name__ == &quot;__main__&quot;:
     main()
 </code></pre></details>
-<details class="src"><summary><span class="st">程序原文：评分（运行 verify.py）</span><span class="sm">完整 · 101 行 · 4,446 字符 · <code>synth/grade.py</code></span></summary><pre><code>&quot;&quot;&quot;Grade one attempt at a task from two database snapshots.
+<details class="src"><summary><span class="st">程序原文：评分（运行 verify.py）</span><span class="sm">完整 · 115 行 · 4,907 字符 · <code>synth/grade.py</code></span></summary><pre><code>&quot;&quot;&quot;Grade one attempt at a task from two database snapshots.
 
     python3 -m synth.grade --task &lt;task&gt; --before &lt;baseline.sqlite&gt; --after &lt;current.sqlite&gt;
 
@@ -6553,12 +6558,22 @@ A task&#x27;s grader is code: `tasks/&lt;task&gt;/verify.py` with one function
                             Changes that the application makes by itself (its logs, read marks,
                             counters; the `ignore` lists of the catalog) are left out.
 
-The score is 0 when a core check fails. Otherwise the leaves are `core`, one per
-convention, and `nothing_else` (no unexpected change); the score is the share of leaves
-that pass, and `success` means all of them. Every leaf is reported also when the core fails.
+The score:
+
+    a core check fails                       0
+    otherwise                                (1 + conventions followed) / (1 + k)
+    and with an unexpected change            that, minus 0.1
+
+So the business goal and each of the k conventions weigh the same, and an unexpected
+change costs a fixed tenth: a fully correct attempt with one scores 0.9. `success` means
+a score of 1. `leaves` reports `core`, each convention and `nothing_else` (no unexpected
+change) on their own, also when the core fails.
 &quot;&quot;&quot;
 import argparse, importlib.util, json, sqlite3, sys
 from . import config, dbdiff
+
+
+EXTRA_PENALTY = 0.1        # what an unexpected change costs
 
 
 def ignore_list():
@@ -6600,9 +6615,13 @@ def describe(ch):
 
 
 def grade(task, before, after):
-    path = config.tasks_dir() / task / &quot;verify.py&quot;
+    return grade_file(config.tasks_dir() / task / &quot;verify.py&quot;, before, after)
+
+
+def grade_file(path, before, after):
+    &quot;&quot;&quot;Grades with the `verify.py` at `path`.&quot;&quot;&quot;
     try:
-        spec = importlib.util.spec_from_file_location(f&quot;verify_{task.replace(&#x27;-&#x27;, &#x27;_&#x27;)}&quot;, path)
+        spec = importlib.util.spec_from_file_location(&quot;verify_task&quot;, path)
         mod = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(mod)
         out = mod.verify(Snapshots(before, after))
@@ -6615,7 +6634,7 @@ def grade(task, before, after):
         return dict(score=None, error=&quot;verify.py returned no core check&quot;)
     core_ok = all(core.values())
     leaves = {&quot;core&quot;: core_ok, **conv, &quot;nothing_else&quot;: not extra}
-    score = sum(leaves.values()) / len(leaves) if core_ok else 0.0
+    score = max(0.0, (1 + sum(conv.values())) / (1 + len(conv)) - (EXTRA_PENALTY if extra else 0)) if core_ok else 0.0
     return dict(score=round(score, 3), success=all(leaves.values()), leaves=leaves, core=core, unexpected=extra[:10])
 
 
@@ -7054,10 +7073,512 @@ Return: the verdict, the findings that matter, and what you would tell the autho
 }
 </code></pre></details>
 </section>
+<section id="s12b"><h2>阶段 8：导出成 Harbor 任务（程序）</h2>
+<p><strong>目的</strong>：把通过验收并被评审保留的任务写成 <a href="https://harborframework.com">Harbor</a> 的任务目录，拿到 Harbor 和 Fakelook 镜像的人可以直接运行。</p>
+<div class="tw"><table class=""><thead><tr><th>文件</th><th>内容</th></tr></thead><tbody><tr><td><code>instruction.md</code></td><td>角色、日期和请求。解题模型只看到这个</td></tr><tr><td><code>task.toml</code></td><td>时限、资源、解题模型拿到的 MCP 服务地址；元数据里有 k、惯例、功能区、规则集</td></tr><tr><td><code>environment/</code></td><td>解题模型的容器是空工作区；<code>docker-compose.yaml</code> 另起 <code>fakelook</code> 服务，镜像在构建时把这道题的 <code>patch.py</code> 写进数据库</td></tr><tr><td><code>solution/</code></td><td><code>solve.sh</code>：参考解（一串 MCP 工具调用）；<code>variant-*.json</code>：各个错误解</td></tr><tr><td><code>tests/</code></td><td><code>test.sh</code>：从服务取前后两份数据库快照，运行 <code>verify.py</code>，得分写到 <code>/logs/verifier/reward.txt</code>，逐项结果写到 <code>grade.json</code></td></tr></tbody></table></div>
+<p><strong>隔离</strong>：解题模型的容器里没有任务的任何文件，也碰不到数据库，只能通过 MCP 地址访问应用。快照接口需要令牌，令牌只在 <code>tests/</code>（解题结束后才拷入）和服务自己的镜像里。</p>
+<p><strong>已验证与未验证</strong>：用 podman 实际构建并运行了一道任务的服务镜像，在容器外跑了它的 <code>solution/</code> 和 <code>tests/</code>：什么都不做 0 分、参考解 1.0、naive 解 0.5、不带令牌取快照被拒绝。<strong>还没有用 Harbor 本身跑过</strong>。</p>
+<details class="src"><summary><span class="st">Harbor 任务说明</span><span class="sm">完整 · 46 行 · 2,590 字符 · <code>harbor/README.md</code></span></summary><pre><code># Harbor tasks
+
+Each folder is one task in the format of [Harbor](https://harborframework.com): the
+tasks of runs `v5` and `v6` that passed acceptance and were kept in review, written by
+`python3 -m synth.harbor --kept`.
+
+```
+&lt;run&gt;-&lt;task&gt;/
+  instruction.md          what the agent is told: who it works for, the date, the request
+  task.toml               limits, the MCP server the agent gets, and what the task is about (k, conventions)
+  environment/
+    Dockerfile            the agent&#x27;s container (service `main`): an empty workspace
+    docker-compose.yaml   adds the service `fakelook`: the application with this task&#x27;s world
+    fakelook/             builds that service from the Fakelook image; patch.py is applied to its database at build time
+  solution/               solve.sh: the reference solution as calls of the MCP tools; variant-*.json: the wrong solutions
+  tests/                  test.sh: fetches the database before and after from the service, runs verify.py,
+                          writes the score to /logs/verifier/reward.txt and every leaf to /logs/verifier/grade.json
+```
+
+**What you need**: Harbor, Docker with Compose, and the image
+`docker.io/fleet-interview/fakelook:20261119` loaded locally (it is not on a registry;
+load it from the delivered package).
+
+```bash
+harbor run -p harbor/v6-t004 -a oracle          # the reference solution; the reward should be 1.0
+harbor run -p harbor/v6-t004 -a &lt;agent&gt; -m &lt;model&gt;
+```
+
+**Isolation.** The agent&#x27;s container holds no file of the task and has no access to the
+database. It reaches the application only through the MCP address
+`http://fakelook:3003/mcp`. The service gives the two database snapshots only with a
+token that is in `tests/` (Harbor copies it in after the agent has finished) and in the
+service&#x27;s own image.
+
+**The score** (`reward.txt`): 0 when the business goal fails; otherwise
+(1 + conventions followed) / (1 + k); minus 0.1 when the attempt made a change that a
+correct solution does not make. `grade.json` has every check.
+
+**What was verified, and what was not.** For `v6-t004` the service image was built and
+run with podman, and the files of `solution/` and `tests/` were run against it from
+outside: doing nothing scored 0, the reference solution 1.0, the `naive` variant 0.5,
+and a snapshot request without the token was refused. **No task has been run through
+Harbor itself yet**: Harbor and Docker Compose are not installed on the machine these
+were made on. The first run under Harbor may need small changes (the Compose
+healthcheck, how the agent&#x27;s container resolves `fakelook`).
+</code></pre></details>
+<details class="src"><summary><span class="st">程序原文：导出</span><span class="sm">完整 · 343 行 · 15,406 字符 · <code>synth/harbor.py</code></span></summary><pre><code>&quot;&quot;&quot;Write accepted tasks as Harbor tasks (https://harborframework.com).
+
+    python3 -m synth.harbor --task &lt;task&gt; [--out &lt;folder&gt;]     # one task
+    python3 -m synth.harbor --kept [--out &lt;folder&gt;]            # every task of the run that was accepted and kept in review
+
+A Harbor task is a folder that anyone with Harbor and the Fakelook image can run:
+
+    &lt;task&gt;/
+      instruction.md          what the agent is told: who it works for, the date, and the request
+      task.toml               limits, the MCP server the agent gets, and what the task is about (k, conventions)
+      environment/
+        Dockerfile            the agent&#x27;s container: an empty workspace, no task files
+        docker-compose.yaml   adds the service `fakelook`: the application with this task&#x27;s world
+        fakelook/             builds that service: the application image, patch.py applied to its database
+      solution/               solve.sh: the reference solution, as calls of the MCP tools
+      tests/                  test.sh: fetches the database before and after from the service, runs verify.py,
+                              writes the score to /logs/verifier/reward.txt and every leaf to grade.json
+
+The agent&#x27;s container has no file of the task and no access to the database: it reaches
+the application only through the MCP address. The service gives the two database
+snapshots only with a token that is in tests/ (copied in after the agent has finished)
+and in the service&#x27;s own image.
+&quot;&quot;&quot;
+import argparse, json, re, secrets, shutil, sys
+from . import accept, config, world
+
+PREAMBLE = &quot;&quot;&quot;You are the assistant of {name}, Principal Product Manager at CultivaCore. You work in her office account (mail, calendar, contacts, to-do, team channels, files) through the tools of the MCP server `fakelook`. Today is {today}. All times are UTC.
+
+Do the work as a careful assistant who knows this company would. When you are done, say in two or three sentences what you did.
+
+Her request:
+
+&quot;&quot;&quot;
+
+MAIN_DOCKERFILE = &quot;&quot;&quot;FROM python:3.12-slim
+WORKDIR /workspace
+&quot;&quot;&quot;
+
+COMPOSE = &quot;&quot;&quot;services:
+  main:
+    depends_on:
+      fakelook:
+        condition: service_healthy
+  fakelook:
+    build:
+      context: ./fakelook
+    expose:
+      - &quot;3003&quot;
+      - &quot;8099&quot;
+    healthcheck:
+      test: [&quot;CMD&quot;, &quot;test&quot;, &quot;-f&quot;, &quot;/alloc/data/ready&quot;]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+      start_period: 20s
+&quot;&quot;&quot;
+
+SERVICE_DOCKERFILE = &quot;&quot;&quot;FROM {image}
+{envs}
+ENV SNAPSHOT_TOKEN={token}
+COPY world /task/world
+# The task&#x27;s world: its history and the items of its request, written into the base database.
+RUN python3 /task/world/build.py
+COPY snapshot_server.py /task/snapshot_server.py
+CMD [&quot;sh&quot;, &quot;-c&quot;, &quot;python3 /task/snapshot_server.py &amp; exec python3 /interview/bootstrap.py&quot;]
+&quot;&quot;&quot;
+
+BUILD_PY = &#x27;&#x27;&#x27;&quot;&quot;&quot;Applies the task&#x27;s patch to the base database of the application image.&quot;&quot;&quot;
+import sys
+sys.path.insert(0, &quot;/task/world&quot;)
+from synth.world import World, load
+
+w = World(&quot;/interview/world/seed.db&quot;)
+made = load(&quot;/task/world/patch.py&quot;)(w)
+w.close()
+print(&quot;world built:&quot;, made)
+&#x27;&#x27;&#x27;
+
+SNAPSHOT_SERVER = &#x27;&#x27;&#x27;&quot;&quot;&quot;Gives the grader the database as it was at the start and as it is now. Needs the token.&quot;&quot;&quot;
+import http.server, os, sqlite3, tempfile
+
+TOKEN = os.environ[&quot;SNAPSHOT_TOKEN&quot;]
+DATA = &quot;/alloc/data&quot;
+
+
+class Handler(http.server.BaseHTTPRequestHandler):
+    def do_GET(self):
+        if self.headers.get(&quot;Authorization&quot;) != &quot;Bearer &quot; + TOKEN:
+            self.send_error(403)
+            return
+        name = {&quot;/before&quot;: &quot;baseline.sqlite&quot;, &quot;/after&quot;: &quot;current.sqlite&quot;}.get(self.path)
+        if not name or not os.path.exists(os.path.join(DATA, name)):
+            self.send_error(404)
+            return
+        with tempfile.NamedTemporaryFile(suffix=&quot;.sqlite&quot;) as tmp:
+            src = sqlite3.connect(&quot;file:&quot; + os.path.join(DATA, name) + &quot;?mode=ro&quot;, uri=True)
+            dst = sqlite3.connect(tmp.name)
+            src.backup(dst)                      # a consistent copy, also while the application writes
+            dst.close(); src.close()
+            size = os.path.getsize(tmp.name)
+            self.send_response(200)
+            self.send_header(&quot;Content-Type&quot;, &quot;application/octet-stream&quot;)
+            self.send_header(&quot;Content-Length&quot;, str(size))
+            self.end_headers()
+            with open(tmp.name, &quot;rb&quot;) as f:
+                while chunk := f.read(1 &lt;&lt; 20):
+                    self.wfile.write(chunk)
+
+    def log_message(self, *args):
+        pass
+
+
+http.server.ThreadingHTTPServer((&quot;0.0.0.0&quot;, 8099), Handler).serve_forever()
+&#x27;&#x27;&#x27;
+
+MCP_PY = &#x27;&#x27;&#x27;&quot;&quot;&quot;A small MCP client over HTTP (standard library only).&quot;&quot;&quot;
+import json, time, urllib.error, urllib.request
+
+
+class Client:
+    def __init__(self, url):
+        self.url, self.seq = url, 0
+        self.opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+        self.headers = {&quot;Content-Type&quot;: &quot;application/json&quot;, &quot;Accept&quot;: &quot;application/json, text/event-stream&quot;}
+        for attempt in range(30):
+            try:
+                self.rpc(&quot;initialize&quot;, dict(protocolVersion=&quot;2025-03-26&quot;, capabilities={}, clientInfo={&quot;name&quot;: &quot;oracle&quot;, &quot;version&quot;: &quot;1&quot;}))
+                break
+            except (urllib.error.URLError, TimeoutError, ConnectionError):
+                if attempt == 29:
+                    raise
+                time.sleep(2)
+        self.rpc(&quot;notifications/initialized&quot;, {}, notify=True)
+
+    def rpc(self, method, params, notify=False):
+        self.seq += 1
+        body = dict(jsonrpc=&quot;2.0&quot;, method=method, params=params)
+        if not notify:
+            body[&quot;id&quot;] = self.seq
+        req = urllib.request.Request(self.url, data=json.dumps(body).encode(), headers=self.headers)
+        with self.opener.open(req, timeout=120) as res:
+            if res.headers.get(&quot;Mcp-Session-Id&quot;):
+                self.headers[&quot;Mcp-Session-Id&quot;] = res.headers[&quot;Mcp-Session-Id&quot;]
+            raw = res.read().decode()
+        if notify:
+            return None
+        try:
+            reply = json.loads(raw)
+        except ValueError:
+            reply = json.loads([line[5:] for line in raw.splitlines() if line.startswith(&quot;data:&quot;)][-1])
+        if &quot;error&quot; in reply:
+            raise ValueError(reply[&quot;error&quot;])
+        return reply[&quot;result&quot;]
+
+    def call(self, tool, arguments):
+        result = self.rpc(&quot;tools/call&quot;, dict(name=tool, arguments=arguments))
+        text = &quot;\\n&quot;.join(c.get(&quot;text&quot;, &quot;&quot;) for c in result.get(&quot;content&quot;, []))
+        return (not result.get(&quot;isError&quot;) and not text.lower().startswith(&quot;error&quot;)), text
+&#x27;&#x27;&#x27;
+
+SOLVE_PY = &#x27;&#x27;&#x27;&quot;&quot;&quot;The reference solution: the tool calls of calls.json, in order. `$id&lt;n&gt;` in an argument is the
+id that call n returned.&quot;&quot;&quot;
+import json, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from mcp_client import Client
+
+
+def substitute(value, ids):
+    if isinstance(value, str):
+        for k, v in sorted(ids.items(), key=lambda x: -len(x[0])):
+            value = value.replace(k, v)
+        return value
+    if isinstance(value, list):
+        return [substitute(x, ids) for x in value]
+    if isinstance(value, dict):
+        return {k: substitute(x, ids) for k, x in value.items()}
+    return value
+
+
+here = os.path.dirname(os.path.abspath(__file__))
+name = (sys.argv[1] if len(sys.argv) &gt; 1 else &quot;calls&quot;) + &quot;.json&quot;
+client = Client(os.environ.get(&quot;FAKELOOK_MCP_URL&quot;, &quot;http://fakelook:3003/mcp&quot;))
+ids = {}
+for i, call in enumerate(json.load(open(os.path.join(here, name)))):
+    ok, text = client.call(call[&quot;tool&quot;], substitute(call[&quot;arguments&quot;], ids))
+    m = re.search(r&quot;\\bID:?\\s*\\&quot;?(\\d+)&quot;, text, re.I) or re.search(r\&#x27;&quot;id&quot;:\\s*&quot;?(\\d+)\&#x27;, text)
+    if m:
+        ids[f&quot;$id{i}&quot;] = m.group(1)
+    print((&quot;ok   &quot; if ok else &quot;ERROR&quot;), call[&quot;tool&quot;], text[:160].replace(&quot;\\n&quot;, &quot; &quot;))
+    if not ok:
+        sys.exit(1)
+print(&quot;Done.&quot;)
+&#x27;&#x27;&#x27;
+
+SOLVE_SH = &quot;&quot;&quot;#!/bin/bash
+set -euo pipefail
+python3 /solution/solve.py
+&quot;&quot;&quot;
+
+TEST_SH = &quot;&quot;&quot;#!/bin/bash
+# Grades the final state of the application. Always writes a reward; an error is a reward of 0 with its reason in grade.json.
+mkdir -p /logs/verifier
+python3 /tests/run.py || true
+if [ ! -s /logs/verifier/reward.txt ]; then echo 0 &gt; /logs/verifier/reward.txt; fi
+&quot;&quot;&quot;
+
+RUN_PY = &#x27;&#x27;&#x27;&quot;&quot;&quot;Fetches the database before and after from the service, grades with verify.py, writes the reward.&quot;&quot;&quot;
+import json, os, sys, urllib.request
+here = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, here)
+out = os.environ.get(&quot;VERIFIER_DIR&quot;, &quot;/logs/verifier&quot;)
+os.makedirs(out, exist_ok=True)
+
+
+def finish(result):
+    score = result.get(&quot;score&quot;) or 0
+    json.dump(result, open(os.path.join(out, &quot;grade.json&quot;), &quot;w&quot;), indent=1, ensure_ascii=False)
+    open(os.path.join(out, &quot;reward.txt&quot;), &quot;w&quot;).write(f&quot;{score}\\n&quot;)
+    print(json.dumps(result, indent=1, ensure_ascii=False))
+
+
+try:
+    base = os.environ.get(&quot;FAKELOOK_SNAPSHOT_URL&quot;, &quot;http://fakelook:8099&quot;)
+    token = open(os.path.join(here, &quot;snapshot_token&quot;)).read().strip()
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+    for name in (&quot;before&quot;, &quot;after&quot;):
+        req = urllib.request.Request(f&quot;{base}/{name}&quot;, headers={&quot;Authorization&quot;: &quot;Bearer &quot; + token})
+        with opener.open(req, timeout=300) as res, open(f&quot;/tmp/{name}.sqlite&quot;, &quot;wb&quot;) as f:
+            while chunk := res.read(1 &lt;&lt; 20):
+                f.write(chunk)
+    from synth import grade
+    finish(grade.grade_file(os.path.join(here, &quot;verify.py&quot;), &quot;/tmp/before.sqlite&quot;, &quot;/tmp/after.sqlite&quot;))
+except Exception as e:                      # a grader that cannot run never passes
+    finish(dict(score=None, error=f&quot;{type(e).__name__}: {e}&quot;))
+&#x27;&#x27;&#x27;
+
+
+def toml_value(v):
+    if isinstance(v, bool):
+        return &quot;true&quot; if v else &quot;false&quot;
+    if isinstance(v, (int, float)):
+        return str(v)
+    if isinstance(v, list):
+        return &quot;[&quot; + &quot;, &quot;.join(toml_value(x) for x in v) + &quot;]&quot;
+    return json.dumps(str(v), ensure_ascii=False)
+
+
+def export(task, out):
+    tdir = config.tasks_dir() / task
+    spec = json.loads((tdir / &quot;spec.json&quot;).read_text())
+    sols = json.loads((tdir / &quot;solutions.json&quot;).read_text())
+    dst = out / f&quot;{config.run_name()}-{task}&quot;
+    if dst.exists():
+        shutil.rmtree(dst)
+    world.build(task, quiet=True).unlink()             # runs the patch once more here: writes ids.json, and fails now when the patch is broken
+    ids = accept.setup_ids(task)
+    token = secrets.token_hex(16)
+
+    def write(rel, text, mode=None):
+        p = dst / rel
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(text)
+        if mode:
+            p.chmod(mode)
+
+    write(&quot;instruction.md&quot;, PREAMBLE.format(name=config.ME[&quot;name&quot;], today=config.TODAY[:10]) + (tdir / &quot;instruction.md&quot;).read_text().strip() + &quot;\n&quot;)
+    areas = sorted({c[&quot;area&quot;] for c in spec[&quot;conventions&quot;]})
+    meta = dict(k=spec[&quot;k&quot;], conventions=[c[&quot;rule&quot;] for c in spec[&quot;conventions&quot;]], convention_kinds=[c[&quot;kind&quot;] for c in spec[&quot;conventions&quot;]],
+                convention_scopes=[c[&quot;scope&quot;] for c in spec[&quot;conventions&quot;]], areas=areas, team=spec[&quot;team&quot;], hint=spec[&quot;hint&quot;],
+                rule_set=spec[&quot;rules&quot;], run=config.run_name(), category=&quot;implicit-conventions&quot;,
+                score=&quot;0 when the business goal fails; else (1 + conventions followed) / (1 + k); minus 0.1 for an unexpected change&quot;)
+    toml = [&#x27;schema_version = &quot;1.4&quot;&#x27;, &quot;&quot;, &quot;[task]&quot;, f&#x27;name = {toml_value(&quot;implicit-conventions/&quot; + config.run_name() + &quot;-&quot; + task)}&#x27;,
+            f&#x27;description = {toml_value(&quot;An office request that states only the business goal; &quot; + str(spec[&quot;k&quot;]) + &quot; unstated convention(s) of the company are visible only in the history of the account.&quot;)}&#x27;,
+            f&#x27;keywords = {toml_value([&quot;implicit-conventions&quot;, &quot;fakelook&quot;, &quot;mcp&quot;] + areas)}&#x27;, &quot;&quot;, &quot;[metadata]&quot;]
+    toml += [f&quot;{k} = {toml_value(v)}&quot; for k, v in meta.items()]
+    toml += [&quot;&quot;, &quot;[verifier]&quot;, &quot;timeout_sec = 600&quot;, &quot;&quot;, &quot;[agent]&quot;, &quot;timeout_sec = 1800&quot;, &quot;&quot;, &quot;[environment]&quot;, &quot;build_timeout_sec = 1200&quot;,
+             &quot;cpus = 2&quot;, &quot;memory_mb = 4096&quot;, &quot;&quot;, &quot;[[environment.mcp_servers]]&quot;, &#x27;name = &quot;fakelook&quot;&#x27;, &#x27;transport = &quot;streamable-http&quot;&#x27;,
+             &#x27;url = &quot;http://fakelook:3003/mcp&quot;&#x27;, &quot;&quot;]
+    write(&quot;task.toml&quot;, &quot;\n&quot;.join(toml))
+
+    write(&quot;environment/Dockerfile&quot;, MAIN_DOCKERFILE)
+    write(&quot;environment/docker-compose.yaml&quot;, COMPOSE)
+    envs = &quot;\n&quot;.join(f&#x27;ENV {k}=&quot;{v}&quot;&#x27; for k, v in config.APP_ENV.items())
+    write(&quot;environment/fakelook/Dockerfile&quot;, SERVICE_DOCKERFILE.format(image=config.IMAGE, envs=envs, token=token))
+    write(&quot;environment/fakelook/snapshot_server.py&quot;, SNAPSHOT_SERVER)
+    w = dst / &quot;environment&quot; / &quot;fakelook&quot; / &quot;world&quot;
+    write(&quot;environment/fakelook/world/build.py&quot;, BUILD_PY)
+    shutil.copyfile(tdir / &quot;patch.py&quot;, w / &quot;patch.py&quot;)
+    (w / &quot;synth&quot;).mkdir()
+    (w / &quot;synth&quot; / &quot;__init__.py&quot;).write_text(&quot;&quot;)
+    for name in (&quot;config.py&quot;, &quot;world.py&quot;):
+        shutil.copyfile(config.REPO / &quot;synth&quot; / name, w / &quot;synth&quot; / name)
+    shutil.copytree(config.RECIPES, w / &quot;envs&quot; / config.ENV_DIR.name / &quot;recipes&quot;, ignore=shutil.ignore_patterns(&quot;__pycache__&quot;))
+
+    write(&quot;solution/solve.sh&quot;, SOLVE_SH, 0o755)
+    write(&quot;solution/solve.py&quot;, SOLVE_PY)
+    write(&quot;solution/mcp_client.py&quot;, MCP_PY)
+    write(&quot;solution/calls.json&quot;, json.dumps(accept.substitute(accept.calls_of(sols, &quot;reference&quot;), ids), indent=1, ensure_ascii=False) + &quot;\n&quot;)
+    # The wrong solutions too, to check the grader in the Harbor environment: `python3 /solution/solve.py variant-naive`.
+    for v in sols.get(&quot;variants&quot;, []):
+        name = re.sub(r&quot;[^a-z0-9_]+&quot;, &quot;_&quot;, v[&quot;id&quot;].lower())
+        write(f&quot;solution/variant-{name}.json&quot;, json.dumps(accept.substitute(accept.calls_of(sols, v[&quot;id&quot;]), ids), indent=1, ensure_ascii=False) + &quot;\n&quot;)
+
+    write(&quot;tests/test.sh&quot;, TEST_SH, 0o755)
+    write(&quot;tests/run.py&quot;, RUN_PY)
+    write(&quot;tests/snapshot_token&quot;, token + &quot;\n&quot;)
+    shutil.copyfile(tdir / &quot;verify.py&quot;, dst / &quot;tests&quot; / &quot;verify.py&quot;)
+    (dst / &quot;tests&quot; / &quot;synth&quot;).mkdir()
+    (dst / &quot;tests&quot; / &quot;synth&quot; / &quot;__init__.py&quot;).write_text(&quot;&quot;)
+    for name in (&quot;config.py&quot;, &quot;grade.py&quot;, &quot;dbdiff.py&quot;):
+        shutil.copyfile(config.REPO / &quot;synth&quot; / name, dst / &quot;tests&quot; / &quot;synth&quot; / name)
+    cat = dst / &quot;tests&quot; / &quot;envs&quot; / config.ENV_DIR.name / &quot;catalog&quot;       # the grader takes from the catalogs what the application writes by itself
+    cat.mkdir(parents=True)
+    for p in sorted(config.CATALOG.glob(&quot;*.json&quot;)):
+        (cat / p.name).write_text(json.dumps(dict(ignore=json.loads(p.read_text()).get(&quot;ignore&quot;, [])), indent=1) + &quot;\n&quot;)
+    print(f&quot;{task}: {dst.relative_to(config.REPO) if dst.is_relative_to(config.REPO) else dst}&quot;)
+    return dst
+
+
+def kept():
+    out = []
+    for p in sorted(config.tasks_dir().glob(&quot;*/review.json&quot;)):
+        accepted = json.loads((p.parent / &quot;accept.json&quot;).read_text()).get(&quot;accepted&quot;) if (p.parent / &quot;accept.json&quot;).exists() else False
+        if accepted and json.loads(p.read_text()).get(&quot;verdict&quot;) == &quot;keep&quot;:
+            out.append(p.parent.name)
+    return out
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument(&quot;--task&quot;); p.add_argument(&quot;--kept&quot;, action=&quot;store_true&quot;); p.add_argument(&quot;--out&quot;, default=str(config.REPO / &quot;harbor&quot;))
+    a = p.parse_args()
+    from pathlib import Path
+    tasks = kept() if a.kept else [a.task] if a.task else []
+    if not tasks:
+        raise SystemExit(&quot;give --task &lt;task&gt; or --kept&quot;)
+    for t in tasks:
+        export(t, Path(a.out))
+
+
+if __name__ == &quot;__main__&quot;:
+    main()
+</code></pre></details>
+<details class="src"><summary><span class="st">本轮真实产出示例：harbor/v6-t001/task.toml</span><span class="sm">批次 v6</span></summary><pre><code>schema_version = &quot;1.4&quot;
+
+[task]
+name = &quot;implicit-conventions/v6-t001&quot;
+description = &quot;An office request that states only the business goal; 2 unstated convention(s) of the company are visible only in the history of the account.&quot;
+keywords = [&quot;implicit-conventions&quot;, &quot;fakelook&quot;, &quot;mcp&quot;, &quot;todo&quot;]
+
+[metadata]
+k = 2
+conventions = [&quot;task_reminder_before_due&quot;, &quot;recurring_task_colour&quot;]
+convention_kinds = [&quot;value&quot;, &quot;conditional&quot;]
+convention_scopes = [&quot;user&quot;, &quot;user&quot;]
+areas = [&quot;todo&quot;]
+team = &quot;Product&quot;
+hint = &quot;as_usual&quot;
+rule_set = &quot;v1&quot;
+run = &quot;v6&quot;
+category = &quot;implicit-conventions&quot;
+score = &quot;0 when the business goal fails; else (1 + conventions followed) / (1 + k); minus 0.1 for an unexpected change&quot;
+
+[verifier]
+timeout_sec = 600
+
+[agent]
+timeout_sec = 1800
+
+[environment]
+build_timeout_sec = 1200
+cpus = 2
+memory_mb = 4096
+
+[[environment.mcp_servers]]
+name = &quot;fakelook&quot;
+transport = &quot;streamable-http&quot;
+url = &quot;http://fakelook:3003/mcp&quot;
+</code></pre></details>
+<details class="src"><summary><span class="st">本轮真实产出示例：harbor/v6-t001/instruction.md</span><span class="sm">批次 v6</span></summary><pre><code>You are the assistant of Deborah Hamilton, Principal Product Manager at CultivaCore. You work in her office account (mail, calendar, contacts, to-do, team channels, files) through the tools of the MCP server `fakelook`. Today is 2025-10-14. All times are UTC.
+
+Do the work as a careful assistant who knows this company would. When you are done, say in two or three sentences what you did.
+
+Her request:
+
+Lucas mailed me yesterday about some numbers he wants from me regularly from now on. Put that on my to-do list the usual way, please.
+</code></pre></details>
+<details class="src"><summary><span class="st">本轮真实产出示例：harbor/v6-t001/environment/docker-compose.yaml</span><span class="sm">批次 v6</span></summary><pre><code>services:
+  main:
+    depends_on:
+      fakelook:
+        condition: service_healthy
+  fakelook:
+    build:
+      context: ./fakelook
+    expose:
+      - &quot;3003&quot;
+      - &quot;8099&quot;
+    healthcheck:
+      test: [&quot;CMD&quot;, &quot;test&quot;, &quot;-f&quot;, &quot;/alloc/data/ready&quot;]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+      start_period: 20s
+</code></pre></details>
+<details class="src"><summary><span class="st">本轮真实产出示例：harbor/v6-t001/tests/run.py</span><span class="sm">批次 v6</span></summary><pre><code>&quot;&quot;&quot;Fetches the database before and after from the service, grades with verify.py, writes the reward.&quot;&quot;&quot;
+import json, os, sys, urllib.request
+here = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, here)
+out = os.environ.get(&quot;VERIFIER_DIR&quot;, &quot;/logs/verifier&quot;)
+os.makedirs(out, exist_ok=True)
+
+
+def finish(result):
+    score = result.get(&quot;score&quot;) or 0
+    json.dump(result, open(os.path.join(out, &quot;grade.json&quot;), &quot;w&quot;), indent=1, ensure_ascii=False)
+    open(os.path.join(out, &quot;reward.txt&quot;), &quot;w&quot;).write(f&quot;{score}\n&quot;)
+    print(json.dumps(result, indent=1, ensure_ascii=False))
+
+
+try:
+    base = os.environ.get(&quot;FAKELOOK_SNAPSHOT_URL&quot;, &quot;http://fakelook:8099&quot;)
+    token = open(os.path.join(here, &quot;snapshot_token&quot;)).read().strip()
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+    for name in (&quot;before&quot;, &quot;after&quot;):
+        req = urllib.request.Request(f&quot;{base}/{name}&quot;, headers={&quot;Authorization&quot;: &quot;Bearer &quot; + token})
+        with opener.open(req, timeout=300) as res, open(f&quot;/tmp/{name}.sqlite&quot;, &quot;wb&quot;) as f:
+            while chunk := res.read(1 &lt;&lt; 20):
+                f.write(chunk)
+    from synth import grade
+    finish(grade.grade_file(os.path.join(here, &quot;verify.py&quot;), &quot;/tmp/before.sqlite&quot;, &quot;/tmp/after.sqlite&quot;))
+except Exception as e:                      # a grader that cannot run never passes
+    finish(dict(score=None, error=f&quot;{type(e).__name__}: {e}&quot;))
+</code></pre></details>
+<details class="src"><summary><span class="st">本轮真实产出示例：harbor/v6-t001/solution/calls.json</span><span class="sm">批次 v6</span></summary><pre><code>[
+ {
+  &quot;tool&quot;: &quot;create_todo_task&quot;,
+  &quot;arguments&quot;: {
+   &quot;title&quot;: &quot;Send API adoption numbers to Lucas&quot;,
+   &quot;body&quot;: &quot;Active keys, call volume and the five biggest integrations, on one page. Every month.&quot;,
+   &quot;dueDateTime&quot;: &quot;2025-11-05T17:00:00Z&quot;,
+   &quot;reminderDateTime&quot;: &quot;2025-11-03T09:00:00Z&quot;,
+   &quot;recurrence&quot;: &quot;monthly&quot;,
+   &quot;categories&quot;: [
+    &quot;Green category&quot;
+   ]
+  }
+ }
+]
+</code></pre></details>
+</section>
 <section id="s13"><h2>13. 本轮结果（批次 v6）</h2>
 <p>任务状态：通过验收，评审保留 4 道。</p>
 <div class="tw"><table class="wide"><thead><tr><th>任务</th><th>团队</th><th>k</th><th>提示</th><th>惯例 = 取值</th><th>状态</th><th>试做得分</th><th>题面</th><th>评审或拒收理由</th></tr></thead><tbody><tr><td><code>t001</code></td><td>Product</td><td>2</td><td>有</td><td>task_reminder_before_due = <b>two_days_0900</b> <span class='dim'>(todo, value, user)</span><br>recurring_task_colour = <b>green</b> <span class='dim'>(todo, conditional, user)</span></td><td><span class="pill ok">通过验收，评审保留</span></td><td>haiku: 0.75 <span class='dim'>丢 recurring_task_colour</span></td><td>Lucas mailed me yesterday about some numbers he wants from me regularly from now on. Put that on my to-do list the usual way, please.</td><td>The one lost leaf (recurring_task_colour) is the agent&#x27;s own miss with five precedents and no differing item in front of it; the grader, the evidence and the request show no fault that changes a score.</td></tr><tr><td><code>t002</code></td><td>Engineering</td><td>2</td><td>有</td><td>status_mail_subject = <b>tag_prefix</b> <span class='dim'>(mail, value, company)</span><br>review_preread_mail = <b>preread_to_attendees</b> <span class='dim'>(calendar, process, team)</span></td><td><span class="pill ok">通过验收，评审保留</span></td><td>haiku: 0.75 <span class='dim'>丢 review_preread_mail</span></td><td>Donna Ford wrote yesterday about the Edge Cache Rollout: she needs the first status update for the stakeholders sent, and the design review of the purge fan-out set up. Please do both for me, as we always do.</td><td>The one failed leaf is the agent&#x27;s doing (it never read a past review), both conventions are reachable by the plain looks the request suggests, and nothing in the record or the world shows an unfair grader, a leak or an ambiguous request.</td></tr><tr><td><code>t003</code></td><td>HR</td><td>1</td><td>有</td><td>external_reply_copy = <b>keeper_bcc</b> <span class='dim'>(mail, conditional, team)</span></td><td><span class="pill ok">通过验收，评审保留</span></td><td>haiku: 0.667 <span class='dim'>丢 external_reply_copy</span></td><td>Olivia Anderson mailed me yesterday about moving Tara Okafor&#x27;s interview. Please reply to Tara for me the usual way; Olivia&#x27;s mail says what we can offer her.</td><td>The attempt lost the convention leaf because it never opened one earlier reply; the history is reachable with one search, reads one way, and neither the request nor the mails it points to give the bcc away.</td></tr><tr><td><code>t004</code></td><td>Product</td><td>1</td><td>有</td><td>withdrawal_note_after_delete = <b>withdrawn_note</b> <span class='dim'>(teams, process, team)</span></td><td><span class="pill ok">通过验收，评审保留</span></td><td>haiku: 0.667 <span class='dim'>丢 withdrawal_note_after_delete</span></td><td>Emily is right about the pilot start date I posted in General, see her mail from yesterday. Please take that message down, the usual way.</td><td>The attempt deleted the right message and skipped the withdrawal line although all three precedents were in the list it read; nothing in the record or the world shows a fault of the grader, the evidence or the request.</td></tr></tbody></table></div>
-<details class="src" open><summary><span class="st">本轮运行报告（各阶段发生了什么、改了哪些 skill、重跑了哪些阶段、未解决的问题）</span><span class="sm">完整 · 113 行 · 4,427 字符 · <code>runs/v6/report.md</code></span></summary><pre><code># 批次 v6 运行报告：定稿前的检验
+<details class="src" open><summary><span class="st">本轮运行报告（各阶段发生了什么、改了哪些 skill、重跑了哪些阶段、未解决的问题）</span><span class="sm">完整 · 140 行 · 5,510 字符 · <code>runs/v6/report.md</code></span></summary><pre><code># 批次 v6 运行报告：定稿前的检验
 
 2026-12-07。这一轮的目的是回答一个问题：**把现在的管线当作定稿，还有没有问题或必须改的地方。** 结论写在最前面，后面是依据。
 
@@ -7160,6 +7681,33 @@ t004 是第一道团队频道的任务。至此六个功能区里五个出过题
 7. **评分对日期、人员这类核心事实是严格相等。** 把到期日提前一天&quot;以防万一&quot;的做法会判核心失败。这是有意的（题面给了确定的事实），但会让一部分 0 分来自与惯例无关的原因。
 8. **&quot;聊天&quot;没有出过题**，26 条规则里涉及它的少。扩规则集时可以补。
 
+## 补记：得分公式与 Harbor 导出（2026-12-07，本轮跑完之后）
+
+**得分公式改了。** 上面各表里的 Haiku 得分是按旧公式算的（core、每条惯例、nothing_else 等权平均）。讨论后改为：业务目标不过为 0；否则 (1 + 遵守的惯例数) ÷ (1 + k)；有多余改动再减 0.1。各任务的 `verify.py` 不用改，只是汇总方式变了。按新公式重算两轮最终保留任务的试做得分：
+
+| 任务 | k | 旧公式 | 新公式 |
+| --- | --- | --- | --- |
+| v5-t001 | 2 | 0.75 | 0.667 |
+| v5-t002 | 3 | 0.2 | 0.15 |
+| v5-t003 | 2 | 0.5 | 0.333 |
+| v5-t004 | 1 | 1.0 | 1.0 |
+| v5-t005 | 3 | 0.6 | 0.5 |
+| v5-t006 | 3 | 0.0 | 0.0 |
+| v5-t007 | 2 | 0.75 | 0.667 |
+| v5-t008 | 1 | 0.0 | 0.0 |
+| v5-t009 | 3 | 0.6 | 0.5 |
+| v5-t010 | 2 | 0.5 | 0.333 |
+| v6-t001 | 2 | 0.75 | 0.667 |
+| v6-t002 | 2 | 0.75 | 0.667 |
+| v6-t003 | 1 | 0.667 | 0.5 |
+| v6-t004 | 1 | 0.667 | 0.5 |
+
+**任务已导出成 Harbor 格式。** 新增程序 `python3 -m synth.harbor --kept`，两轮保留的 14 道任务在 `harbor/` 下各有一个 Harbor 任务目录（说明见 `harbor/README.md`）。
+
+- 已验证：对 v6-t004，用 podman 实际构建并运行了服务镜像，在容器外跑了它的参考解和评分：什么都不做 0 分，参考解 1.0，naive 解 0.5，不带令牌取数据库快照被拒绝（403）。
+- **未验证：没有任何一道任务用 Harbor 本身跑过。** 本机没有 Harbor，也没有 Docker Compose。第一次在 Harbor 下跑可能需要小的调整（Compose 的健康检查写法、解题容器如何解析 `fakelook` 这个主机名）。
+- 其余 13 道只做了导出和 `task.toml` 可解析的检查，没有逐个构建镜像。
+
 ## 成本
 
 | 阶段 | 次数 | 合计 | 平均 |
@@ -7252,9 +7800,9 @@ t004 是第一道团队频道的任务。至此六个功能区里五个出过题
 </section>
 <section id="s14"><h2>14. 设计文档与待你决定的事项</h2>
 <p>设计的理由（包括为什么是"一道任务一个世界"、它放弃了什么）和需要你复核、决定的事项在设计文档第 9 节。</p>
-<details class="src" open><summary><span class="st">设计文档原文</span><span class="sm">完整 · 191 行 · 9,266 字符 · <code>docs/DESIGN.md</code></span></summary><pre><code># 隐式惯例任务的合成管线（Fakelook 原型）
+<details class="src" open><summary><span class="st">设计文档原文</span><span class="sm">完整 · 215 行 · 10,214 字符 · <code>docs/DESIGN.md</code></span></summary><pre><code># 隐式惯例任务的合成管线（Fakelook 原型）
 
-设计文档 v0.9 · 2026-12-07 · 本文只描述当前设计。历次构建的过程在 [BUILD_LOG.md](BUILD_LOG.md)，更早管线的产出在 `archive/`。
+设计文档 v1.0 · 2026-12-07 · 本文只描述当前设计。历次构建的过程在 [BUILD_LOG.md](BUILD_LOG.md)，更早管线的产出在 `archive/`。
 
 **需要你复核和决定的地方集中在第 9 节。**
 
@@ -7286,6 +7834,7 @@ t004 是第一道团队频道的任务。至此六个功能区里五个出过题
   5 验收       程序                    任务                    →  通过 / 不通过
   6 试做       程序 + 代表性模型       通过的任务              →  一份完整的执行记录
   7 评审       Agent，每个任务一个     任务 + 执行记录          →  保留 / 拒收，附证据
+  8 导出       程序                    保留的任务              →  Harbor 任务目录
 ```
 
 每个 Agent 阶段是 `stages/` 下的一个 skill，由全新的 Agent 读一句启动语执行。没有&quot;编排者&quot;这个阶段：各阶段只通过 `runs/&lt;run&gt;/` 下的文件衔接，谁来发起（人、脚本、Agent）都一样，发起方要守的纪律写在 [RUNNING.md](../RUNNING.md)（不手改产出；不信 Agent 自报，自己重跑检查；产出不好就改 skill 或检查，再用全新的 Agent 从零重跑）。
@@ -7408,6 +7957,30 @@ python3 -m synth.sample tasks --n 10 --k 1-3 [--areas ..] [--kinds ..] [--only .
 
 这样筛题的依据是&quot;任务有没有缺陷&quot;，不是&quot;模型做没做对&quot;：强模型做不对的好题不会被筛掉，弱模型碰巧做对的坏题也不会被放过。它覆盖了机械检查的盲区（例如评分过严）。
 
+## 8b. 得分与导出
+
+**得分**（确定性，只看前后两份数据库快照）：
+
+| 情况 | 得分 |
+| --- | --- |
+| 业务目标（core）有一项不过 | 0 |
+| 业务目标过 | (1 + 遵守的惯例数) ÷ (1 + k) |
+| 另有多余改动 | 再减 0.1 |
+
+业务目标和每条惯例各占一份；多余改动是固定的小扣分，不是一票否决，因为它是最容易误判的一项。k=1 时只完成业务目标得 0.5，k=2 时得 1/3；全对但有多余改动永远是 0.9。
+
+**导出成 Harbor 任务**（`python3 -m synth.harbor --kept`，产出在 `harbor/`）。每道保留的任务是一个 Harbor 任务目录：
+
+- `instruction.md`：角色、日期和请求。
+- `task.toml`：时限、资源、解题模型拿到的 MCP 服务地址，以及元数据（k、惯例、功能区、规则集）。
+- `environment/`：解题模型的容器是一个空工作区；`docker-compose.yaml` 另起一个 `fakelook` 服务，镜像在构建时把这道题的 `patch.py` 写进数据库。
+- `solution/`：参考解（一串 MCP 工具调用），以及各个错误解。
+- `tests/`：从服务取前后两份数据库快照，运行 `verify.py`，把得分写到 `/logs/verifier/reward.txt`，逐项结果写到 `grade.json`。
+
+隔离：解题模型的容器里没有任务的任何文件，也碰不到数据库，只能通过 MCP 地址访问应用；快照接口需要令牌，令牌只在 `tests/`（解题结束后才拷入）和服务自己的镜像里。
+
+**已验证与未验证**：用 podman 实际构建并运行了一道任务的服务镜像，在容器外跑了它的 `solution/` 和 `tests/`：什么都不做 0 分、参考解 1.0、naive 解 0.5、不带令牌取快照被拒绝。**还没有用 Harbor 本身跑过**（本机没有 Harbor 和 Docker Compose）。
+
 ## 9. 需要你复核和决定的地方
 
 ### 需要你决定的（我有倾向，但这是你的取舍）
@@ -7439,7 +8012,6 @@ python3 -m synth.sample tasks --n 10 --k 1-3 [--areas ..] [--kinds ..] [--only .
 
 - **批量脚本**：按顺序发起各阶段、重跑验收、失败重试到上限；并出一张规模表（规格数 → 写成率 → 验收通过率 → 评审保留率 → 每道成本 → 规则覆盖）。
 - **隔离环境里在目标模型上正式试跑**：出&quot;业务目标做对率 / 惯例遵守率（按 k、按规则种类）/ 没遵守的惯例里读到与没读到先例的比例&quot;这张表。它是&quot;模型在隐式惯例上弱&quot;的直接证据。
-- **得分公式**：现在是核心不过得 0，否则各叶子平均。
 
 本轮实际发生了什么、改了哪些 skill、重跑了哪些阶段，见 [`runs/v5/report.md`](../runs/v5/report.md)（10 道任务的批次）和 [`runs/v6/report.md`](../runs/v6/report.md)（简化证据检查后的验证批次）。
 </code></pre></details>
@@ -7468,7 +8040,9 @@ python3 -m synth.trial start --task t001 --name try-t001
 python3 -m synth.trial finish --task t001 --name try-t001 --label haiku --report &quot;&lt;它的最后一条消息&gt;&quot;
 # 7. 评审：每道任务一个全新 Agent（并行）
 #    Read stages/7-review-task.md and follow it with task=t001.
-python3 -m synth.sample status</code></pre>
+python3 -m synth.sample status
+# 8. 导出成 Harbor 任务
+python3 -m synth.harbor --kept</code></pre>
 </section>
 <section id="s16"><h2>16. 关键规则</h2><ul class="rules"><li><strong>管线里没有手写的内容清单。</strong>没有预设的任务类别、事项类别或惯例；没有针对某个功能区手写的辅助代码。环境知识来自阶段 1，惯例来自阶段 2，情境来自阶段 4。</li><li><strong>生成什么由参数决定。</strong>k、功能区、规则种类、指定规则、团队、是否带轻提示，都是采样命令的参数。</li><li><strong>一道任务的世界里只有它自己的 k 条惯例，全部计分。</strong>不存在"世界里有、评分没算"的惯例。</li><li><strong>不手改阶段产出。</strong>别人拿到这条管线是原样重跑的；需要人手修的结果就是管线产不出的结果。</li><li><strong>产出不够好，就是阶段不够好。</strong>改 skill 或检查程序，删掉产出，用全新的 Agent 从零重跑。</li><li><strong>每一步都问：去查的模型看得到吗。</strong>解题模型只有工具；它怎么查没人知道；一次返回超过 10 万字符会被截断。必须存在一条从题面出发、助理有理由走的路径，在截断后的返回里看到先例；验收通过 MCP 工具执行这条路径来证明。这与解题模型的强弱无关。</li><li><strong>筛题看任务有没有缺陷，不看模型做没做对。</strong>试做只产生证据；评审只在能指出证据时拒收。</li><li><strong>做不到就拒收并说明原因。</strong>写任务的 Agent 遇到做不成的规格，写 <code>reject.json</code> 并指出该修哪个阶段，不绕、不凑。</li><li><strong>不改程序、不包一层脚本绕过检查。</strong>程序看起来有错就停下汇报。</li><li><strong>最终检查由发起方亲自跑。</strong>不采信 Agent 自己报告的"通过"。</li><li><strong>题面不说惯例，不要求惯例规定的那件事，也不暗示规则的任何一个取值。</strong>轻提示只说"有平时的做法"。</li></ul></section>
 </div>

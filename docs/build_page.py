@@ -127,7 +127,7 @@ def main():
 
     toc = [("s1", "1. 总览"), ("s2", "2. 术语"), ("s3", "3. 文件位置"), ("s4", "4. 环境说明页与程序"), ("s5", "5. 怎么运行"),
            ("s6", "6. 阶段 1：探索环境"), ("s7", "7. 阶段 2：提出惯例"), ("s8", "8. 阶段 3：采样（程序）"), ("s9", "9. 阶段 4：写任务"),
-           ("s10", "10. 阶段 5：验收（程序）"), ("s11", "11. 阶段 6：试做"), ("s12", "12. 阶段 7：评审"),
+           ("s10", "10. 阶段 5：验收（程序）"), ("s11", "11. 阶段 6：试做"), ("s12", "12. 阶段 7：评审"), ("s12b", "阶段 8：导出 Harbor 任务"),
            ("s13", "13. 本轮结果"), ("s14", "14. 设计文档与待你决定的事项"), ("s15", "15. 从头跑一遍"), ("s16", "16. 关键规则")]
     add('<nav class="toc" aria-label="目录">' + "".join(f'<a href="#{i}">{E(t)}</a>' for i, t in toc) + "</nav>")
 
@@ -144,6 +144,7 @@ def main():
         ["5 验收", "不用解题模型，判定任务是否自洽、证据是否从题面出发读得到、每条惯例是否被单独评分", "程序（发起方亲自跑）", "任务文件", "<code>accept.json</code>", ""],
         ["6 试做", "让一个代表性模型只通过工具做一次，留下完整执行记录。分数不决定去留", "程序 + 解题模型", "通过验收的任务", "<code>trials/&lt;n&gt;-&lt;模型&gt;.json</code>", ""],
         ["7 评审", "以执行记录为证据，判断任务有没有设计时没预见到的缺陷：评分不公、某个事项把答案给了出来、题面含糊、环境数据碍事", "Agent，每道任务一个", "任务文件 + 执行记录", "<code>review.json</code>", ""],
+        ["8 导出", "把保留的任务写成 Harbor 任务目录", "程序", "保留的任务", "<code>harbor/&lt;批次&gt;-&lt;任务&gt;/</code>", ""],
     ]))
     add('<p>步骤 1、2 描述环境，做一次即可：环境和工具不变，它们的产出就不变。一次生成从步骤 3 开始。通过步骤 5 且步骤 7 判为保留的任务才算产出。</p></section>')
 
@@ -164,7 +165,7 @@ def main():
         ["线索", "让模型有理由走到证据所在处的东西。流程类惯例必须有", "往期会议描述末行写着在哪个频道通知过"],
         ["发现路径", "从题面出发的读操作序列；每个参数必须出自题面或之前的返回", "搜请求人的邮件 → 打开 → 列出上周日历"],
         ["轻提示", '题面里一句“按平时的做法”。只说有惯例，不说是什么、去哪找。默认带', ""],
-        ["叶子", "评分的一项：core（业务目标）、每条惯例一项、nothing_else（没有不该有的改动）", ""],
+        ["叶子", "评分的一项：core（业务目标）、每条惯例一项、nothing_else（没有不该有的改动）。得分 = (1 + 遵守的惯例数) ÷ (1 + k)，core 不过为 0，有多余改动减 0.1", ""],
         ["执行记录", "一次试做留下的全部东西：每次调用和返回、每一行改动、每个叶子、每条惯例读到了几条先例", ""],
     ]))
     add("</section>")
@@ -185,6 +186,7 @@ synth/                     程序（只用 Python 标准库）
   world.py                         通用的世界构建层、配方加载、世界检查
   grade.py  accept.py              评分（运行任务的 verify.py）与验收（阶段 5）
   trial.py                         试做（阶段 6）
+  harbor.py                        导出成 Harbor 任务（阶段 8）
 envs/fakelook/             阶段 1 的产出
   areas.json               工具名到功能区的映射（手给的环境配置）
   catalog/<area>.json      功能目录
@@ -199,6 +201,7 @@ runs/<批次>/               一次生成的全部产出
                            trials/<n>-<模型>.json                  阶段 6
                            review.json                            阶段 7
   report.md                本批次运行报告
+harbor/<批次>-<任务>/       保留的任务，Harbor 格式
 runs/CURRENT               程序当前操作的批次名"""))
     add("</section>")
 
@@ -321,7 +324,7 @@ runs/CURRENT               程序当前操作的批次名"""))
         ["<code>naive</code> 解（完成业务目标、不看先例）通过 core、丢掉全部惯例叶子", "不看先例也能对"],
         ["每条惯例有一个只丢该叶子的错误解", "k 是虚的：某条惯例其实不被这件工作需要，或叶子互相牵连"],
     ]))
-    add('<p><strong>得分</strong>：core 任一项不过得 0 分；否则是 core、各惯例叶子、nothing_else 的平均。<code>success</code> 表示全部通过。<code>s.changes</code> 已去掉应用自己写的东西（各功能区目录的 <code>ignore</code>）。</p>')
+    add('<p><strong>得分</strong>：core 任一项不过得 0 分；否则是 (1 + 遵守的惯例数) ÷ (1 + k)，业务目标和每条惯例各占一份；有多余改动再减 0.1（全对但有多余改动是 0.9）。<code>success</code> 表示满分。<code>s.changes</code> 已去掉应用自己写的东西（各功能区目录的 <code>ignore</code>）。</p>')
     add(source("synth/accept.py", "程序原文：验收"))
     add(source("synth/grade.py", "程序原文：评分（运行 verify.py）"))
     add("</section>")
@@ -360,6 +363,27 @@ runs/CURRENT               程序当前操作的批次名"""))
     add(source("stages/7-review-task.md", "Skill 原文：评审"))
     if ex_task:
         add(excerpt(f"{ex_task}/review.json", 6000))
+    add("</section>")
+
+    # 12b
+    add('<section id="s12b"><h2>阶段 8：导出成 Harbor 任务（程序）</h2>')
+    add('<p><strong>目的</strong>：把通过验收并被评审保留的任务写成 <a href="https://harborframework.com">Harbor</a> 的任务目录，拿到 Harbor 和 Fakelook 镜像的人可以直接运行。</p>')
+    add(table(["文件", "内容"], [
+        ["<code>instruction.md</code>", "角色、日期和请求。解题模型只看到这个"],
+        ["<code>task.toml</code>", "时限、资源、解题模型拿到的 MCP 服务地址；元数据里有 k、惯例、功能区、规则集"],
+        ["<code>environment/</code>", "解题模型的容器是空工作区；<code>docker-compose.yaml</code> 另起 <code>fakelook</code> 服务，镜像在构建时把这道题的 <code>patch.py</code> 写进数据库"],
+        ["<code>solution/</code>", "<code>solve.sh</code>：参考解（一串 MCP 工具调用）；<code>variant-*.json</code>：各个错误解"],
+        ["<code>tests/</code>", "<code>test.sh</code>：从服务取前后两份数据库快照，运行 <code>verify.py</code>，得分写到 <code>/logs/verifier/reward.txt</code>，逐项结果写到 <code>grade.json</code>"],
+    ]))
+    add('<p><strong>隔离</strong>：解题模型的容器里没有任务的任何文件，也碰不到数据库，只能通过 MCP 地址访问应用。快照接口需要令牌，令牌只在 <code>tests/</code>（解题结束后才拷入）和服务自己的镜像里。</p>')
+    add('<p><strong>已验证与未验证</strong>：用 podman 实际构建并运行了一道任务的服务镜像，在容器外跑了它的 <code>solution/</code> 和 <code>tests/</code>：什么都不做 0 分、参考解 1.0、naive 解 0.5、不带令牌取快照被拒绝。<strong>还没有用 Harbor 本身跑过</strong>。</p>')
+    add(source("harbor/README.md", "Harbor 任务说明"))
+    add(source("synth/harbor.py", "程序原文：导出"))
+    hb = first("harbor/" + RUN + "-*/task.toml")
+    if hb:
+        base = hb.rsplit("/", 1)[0]
+        for f in ("task.toml", "instruction.md", "environment/docker-compose.yaml", "tests/run.py", "solution/calls.json"):
+            add(excerpt(f"{base}/{f}", 4000))
     add("</section>")
 
     # 13
@@ -404,7 +428,9 @@ python3 -m synth.trial start --task t001 --name try-t001
 python3 -m synth.trial finish --task t001 --name try-t001 --label haiku --report "<它的最后一条消息>"
 # 7. 评审：每道任务一个全新 Agent（并行）
 #    Read stages/7-review-task.md and follow it with task=t001.
-python3 -m synth.sample status"""))
+python3 -m synth.sample status
+# 8. 导出成 Harbor 任务
+python3 -m synth.harbor --kept"""))
     add("</section>")
 
     # 16

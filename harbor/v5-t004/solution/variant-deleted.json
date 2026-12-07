@@ -1,0 +1,16 @@
+[
+ {
+  "tool": "delete_drive_item",
+  "arguments": {
+   "driveId": "9",
+   "itemId": "1259"
+  }
+ },
+ {
+  "tool": "delete_drive_item",
+  "arguments": {
+   "driveId": "9",
+   "itemId": "1255"
+  }
+ }
+]

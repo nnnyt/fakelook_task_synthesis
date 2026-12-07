@@ -1,0 +1,26 @@
+[
+ {
+  "tool": "accept_meeting",
+  "arguments": {
+   "eventId": "904"
+  }
+ },
+ {
+  "tool": "decline_meeting",
+  "arguments": {
+   "eventId": "905"
+  }
+ },
+ {
+  "tool": "accept_meeting",
+  "arguments": {
+   "eventId": "906"
+  }
+ },
+ {
+  "tool": "decline_meeting",
+  "arguments": {
+   "eventId": "907"
+  }
+ }
+]

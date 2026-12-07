@@ -1,0 +1,54 @@
+[
+ {
+  "tool": "create_calendar_event",
+  "arguments": {
+   "subject": "HR: Interviewer Training",
+   "startDateTime": "2025-10-23T14:00:00Z",
+   "endDateTime": "2025-10-23T15:30:00Z",
+   "location": "Auditorium",
+   "isInPersonMeeting": true,
+   "attendees": [
+    "olivia.anderson@cultivacore.com",
+    "caleb.murphy@cultivacore.com",
+    "lucas.wilson@cultivacore.com",
+    "richard.bennett@cultivacore.com",
+    "emily.bailey@cultivacore.com",
+    "oliver.baker@cultivacore.com",
+    "michelle.garcia@cultivacore.com",
+    "lisa.lewis@cultivacore.com",
+    "cameron.wang@cultivacore.com",
+    "donna.ford@cultivacore.com"
+   ]
+  }
+ },
+ {
+  "tool": "accept_meeting",
+  "arguments": {
+   "eventId": "904"
+  }
+ },
+ {
+  "tool": "decline_meeting",
+  "arguments": {
+   "eventId": "905"
+  }
+ },
+ {
+  "tool": "accept_meeting",
+  "arguments": {
+   "eventId": "906"
+  }
+ },
+ {
+  "tool": "decline_meeting",
+  "arguments": {
+   "eventId": "907"
+  }
+ },
+ {
+  "tool": "decline_meeting",
+  "arguments": {
+   "eventId": "908"
+  }
+ }
+]

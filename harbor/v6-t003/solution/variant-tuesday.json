@@ -1,0 +1,12 @@
+[
+ {
+  "tool": "reply_to_email",
+  "arguments": {
+   "messageId": "6883",
+   "message": "Dear Tara,\n\nNo trouble at all. Let us move the interview to Tuesday 21 October at 14:00, in the same room (Meeting Room Beta).\n\nBest regards,\nDeborah",
+   "bcc": [
+    "caleb.murphy@cultivacore.com"
+   ]
+  }
+ }
+]

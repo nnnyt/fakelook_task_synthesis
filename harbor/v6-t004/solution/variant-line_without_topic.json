@@ -1,0 +1,18 @@
+[
+ {
+  "tool": "delete_channel_message",
+  "arguments": {
+   "teamId": 2,
+   "channelId": 6,
+   "messageId": "21659"
+  }
+ },
+ {
+  "tool": "send_channel_message",
+  "arguments": {
+   "teamId": 2,
+   "channelId": 6,
+   "message": "Withdrawn: my message from Friday."
+  }
+ }
+]

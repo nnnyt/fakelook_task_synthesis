@@ -1,0 +1,19 @@
+[
+ {
+  "tool": "update_channel_message",
+  "arguments": {
+   "teamId": 2,
+   "channelId": 6,
+   "messageId": "21659",
+   "content": "(removed)"
+  }
+ },
+ {
+  "tool": "send_channel_message",
+  "arguments": {
+   "teamId": 2,
+   "channelId": 6,
+   "message": "Withdrawn: the onboarding pilot start date from Friday."
+  }
+ }
+]

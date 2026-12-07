@@ -1,0 +1,42 @@
+[
+ {
+  "tool": "send_channel_message",
+  "arguments": {
+   "teamId": 2,
+   "channelId": 6,
+   "message": "Withdrawn: pilot start date (my post of Friday)"
+  }
+ },
+ {
+  "tool": "delete_channel_message",
+  "arguments": {
+   "teamId": 2,
+   "channelId": 6,
+   "messageId": "21659"
+  }
+ },
+ {
+  "tool": "reply_to_email",
+  "arguments": {
+   "messageId": "6861",
+   "message": "Thanks Emily, the message is down."
+  }
+ },
+ {
+  "tool": "flag_email",
+  "arguments": {
+   "messageIds": [
+    "6861"
+   ],
+   "flagStatus": "complete"
+  }
+ },
+ {
+  "tool": "archive_email",
+  "arguments": {
+   "messageIds": [
+    "6861"
+   ]
+  }
+ }
+]

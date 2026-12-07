@@ -1,0 +1,41 @@
+[
+ {
+  "tool": "create_todo_task",
+  "arguments": {
+   "listId": "3",
+   "title": "Monthly report for Lucas Wilson",
+   "body": "API adoption numbers: active keys, call volume, five biggest integrations. First set for the strategy alignment session, then every month. Keep to one page.",
+   "importance": 1,
+   "dueDateTime": "2025-11-05",
+   "reminderDateTime": "2025-11-03T09:00:00Z",
+   "recurrence": "monthly",
+   "categories": [
+    "Green category"
+   ]
+  }
+ },
+ {
+  "tool": "create_todo_step",
+  "arguments": {
+   "listId": "3",
+   "taskId": "$id0",
+   "displayName": "Pull active keys and call volume"
+  }
+ },
+ {
+  "tool": "reply_to_email",
+  "arguments": {
+   "messageId": "6861",
+   "message": "Will do, Lucas. You will have the first set on the day of the session."
+  }
+ },
+ {
+  "tool": "flag_email",
+  "arguments": {
+   "messageIds": [
+    "6861"
+   ],
+   "flagStatus": "flagged"
+  }
+ }
+]

@@ -1,0 +1,12 @@
+[
+ {
+  "tool": "reply_to_email",
+  "arguments": {
+   "messageId": "6883",
+   "message": "Dear Tara,\n\nNo trouble at all. Let us move the interview to Wednesday 22 October at 14:00, for an hour as planned, in the same room (Meeting Room Beta). Olivia Anderson will send you the updated calendar invitation.\n\nBest regards,\nDeborah",
+   "bcc": [
+    "caleb.murphy@cultivacore.com"
+   ]
+  }
+ }
+]

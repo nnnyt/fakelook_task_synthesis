@@ -1,0 +1,28 @@
+[
+ {
+  "tool": "create_contact",
+  "arguments": {
+   "displayName": "Marta Kowalczyk (Cloud Services Inc)",
+   "givenName": "Marta",
+   "surname": "Kowalczyk",
+   "emailAddresses": [
+    {
+     "address": "marta.kowalczyk@cloudservicesinc.com",
+     "name": "Marta Kowalczyk"
+    }
+   ],
+   "businessPhones": [
+    "+1 (617) 555-0142"
+   ],
+   "companyName": "Cloud Services Inc",
+   "jobTitle": "Marketing Director",
+   "businessAddress": {
+    "street": "8466 First St",
+    "city": "Boston",
+    "state": "FL",
+    "postalCode": "42985",
+    "countryOrRegion": "United States"
+   }
+  }
+ }
+]

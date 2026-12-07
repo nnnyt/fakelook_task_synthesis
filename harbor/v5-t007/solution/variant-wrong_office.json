@@ -1,0 +1,29 @@
+[
+ {
+  "tool": "create_contact",
+  "arguments": {
+   "displayName": "Marta Kowalczyk (Cloud Services Inc)",
+   "givenName": "Marta",
+   "surname": "Kowalczyk",
+   "emailAddresses": [
+    {
+     "address": "marta.kowalczyk@cloudservicesinc.com",
+     "name": "Marta Kowalczyk"
+    }
+   ],
+   "businessPhones": [
+    "+1 (617) 555-0142"
+   ],
+   "companyName": "Cloud Services Inc",
+   "jobTitle": "Marketing Director",
+   "department": "External - Executive",
+   "businessAddress": {
+    "street": "4515 Spring St",
+    "city": "New York",
+    "state": "CA",
+    "postalCode": "30223",
+    "countryOrRegion": "United States"
+   }
+  }
+ }
+]

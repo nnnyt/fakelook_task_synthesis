@@ -1,0 +1,18 @@
+[
+ {
+  "tool": "delete_channel_message",
+  "arguments": {
+   "teamId": 2,
+   "channelId": 6,
+   "messageId": "21659"
+  }
+ },
+ {
+  "tool": "send_channel_message",
+  "arguments": {
+   "teamId": 2,
+   "channelId": 6,
+   "message": "Withdrawn: my post from Friday with the onboarding pilot start date. Two of the pilot accounts cannot begin that week; a new date follows once it is agreed."
+  }
+ }
+]

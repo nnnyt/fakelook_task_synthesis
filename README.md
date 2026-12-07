@@ -29,6 +29,7 @@ its own world (its own state of the database).
 | 5 Accept | program | `python3 -m synth.accept --task <t>` | `accept.json` |
 | 6 Try | program and a representative model | `python3 -m synth.trial` | `trials/<n>-<model>.json`: the full record of one attempt |
 | 7 Review | agent, one per task | `stages/7-review-task.md` | `review.json`: keep or reject, with the evidence |
+| 8 Export | program | `python3 -m synth.harbor --kept` | `harbor/<run>-<task>/`: the kept tasks as [Harbor](https://harborframework.com) tasks |
 
 Steps 1 and 2 describe the environment and are done once. A generation run starts at
 step 3; its options (`python3 -m synth.sample --help`) decide which areas, kinds of
@@ -56,6 +57,7 @@ and the full text of every skill and program.
 | `envs/fakelook/` | what stage 1 found: `catalog/`, `catalog.md`, `recipes/` |
 | `rules/<set>/` | rule sets, by version |
 | `runs/<run>/` | one generation run: `tasks/<task>/`, `run.json`, `report.md`; `runs/CURRENT` names the run the programs work on |
+| `harbor/` | the kept tasks in the Harbor format; `harbor/README.md` says how to run them and what was verified |
 | `archive/` | the outputs of earlier pipelines; not used by the programs |
 | `docs/BUILD_LOG.md` | what each build showed and what was changed because of it |
 
@@ -71,6 +73,7 @@ and the full text of every skill and program.
 | `python3 -m synth.world recipes/build` | list the recipes; apply a task's patch to the base database |
 | `python3 -m synth.grade` | grade one attempt from two database snapshots with the task's `verify.py` |
 | `python3 -m synth.accept --task <t>` | decide whether a written task is usable, without a solving model |
+| `python3 -m synth.harbor --task <t> / --kept` | write accepted tasks as Harbor tasks |
 | `python3 -m synth.trial start/tool/finish` | let a model try a task through the tools and keep the record of what it did |
 
 ## Requirements

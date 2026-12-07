@@ -1,0 +1,14 @@
+[
+ {
+  "tool": "create_todo_task",
+  "arguments": {
+   "title": "Send API adoption numbers to Lucas",
+   "body": "Active keys, call volume and the five biggest integrations, on one page. Every month.",
+   "dueDateTime": "2025-11-05T17:00:00Z",
+   "reminderDateTime": "2025-11-03T09:00:00Z",
+   "categories": [
+    "Green category"
+   ]
+  }
+ }
+]

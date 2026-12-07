@@ -1,0 +1,27 @@
+[
+ {
+  "tool": "create_contact",
+  "arguments": {
+   "displayName": "Marta Kowalczyk (Cloud Services Inc)",
+   "emailAddresses": [
+    {
+     "address": "Marta.Kowalczyk@cloudservicesinc.com"
+    }
+   ],
+   "companyName": "Cloud Services Inc",
+   "jobTitle": "Marketing Director",
+   "department": "External - Executive",
+   "businessAddress": {
+    "street": "8466 First St",
+    "city": "Boston"
+   }
+  }
+ },
+ {
+  "tool": "reply_to_email",
+  "arguments": {
+   "messageId": "6861",
+   "message": "Hi Caleb, Marta is in the contacts now. Deborah"
+  }
+ }
+]
