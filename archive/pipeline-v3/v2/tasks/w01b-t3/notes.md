@@ -1,5 +1,0 @@
-- **Situation**: Donna Ford's mail of 2025-10-13 asks Deborah to move Engineering Sprint Planning (Mon 2025-10-20, 10:35-11:35, made by setup.py) to Thu 2025-10-23, anywhere between 10:00 and 14:00 UTC.
-- **Anchors**: the meeting made by setup.py (returned as "$meeting"; 4 Engineering attendees + Deborah, description); event 648 (Deborah, 23 Oct 10:30-11:45) blocks the window start, so valid starts are 12:05 and 12:35; the mail is "$request".
-- **Correct state**: the same event updated in place to 23 Oct, 60 min, start :05 or :35 inside 11:45-14:00, attendees and description untouched, no new event.
-- **Solver's view**: lead is "Donna's mail" + "Engineering Sprint Planning": search_emails "Sprint Planning", view_email, then list events of 20 Oct and the two past weeks (7 Engineering precedents, all :05/:35). About 223k characters in total, each result under the cut-off.
-- **Doubts**: hint as_usual ("the usual setup for our meetings"). Past-week listings are large (about 65k each). The meeting to move starts at 10:35, as this world's convention.

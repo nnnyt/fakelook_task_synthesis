@@ -1,1 +1,0 @@
-Please reply to Michelle's "Please approve" mail about the contractor extension for the design sprint: I approve it, but only up to what is left for design in the contractor budget mail Lucas sent me last Thursday, so give her that figure.

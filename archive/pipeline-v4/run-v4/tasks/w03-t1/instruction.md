@@ -1,1 +1,0 @@
-Caleb in HR wants me to go through the new applications for the Product Manager opening on a regular rhythm; his mails from the last few days say how often. Please put it on my Tasks list as a recurring task.

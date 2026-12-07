@@ -5,8 +5,8 @@ team channels, drive) into RL training tasks about **implicit conventions**: the
 states a business goal, and the way the company does such things is visible only in the
 environment's history.
 
-The design is in [docs/DESIGN.md](docs/DESIGN.md) (Chinese); section 9 lists the design
-points that need review.
+The design is in [docs/DESIGN.md](docs/DESIGN.md) (Chinese). How to run the stages is in
+[RUNNING.md](RUNNING.md).
 
 ## How the pipeline runs
 
@@ -46,9 +46,6 @@ stages (a person, a script, an agent) runs them. To give a stage to an agent:
 Read stages/4-write-task.md and follow it with task=t003.
 ```
 
-`python3 docs/build_page.py` builds one page with every stage, its inputs and outputs,
-and the full text of every skill and program.
-
 ## Where things are
 
 | Path | What |
@@ -57,9 +54,7 @@ and the full text of every skill and program.
 | `envs/fakelook/` | what stage 1 found: `catalog/`, `catalog.md`, `recipes/` |
 | `rules/<set>/` | rule sets, by version |
 | `runs/<run>/` | one generation run: `tasks/<task>/`, `run.json`, `report.md`; `runs/CURRENT` names the run the programs work on |
-| `harbor/` | the kept tasks in the Harbor format; `harbor/README.md` says how to run them and what was verified |
-| `archive/` | the outputs of earlier pipelines; not used by the programs |
-| `docs/BUILD_LOG.md` | what each build showed and what was changed because of it |
+| `harbor/` | the kept tasks in the Harbor format, written by stage 8; [docs/HARBOR.md](docs/HARBOR.md) says how to run them and **what is not verified yet** |
 
 ## Programs
 

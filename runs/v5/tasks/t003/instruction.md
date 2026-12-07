@@ -1,1 +1,0 @@
-Two calendar things for next week, both the usual way: Olivia's mail from yesterday has the details for the HR interviewer training - please send out the invitation for it. And please respond to the meeting invitations for 20 to 24 October that I haven't answered yet.

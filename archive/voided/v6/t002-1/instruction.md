@@ -1,1 +1,0 @@
-Donna Ford wrote yesterday about the Edge Cache Rollout: she needs the first status update for the stakeholders sent, and the design review of the purge fan-out set up. Please do both for me, as we always do.
