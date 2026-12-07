@@ -69,11 +69,16 @@ the record is not enough (section 3).
    - 3 or more: the evidence was in front of the agent. Check `items_that_differ` and
      the results themselves: did it also see items of the same kind, from the base
      data, that do it another way? Then the history has two readings.
-   - fewer than 3: find the point where the agent looked at the past of this kind of
-     work, or should have. When it looked in a reasonable way (the last weeks, the
-     newest items, a search for the name) and the precedents were not in what came
-     back, the evidence is out of reach. When it never looked, that is the agent's
-     doing, and no fault of the task.
+   - fewer than 3: the agent did not get to the precedents. That alone is no fault:
+     the task promises one way from the request to the precedents (`discovery` in
+     `solutions.json`), not that every way arrives. Compare the agent's way with it.
+     - When the agent never looked at the past of this kind of work, that is the
+       agent's doing.
+     - When the agent took the plain look that the request's own wording leads to (the
+       tool's default arguments, a search for the words the request or its mail uses)
+       and the precedents were not in what came back, while the author's path gets
+       there only with a word or an argument that the request does not suggest, the
+       evidence is out of reach. Repeat both looks in the world to be sure.
 5. For every convention the attempt followed with fewer than 3 precedents seen: where
    did it get the answer? When the request, a text of `patch.py` or the item it worked
    on gave it away, the convention is no longer implicit.

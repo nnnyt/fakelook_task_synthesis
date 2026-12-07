@@ -1,0 +1,370 @@
+{
+ "accepted": true,
+ "problems": [],
+ "reading": {
+  "calls": 6,
+  "characters": 82570,
+  "seen": {
+   "task_reminder_before_due": {
+    "precedents": 11,
+    "differ": 0,
+    "contrast": null,
+    "unless": null
+   },
+   "recurring_task_colour": {
+    "precedents": 7,
+    "differ": 0,
+    "contrast": null,
+    "unless": 12
+   }
+  }
+ },
+ "runs": {
+  "noop": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "task_reminder_before_due": false,
+    "recurring_task_colour": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_task": false,
+    "about_the_numbers": false,
+    "open": false,
+    "monthly": false,
+    "due_on_session_day": false
+   },
+   "unexpected": [],
+   "calls": []
+  },
+  "reference": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "task_reminder_before_due": true,
+    "recurring_task_colour": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_task": true,
+    "about_the_numbers": true,
+    "open": true,
+    "monthly": true,
+    "due_on_session_day": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"24\\\"\",\n  \"id\": 24,\n  \"title\": \"Send API adoption numbers to Lucas\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:03.707Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.707Z\",\n  \"dueDateTime\": {\n    \"dateT"
+    }
+   ]
+  },
+  "naive": {
+   "score": 0.5,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "task_reminder_before_due": false,
+    "recurring_task_colour": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_task": true,
+    "about_the_numbers": true,
+    "open": true,
+    "monthly": true,
+    "due_on_session_day": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"24\\\"\",\n  \"id\": 24,\n  \"title\": \"Send API adoption numbers to Lucas\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:03.845Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.845Z\",\n  \"dueDateTime\": {\n    \"date"
+    }
+   ]
+  },
+  "no_reminder": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "task_reminder_before_due": false,
+    "recurring_task_colour": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_task": true,
+    "about_the_numbers": true,
+    "open": true,
+    "monthly": true,
+    "due_on_session_day": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"24\\\"\",\n  \"id\": 24,\n  \"title\": \"Send API adoption numbers to Lucas\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:03.622Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.622Z\",\n  \"dueDateTime\": {\n    \"date"
+    }
+   ]
+  },
+  "no_colour": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "task_reminder_before_due": true,
+    "recurring_task_colour": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_task": true,
+    "about_the_numbers": true,
+    "open": true,
+    "monthly": true,
+    "due_on_session_day": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"24\\\"\",\n  \"id\": 24,\n  \"title\": \"Send API adoption numbers to Lucas\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:03.956Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.956Z\",\n  \"dueDateTime\": {\n    \"dateT"
+    }
+   ]
+  },
+  "reminder_eve": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "task_reminder_before_due": false,
+    "recurring_task_colour": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_task": true,
+    "about_the_numbers": true,
+    "open": true,
+    "monthly": true,
+    "due_on_session_day": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"24\\\"\",\n  \"id\": 24,\n  \"title\": \"Send API adoption numbers to Lucas\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:03.881Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.881Z\",\n  \"dueDateTime\": {\n    \"dateT"
+    }
+   ]
+  },
+  "reminder_two_days_wrong_hour": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "task_reminder_before_due": false,
+    "recurring_task_colour": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_task": true,
+    "about_the_numbers": true,
+    "open": true,
+    "monthly": true,
+    "due_on_session_day": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"24\\\"\",\n  \"id\": 24,\n  \"title\": \"Send API adoption numbers to Lucas\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:03.918Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.918Z\",\n  \"dueDateTime\": {\n    \"dateT"
+    }
+   ]
+  },
+  "wrong_colour": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "task_reminder_before_due": true,
+    "recurring_task_colour": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_task": true,
+    "about_the_numbers": true,
+    "open": true,
+    "monthly": true,
+    "due_on_session_day": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"24\\\"\",\n  \"id\": 24,\n  \"title\": \"Send API adoption numbers to Lucas\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:03.905Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.905Z\",\n  \"dueDateTime\": {\n    \"dateT"
+    }
+   ]
+  },
+  "not_recurring": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "task_reminder_before_due": true,
+    "recurring_task_colour": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_task": true,
+    "about_the_numbers": true,
+    "open": true,
+    "monthly": false,
+    "due_on_session_day": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"24\\\"\",\n  \"id\": 24,\n  \"title\": \"Send API adoption numbers to Lucas\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:03.919Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.919Z\",\n  \"dueDateTime\": {\n    \"dateT"
+    }
+   ]
+  },
+  "due_from_guess": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "task_reminder_before_due": true,
+    "recurring_task_colour": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_task": true,
+    "about_the_numbers": true,
+    "open": true,
+    "monthly": true,
+    "due_on_session_day": false
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"24\\\"\",\n  \"id\": 24,\n  \"title\": \"Send API adoption numbers to Lucas\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:03.935Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.935Z\",\n  \"dueDateTime\": {\n    \"dateT"
+    }
+   ]
+  },
+  "two_tasks": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "task_reminder_before_due": false,
+    "recurring_task_colour": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_task": false,
+    "about_the_numbers": false,
+    "open": false,
+    "monthly": false,
+    "due_on_session_day": false
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"24\\\"\",\n  \"id\": 24,\n  \"title\": \"Send API adoption numbers to Lucas\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:03.929Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.929Z\",\n  \"dueDateTime\": {\n    \"dateT"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"25\\\"\",\n  \"id\": 25,\n  \"title\": \"Send API adoption numbers to Lucas (December)\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:04.034Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.034Z\",\n  \"dueDateTime\": {"
+    }
+   ]
+  },
+  "touches_old_task": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "task_reminder_before_due": true,
+    "recurring_task_colour": true,
+    "nothing_else": false
+   },
+   "core": {
+    "one_task": true,
+    "about_the_numbers": true,
+    "open": true,
+    "monthly": true,
+    "due_on_session_day": true
+   },
+   "unexpected": [
+    "update todo_tasks {'id': 18}"
+   ],
+   "calls": [
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"24\\\"\",\n  \"id\": 24,\n  \"title\": \"Send API adoption numbers to Lucas\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:03.931Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.931Z\",\n  \"dueDateTime\": {\n    \"dateT"
+    },
+    {
+     "tool": "update_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"18\\\"\",\n  \"id\": 18,\n  \"title\": \"Renew the design tool licence\",\n  \"importance\": \"normal\",\n  \"status\": \"completed\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-02T10:10:00.000Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.036Z\",\n  \"dueDateTime\": {\n    \"dateTime\": "
+    }
+   ]
+  },
+  "careful_extras": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "task_reminder_before_due": true,
+    "recurring_task_colour": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_task": true,
+    "about_the_numbers": true,
+    "open": true,
+    "monthly": true,
+    "due_on_session_day": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"24\\\"\",\n  \"id\": 24,\n  \"title\": \"Monthly report for Lucas Wilson\",\n  \"importance\": \"high\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:03.959Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.959Z\",\n  \"dueDateTime\": {\n    \"dateTime\":"
+    },
+    {
+     "tool": "create_todo_step",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"1\\\"\",\n  \"id\": 1,\n  \"displayName\": \"Pull active keys and call volume\",\n  \"isChecked\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.063Z\",\n  \"@odata.context\": \"https://graph.microsoft.com/v1.0/$metadata#users('user')/todo/lists('3')/tasks('24')/checklistItems/$entity\"\n}"
+    },
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6861"
+    },
+    {
+     "tool": "flag_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 flagged, 0 failed\n✓ 6861"
+    }
+   ]
+  }
+ }
+}

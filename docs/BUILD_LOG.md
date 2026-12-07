@@ -7,7 +7,30 @@ needs your decision. Written by Claude. The first section is the current build; 
 
 The design is in [DESIGN.md](DESIGN.md).
 
-## Fifth build (run `v5`, 2026-12-04): read this first
+## Sixth build (run `v6`, 2026-12-07): read this first
+
+A check before the pipeline is frozen. After the discussion of run v5 the evidence check
+was simplified, and four tasks were run through every stage. The account, with the
+answer to "what is still wrong if this is the final pipeline", is
+[runs/v6/report.md](../runs/v6/report.md).
+
+| Decided in the discussion | What changed |
+| --- | --- |
+| One way from the request to the precedents is enough; no "two ways of looking", no "last week and last two months" | `evidence.json` holds, per convention, a mark that says what a precedent looks like in a tool's result. The discovery path is the only reading that is run. `synth.world check` is gone; acceptance does the whole check. |
+| Whether the evidence can be reached is a matter of design, not of a trial | The review skill says so. A trial and its review look for what design could not foresee. |
+| No k=0 tasks, no tasks on the "condition not met" side | Nothing to change; recorded in DESIGN.md section 9. |
+
+What the run showed: four specs, four tasks written and accepted at once, three kept in
+review. One was rejected: its discovery path searched for a word that the author knew
+would match, while the wording of the request (which the model used) found no
+precedent. Both skills now say that the one way must be the plain look that the
+request's own wording leads to. The task was written again and kept; in its second
+trial the model found the precedents and followed that convention.
+
+Not started, by your decision: the batch script, the formal runs in an isolated
+environment, the score formula.
+
+## Fifth build (run `v5`, 2026-12-04)
 
 After your review of run v4 the pipeline was restructured and run again from stage 3
 (stages 1 and 2 were not run again: the catalogs, the recipes and rule set `v1` are

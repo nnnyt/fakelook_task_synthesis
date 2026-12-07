@@ -330,7 +330,12 @@ business goal and for every convention:
    the last ones; a past item points to its second step. A step that only someone who
    knows the answer would take is no lead.
 2. **Within reach.** The look that follows from the lead returns what is needed, in the
-   part of the result that is not cut off.
+   part of the result that is not cut off. Make the look the plain one: the default
+   arguments of the tool, and for a search by text the words that the request or its
+   mail uses for the thing ("status update", not a shorter word that you know matches
+   more). The catalog says how each search matches; many match the query as one
+   phrase. When the plain look misses the precedents, change the precedents (their
+   wording, their place), not the look.
 3. **In sight.** The field that carries the fact is in those results. When a list leaves
    the field out, the path must open single items, and the list must give a reason to
    open them.

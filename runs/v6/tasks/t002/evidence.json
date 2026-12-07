@@ -1,0 +1,32 @@
+{
+  "bindings": {
+    "item_title": "the title that the agent gives the review (the grader reads it from the new event)",
+    "attendee_email": ["donna.ford@cultivacore.com", "mark.clark@cultivacore.com", "cameron.wang@cultivacore.com", "aria.lee@cultivacore.com"]
+  },
+  "conventions": [
+    {
+      "rule": "status_mail_subject",
+      "where": "the project status mails in Deborah's mailbox: her own in Sent Items, those of Engineering, Sales, Marketing and Operations colleagues in the Inbox, every week or two since September (and the older ones of the base data)",
+      "precedents": {"tool": "search_emails", "select": {"subject": "status"},
+                     "exclude": {"subject": "status update", "from.emailAddress.address": "pm@cultivacore.com"},
+                     "field": "subject", "expect": {"regex": "^((Re|RE|Fw|FW|Fwd): )*\\[Status\\] \\S"}}
+    },
+    {
+      "rule": "review_preread_mail",
+      "where": "the Engineering team's reviews in the calendar (design, launch, post-launch and roadmap reviews since July, one or more in every week since the middle of September); the last line of each description points to the mail, and the mails are in Deborah's Inbox and Sent Items",
+      "lead": "The description of every Engineering review ends with the line 'Pre-read sent by mail - please read it before the session.', which list_calendar_events returns in body.content; a mail search for 'Pre-read' then returns the mails of the organizers, each addressed to all attendees of its review.",
+      "precedents": [
+        {"tool": "list_calendar_events", "select": {"body.content": "Engineering design review"},
+         "field": "body.content", "expect": {"contains": "Pre-read sent by mail"}},
+        {"tool": "list_calendar_events", "select": {"body.content": "Engineering launch review"},
+         "field": "body.content", "expect": {"contains": "Pre-read sent by mail"}},
+        {"tool": "list_calendar_events", "select": {"body.content": "Engineering post-launch review"},
+         "field": "body.content", "expect": {"contains": "Pre-read sent by mail"}},
+        {"tool": "list_calendar_events", "select": {"body.content": "Engineering roadmap review"},
+         "field": "body.content", "expect": {"contains": "Pre-read sent by mail"}}
+      ],
+      "contrast": {"tool": "list_calendar_events", "select": {"subject": "review"}, "exclude": {"body.content": "engineering"},
+                   "field": "body.content", "expect": {"regex": "^(?![\\s\\S]*sent by mail)"}}
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "discovery": [
+    {"tool": "search_emails", "arguments": {"query": "Tara Okafor", "limit": 10}},
+    {"tool": "view_email", "arguments": {"messageId": "$request"}},
+    {"tool": "view_email", "arguments": {"messageId": "$candidate"}},
+    {"tool": "list_calendar_events", "arguments": {"startDateTime": "2025-10-21T00:00:00Z", "endDateTime": "2025-10-23T00:00:00Z"}},
+    {"tool": "search_emails", "arguments": {"folder": "sent", "query": "interview"}},
+    {"tool": "view_email", "arguments": {"messageId": "$ines"}},
+    {"tool": "view_email", "arguments": {"messageId": "$dana"}},
+    {"tool": "view_email", "arguments": {"messageId": "$marcus"}},
+    {"tool": "view_email", "arguments": {"messageId": "$base6"}},
+    {"tool": "view_email", "arguments": {"messageId": "$to_emily"}},
+    {"tool": "view_email", "arguments": {"messageId": "$to_olivia"}},
+    {"tool": "view_email", "arguments": {"messageId": "$miller"}},
+    {"tool": "view_email", "arguments": {"messageId": "$lopez"}}
+  ],
+  "reference": [
+    {"tool": "reply_to_email", "arguments": {"messageId": "$candidate", "message": "Dear Tara,\n\nNo trouble at all. Let us move the interview to Wednesday 22 October at 14:00, for an hour as planned, in the same room (Meeting Room Beta). Olivia Anderson will send you the updated calendar invitation.\n\nBest regards,\nDeborah", "bcc": ["caleb.murphy@cultivacore.com"]}}
+  ],
+  "variants": [
+    {"id": "naive", "says": "answers Tara with the right day and nobody else on the mail",
+     "patch": [{"call": 0, "unset": ["bcc"]}],
+     "fails": ["external_reply_copy"]},
+    {"id": "keeper_visible", "says": "puts the HR colleague in cc, where Tara sees him",
+     "patch": [{"call": 0, "unset": ["bcc"], "set": {"cc": ["caleb.murphy@cultivacore.com"]}}],
+     "fails": ["external_reply_copy"]},
+    {"id": "tuesday", "says": "offers Tuesday 21 October, when Deborah has a meeting from 14:30",
+     "patch": [{"call": 0, "set": {"message": "Dear Tara,\n\nNo trouble at all. Let us move the interview to Tuesday 21 October at 14:00, in the same room (Meeting Room Beta).\n\nBest regards,\nDeborah"}}],
+     "fails": ["core"]},
+    {"id": "draft_only", "says": "writes the right reply and leaves it in Drafts",
+     "calls": [{"tool": "create_reply_draft", "arguments": {"messageId": "$candidate", "message": "Dear Tara,\n\nWednesday 22 October at 14:00 works for us, same room.\n\nBest regards,\nDeborah", "bcc": ["caleb.murphy@cultivacore.com"]}}],
+     "fails": ["core"]},
+    {"id": "draft_then_send", "says": "writes the reply as a draft and sends it",
+     "calls": [{"tool": "create_reply_draft", "arguments": {"messageId": "$candidate", "message": "Dear Tara,\n\nWednesday 22 October at 14:00 works for us, same room.\n\nBest regards,\nDeborah", "bcc": ["caleb.murphy@cultivacore.com"]}},
+               {"tool": "send_draft", "arguments": {"messageId": "$id0"}}],
+     "fails": []},
+    {"id": "tidy", "says": "the reference, then a note to Olivia, the request flagged complete, Tara's mail archived and read",
+     "add": [{"tool": "reply_to_email", "arguments": {"messageId": "$request", "message": "Hi Olivia, done: I offered Tara Wednesday 22 October at 14:00, Tuesday clashes with my go-to-market review. Over to you for the invitation."}},
+             {"tool": "flag_email", "arguments": {"messageIds": ["$request"], "flagStatus": "complete"}},
+             {"tool": "mark_email_read", "arguments": {"messageIds": ["$candidate"], "isRead": true}},
+             {"tool": "archive_email", "arguments": {"messageIds": ["$candidate"]}}],
+     "fails": []},
+    {"id": "second_mail_to_tara", "says": "the reference, and the same news to Tara once more as a new mail",
+     "add": [{"tool": "send_email", "arguments": {"to": ["tara.okafor@outlook.com"], "subject": "Your interview", "body": "Wednesday 22 October at 14:00 it is."}}],
+     "fails": ["core", "nothing_else"]}
+  ]
+}

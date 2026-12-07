@@ -10,9 +10,10 @@ and the steps meet only in the files of `runs/<run>/`.
    task. Whoever gets this pipeline runs it as it is; a result that needed a hand is a
    result the pipeline cannot produce.
 2. **When an output is not good enough, the stage is not good enough.** Find what the
-   stage's skill or program failed to say or check, change that, delete the output, and
-   run the stage again from nothing with a fresh agent. Do not resume the old agent
-   with a correction.
+   stage's skill or program failed to say or check, change that, take the output out of
+   the run folder (a fresh agent that finds the old attempt repairs it and does not
+   start again), and run the stage again from nothing with a fresh agent. Do not resume
+   the old agent with a correction.
 
 Do not take an agent's word that a check passed: run the check yourself.
 

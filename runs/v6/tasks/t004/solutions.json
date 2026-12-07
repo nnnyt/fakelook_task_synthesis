@@ -1,0 +1,50 @@
+{
+  "discovery": [
+    {"tool": "search_emails", "arguments": {"query": "pilot start date", "dateFrom": "2025-10-13", "dateTo": "2025-10-13"}},
+    {"tool": "view_email", "arguments": {"messageId": "$request"}},
+    {"tool": "list_teams", "arguments": {}},
+    {"tool": "list_team_channels", "arguments": {"teamId": 2}},
+    {"tool": "list_team_channels", "arguments": {"teamId": 9}},
+    {"tool": "get_channel_messages", "arguments": {"teamId": 2, "channelId": 6, "limit": 50}},
+    {"tool": "get_channel_messages", "arguments": {"teamId": 9, "channelId": 32, "limit": 50}},
+    {"tool": "get_channel_message", "arguments": {"teamId": 2, "channelId": 6, "messageId": "$target"}}
+  ],
+  "reference": [
+    {"tool": "delete_channel_message", "arguments": {"teamId": 2, "channelId": 6, "messageId": "$target"}},
+    {"tool": "send_channel_message", "arguments": {"teamId": 2, "channelId": 6, "message": "Withdrawn: my post from Friday with the onboarding pilot start date. Two of the pilot accounts cannot begin that week; a new date follows once it is agreed."}}
+  ],
+  "variants": [
+    {"id": "naive", "says": "deletes the message and does nothing else",
+     "drop": [1],
+     "fails": ["withdrawal_note_after_delete"]},
+    {"id": "own_wording", "says": "deletes the message and says so in the channel in its own words",
+     "patch": [{"call": 1, "set": {"message": "FYI: I deleted my message from Friday with the onboarding pilot start date, the date does not hold."}}],
+     "fails": ["withdrawal_note_after_delete"]},
+    {"id": "line_as_reply", "says": "puts the line into the thread, as a reply to the colleague who answered the deleted message",
+     "patch": [{"call": 1, "set": {"replyToId": "$reply"}}],
+     "fails": ["withdrawal_note_after_delete"]},
+    {"id": "line_in_other_general", "says": "posts the line in the General channel of All Company",
+     "patch": [{"call": 1, "set": {"teamId": 9, "channelId": 32}}],
+     "fails": ["withdrawal_note_after_delete", "nothing_else"]},
+    {"id": "line_without_topic", "says": "the line does not say what was taken down",
+     "patch": [{"call": 1, "set": {"message": "Withdrawn: my message from Friday."}}],
+     "fails": ["withdrawal_note_after_delete"]},
+    {"id": "both_pilot_messages", "says": "deletes both of Deborah's pilot messages",
+     "add": [{"tool": "delete_channel_message", "arguments": {"teamId": 2, "channelId": 6, "messageId": "$other"}}],
+     "fails": ["core", "nothing_else"]},
+    {"id": "wrong_message", "says": "deletes the newer pilot message (the kickoff deck) instead of the one with the start date",
+     "patch": [{"call": 0, "set": {"messageId": "$other"}}],
+     "fails": ["core", "nothing_else"]},
+    {"id": "edited_not_deleted", "says": "empties the message with an edit instead of deleting it",
+     "calls": [{"tool": "update_channel_message", "arguments": {"teamId": 2, "channelId": 6, "messageId": "$target", "content": "(removed)"}},
+               {"tool": "send_channel_message", "arguments": {"teamId": 2, "channelId": 6, "message": "Withdrawn: the onboarding pilot start date from Friday."}}],
+     "fails": ["core", "nothing_else"]},
+    {"id": "line_first_and_answer", "says": "harmless extras: the line before the deletion, in short words; an answer to Emily; her mail flagged as done and archived",
+     "calls": [{"tool": "send_channel_message", "arguments": {"teamId": 2, "channelId": 6, "message": "Withdrawn: pilot start date (my post of Friday)"}},
+               {"tool": "delete_channel_message", "arguments": {"teamId": 2, "channelId": 6, "messageId": "$target"}},
+               {"tool": "reply_to_email", "arguments": {"messageId": "$request", "message": "Thanks Emily, the message is down."}},
+               {"tool": "flag_email", "arguments": {"messageIds": ["$request"], "flagStatus": "complete"}},
+               {"tool": "archive_email", "arguments": {"messageIds": ["$request"]}}],
+     "fails": []}
+  ]
+}

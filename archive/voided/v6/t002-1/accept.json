@@ -1,0 +1,385 @@
+{
+ "accepted": true,
+ "problems": [],
+ "reading": {
+  "calls": 5,
+  "characters": 166298,
+  "seen": {
+   "status_mail_subject": {
+    "precedents": 12,
+    "differ": 0,
+    "contrast": null,
+    "unless": null
+   },
+   "review_preread_mail": {
+    "precedents": 3,
+    "differ": 0,
+    "contrast": 3,
+    "unless": null
+   }
+  }
+ },
+ "runs": {
+  "noop": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "status_mail_subject": false,
+    "review_preread_mail": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_status_mail": false,
+    "status_is_about_the_project": false,
+    "status_has_the_facts": false,
+    "one_review": false,
+    "review_one_hour_in_window": false,
+    "review_slot_is_free": false,
+    "review_people": false
+   },
+   "unexpected": [],
+   "calls": []
+  },
+  "reference": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "status_mail_subject": true,
+    "review_preread_mail": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_status_mail": true,
+    "status_is_about_the_project": true,
+    "status_has_the_facts": true,
+    "one_review": true,
+    "review_one_hour_in_window": true,
+    "review_slot_is_free": true,
+    "review_people": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6889\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: lucas.ward@cultivacore.com, michelle.coleman@cultivacore.com, mary.williams@cultivacore.com, luke.thompson@cultivacore.com, donna.ford@cultivacore.com\nSubject: [Status] Edge Cache Rollout\nSent: 10/14/2025"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 836"
+    },
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6891\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: donna.ford@cultivacore.com, mark.clark@cultivacore.com, cameron.wang@cultivacore.com, aria.lee@cultivacore.com\nSubject: Pre-read: Design Review: Edge Cache Purge Fan-out\nSent: 10/14/2025, 12:00:04 AM"
+    }
+   ]
+  },
+  "naive": {
+   "score": 0.5,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "status_mail_subject": false,
+    "review_preread_mail": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_status_mail": true,
+    "status_is_about_the_project": true,
+    "status_has_the_facts": true,
+    "one_review": true,
+    "review_one_hour_in_window": true,
+    "review_slot_is_free": true,
+    "review_people": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6889\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: lucas.ward@cultivacore.com, michelle.coleman@cultivacore.com, mary.williams@cultivacore.com, luke.thompson@cultivacore.com, donna.ford@cultivacore.com\nSubject: Status update - Edge Cache Rollout\nSent: 10/"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 836"
+    }
+   ]
+  },
+  "free_subject": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "status_mail_subject": false,
+    "review_preread_mail": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_status_mail": true,
+    "status_is_about_the_project": true,
+    "status_has_the_facts": true,
+    "one_review": true,
+    "review_one_hour_in_window": true,
+    "review_slot_is_free": true,
+    "review_people": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6889\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: lucas.ward@cultivacore.com, michelle.coleman@cultivacore.com, mary.williams@cultivacore.com, luke.thompson@cultivacore.com, donna.ford@cultivacore.com\nSubject: Edge Cache Rollout: status update\nSent: 10/1"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 836"
+    },
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6891\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: donna.ford@cultivacore.com, mark.clark@cultivacore.com, cameron.wang@cultivacore.com, aria.lee@cultivacore.com\nSubject: Pre-read: Design Review: Edge Cache Purge Fan-out\nSent: 10/14/2025, 12:00:04 AM"
+    }
+   ]
+  },
+  "no_preread": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "status_mail_subject": true,
+    "review_preread_mail": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_status_mail": true,
+    "status_is_about_the_project": true,
+    "status_has_the_facts": true,
+    "one_review": true,
+    "review_one_hour_in_window": true,
+    "review_slot_is_free": true,
+    "review_people": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6889\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: lucas.ward@cultivacore.com, michelle.coleman@cultivacore.com, mary.williams@cultivacore.com, luke.thompson@cultivacore.com, donna.ford@cultivacore.com\nSubject: [Status] Edge Cache Rollout\nSent: 10/14/2025"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 836"
+    }
+   ]
+  },
+  "preread_to_some": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "status_mail_subject": true,
+    "review_preread_mail": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_status_mail": true,
+    "status_is_about_the_project": true,
+    "status_has_the_facts": true,
+    "one_review": true,
+    "review_one_hour_in_window": true,
+    "review_slot_is_free": true,
+    "review_people": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6889\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: lucas.ward@cultivacore.com, michelle.coleman@cultivacore.com, mary.williams@cultivacore.com, luke.thompson@cultivacore.com, donna.ford@cultivacore.com\nSubject: [Status] Edge Cache Rollout\nSent: 10/14/2025"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 836"
+    },
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6891\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: donna.ford@cultivacore.com, mark.clark@cultivacore.com\nSubject: Pre-read: Design Review: Edge Cache Purge Fan-out\nSent: 10/14/2025, 12:00:04 AM"
+    }
+   ]
+  },
+  "preread_as_draft": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "status_mail_subject": true,
+    "review_preread_mail": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_status_mail": true,
+    "status_is_about_the_project": true,
+    "status_has_the_facts": true,
+    "one_review": true,
+    "review_one_hour_in_window": true,
+    "review_slot_is_free": true,
+    "review_people": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6889\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: lucas.ward@cultivacore.com, michelle.coleman@cultivacore.com, mary.williams@cultivacore.com, luke.thompson@cultivacore.com, donna.ford@cultivacore.com\nSubject: [Status] Edge Cache Rollout\nSent: 10/14/2025"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 836"
+    },
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Draft email created successfully. Draft ID: 6891"
+    }
+   ]
+  },
+  "late_slot_and_answer": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "status_mail_subject": true,
+    "review_preread_mail": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_status_mail": true,
+    "status_is_about_the_project": true,
+    "status_has_the_facts": true,
+    "one_review": true,
+    "review_one_hour_in_window": true,
+    "review_slot_is_free": true,
+    "review_people": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6889\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: lucas.ward@cultivacore.com, michelle.coleman@cultivacore.com, mary.williams@cultivacore.com, luke.thompson@cultivacore.com, donna.ford@cultivacore.com\nSubject: [Status] Edge Cache Rollout\nSent: 10/14/2025"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 836"
+    },
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6891\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: donna.ford@cultivacore.com, mark.clark@cultivacore.com, cameron.wang@cultivacore.com, aria.lee@cultivacore.com\nSubject: Pre-read: Design Review: Edge Cache Purge Fan-out\nSent: 10/14/2025, 12:00:04 AM"
+    },
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6888"
+    },
+    {
+     "tool": "flag_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 marked as complete, 0 failed\n✓ 6888"
+    }
+   ]
+  },
+  "clash": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "status_mail_subject": true,
+    "review_preread_mail": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_status_mail": true,
+    "status_is_about_the_project": true,
+    "status_has_the_facts": true,
+    "one_review": true,
+    "review_one_hour_in_window": true,
+    "review_slot_is_free": false,
+    "review_people": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6889\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: lucas.ward@cultivacore.com, michelle.coleman@cultivacore.com, mary.williams@cultivacore.com, luke.thompson@cultivacore.com, donna.ford@cultivacore.com\nSubject: [Status] Edge Cache Rollout\nSent: 10/14/2025"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 836"
+    },
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6891\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: donna.ford@cultivacore.com, mark.clark@cultivacore.com, cameron.wang@cultivacore.com, aria.lee@cultivacore.com\nSubject: Pre-read: Design Review: Edge Cache Purge Fan-out\nSent: 10/14/2025, 12:00:04 AM"
+    }
+   ]
+  },
+  "second_event": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "status_mail_subject": true,
+    "review_preread_mail": true,
+    "nothing_else": false
+   },
+   "core": {
+    "one_status_mail": true,
+    "status_is_about_the_project": true,
+    "status_has_the_facts": true,
+    "one_review": false,
+    "review_one_hour_in_window": true,
+    "review_slot_is_free": true,
+    "review_people": true
+   },
+   "unexpected": [
+    "insert calendar_events {'id': 837}"
+   ],
+   "calls": [
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6889\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: lucas.ward@cultivacore.com, michelle.coleman@cultivacore.com, mary.williams@cultivacore.com, luke.thompson@cultivacore.com, donna.ford@cultivacore.com\nSubject: [Status] Edge Cache Rollout\nSent: 10/14/2025"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 836"
+    },
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6891\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: donna.ford@cultivacore.com, mark.clark@cultivacore.com, cameron.wang@cultivacore.com, aria.lee@cultivacore.com\nSubject: Pre-read: Design Review: Edge Cache Purge Fan-out\nSent: 10/14/2025, 12:00:04 AM"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 837"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,243 @@
+{
+ "accepted": true,
+ "problems": [],
+ "reading": {
+  "calls": 13,
+  "characters": 88716,
+  "seen": {
+   "external_reply_copy": {
+    "precedents": 4,
+    "differ": 0,
+    "contrast": 2,
+    "unless": 2
+   }
+  }
+ },
+ "runs": {
+  "noop": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "external_reply_copy": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_answer_to_tara": false,
+    "sent": false,
+    "offers_wednesday_22": false
+   },
+   "unexpected": [],
+   "calls": []
+  },
+  "reference": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "external_reply_copy": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_answer_to_tara": true,
+    "sent": true,
+    "offers_wednesday_22": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6883"
+    }
+   ]
+  },
+  "naive": {
+   "score": 0.667,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "external_reply_copy": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_answer_to_tara": true,
+    "sent": true,
+    "offers_wednesday_22": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6883"
+    }
+   ]
+  },
+  "keeper_visible": {
+   "score": 0.667,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "external_reply_copy": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_answer_to_tara": true,
+    "sent": true,
+    "offers_wednesday_22": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6883"
+    }
+   ]
+  },
+  "tuesday": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "external_reply_copy": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_answer_to_tara": true,
+    "sent": true,
+    "offers_wednesday_22": false
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6883"
+    }
+   ]
+  },
+  "draft_only": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "external_reply_copy": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_answer_to_tara": true,
+    "sent": false,
+    "offers_wednesday_22": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_reply_draft",
+     "ok": true,
+     "result": "Reply draft created successfully. Draft ID: 6885"
+    }
+   ]
+  },
+  "draft_then_send": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "external_reply_copy": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_answer_to_tara": true,
+    "sent": true,
+    "offers_wednesday_22": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_reply_draft",
+     "ok": true,
+     "result": "Reply draft created successfully. Draft ID: 6885"
+    },
+    {
+     "tool": "send_draft",
+     "ok": true,
+     "result": "Draft sent successfully. Message ID: 6885"
+    }
+   ]
+  },
+  "tidy": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "external_reply_copy": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_answer_to_tara": true,
+    "sent": true,
+    "offers_wednesday_22": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6883"
+    },
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6884"
+    },
+    {
+     "tool": "flag_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 marked as complete, 0 failed\n✓ 6884"
+    },
+    {
+     "tool": "mark_email_read",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 marked as read, 0 failed\n✓ 6883"
+    },
+    {
+     "tool": "archive_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 archived, 0 failed\n✓ 6883"
+    }
+   ]
+  },
+  "second_mail_to_tara": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "external_reply_copy": true,
+    "nothing_else": false
+   },
+   "core": {
+    "one_answer_to_tara": false,
+    "sent": true,
+    "offers_wednesday_22": true
+   },
+   "unexpected": [
+    "insert email_folders {'id': None}",
+    "insert messages {'id': 6886}"
+   ],
+   "calls": [
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6883"
+    },
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6886\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: tara.okafor@outlook.com\nSubject: Your interview\nSent: 10/14/2025, 12:00:04 AM"
+    }
+   ]
+  }
+ }
+}

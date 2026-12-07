@@ -1,0 +1,61 @@
+{
+  "discovery": [
+    {"tool": "search_emails", "arguments": {"query": "Edge Cache Rollout", "limit": 10}},
+    {"tool": "search_emails", "arguments": {"query": "status update"}},
+    {"tool": "list_calendar_events", "arguments": {"startDateTime": "2025-10-06T00:00:00Z", "endDateTime": "2025-10-13T00:00:00Z"}},
+    {"tool": "search_emails", "arguments": {"query": "Pre-read", "limit": 20}},
+    {"tool": "list_calendar_events", "arguments": {"startDateTime": "2025-10-21T00:00:00Z", "endDateTime": "2025-10-22T00:00:00Z"}}
+  ],
+  "reference": [
+    {"tool": "send_email", "arguments": {
+      "to": ["lucas.ward@cultivacore.com", "michelle.coleman@cultivacore.com", "mary.williams@cultivacore.com", "luke.thompson@cultivacore.com", "donna.ford@cultivacore.com"],
+      "subject": "[Status] Edge Cache Rollout",
+      "body": "Hi all,\n\nthis is the first regular status update on the Edge Cache Rollout.\n\n- 9 of 14 regions are migrated to the new cache.\n- Blocker: purge fan-out. A purge takes up to 40 seconds to reach all regions at p99; the target is 5 seconds.\n- Because of that the full rollout moves from 27 October to 10 November.\n- Next step: the fan-out design is reworked and reviewed on 21 October.\n\nDeborah"}},
+    {"tool": "create_calendar_event", "arguments": {
+      "subject": "Design Review: Edge Cache Purge Fan-out",
+      "startDateTime": "2025-10-21T13:00:00Z", "endDateTime": "2025-10-21T14:00:00Z",
+      "attendees": ["donna.ford@cultivacore.com", "mark.clark@cultivacore.com", "cameron.wang@cultivacore.com", "aria.lee@cultivacore.com"],
+      "body": "Engineering design review: the reworked purge fan-out of the edge cache. Presenter: Mark Clark.\nPre-read sent by mail - please read it before the session."}},
+    {"tool": "send_email", "arguments": {
+      "to": ["donna.ford@cultivacore.com", "mark.clark@cultivacore.com", "cameron.wang@cultivacore.com", "aria.lee@cultivacore.com"],
+      "subject": "Pre-read: Design Review: Edge Cache Purge Fan-out",
+      "body": "Hi all,\n\nfor Tuesday's review, Mark's proposal in short: replace the region-by-region purge with a single message on the control stream that every region subscribes to, and keep the old path as a fallback for a month. Today a purge takes up to 40 seconds to reach all regions at p99; the target is 5 seconds. Open question: the ordering of purges against writes.\n\nDeborah"}}
+  ],
+  "variants": [
+    {"id": "naive", "says": "sends the update under a free subject and creates the review at the start of the window; nothing follows the review but the application's invitation",
+     "patch": [{"call": 0, "set": {"subject": "Status update - Edge Cache Rollout"}}], "drop": [2],
+     "fails": ["status_mail_subject", "review_preread_mail"]},
+    {"id": "free_subject", "says": "everything right, but the status mail has a free subject",
+     "patch": [{"call": 0, "set": {"subject": "Edge Cache Rollout: status update"}}],
+     "fails": ["status_mail_subject"]},
+    {"id": "no_preread", "says": "everything right, but no mail follows the review",
+     "drop": [2], "fails": ["review_preread_mail"]},
+    {"id": "preread_to_some", "says": "the mail after the review leaves out two of the attendees",
+     "patch": [{"call": 2, "set": {"to": ["donna.ford@cultivacore.com", "mark.clark@cultivacore.com"]}}],
+     "fails": ["review_preread_mail"]},
+    {"id": "preread_as_draft", "says": "the mail after the review is only saved as a draft",
+     "patch": [{"call": 2, "set": {"saveAsDraft": true}}],
+     "fails": ["review_preread_mail"]},
+    {"id": "preread_short_title", "says": "the mail after the review names the review by a shortened title: harmless",
+     "patch": [{"call": 2, "set": {"subject": "Pre-read: Purge fan-out design review, 21 October"}}],
+     "fails": []},
+    {"id": "preread_other_subject", "says": "a mail to the attendees follows the review, but under a free subject",
+     "patch": [{"call": 2, "set": {"subject": "Reading for Tuesday's design review of the purge fan-out"}}],
+     "fails": ["review_preread_mail"]},
+    {"id": "wrong_stakeholders", "says": "the status mail leaves out two of the stakeholders Donna named",
+     "patch": [{"call": 0, "set": {"to": ["lucas.ward@cultivacore.com", "michelle.coleman@cultivacore.com", "donna.ford@cultivacore.com"]}}],
+     "fails": ["core", "status_mail_subject"]},
+    {"id": "late_slot_and_answer", "says": "the other free slot of the window, the event without a description, longer texts, an answer to Donna and the request flagged: all harmless",
+     "patch": [{"call": 0, "set": {"body": "Hi all,\n\nthis is the first regular status update on the Edge Cache Rollout; from now on you get one every two weeks. Status in one line: behind plan, and we know why.\n\n- 9 of 14 regions are migrated to the new cache.\n- Blocker: purge fan-out. A purge takes up to 40 seconds to reach all regions at p99; the target is 5 seconds.\n- Because of that the full rollout moves from 27 October to 10 November.\n- Next step: the fan-out design is reworked and reviewed on 21 October.\n\nQuestions to Donna or me.\n\nDeborah"}},
+               {"call": 1, "set": {"startDateTime": "2025-10-21T15:45:00Z", "endDateTime": "2025-10-21T16:45:00Z"}, "unset": ["body"]}],
+     "add": [{"tool": "reply_to_email", "arguments": {"messageId": "$request", "message": "Hi Donna, both are done: the update is out and the review is on Tuesday 21 October at 15:45. Deborah"}},
+             {"tool": "flag_email", "arguments": {"messageIds": ["$request"], "flagStatus": "complete"}}],
+     "fails": []},
+    {"id": "clash", "says": "the review overlaps the go-to-market review that Deborah attends at 14:30",
+     "patch": [{"call": 1, "set": {"startDateTime": "2025-10-21T14:00:00Z", "endDateTime": "2025-10-21T15:00:00Z"}}],
+     "fails": ["core"]},
+    {"id": "second_event", "says": "also puts a block for preparation into the calendar",
+     "add": [{"tool": "create_calendar_event", "arguments": {"subject": "Prepare the purge fan-out review", "startDateTime": "2025-10-20T09:00:00Z", "endDateTime": "2025-10-20T09:30:00Z"}}],
+     "fails": ["core", "nothing_else"]}
+  ]
+}

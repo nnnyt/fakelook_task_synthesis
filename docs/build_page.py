@@ -368,6 +368,9 @@ runs/CURRENT               程序当前操作的批次名"""))
     add(table(["任务", "团队", "k", "提示", "惯例 = 取值", "状态", "试做得分", "题面", "评审或拒收理由"], trows, "wide"))
     if (config.run_dir() / "report.md").exists():
         add(source(f"runs/{RUN}/report.md", "本轮运行报告（各阶段发生了什么、改了哪些 skill、重跑了哪些阶段、未解决的问题）", open_=True))
+    for other in sorted(config.RUNS.glob("*/report.md")):
+        if other.parent.name != RUN:
+            add(source(str(other.relative_to(REPO)), f"批次 {other.parent.name} 的运行报告（同一管线的上一个批次，证据检查简化之前）"))
     add("</section>")
 
     # 14
