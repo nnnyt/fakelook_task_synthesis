@@ -77,14 +77,15 @@ def attribute(spec, result, calls):
     for c in calls:
         if c["ok"]:
             pool.setdefault(c["tool"], []).extend(mcp.items_of(c["result"]) or [])
-    ev = json.loads((config.tasks_dir() / spec["id"] / "evidence.json").read_text())
-    tools = {c["rule"]: {p["tool"] for p in c.get("probes", [])} for c in ev.get("conventions", [])}
+    ev, _ = world.evidence(spec["id"])
+    tools = {c["rule"]: {m["tool"] for m in world.marks(c, "precedents")} for c in ev.get("conventions", [])}
     out = {}
-    for rule, (n, other) in world.precedents_seen(spec, pool).items():
+    for rule, c in world.seen(spec["id"], spec, pool).items():
         # cut_off: it asked the tool that holds the precedents for so much that the result was
-        # cut. The agent looked, and the limit hid the evidence (a list is oldest first).
-        cut = any(c["tool"] in tools.get(rule, ()) and (c.get("characters") or 0) > config.TOOL_OUTPUT_LIMIT for c in calls)
-        out[rule] = dict(followed=result.get("leaves", {}).get(rule), precedents_seen=n, items_that_differ=other,
+        # cut. The agent looked, and the limit hid the evidence.
+        cut = any(x["tool"] in tools.get(rule, ()) and (x.get("characters") or 0) > config.TOOL_OUTPUT_LIMIT for x in calls)
+        n = c["precedents"]
+        out[rule] = dict(followed=result.get("leaves", {}).get(rule), precedents_seen=n, items_that_differ=c["differ"],
                          saw="saw_it" if n >= 3 else "saw_few" if n else "saw_none", cut_off=cut)
     return out
 

@@ -68,7 +68,7 @@ and the full text of every skill and program.
 | `python3 -m synth.catalog check/merge` | check one area's catalog and try its recipes on a real instance; merge all areas into `catalog.md` |
 | `python3 -m synth.rules check/list --set <set>` | check a rule set against the catalog |
 | `python3 -m synth.sample start/tasks/status` | start a run; draw task specs; show where each task stands |
-| `python3 -m synth.world recipes/build/check` | list the recipes; apply a task's patch to the base database; run its evidence probes through the tools |
+| `python3 -m synth.world recipes/build` | list the recipes; apply a task's patch to the base database |
 | `python3 -m synth.grade` | grade one attempt from two database snapshots with the task's `verify.py` |
 | `python3 -m synth.accept --task <t>` | decide whether a written task is usable, without a solving model |
 | `python3 -m synth.trial start/tool/finish` | let a model try a task through the tools and keep the record of what it did |

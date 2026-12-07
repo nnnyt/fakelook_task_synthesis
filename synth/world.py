@@ -2,7 +2,6 @@
 
     python3 -m synth.world recipes [--area <area>]                # the recipes stage 1 wrote, with their arguments
     python3 -m synth.world build --task <task> [--out <seed.db>]
-    python3 -m synth.world check --task <task> [--keep <instance>]
 
 A world is `tasks/<task>/patch.py` with a function `apply(w)`. `w` is a `World`: it
 writes into a copy of the base database, before any instance starts.
@@ -11,12 +10,13 @@ writes into a copy of the base database, before any instance starts.
 and it loads the recipes of each area (`envs/<env>/recipes/<area>.py`, written and tested
 by stage 1): `w.calendar.add_event(...)`.
 
-`check` builds the world, starts an instance from it and runs the probes of
-`tasks/<task>/evidence.json` through the tools the solving agent has.
+This file also holds how a task's `evidence.json` is read: for each convention, what a
+precedent looks like in the result of a tool. The acceptance program and the trial
+program use it to count the precedents in what was read.
 """
-import argparse, hashlib, importlib.util, inspect, json, os, re, shutil, sqlite3, sys, types
+import argparse, hashlib, importlib.util, inspect, json, os, re, shutil, sqlite3, types
 from datetime import datetime, timedelta
-from . import config, env, mcp
+from . import config
 
 
 def iso(value):
@@ -208,7 +208,7 @@ def build(task, out=None, quiet=False):
     return out
 
 
-# ---- evidence probes ---------------------------------------------------------
+# ---- evidence: what a precedent looks like ------------------------------------
 def dig(item, path):
     for part in path.split("."):
         if isinstance(item, list):
@@ -230,168 +230,76 @@ def holds(value, expect):
     raise ValueError("expect needs equals, regex or contains")
 
 
-def probe_calls(probe):
-    each = probe.get("each")            # {"argument": "emailId", "values": [...]}: one call per value
-    base = probe.get("arguments", {})   # one object, or a list of objects: one call for each
-    return [{**base, each["argument"]: v} for v in each["values"]] if each else base if isinstance(base, list) else [base]
+def evaluate(mark, items):
+    """Applies a mark's `select`, `exclude`, `field` and `expect` to items that a tool returned.
+    Returns (chosen, good): the items the mark is about, and those with the expected value."""
+    chosen = [i for i in items if all(holds(dig(i, f), {"contains": v}) for f, v in mark.get("select", {}).items())
+              and not any(holds(dig(i, f), {"contains": v}) for f, v in mark.get("exclude", {}).items())]
+    return chosen, [i for i in chosen if holds(dig(i, mark["field"]), mark["expect"])]
 
 
-def evaluate(probe, items):
-    """Applies a probe's `select`, `exclude`, `field` and `expect` to items that some calls returned.
-    Returns (chosen, good): the items the probe is about, and those with the expected value."""
-    chosen = [i for i in items if all(holds(dig(i, f), {"contains": v}) for f, v in probe.get("select", {}).items())
-              and not any(holds(dig(i, f), {"contains": v}) for f, v in probe.get("exclude", {}).items())]
-    return chosen, [i for i in chosen if holds(dig(i, probe["field"]), probe["expect"])]
+def marks(entry, key):
+    """The marks of one convention under `key`, as a list (one mark may be written without the list)."""
+    m = entry.get(key) or []
+    return m if isinstance(m, list) else [m]
 
 
-def run_probe(client, probe, reads=None, pool=None):
-    """Returns (ok, message). A probe reads items with one or a few tool calls, keeps those that match
-    `select`, and wants at least `min` of them, all with the expected value in `field`.
-    `reads` collects {call: characters returned}: what an agent has to read to see this evidence."""
-    if not probe.get("select"):
-        return False, f"{probe.get('tool')}: the probe has no 'select'. It must pick the precedents by what they are (a word of the subject), because the same probe is later applied to whatever a solving agent reads"
-    items, cut = [], 0
-    for arguments in probe_calls(probe):
-        ok, text = client.call(probe["tool"], arguments)
-        if not ok:
-            return False, f"{probe['tool']} failed: {text[:200]}"
-        if reads is not None:
-            reads[probe["tool"] + " " + json.dumps(arguments, sort_keys=True)] = len(text)
-        if len(text) > config.TOOL_OUTPUT_LIMIT:      # the agent gets the first part only; so does the probe
-            cut += 1
-            text = text[:config.TOOL_OUTPUT_LIMIT]
-        data = mcp.items_of(text)
-        if data is None:
-            return False, f"{probe['tool']} did not return JSON items: {text[:120]}"
-        items += data
-    if pool is not None:
-        pool.setdefault(probe["tool"], []).extend(items)
-    chosen, good = evaluate(probe, items)
-    need = probe.get("min", 3)
-    label = (f"{probe['tool']} {json.dumps(probe.get('arguments', {}))[:110]} select {probe.get('select', {})}: {len(chosen)} items (min {need}), "
-             f"{len(good)} with {probe['field']} as expected" + (f" [{cut} result(s) cut off at {config.TOOL_OUTPUT_LIMIT:,} characters; only the first part counts]" if cut else ""))
-    if len(chosen) < need:
-        return False, label + f" (need at least {need} items; the tool returned {len(items)} in all)"
-    if len(good) != len(chosen):
-        bad = [dig(i, probe["field"]) for i in chosen if i not in good][:3]
-        return False, label + f"; other values: {bad}"
-    return True, label
+def evidence(task):
+    """(evidence.json as a dict, problems of its form)."""
+    tdir = config.tasks_dir() / task
+    spec = json.loads((tdir / "spec.json").read_text())
+    try:
+        ev = json.loads((tdir / "evidence.json").read_text())
+    except (OSError, ValueError) as e:
+        return {}, [f"evidence.json: {e}"]
+    problems, by_rule = [], {c.get("rule"): c for c in ev.get("conventions", [])}
+    for conv in spec["conventions"]:
+        entry = by_rule.get(conv["rule"])
+        if not entry or not marks(entry, "precedents"):
+            problems.append(f"evidence.json: {conv['rule']} has no 'precedents': what a past item that shows the convention looks like in a tool's result")
+            continue
+        if conv["scope"] == "team" and not marks(entry, "contrast"):
+            problems.append(f"evidence.json: {conv['rule']} has scope team, so it needs 'contrast': items of the same kind in another team that do it the ordinary way")
+        if conv.get("condition") and not marks(entry, "unless"):
+            problems.append(f"evidence.json: {conv['rule']} is conditional, so it needs 'unless': items of the same kind that do not meet the condition and are done the ordinary way")
+        if conv.get("action") and not isinstance(entry.get("lead"), str):
+            problems.append(f"evidence.json: {conv['rule']} is a process convention, so it needs 'lead': one sentence on how the agent gets from the item to the second step")
+        for key in ("precedents", "contrast", "unless"):
+            for m in marks(entry, key):
+                missing = [k for k in ("tool", "select", "field", "expect") if not m.get(k)]
+                if missing:
+                    problems.append(f"evidence.json: {conv['rule']} {key}: a mark needs {missing}. `select` picks the items by what they are, because the mark is applied to whatever is read with the tool")
+    return ev, problems
 
 
-def precedents_seen(spec, pool):
-    """For each convention of a task spec: (precedents, counter-examples) among the items that some
-    reading returned. `pool` is {tool: [items]}. A convention's probes of evidence.json say which
-    items are its precedents (`select`) and what they must show (`field`, `expect`)."""
-    ev = json.loads((config.tasks_dir() / spec["id"] / "evidence.json").read_text())
+def seen(task, spec, pool):
+    """For each convention: what the marks find among the items that some reading returned.
+    `pool` is {tool: [items]}. Returns {rule: {precedents, differ, contrast, unless}}: items that
+    show the convention, items of the kind that do it differently, and how many items the
+    contrast and unless marks find done the ordinary way."""
+    ev, _ = evidence(task)
     by_rule = {c["rule"]: c for c in ev.get("conventions", [])}
     out = {}
     for r in spec["conventions"]:
-        good_ids, bad = set(), 0
-        for probe in by_rule.get(r["rule"], {}).get("probes", []):
-            chosen, good = evaluate(probe, pool.get(probe["tool"], []))
+        entry = by_rule.get(r["rule"], {})
+        good_ids, bad, other = set(), 0, {}
+        for m in marks(entry, "precedents"):
+            try:
+                chosen, good = evaluate(m, pool.get(m["tool"], []))
+            except (ValueError, KeyError):
+                continue
             good_ids |= {json.dumps(i.get("id", i), sort_keys=True, default=str) for i in good}
             bad += len(chosen) - len(good)
-        out[r["rule"]] = (len(good_ids), bad)
-    return out
-
-
-def span_days(arguments):
-    """The length in days of the date range in a call's arguments, or None when it has no range."""
-    days = sorted(datetime.strptime(v[:10], "%Y-%m-%d") for v in arguments.values() if isinstance(v, str) and re.match(r"\d{4}-\d{2}-\d{2}", v))
-    return (days[-1] - days[0]).days if len(days) >= 2 else None
-
-
-def ways_problems(rule, probes):
-    """A convention must be visible in more than one way of looking, because nobody knows how a
-    solving agent will look. With a tool that lists a date range: a short look back and a long one."""
-    out = []
-    for pr in probes:
-        if pr.get("min", 3) < 3:
-            out.append(f"{rule}: a probe has min {pr.get('min')}. An agent needs at least 3 precedents in one look to see a convention; when a look shows fewer, put more precedents where that look finds them")
-    if len(probes) < 2:
-        out.append(f"{rule}: give at least 2 probes: two different ways in which an agent might look for these items")
-    spans = [d for p in probes for a in probe_calls(p)[:1] for d in [span_days(a)] if d is not None and not isinstance(p.get("arguments"), list) and not p.get("each")]
-    if any(span_days(a) is not None for p in probes for a in probe_calls(p)):
-        if not any(d <= 8 for d in spans):
-            out.append(f"{rule}: add a probe that is one call for the last week (a range of at most 8 days that ends today)")
-        if not any(d >= 50 for d in spans):
-            out.append(f"{rule}: add a probe that is one call for the last two months (a range of at least 50 days that ends today). "
-                       "Its result is cut off, and the precedents must be in the part that is left")
-    return out
-
-
-def check(task, keep=None):
-    wdir = config.tasks_dir() / task
-    spec = json.loads((wdir / "spec.json").read_text())
-    try:
-        ev = json.loads((wdir / "evidence.json").read_text())
-    except (OSError, ValueError) as e:
-        raise SystemExit(f"tasks/{task}/evidence.json: {e}")
-    seed = build(task, quiet=True)
-    name = keep or f"wcheck-{task}"
-    env.down(name, quiet=True)
-    env.up(name, seed, quiet=True)
-    problems, lines, reads, pool = [], [], {}, {}
-    try:
-        client = mcp.Client(env.info(name)["mcp_url"])
-        by_rule = {c["rule"]: c for c in ev.get("conventions", [])}
-        for conv in spec["conventions"]:
-            entry = by_rule.get(conv["rule"])
-            if not entry or not entry.get("probes"):
-                problems.append(f"{conv['rule']}: evidence.json has no probes for it")
-                continue
-            if conv["scope"] == "team" and not entry.get("contrast"):
-                problems.append(f"{conv['rule']}: its scope is team, so it needs a contrast probe: items of the same kind in another team that do it differently")
-            if conv.get("condition") and not entry.get("unless"):
-                problems.append(f"{conv['rule']}: it is conditional, so it needs an 'unless' probe: items of the same kind in the scope that do not meet the condition and are done the ordinary way")
-            problems += ways_problems(conv["rule"], entry.get("probes", []))
-            mine = reads[conv["rule"]] = {}
-            for kind in ("probes", "contrast", "unless"):
-                for probe in entry.get(kind, []):
-                    try:
-                        ok, msg = run_probe(client, probe, mine if kind == "probes" else None, pool)
-                    except (ValueError, KeyError) as e:
-                        ok, msg = False, f"bad probe: {e}"
-                    lines.append(f"{'ok ' if ok else 'BAD'} {conv['rule']} {kind}: {msg}")
-                    if not ok:
-                        problems.append(f"{conv['rule']} {kind}: {msg}")
-            lines.append(f"    {conv['rule']}: {len(mine)} calls, {sum(mine.values()):,} characters to read")
-        # A probe is used again on whatever the discovery path or a trial reads, to tell which items
-        # are precedents. So it must say the same on the items that the other probes of this world
-        # read with the same tool: whatever its `select` picks there must meet its `expect`.
-        for conv in spec["conventions"]:
-            for n, probe in enumerate(by_rule.get(conv["rule"], {}).get("probes", [])):
+        for key in ("contrast", "unless"):
+            n = 0
+            for m in marks(entry, key):
                 try:
-                    chosen, good = evaluate(probe, pool.get(probe["tool"], []))
+                    n += len(evaluate(m, pool.get(m["tool"], []))[1])
                 except (ValueError, KeyError):
-                    continue
-                bad = {json.dumps(i, sort_keys=True, default=str) for i in chosen if i not in good}
-                if bad:
-                    example = json.loads(sorted(bad)[0])
-                    problems.append(f"{conv['rule']} probe {n}: among everything this world's probes read with {probe['tool']}, its select picks {len(bad)} items that do not meet its expect, "
-                                    f"for example {json.dumps(dig(example, probe['field']), ensure_ascii=False)[:120]}. The solving agent's reading will meet such items, and they will count as items that break the convention. "
-                                    "Make `select` pick only items the convention is about, and `expect` what holds for every one of them (not the name of one company or one meeting)")
-    finally:
-        if not keep:
-            env.down(name, quiet=True)
-    digest = hashlib.sha256((wdir / "patch.py").read_bytes() + (wdir / "evidence.json").read_bytes()).hexdigest()[:16]
-    (wdir / "check.json").write_text(json.dumps(dict(ok=not problems, digest=digest, problems=problems, probes=lines, reads=reads), indent=1))
-    print("\n".join(lines))
-    if problems:
-        print(f"\n{len(problems)} problems:\n" + "\n".join("- " + p for p in problems))
-        sys.exit(1)
-    print("\nThe world is built and every convention can be read through the tools.")
-
-
-def checked(task):
-    """True when the world's last check passed and its files did not change since."""
-    wdir = config.tasks_dir() / task
-    try:
-        c = json.loads((wdir / "check.json").read_text())
-        digest = hashlib.sha256((wdir / "patch.py").read_bytes() + (wdir / "evidence.json").read_bytes()).hexdigest()[:16]
-        return c["ok"] and c["digest"] == digest
-    except (OSError, ValueError, KeyError):
-        return False
+                    pass
+            other[key] = n if marks(entry, key) else None
+        out[r["rule"]] = dict(precedents=len(good_ids), differ=bad, **other)
+    return out
 
 
 def main():
@@ -399,7 +307,6 @@ def main():
     sub = p.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("recipes"); r.add_argument("--area")
     b = sub.add_parser("build"); b.add_argument("--task", required=True); b.add_argument("--out")
-    c = sub.add_parser("check"); c.add_argument("--task", required=True); c.add_argument("--keep")
     a = p.parse_args()
     if a.cmd == "recipes":
         for area, mod in recipe_modules().items():
@@ -407,11 +314,9 @@ def main():
                 for n, f in recipes_of(mod).items():
                     print(f"w.{area}.{n}{inspect.signature(f)}".replace("(w, ", "(").replace("(w)", "()"))
                     print("    " + inspect.cleandoc(f.__doc__ or "(no description)").replace("\n", "\n    ") + "\n")
-    elif a.cmd == "build":
+    else:
         from pathlib import Path
         build(a.task, Path(a.out) if a.out else None)
-    else:
-        check(a.task, a.keep)
 
 
 if __name__ == "__main__":

@@ -5,11 +5,12 @@ description: Task synthesis, stage 7. Review one accepted task with the record o
 
 # Review a task
 
-A task passed the programs: its files are complete, its history can be read through the
-tools, its reference solution scores 1.0 and its wrong variants fail what they should.
-The programs cannot see three things: whether the grader is fair to a correct answer its
-author did not think of, whether an agent that did not write the task has a reason to
-look where the evidence is, and whether the request reads as its author meant it.
+A task passed the acceptance program: its files are complete, a path leads from its
+request to the precedents, its reference solution scores 1.0 and its wrong variants fail
+what they should. That the evidence can be reached is settled there, by design. The
+program cannot see what its author did not foresee: a grader that is unfair to a correct
+answer nobody thought of, a request that reads differently to someone who did not write
+it, one item that gives the answer away, data of the environment that gets in the way.
 
 A model has now tried the task once, through the tools only, without knowing any of
 this. Its attempt is your evidence. **You do not judge the model, and its score decides

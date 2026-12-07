@@ -34,7 +34,7 @@ with what is sampled later. A generation run starts at step 3.
 | 3 Sample | a program | `python3 -m synth.sample start --run <name> --rules <set>`, then `python3 -m synth.sample tasks --n <n> --k <lo>-<hi> --seed <s>` with the options that narrow the draw | task specs are written |
 | 4 Write task | one agent per task, in parallel | `Read stages/4-write-task.md and follow it with task=<task>.` | the task has `accept.json` or `reject.json` |
 | 5 Accept | a program | `python3 -m synth.accept --task <task>` for every written task | the task is `ACCEPTED` or not |
-| 6 Try | a program and a solving model | `python3 -m synth.trial start --task <task> --name try-<task>` prints the prompt; give it to a fresh agent of the representative model (a small one: the attempt is evidence, not a filter); then `python3 -m synth.trial finish --task <task> --name try-<task> --label <model> --report "<its last message>"` | the task has a record in `trials/` |
+| 6 Try | a program and a solving model | `python3 -m synth.trial start --task <task> --name try-<task>` prints the prompt; give it to a fresh agent of the representative model (the attempt is evidence, not a filter); then `python3 -m synth.trial finish --task <task> --name try-<task> --label <model> --report "<its last message>"` | the task has a record in `trials/` |
 | 7 Review | one agent per task, in parallel | `Read stages/7-review-task.md and follow it with task=<task>.` | the task has `review.json` |
 
 A task leaves the pipeline when step 5 accepted it in your own run and step 7 says

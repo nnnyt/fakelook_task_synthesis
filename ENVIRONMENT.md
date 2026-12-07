@@ -104,7 +104,6 @@ time. Times are UTC.
 ```bash
 python3 -m synth.world build --task <task>                       # run the patch; prints what it did; the last line is the path of the result
 python3 -m synth.env up --name <instance> --seed <that path>     # start an instance from it (the built file is moved into the instance; build again for another instance)
-python3 -m synth.world check --task <task>                       # build, start, run the probes of evidence.json through the tools, stop
 ```
 
 ## Grading

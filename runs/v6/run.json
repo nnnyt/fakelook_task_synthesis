@@ -1,0 +1,51 @@
+{
+ "run": "v6",
+ "rules": "v1",
+ "rule_hashes": {
+  "announcement_mail_channel_post": "9d37ef3e1ed5",
+  "announcement_subject_label": "5b6d374bc226",
+  "answered_request_flag": "b1eaecaca273",
+  "archived_file_mark": "a4ccd364427b",
+  "broad_mail_importance": "7a9a1cee5dc4",
+  "customer_meeting_category": "25b01326e9c5",
+  "edited_message_marker": "831e0b97d36e",
+  "external_contact_display_name": "2ef0ebe8e1ff",
+  "external_executive_department": "38d07b01598a",
+  "external_reply_copy": "c2d800db8888",
+  "handled_mail_folder": "477c39d2ec6d",
+  "large_meeting_room": "dc1437f99de9",
+  "meeting_notes_file_name": "fe69a1a28e35",
+  "new_external_contact_reported": "1466c1bad439",
+  "optional_invitation_response": "f52a7ec66641",
+  "partner_channel_membership": "3a418e607259",
+  "previous_version_put_away": "674b610c0b24",
+  "project_list_name_prefix": "08d2bad99fb2",
+  "project_list_standing_review": "63add9bb78ce",
+  "recurring_task_colour": "71e77f56ad99",
+  "review_preread_mail": "f77e236d1ea5",
+  "series_end_date": "e5e959875a33",
+  "session_channel_announcement": "67819faac76a",
+  "status_mail_subject": "fb537576343e",
+  "task_reminder_before_due": "a03fdb1df678",
+  "withdrawal_note_after_delete": "0afe0eed9232"
+ },
+ "tool_output_limit": 100000,
+ "samples": [
+  {
+   "command": "tasks",
+   "commit": "4c3eb30",
+   "arguments": {
+    "cmd": "tasks",
+    "n": 4,
+    "k": "1-3",
+    "areas": null,
+    "kinds": null,
+    "only": null,
+    "teams": null,
+    "cohesion": 0.8,
+    "hint_rate": 1.0,
+    "seed": 6
+   }
+  }
+ ]
+}

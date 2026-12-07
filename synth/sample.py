@@ -129,7 +129,6 @@ def tasks(a):
 
 
 def state_of(tid):
-    from . import world as world_mod
     tdir = config.tasks_dir() / tid
 
     def read(name):
@@ -149,7 +148,7 @@ def state_of(tid):
         return "not accepted"
     if (tdir / "verify.py").exists():
         return "written, not accepted"
-    return "world checked" if world_mod.checked(tid) else "spec only"
+    return "being written" if (tdir / "patch.py").exists() else "spec only"
 
 
 def status():

@@ -5,9 +5,10 @@
 Checks, in order:
   1. the files exist;
   2. the instruction does not hint at a convention (the `leak` patterns of every value of its rules);
-  3. the task's world passed `synth.world check --task`, and the task's discovery path - reading that starts
-     from the request alone, with results cut off as a solving agent gets them - shows at least
-     3 precedents of every convention and no item of the kind that does it differently;
+  3. the task's discovery path - reading that starts from the request alone, with results cut off
+     as a solving agent gets them - shows at least 3 precedents of every convention and no item of
+     the kind that does it differently (and, for a team or a conditional convention, at least one
+     item of the kind outside the team or the condition that is done the ordinary way);
   4. doing nothing scores 0;
   5. the reference solution scores 1.0 with every leaf passed;
   6. the `naive` variant (the work done without looking at the past) passes the core and fails
@@ -196,14 +197,18 @@ def discovery(task, spec, sols, instruction, name=None, keep=False):
     finally:
         if not keep:
             env.down(name, quiet=True)
-    counts = world.precedents_seen(spec, pool)
-    for rule, (n, other) in counts.items():
-        if other:
-            problems.append(f"discovery: for {rule} the path shows {n} precedents and {other} items of the same kind that do it differently; the agent cannot tell which is the convention")
-        elif n < 3:
-            problems.append(f"discovery: the path shows {n} precedents of {rule}; an agent needs at least 3 to see a convention. "
-                            "Add the reading that a careful assistant would do, or put the precedents where that reading finds them")
-    return problems, dict(calls=len(path), characters=sum(sizes), precedents={r: n for r, (n, _) in counts.items()})
+    counts = world.seen(task, spec, pool)
+    for rule, c in counts.items():
+        if c["differ"]:
+            problems.append(f"discovery: for {rule} the path shows {c['precedents']} precedents and {c['differ']} items that its marks pick and that do it differently; the agent cannot tell which is the convention. "
+                            "Either the history has two readings, or `select` picks items the convention is not about, or `expect` is not what holds for every one of them")
+        elif c["precedents"] < 3:
+            problems.append(f"discovery: the path shows {c['precedents']} precedents of {rule}; an agent needs at least 3 to see a convention. "
+                            "Put the precedents where the reading that follows from the request finds them")
+        for key, what in (("contrast", "of the same kind in another team"), ("unless", "of the kind that does not meet the condition")):
+            if c[key] == 0:
+                problems.append(f"discovery: the path shows no item {what} done the ordinary way ({rule}, '{key}'). Without one, what the agent reads does not show where the convention ends")
+    return problems, dict(calls=len(path), characters=sum(sizes), seen=counts)
 
 
 def accept(task, only=None, keep=False):
@@ -211,9 +216,7 @@ def accept(task, only=None, keep=False):
     if problems:
         return dict(accepted=False, problems=problems)
     spec, sols = files["spec.json"], files["solutions.json"]
-    problems = static_checks(files)
-    if not world.checked(task):
-        problems.append(f"the world has not passed `python3 -m synth.world check --task {task}` since patch.py or evidence.json last changed")
+    problems = static_checks(files) + world.evidence(task)[1]
     runs = {}
     if only == "discovery":
         found, reading = discovery(task, spec, sols, files["instruction.md"], f"try-{task}", keep)
@@ -271,7 +274,7 @@ def main():
             if a.only:
                 print(json.dumps(dict(core=r["core"], calls=r["calls"]), indent=1, ensure_ascii=False))
     if out.get("reading"):
-        print(f"discovery: {out['reading']['calls']} calls, {out['reading']['characters']:,} characters, precedents seen {out['reading']['precedents']}")
+        print(f"discovery: {out['reading']['calls']} calls, {out['reading']['characters']:,} characters, seen {out['reading']['seen']}")
     if out["problems"]:
         print(f"\n{len(out['problems'])} problems:\n" + "\n".join("- " + x for x in out["problems"]))
     if out["accepted"]:

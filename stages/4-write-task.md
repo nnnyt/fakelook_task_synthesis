@@ -1,6 +1,6 @@
 ---
 name: 4-write-task
-description: Task synthesis, stage 4. Write one task from its spec - a history that shows the spec's conventions, a request that gives only the business goal, a grader in code, the reading that leads from the request to the precedents, and a reference solution with wrong variants - and bring it through the two checking programs. Arguments - task=<task id>.
+description: Task synthesis, stage 4. Write one task from its spec - a history that shows the spec's conventions, a request that gives only the business goal, a grader in code, the reading that leads from the request to the precedents, and a reference solution with wrong variants - and bring it through the acceptance program. Arguments - task=<task id>.
 ---
 
 # Write a task
@@ -13,17 +13,16 @@ To do the work well, the assistant has to look at the past through its tools.
 
 You are given the conventions: `k` of them. You write the **world** (the history that
 shows exactly these conventions) and the **task** in it (a request whose work needs every
-one of them, and a grader). Seven files in `runs/<run>/tasks/<task>/`; two programs check
+one of them, and a grader). Seven files in `runs/<run>/tasks/<task>/`; a program checks
 them.
 
-**The one question to keep asking: will an agent that looks see it?** The solving agent
-gets the instruction and the tools of the account, and nothing else. It does not know
-where you put the precedents or how far back they go. It asks in its own way (the newest
-items, the last week, the last two months, a search for a name), and a result longer
-than 100,000 characters is cut off. Whatever reasonable way it asks, what it needs must
-be in what comes back. This does not depend on how strong the solving model is: it is a
-property of the task, you decide where the data is, and you prove it with probes
-(section 6) and a discovery path (section 9).
+**The one question to keep asking: can an agent get there from the request?** The
+solving agent gets the instruction and the tools of the account, and nothing else. It
+does not know where you put the precedents. For the task to be fair there must be a way
+from the request to the precedents that an assistant has a reason to take, and what it
+needs must be in what comes back (a result longer than 100,000 characters is cut off).
+This does not depend on how strong the solving model is: it is a property of the task,
+you decide where the data is, and you prove it with the discovery path (section 9).
 
 **Arguments** (`key=value`):
 
@@ -140,12 +139,11 @@ The past items that carry each convention.
   not add a second regularity that the grader does not know.
 - **No item of the kind, old or new, breaks the convention**, in its scope. That
   includes what you write for the request (the meeting that has to move).
-- **Enough, and where every look finds them.** The catalog says what each read tool
-  returns first and where it stops. An agent that asks for the newest items must see at
-  least three precedents; so must one that asks for a long stretch and gets a result
-  that is cut off. For a tool that lists a date range, put precedents into every week
-  of the last two months before the application's date. For a tool that returns the
-  newest N items of a place, the precedents must be among them.
+- **Enough, and where the look finds them.** Decide which look the request leads to
+  (section 9), and put at least three precedents, better five or more, into what that
+  look returns. The catalog says what each read tool returns first and where it stops:
+  a list that is cut off loses its end, and a tool that returns the newest N items
+  shows nothing older.
 - **Keep the results small.** Every item you add makes every listing longer and pushes
   other items past the cut. Add what the conventions need and no more.
 - **Prefer items that exist.** When the base data has items of the kind, change them
@@ -193,9 +191,11 @@ ids of the items that the solutions must name: `return {"request": mail_id, "mee
 
 `python3 -m synth.world build --task <task>` runs it and prints what it did.
 
-## 6. Write the evidence and check the world
+## 6. Write the evidence
 
-`runs/<run>/tasks/<task>/evidence.json`:
+`runs/<run>/tasks/<task>/evidence.json` says, for each convention, what a precedent
+looks like in the result of a tool. The programs use it to count the precedents in what
+the discovery path reads, and later in what a solving agent read.
 
 ```json
 {
@@ -204,22 +204,10 @@ ids of the items that the solutions must name: `return {"request": mail_id, "mee
     {
       "rule": "meeting_start_offset",
       "where": "the Engineering meetings in the calendar, every week since the middle of August",
-      "probes": [
-        {"tool": "list_calendar_events",
-         "arguments": {"startDateTime": "2025-10-07T00:00:00Z", "endDateTime": "2025-10-14T00:00:00Z"},
-         "select": {"subject": "Engineering"},
-         "field": "start.dateTime", "expect": {"regex": ":(05|35):00"}, "min": 3},
-        {"tool": "list_calendar_events",
-         "arguments": {"startDateTime": "2025-08-18T00:00:00Z", "endDateTime": "2025-10-14T00:00:00Z"},
-         "select": {"subject": "Engineering"},
-         "field": "start.dateTime", "expect": {"regex": ":(05|35):00"}, "min": 3}
-      ],
-      "contrast": [
-        {"tool": "list_calendar_events",
-         "arguments": {"startDateTime": "2025-10-07T00:00:00Z", "endDateTime": "2025-10-14T00:00:00Z"},
-         "select": {"subject": "Product Roadmap Session"},
-         "field": "start.dateTime", "expect": {"regex": ":(00|30):00"}, "min": 1}
-      ]
+      "precedents": {"tool": "list_calendar_events", "select": {"subject": "Engineering"},
+                     "field": "start.dateTime", "expect": {"regex": ":(05|35):00"}},
+      "contrast": {"tool": "list_calendar_events", "select": {"subject": "Product Roadmap Session"},
+                   "field": "start.dateTime", "expect": {"regex": ":(00|30):00"}}
     }
   ]
 }
@@ -228,54 +216,33 @@ ids of the items that the solutions must name: `return {"request": mail_id, "mee
 - `bindings`: the person or object behind every placeholder in a `check` (a `check`
   with `{lead_email}` needs a binding `lead_email`).
 - `conventions`: one entry for each convention of the spec.
-- A **probe** is one way in which an agent might look: one call of a read tool, or a
-  few (`arguments` is one object or a list of objects). The program takes the items
-  that the calls return, keeps those where every `select` field contains the given
-  text, and wants at least `min` of them, **all** with the expected value in `field`.
-- **`select` is required, and it picks the precedents by what they are** (a word that
-  every item of the kind carries), not by where they are. The same probe is used again
-  on whatever the discovery path or a trial reads, to tell which items are precedents.
-  So `select` and `expect` must be right for every item of the kind, wherever it turns
-  up: an `expect` that names one company or one meeting marks the items of every other
-  one as breaking the convention. The check applies each probe to everything the other
-  probes read with the same tool.
+- `precedents` is a **mark**: among the items that `tool` returned, those where every
+  `select` field contains the given text are the items the convention is about, and
+  each of them must have the expected value in `field`. When the convention shows in
+  the results of two tools (a list and the single item), give a list of marks.
+- **`select` picks the items by what they are** (a word that every item of the kind
+  carries), not by where they are. The mark is applied to everything that is read with
+  the tool, so `select` and `expect` must be right for every item of the kind, wherever
+  it turns up: an `expect` that names one company or one meeting marks the items of
+  every other one as breaking the convention.
 - `exclude` is optional: the same form as `select`; an item where one of its fields
   contains the given text is left out. Use it for items of the kind that say nothing
   about the convention because the thing it decides is not done yet (an invitation that
   nobody answered, a draft, the request's own open item). Never use it to hide an item
   that breaks the convention.
-- **Every convention needs at least two different ways of looking**, and every probe
-  wants at least 3 precedents (`min` 3 or more). For a tool that lists a date range,
-  the check wants one probe that is a single call for the last week (at most 8 days,
-  ending today) and one that is a single call for the last two months (at least 50
-  days, ending today). For other tools, use the ways the tool offers: the default call,
-  a search by the kind's name, a larger limit.
-- **A probe sees what the agent sees.** A result longer than 100,000 characters is cut
-  off, and only the items in the first part count. When a look shows fewer than 3, do
-  not narrow the probe to fit: put the precedents where that look finds them.
 - `field` is a path with dots into one returned item. `expect` is one of
   `{"equals": value}`, `{"regex": "..."}`, `{"contains": "text"}`. For "is empty" use
   `{"equals": []}` or `{"equals": null}`; for "does not start with" use a regex with a
   negative lookahead.
-- When a list tool does not return the field, read the items one by one: add
-  `"each": {"argument": "<name>", "values": ["<id>", "<id>", "<id>"]}`. The list must
-  then give the agent a reason to open the items.
-- `contrast`: required for a `team` convention: a probe on items of the same kind
+- `contrast`: required for a `team` convention: a mark for items of the same kind
   outside the team; its `expect` is what those items have instead.
-- `unless`: required for a `conditional` convention: a probe on the items of the kind
+- `unless`: required for a `conditional` convention: a mark for the items of the kind
   that do not meet the condition; its `expect` is the ordinary way. The `select` of
-  `probes` must then pick only the items that meet the condition.
-- `lead`: for a `process` convention, one sentence: how the agent gets from the item to
-  the second step. The probes are on what the agent meets: on the second steps when the
-  same look finds them, on the pointer when the items point to them. The second steps
-  themselves must exist all the same.
-- Use the arguments an agent would use: nothing that only someone who knows the answer
-  would pass.
-
-`python3 -m synth.world check --task <task>` builds the world, starts an instance, runs
-every probe as an agent would get it, and stops the instance. Fix what it reports and
-run it again until it prints that every convention can be read. Fix the data, not the
-probe. `--keep <instance name>` leaves the instance up, to look at a failing probe.
+  `precedents` must then pick only the items that meet the condition.
+- `lead`: required for a `process` convention, one sentence: how the agent gets from
+  the item to the second step. The mark is on what the agent meets: on the second steps
+  when the same look finds them, on the pointer when the items point to them. The
+  second steps themselves must exist all the same.
 
 ## 7. Write the request
 
@@ -363,8 +330,7 @@ business goal and for every convention:
    the last ones; a past item points to its second step. A step that only someone who
    knows the answer would take is no lead.
 2. **Within reach.** The look that follows from the lead returns what is needed, in the
-   part of the result that is not cut off. Do not rely on the assistant choosing the one
-   right range or limit: try a short look and a long one.
+   part of the result that is not cut off.
 3. **In sight.** The field that carries the fact is in those results. When a list leaves
    the field out, the path must open single items, and the list must give a reason to
    open them.
@@ -405,8 +371,10 @@ path.
     call (dates, limits and the fixed words of a tool are free), so the path cannot use
     a name or an id that only you know;
   - a result longer than 100,000 characters is cut off there;
-  - the results show at least 3 precedents of every convention and no item of the same
-    kind that does it differently. The program finds them with your probes.
+  - the results show at least 3 precedents of every convention and no item that its
+    mark picks and that does it differently; and, for a `team` or a `conditional`
+    convention, at least one item that its `contrast` or `unless` mark finds done the
+    ordinary way. The program finds them with the marks of `evidence.json`.
 - `reference`: the tool calls of a fully correct solution; only the calls that write.
   For a `process` convention it includes the second step.
 - `variants`: wrong solutions. Each is the reference with a `patch` (for call number
@@ -432,8 +400,8 @@ python3 -m synth.accept --task <task> --only reference --keep    # run one solut
 python3 -m synth.accept --task <task>                            # the whole acceptance; run it in the background, without a time limit
 ```
 
-The whole acceptance checks that the instruction hints at nothing, that the world passed
-its check, that the discovery path leads to the precedents, that doing nothing scores 0,
+The whole acceptance checks that the instruction hints at nothing, that the discovery
+path leads to the precedents, that doing nothing scores 0,
 that the reference scores 1.0, and that every variant fails exactly the leaves it names.
 
 Fix what it reports and run it again until it prints `ACCEPTED`. Fix the cause: when a
