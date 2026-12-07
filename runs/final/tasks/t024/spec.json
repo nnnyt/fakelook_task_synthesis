@@ -1,44 +1,40 @@
 {
  "id": "t024",
- "team": "Sales",
+ "team": "Product",
  "rules": "v2",
  "k": 1,
  "hint": "as_usual",
  "conventions": [
   {
-   "rule": "mail_attachment_file_name",
-   "area": "mail",
+   "rule": "edited_message_marker",
+   "area": "teams",
    "kind": "value",
-   "scope": "team",
-   "value": "version_suffix",
-   "says": "In the Sales team, for documents that are attached to a mail the team writes (notes, a summary, a list, a proposal, a table): each file put on a draft: the file name ends, before the extension, with an underscore and the version of the document, _v1 for a document that is sent for the first time (Launch_Notes_v1.txt)",
+   "scope": "company",
+   "value": "edit_prefix",
+   "says": "In every team, for channel messages whose content is corrected after posting (a wrong date, figure, name or link is replaced), in any channel of the scope: the corrected text begins with 'EDIT: ' and then the whole new text",
    "applies_to": {
-    "kind": "documents that are attached to a mail the team writes (notes, a summary, a list, a proposal, a table): each file put on a draft",
-    "not": "inline pictures (isInline), attachments that come along when a mail is forwarded (they keep the name they have), files in the team drive"
+    "kind": "channel messages whose content is corrected after posting (a wrong date, figure, name or link is replaced), in any channel of the scope",
+    "not": "new messages and replies, which carry no marker; messages that are deleted instead of corrected; chat messages"
    },
    "functions": [
-    "attach_file"
+    "edit_channel_message"
    ],
    "parameters": [
-    "name"
+    "content"
    ],
-   "check": "name glob '*_v[0-9].*' or name glob '*_v[0-9][0-9].*'",
+   "check": "bodyContent like 'EDIT: %' and lastModifiedDateTime is not null",
    "leak": [
-    "\\b20\\d{6}\\b",
-    "\\bdated?\\b .{0,20}(file|name|attachment)",
-    "\\bnam(e|ed|ing)\\b .{0,20}(file|attachment)",
-    "\\bv\\d\\b",
-    "\\w+\\.(txt|pdf|xlsx|html|docx|csv)\\b",
-    "_v\\d",
-    "file ?name",
-    "suffix",
-    "today'?s date",
-    "version",
-    "yyyy"
+    "\\[corrected\\]",
+    "\\bEDIT:",
+    "\\bflag",
+    "\\bmark",
+    "\\bnote that",
+    "label",
+    "prefix"
    ],
-   "naive": "Names the file after its content with an extension and nothing else (meeting_notes.txt, Summary.txt).",
-   "evidence": "Past mails of the scope in the user's Sent Items with attachments, at least five mails with six or more files, to different recipients and about different matters: attachments.name of every file has the mark of the value directly before the extension, while base name, extension (.txt, .pdf, .xlsx, .html) and recipients vary. For first_version, a document that was sent twice shows _v1 and then _v2, so that the mark is read as a version; for send_date, the date in the name is the day of the mail's sentDateTime in each of them, on different days, so that it is read as the day of sending and not as part of a title. The logged-in user's mailbox has no attachment in the base data, so nothing contradicts; the 48 base attachments of other people (Proposal_..._v1.pdf) are not in her mailbox. The lead: search_emails folder=sent hasAttachments=true lists exactly these mails (hasAttachments is in every list result), and list_email_attachments returns the names at 210 characters a file; two or three calls show the pattern.",
-   "applies_when": "The request asks to prepare a mail with a document attached and says what the document is and what is in it, but gives no file name (or only what kind of file it is)."
+   "naive": "Replaces the text with the corrected text and nothing else, so the message looks as if it had always said that.",
+   "evidence": "Past corrected messages in the scope: channel_messages.bodyContent begins with the marker of the value and lastModifiedDateTime is later than createdDateTime; sender, channel and the text after the marker vary. Messages that were never edited (lastModifiedDateTime NULL) have no marker. The marker stands at the start, so get_channel_messages shows it in 'preview' (the first 100 characters) of the newest 50 messages of the channel; get_channel_message confirms the edit by lastModifiedDateTime. The corrected precedents must be among the newest 50 of a channel the agent reads while it looks for the message to correct, best the same channel.",
+   "applies_when": "The request names the message and what is wrong in it or what it should say, and says nothing of marking the change."
   }
  ]
 }

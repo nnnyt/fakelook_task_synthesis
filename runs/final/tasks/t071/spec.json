@@ -1,40 +1,79 @@
 {
  "id": "t071",
- "team": "Marketing",
+ "team": "Product",
  "rules": "v2",
- "k": 1,
+ "k": 2,
  "hint": "as_usual",
  "conventions": [
   {
-   "rule": "handled_mail_folder",
-   "area": "mail",
+   "rule": "edited_message_marker",
+   "area": "teams",
    "kind": "value",
-   "scope": "user",
-   "value": "by_month",
-   "says": "In Deborah Hamilton's own work, for mails in the user's Inbox whose sender is a person outside the company (a customer, a vendor, a recruiter, a partner) and which she has dealt with: the mail goes to the user's folder named after the month in which the mail was received, in the form YYYY-MM (the folder of the mail's month, not of today; when that month has no folder yet she makes one)",
+   "scope": "team",
+   "value": "edit_prefix",
+   "says": "In the Product team, for channel messages whose content is corrected after posting (a wrong date, figure, name or link is replaced), in any channel of the scope: the corrected text begins with 'EDIT: ' and then the whole new text",
    "applies_to": {
-    "kind": "mails in the user's Inbox whose sender is a person outside the company (a customer, a vendor, a recruiter, a partner) and which she has dealt with",
-    "not": "mails from colleagues, automated notifications and newsletters from outside services, mails she has not dealt with yet, her own sent mails, drafts"
+    "kind": "channel messages whose content is corrected after posting (a wrong date, figure, name or link is replaced), in any channel of the scope",
+    "not": "new messages and replies, which carry no marker; messages that are deleted instead of corrected; chat messages"
    },
    "functions": [
-    "file_mail"
+    "edit_channel_message"
    ],
    "parameters": [
-    "destinationFolder"
+    "content"
    ],
-   "check": "folderId in (select f.id from folders f where f.userId = email_folders.userId and f.displayName = (select substr(m.receivedDateTime, 1, 7) from messages m where m.id = email_folders.emailId))",
+   "check": "bodyContent like 'EDIT: %' and lastModifiedDateTime is not null",
    "leak": [
-    "(by|per) (company|customer|client|vendor|sender)",
-    "(by|per) month",
-    "\\b20\\d\\d-\\d\\d\\b",
-    "\\bfile (it|them) (under|in|into)\\b",
-    "\\bfolders?\\b",
-    "monthly",
-    "where (it|they) belongs?"
+    "\\[corrected\\]",
+    "\\bEDIT:",
+    "\\bflag",
+    "\\bmark",
+    "\\bnote that",
+    "label",
+    "prefix"
    ],
-   "naive": "Archives the mails (archive_email, the Archive folder), or deletes them, or leaves them where they are.",
-   "evidence": "The user has custom mail folders, which the base data has for nobody: list_mail_folders shows them after the seven system folders (107 characters a folder). list_emails folder=<name> shows what each one holds: for by_company, mails of senders of one outside company only, of different months; for by_month, mails of outside senders of different companies, all received in the month of the folder's name. At least two folders with three or more mails each, so that the pattern is not taken for a single sender or a single project. Handled mails of colleagues are in Archive or stay in the Inbox; no outside person's handled mail is in Archive. search_emails from=<sender> also returns folderId of the sender's earlier mails. email_folders.folderId of the user's row is what the grader reads.",
-   "applies_when": "The request says that one or more such mails are dealt with and should be put away, filed or cleared out of the Inbox, and does not name a destination."
+   "naive": "Replaces the text with the corrected text and nothing else, so the message looks as if it had always said that.",
+   "evidence": "Past corrected messages in the scope: channel_messages.bodyContent begins with the marker of the value and lastModifiedDateTime is later than createdDateTime; sender, channel and the text after the marker vary. Messages that were never edited (lastModifiedDateTime NULL) have no marker. The marker stands at the start, so get_channel_messages shows it in 'preview' (the first 100 characters) of the newest 50 messages of the channel; get_channel_message confirms the edit by lastModifiedDateTime. The corrected precedents must be among the newest 50 of a channel the agent reads while it looks for the message to correct, best the same channel.",
+   "applies_when": "The request names the message and what is wrong in it or what it should say, and says nothing of marking the change."
+  },
+  {
+   "rule": "withdrawal_note_after_delete",
+   "area": "teams",
+   "kind": "process",
+   "scope": "company",
+   "value": "removed_my_post",
+   "says": "In every team, for a channel message with content that others may have read or acted on (a date, a figure, a decision, a link) and that its sender deletes, in any channel of the scope: she posts a new first-level message in the same channel that begins with 'Removed my post of ' followed by the time of day of the deleted message as HH:MM, and then names what it was about; {channel_id}, {user_id} and {item_topic} as in the other value, {item_hhmm} the time of the deleted message's createdDateTime",
+   "applies_to": {
+    "kind": "a channel message with content that others may have read or acted on (a date, a figure, a decision, a link) and that its sender deletes, in any channel of the scope",
+    "not": "messages that are corrected by an edit instead of deleted; chat messages (no tool deletes them)"
+   },
+   "functions": [
+    "delete_channel_message"
+   ],
+   "parameters": [],
+   "check": "exists (select 1 from channel_messages n where n.channelId = {channel_id} and n.fromUserId = {user_id} and n.deletedDateTime is null and n.replyToId is null and n.webUrl is not null and n.bodyContent like 'Removed my post of {item_hhmm}%' and n.bodyContent like '%{item_topic}%')",
+   "leak": [
+    "\\binform",
+    "\\bnote\\b",
+    "\\btell\\b",
+    "announce",
+    "follow[- ]up",
+    "let (people|everyone|the team|them) know",
+    "post (a|an)\\b",
+    "removed my post",
+    "withdrawn"
+   ],
+   "naive": "Deletes the message and does nothing else.",
+   "evidence": "Past withdrawals in the scope: the channel holds first-level notes (replyToId NULL, subject NULL) of different senders that begin with the wording of the value and say what was withdrawn; the message each of them speaks of is deleted (channel_messages.deletedDateTime set, not listed). The lead: to find the message it must delete the agent lists the channel with get_channel_messages, and the notes begin with the wording, so they show in 'preview' of that same list; replies whose replyToId points to a message that is not listed are a second sign. At least two notes must be among the newest 50 messages of the channel of the task. Channels outside the scope have deleted messages without a note.",
+   "applies_when": "The request asks only to delete or take down a message of the user and gives the reason or not; it does not ask to tell anybody.",
+   "action": {
+    "function": "post_channel_message",
+    "parameters": [
+     "channelId",
+     "message",
+     "replyToId"
+    ]
+   }
   }
  ]
 }

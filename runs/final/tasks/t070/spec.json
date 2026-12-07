@@ -1,119 +1,80 @@
 {
  "id": "t070",
- "team": "Customer Service",
+ "team": "All Company",
  "rules": "v2",
- "k": 3,
+ "k": 2,
  "hint": "as_usual",
  "conventions": [
   {
-   "rule": "large_meeting_room",
-   "area": "calendar",
-   "kind": "conditional",
-   "scope": "team",
-   "value": "auditorium",
-   "says": "In the Customer Service team, for internal meetings held in the office that somebody of the scope sets up (a planning session, a review, a workshop, a kickoff): when eight or more people take part, meetings of eight or more are in the 'Auditorium'",
+   "rule": "project_channel_name",
+   "area": "teams",
+   "kind": "value",
+   "scope": "company",
+   "value": "project_suffix",
+   "says": "In every team, for channels that a team opens for one project, launch or initiative with a name of its own and an end: the name is the project's name in lower case, words joined by hyphens, followed by '-project' (atlas-project, pricing-page-project)",
    "applies_to": {
-    "kind": "internal meetings held in the office that somebody of the scope sets up (a planning session, a review, a workshop, a kickoff)",
-    "not": "meetings with people from outside the company, online calls, all-day events, absences and travel, existing series"
+    "kind": "channels that a team opens for one project, launch or initiative with a name of its own and an end",
+    "not": "standing topic channels (planning, hiring, wins), the standard channels General and System Announcements, channels for the work with an outside company"
    },
    "functions": [
-    "schedule_meeting"
+    "create_channel"
    ],
    "parameters": [
-    "location"
+    "displayName"
    ],
-   "check": "location like '%Auditorium%'",
+   "check": "displayName like '_%-project' and displayName = lower(displayName) and displayName not like '% %'",
    "leak": [
-    "\\blocation",
-    "\\broom\\b",
-    "\\bseat",
-    "\\bvenue",
-    "\\bwhere\\b",
-    "auditorium",
-    "big enough",
-    "forum"
+    "-project\\b",
+    "call(ed)? it",
+    "hyphen",
+    "lower[- ]?case",
+    "name it",
+    "naming",
+    "prefix",
+    "proj-",
+    "suffix"
    ],
-   "naive": "Leaves location out (stored null), or writes a room it makes up, whatever the number of people.",
-   "evidence": "Both halves, in list_calendar_events (location.displayName and the attendees of each event): past internal meetings of the scope with eight or more attendee rows all have the value's room as location, with different organizers, days and titles; meetings of the same kind and the same organizers with seven or fewer have no location or different small rooms. The history needs meetings on both sides close to the limit (7 and 8) and some far above it (10, 12); a task should invite clearly more than eight. The base data puts rooms on events at random ('Boardroom', 'Training Room', 'Meeting Room 2'); the two rooms of the values are in no base event, so every event that has one is the world's.",
-   "applies_when": "The request names the people and the time and does not say where the meeting takes place.",
-   "condition": {
-    "says": "when eight or more people take part",
-    "holds_when": "the event has eight or more attendee rows, the organizer included (seven or more invited people)",
-    "else": "meetings of up to seven people are done the ordinary way: no location is fixed, the event has none or whatever the request says"
-   }
+   "naive": "Names the channel with the project's name as the request has it ('Atlas', 'Atlas Launch', 'atlas'), or adds a word of its own choice.",
+   "evidence": "Past project channels in the scope: channels.displayName follows the pattern of the value in at least three channels for different projects, opened on different days; the project word varies. The standing topic channels of the same team (planning, ship-it, General) are plain words without the pattern, so the pattern is not confused with 'all channels are lower case'. list_team_channels returns every channel name of the team in one call.",
+   "applies_when": "The request names the project the channel is for, and does not spell out the channel's name."
   },
   {
-   "rule": "review_preread_mail",
-   "area": "calendar",
-   "kind": "process",
-   "scope": "team",
-   "value": "agenda_cc",
-   "says": "In the Customer Service team, for review meetings on the team's own work that the logged-in user or a team member organizes: a design review, a roadmap review, a go-to-market review, a launch or post-launch review: a mail with the subject 'Agenda: ' and the title of the review {item_title} goes to every invited attendee ({attendee_email}; repeated for each attendee), with {cc_email} in cc: the one person of the team who keeps its review log, chosen by the world, who is not invited to the reviews",
-   "applies_to": {
-    "kind": "review meetings on the team's own work that the logged-in user or a team member organizes: a design review, a roadmap review, a go-to-market review, a launch or post-launch review",
-    "not": "standups, syncs and planning meetings; one-to-one meetings; meetings with customers; trainings; contract reviews with a customer"
-   },
-   "functions": [
-    "schedule_meeting"
-   ],
-   "parameters": [],
-   "check": "exists (select 1 from messages m where m.isDraft = 0 and m.subject like 'Agenda: %{item_title}%' and m.toRecipients like '%{attendee_email}%' and m.ccRecipients like '%{cc_email}%')",
-   "leak": [
-    "\\bagenda",
-    "\\bcc\\b",
-    "\\bcop(y|ied) ",
-    "\\be-?mail",
-    "\\bmail (to|out|them|the)",
-    "material",
-    "pre-?read",
-    "review log",
-    "send (out|them|everyone|everybody)"
-   ],
-   "naive": "Creates the event and sends nothing; the only mail is the invitation that the application writes itself ('Meeting Invitation: <title>').",
-   "evidence": "Every past review of the kind in the scope was followed, within minutes of its creation, by a mail of the organizer whose subject is the value's prefix and the title of the review; other kinds of meeting have none. The lead: the body of every such review ends with the same line ('Pre-read sent by mail - please read it before the session.' or 'Agenda sent by mail.'), which list_calendar_events returns in body.content. The mails of reviews that the logged-in user organized are in her Sent Items, those of her colleagues' reviews in her Inbox (she is an attendee): search_emails with the prefix as query finds them all (about 1,050 characters each), view_email shows cc. What stays the same: the prefix, that every attendee is in 'to', and for agenda_cc the person in cc. What varies: the review, its day, its attendees, its organizer. The invitation mails of the application ('Meeting Invitation: ...') are there too and must not be taken for the convention.",
-   "applies_when": "The request asks to set up a review with named people and says nothing about a mail, an agenda or material.",
-   "action": {
-    "function": "send_mail",
-    "parameters": [
-     "to",
-     "subject",
-     "cc"
-    ]
-   }
-  },
-  {
-   "rule": "outside_guest_reminder",
-   "area": "calendar",
+   "rule": "partner_channel_membership",
+   "area": "teams",
    "kind": "conditional",
    "scope": "company",
-   "value": "sixty",
-   "says": "In every team, for single meetings with attendees that somebody of the scope sets up, with or without a guest from outside: a call with a partner or vendor, a customer meeting, an interview, and the internal meetings of the same people as the other half: when somebody from outside the company is invited, meetings with an outside guest have a reminder 60 minutes before the start",
+   "value": "private",
+   "says": "In every team, for channels that a team opens in its own team space: when the channel is for the work with one named outside company (a customer, a partner, a supplier), channels for the work with an outside company are of the type 'private', because customer and contract matters are confidential",
    "applies_to": {
-    "kind": "single meetings with attendees that somebody of the scope sets up, with or without a guest from outside: a call with a partner or vendor, a customer meeting, an interview, and the internal meetings of the same people as the other half",
-    "not": "all-day events, absences and blocks without attendees, recurring series, meetings that already exist (adding a guest later is not graded)"
+    "kind": "channels that a team opens in its own team space",
+    "not": "the channels that every team has (General, System Announcements) and existing channels: no tool changes a channel after it is made"
    },
    "functions": [
-    "schedule_meeting"
+    "create_channel"
    ],
    "parameters": [
-    "reminderMinutesBeforeStart"
+    "membershipType"
    ],
-   "check": "reminderMinutes = 60",
+   "check": "membershipType = 'private'",
    "leak": [
-    "(half an|an|one) hour (before|ahead|earl|prior)",
-    "\\b(15|30|60) ?min\\w* (before|ahead|earl|prior)",
-    "\\balert",
-    "heads[- ]?up",
-    "notif",
-    "remind"
+    "\\bclosed\\b",
+    "\\bguests?\\b",
+    "\\bprivate\\b",
+    "\\bshared\\b",
+    "channel type",
+    "confidential",
+    "invite[- ]only",
+    "membership",
+    "restricted",
+    "who can see"
    ],
-   "naive": "Leaves reminderMinutesBeforeStart out (stored 15), whoever is invited.",
-   "evidence": "Both halves, in list_calendar_events and get_calendar_event (reminderMinutesBeforeStart and attendees[].emailAddress.address of each event): past meetings of the scope with at least one attendee address outside the company's domain all have the value's number of minutes, with different organizers, guests, companies, days, lengths and numbers of people; meetings of the same organizers with company addresses only have 15. The number must not follow anything else: the world varies length, hour, place and online or in person on both sides, and puts some meetings with a guest among many internal attendees and some with a guest alone. All 825 base events have reminderMinutes 15, and 72 attendee addresses of the base data are not users; the world sets the value on the base events of the scope's people that have such an attendee and lie in the weeks an agent lists (the four weeks before 2025-10-14), or removes them. For the scopes team and company the world keeps the meetings visible: on the default calendar, or with an attendee row of the logged-in user.",
-   "applies_when": "The request names the people (one of them by an outside address or as a person of another company), the day and the time, and says nothing about a reminder.",
+   "naive": "Leaves membershipType out; the application stores 'standard'.",
+   "evidence": "Both halves in channels.membershipType: the channels of the scope whose name or description names an outside company have the value's type (at least two such channels, for different companies, created on different days), and the channels for internal topics in the same team, among them at least one that is as new as the company channels, are 'standard'. list_team_channels returns name and description of every channel of the team (5 to 10 channels, under 1,000 characters), so the agent sees which channels are for a company; membershipType comes only from get_channel, one call of about 270 characters for each channel.",
+   "applies_when": "The request asks for a channel and says what or whom it is for, and says nothing of who may see it or of the kind of channel.",
    "condition": {
-    "says": "when somebody from outside the company is invited",
-    "holds_when": "at least one row of calendar_attendees of the event has an email that does not end with the company's own domain ('@cultivacore.com')",
-    "else": "meetings with people of the company only are done the ordinary way: the reminder stays at the default of 15 minutes"
+    "says": "when the channel is for the work with one named outside company (a customer, a partner, a supplier)",
+    "holds_when": "the channel's name or description names an outside company, one of the companies of the external contacts (for example Enterprise Software Co, Healthcare Solutions)",
+    "else": "channels for an internal topic or project (planning, hiring, a launch) are made the ordinary way: membershipType 'standard'"
    }
   }
  ]

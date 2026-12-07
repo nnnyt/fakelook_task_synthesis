@@ -1,86 +1,40 @@
 {
  "id": "t058",
- "team": "Sales",
+ "team": "Operations",
  "rules": "v2",
- "k": 2,
+ "k": 1,
  "hint": "as_usual",
  "conventions": [
   {
-   "rule": "new_external_contact_reported",
-   "area": "contacts",
-   "kind": "process",
-   "scope": "user",
-   "value": "records_keeper",
-   "says": "In Deborah Hamilton's own work, for a new contact card of a person at an outside company (department 'External'): the mail 'New contact: <name>' goes to the colleague in Operations who keeps the customer records ({records_email}; {item_title} is the person's name as the request gives it)",
+   "rule": "status_mail_subject",
+   "area": "mail",
+   "kind": "value",
+   "scope": "team",
+   "value": "tag_prefix",
+   "says": "In the Operations team, for a new mail in which a member of the team reports the status of one project or feature to its stakeholders (the periodic status update of the project): the subject starts with the tag '[Status] ', followed by the name of the project",
    "applies_to": {
-    "kind": "a new contact card of a person at an outside company (department 'External')",
-    "not": "cards of CultivaCore colleagues, changes to a card that exists, removed cards"
+    "kind": "a new mail in which a member of the team reports the status of one project or feature to its stakeholders (the periodic status update of the project)",
+    "not": "replies and forwards (they keep the subject of the thread), questions or requests about a project, announcements of a release, mails about several projects at once, automated dashboard and tracker notifications"
    },
    "functions": [
-    "add_contact"
-   ],
-   "parameters": [],
-   "check": "exists (select 1 from messages where isDraft = 0 and subject like 'New contact:%{item_title}%' and toRecipients like '%{records_email}%')",
-   "leak": [
-    "(tell|mail|e-?mail|write to|report to) .{0,30}\\b(operations|ops)\\b",
-    "(tell|mail|e-?mail|write to|report to) .{0,30}\\blead\\b",
-    "\\binform",
-    "\\bnotif",
-    "\\breport(ed)?\\b",
-    "customer records",
-    "let \\w+( \\w+)? know",
-    "new contact:",
-    "send (a|an|the) (short )?(mail|e-?mail|note|message)"
-   ],
-   "naive": "Creates the contact card and does nothing else.",
-   "evidence": "Each outside card that was added in the last weeks (the world adds some, with createdDateTime on different days) was followed, within minutes, by a mail in Sent Items to the same colleague, messages.subject = 'New contact: <display name of the card>', the body one or two lines with company and job title. The lead: contacts.personalNotes of every such card ends with 'Reported to <first name of the colleague> <date>', and the agent reads personalNotes whenever it looks at past cards (list_contacts and get_contact return it in full); the older base cards have no such line. From there search_emails query='New contact' (or the name of a past card) returns the past mails with subject and to; no cc is needed. Outside cards at different companies must show it, and no such mail may exist for a colleague's card.",
-   "applies_when": "The request asks to add the contact only and does not ask to tell anybody.",
-   "action": {
-    "function": "send_mail",
-    "parameters": [
-     "to",
-     "subject"
-    ]
-   }
-  },
-  {
-   "rule": "external_executive_department",
-   "area": "contacts",
-   "kind": "conditional",
-   "scope": "company",
-   "value": "external_executive",
-   "says": "In every team, for the contact card of a person who works at an outside company (the cards with department 'External' or the marked form of it): when the outside person is a director or above, the department of an outside director or above is 'External - Executive'",
-   "applies_to": {
-    "kind": "the contact card of a person who works at an outside company (the cards with department 'External' or the marked form of it)",
-    "not": "the cards of CultivaCore colleagues, whose department is their real department (Engineering, Sales) also for directors and VPs, and the employee cards without a department"
-   },
-   "functions": [
-    "add_contact",
-    "edit_contact"
+    "send_mail"
    ],
    "parameters": [
-    "department"
+    "subject"
    ],
-   "check": "department = 'External - Executive'",
+   "check": "subject like '[Status] %'",
    "leak": [
-    "\\bdepartment\\b",
-    "\\bflag(ged)?\\b",
-    "\\bmark(ed)?\\b",
-    "\\bvip\\b",
-    "decision.?maker",
-    "executive",
-    "key account",
-    "key contact",
-    "senior (contact|person|people)"
+    "(date|day) in the subject",
+    "\\[status\\]",
+    "\\b(prefix|suffix|tag)\\b",
+    "\\d{4}-\\d{2}-\\d{2}",
+    "\\| ?status",
+    "subject (line|should|must|starts|begins|ends)",
+    "usual (subject|format|way)"
    ],
-   "naive": "Leaves department out (stored as NULL on a new card, unchanged on an edit), or copies the plain 'External' of the other outside cards.",
-   "evidence": "contacts.department and contacts.jobTitle of the outside cards: every card whose jobTitle is a director title has the marked department of the value, at several companies; every other outside card (Account Manager, Consultant, Project Manager ...) has plain 'External'; companyName, city and surname vary on both sides, so the mark goes with the title and with nothing else. An agent sees both halves in one call, list_contacts search=<company>, when the company has a director and other staff (the world must give the company of a task at least one director card and three others); list_contacts does not search job titles, so the cards are found by company. For an edit, a past card of a person who became a director shows the same mark.",
-   "applies_when": "The request gives the person's job title (a new card), or says that she has a new title (a change of a card), and says nothing about the department field or about how important she is.",
-   "condition": {
-    "says": "when the outside person is a director or above",
-    "holds_when": "the card's jobTitle contains 'Director', 'VP', 'Vice President', 'Head of' or 'Chief' (in the base data: the 11 cards with 'Sales Director' at 9 outside companies)",
-    "else": "outside contacts with any other job title (managers, consultants, account executives) are done the ordinary way: department 'External'"
-   }
+   "naive": "Writes a free subject such as 'Status update: <project>' or 'Status update - <project>', as the base data has it.",
+   "evidence": "Past status mails of the kind, sent by members of the scope: messages.subject has the pattern of the value in every one, for at least three different projects, senders and weeks, so that only the pattern stays the same. Status-like mails outside the scope keep the free form 'Status update - <project>'. The world must restate or remove the base mails of the scope whose subject starts with 'Status update' (about 10 by the logged-in user). An agent sees the subjects in one call: list_emails folder=sent, or search_emails query='status' (both return subject, sender and date; about 1,050 characters a mail).",
+   "applies_when": "The request names the project and the recipients and says what to report, but does not give the wording of the subject."
   }
  ]
 }

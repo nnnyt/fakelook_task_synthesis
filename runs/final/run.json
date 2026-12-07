@@ -57,7 +57,7 @@
  "samples": [
   {
    "command": "tasks",
-   "commit": "5c14dae",
+   "commit": "6084055",
    "arguments": {
     "cmd": "tasks",
     "n": 100,

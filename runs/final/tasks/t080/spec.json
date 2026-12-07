@@ -1,42 +1,79 @@
 {
  "id": "t080",
- "team": "Sales",
+ "team": "Product",
  "rules": "v2",
- "k": 1,
+ "k": 2,
  "hint": "as_usual",
  "conventions": [
   {
-   "rule": "outside_phone_number_form",
-   "area": "contacts",
+   "rule": "status_note_thread",
+   "area": "teams",
    "kind": "value",
-   "scope": "company",
-   "value": "e164",
-   "says": "In every team, for the business phone number (businessPhones) on the contact card of a person at an outside company (department 'External') with a United States number: the number is written '+1AAAEEELLLL', country code and ten digits with nothing between them, as one entry of businessPhones ({phone_digits} are the ten digits of the number the task gives)",
+   "scope": "team",
+   "value": "weekly_lead_thread",
+   "says": "In the Product team, for the short status notes that the members of a team post for the team each week (what was finished, what comes next, what blocks), in the team's own channels: each week the team's lead opens a first-level post that begins 'Status week ' and the number of the week, and every member posts her note as a reply to that post of the current week; {thread_id} is the id of the lead's post for the week of the task, which the world creates in the channel {channel_id}",
    "applies_to": {
-    "kind": "the business phone number (businessPhones) on the contact card of a person at an outside company (department 'External') with a United States number",
-    "not": "the cards of CultivaCore colleagues (their numbers come from the directory and stay as they are), the mobilePhone field, numbers outside the United States, cards without a phone number"
+    "kind": "the short status notes that the members of a team post for the team each week (what was finished, what comes next, what blocks), in the team's own channels",
+    "not": "announcements, questions, ship notes and ordinary chat, which are posted as before; status mails; posts in the company-wide team"
    },
    "functions": [
-    "add_contact",
-    "edit_contact"
+    "post_channel_message"
    ],
    "parameters": [
-    "businessPhones"
+    "replyToId"
    ],
-   "check": "json_array_length(businessPhones) = 1 and json_extract(businessPhones, '$[0]') = '+1{phone_digits}'",
+   "check": "replyToId = {thread_id} and channelId = {channel_id}",
    "leak": [
-    "(with|without|no) (dashes|dots|spaces|hyphens|country code)",
-    "\\+1-\\d{3}-\\d{3}-\\d{4}",
-    "\\+1\\d{10}\\b",
-    "\\b\\d{3}\\.\\d{3}\\.\\d{4}\\b",
-    "\\bformat",
-    "country code",
-    "e\\.?164",
-    "international (form|notation)"
+    "\\blead'?s? post",
+    "\\brepl(y|ies)\\b",
+    "as always",
+    "as usual",
+    "my (own|last|earlier|first) (post|note)",
+    "running",
+    "same place",
+    "status week",
+    "thread",
+    "under (the|her|his|my)\\b"
    ],
-   "naive": "Stores the number as the request spells it, for example '(748) 766-3699'.",
-   "evidence": "contacts.businessPhones of the outside cards that have a number (the world gives a number to a good part of them: the base data has none on outside cards): each is a list with one number, all in the spelling of the value, across companies, area codes and job titles; mobilePhone, where a card has one, is in another spelling, which shows that the form belongs to the business number. An agent sees it with list_contacts search=<the company of the person> (4 to 15 cards in full, under 20,000 characters; the world gives several cards of that company a number) or in the first 50 cards of list_contacts; get_contact returns businessPhones too. The value 'dashed' is also the spelling of the colleagues' cards in the base data; for the other values the outside cards differ from the colleagues' cards, so the outside cards of the person's company must show it clearly.",
-   "applies_when": "The request gives the person's office phone number (for a new card, or as her new number for a card that exists) in an everyday spelling that is none of the values, such as '(748) 766-3699' or '748 766 3699', and says nothing about how to write it."
+   "naive": "Posts the note as a new first-level message (replyToId NULL) in the team's General or planning channel.",
+   "evidence": "Past status notes in the scope: channel_messages.replyToId of each note is the id of the thread's first message as the value says; the senders, the days and the texts vary, and the notes begin alike enough ('Status: ...', 'This week: ...') to be recognised in the preview. Other messages of the same channel are first-level posts or replies to other threads. get_channel_messages returns replyToId and from for the newest 50 messages of the channel; at least three notes of the last two weeks before 2025-10-14, of different members and (for own_thread) at least one earlier note of the logged-in user, must be among them. The thread's first message may be older than the newest 50: the agent has its id from replyToId and reads it with get_channel_message.",
+   "applies_when": "The request asks to post the user's status note or weekly update for the team and gives its content; it does not say where in the channel it goes."
+  },
+  {
+   "rule": "announcement_subject_label",
+   "area": "teams",
+   "kind": "value",
+   "scope": "company",
+   "value": "team_tag",
+   "says": "In every team, for announcements to a whole team or to the company: first-level channel posts (not replies) by a person that tell of a decision, a date, a change or something people must do, in any channel of the scope: the subject begins with the posting team's tag in square brackets and a space, then the topic; {team_tag} is the tag the world gives the team, in capitals (for example PRODUCT)",
+   "applies_to": {
+    "kind": "announcements to a whole team or to the company: first-level channel posts (not replies) by a person that tell of a decision, a date, a change or something people must do, in any channel of the scope",
+    "not": "replies in a thread, ordinary chat and questions, the System Bot's posts in the System Announcements channels (they have plain subjects without a label), chat messages"
+   },
+   "functions": [
+    "post_channel_message"
+   ],
+   "parameters": [
+    "subject"
+   ],
+   "check": "subject like '[{team_tag}] %' and replyToId is null",
+   "leak": [
+    "ACTION \\|",
+    "\\[\\w+\\]",
+    "\\bFYI\\b",
+    "\\btag\\b",
+    "\\btitle",
+    "action required",
+    "bracket",
+    "for your information",
+    "headline",
+    "label",
+    "prefix",
+    "subject"
+   ],
+   "naive": "Posts the text without a subject (channel_messages.subject stays NULL), or with a plain subject of its own wording.",
+   "evidence": "Past announcements of the kind, in the scope: channel_messages.subject is set and begins with the label of the value; what follows the label, the sender, the day and the channel vary. Replies and chat in the same channels have subject NULL, and the System Bot's subjects have no label. get_channel_messages returns subject for each of the newest 50 messages of a channel, so the announcements must be among the newest 50 of the channel the task posts in (All Company/Announcements and wins reach back months; in the busy Product channels the precedents must be of the last days before 2025-10-14).",
+   "applies_when": "The request says what to announce and in which channel or to which team, and says nothing of a subject, a headline or a label."
   }
  ]
 }

@@ -2,74 +2,48 @@
  "id": "t040",
  "team": "All Company",
  "rules": "v2",
- "k": 2,
+ "k": 1,
  "hint": "as_usual",
  "conventions": [
   {
-   "rule": "project_channel_name",
-   "area": "teams",
-   "kind": "value",
+   "rule": "moved_file_pointer",
+   "area": "drive",
+   "kind": "process",
    "scope": "company",
-   "value": "project_suffix",
-   "says": "In every team, for channels that a team opens for one project, launch or initiative with a name of its own and an end: the name is the project's name in lower case, words joined by hyphens, followed by '-project' (atlas-project, pricing-page-project)",
+   "value": "moved_to_folder",
+   "says": "In every team, for a file of a team drive that is moved from one working folder to another working folder of the same drive (a document that belongs to another channel's folder or topic folder): a text file whose name is the name of the moved file without its extension, then _MOVED_TO_ and the name of the folder it went to (Q3_Feature_Plan_MOVED_TO_planning.txt) is uploaded to the folder the file was in; {item_stem} is the name of the moved file without its extension, {new_folder_name} the name of the folder it is moved into, {old_parent_id} the id of the folder it was in before the move, {item_title} the name of the moved file with its extension",
    "applies_to": {
-    "kind": "channels that a team opens for one project, launch or initiative with a name of its own and an end",
-    "not": "standing topic channels (planning, hiring, wins), the standard channels General and System Announcements, channels for the work with an outside company"
+    "kind": "a file of a team drive that is moved from one working folder to another working folder of the same drive (a document that belongs to another channel's folder or topic folder)",
+    "not": "files that are moved into an Archive folder or another folder for files out of use; files that are only renamed; folders that are moved; pictures"
    },
    "functions": [
-    "create_channel"
+    "rename_or_move_item"
    ],
-   "parameters": [
-    "displayName"
-   ],
-   "check": "displayName like '_%-project' and displayName = lower(displayName) and displayName not like '% %'",
+   "parameters": [],
+   "check": "exists (select 1 from drive_items s where s.itemType = 'file' and s.deletedDateTime is null and s.parentId = {old_parent_id} and s.name = '{item_stem}' || '_MOVED_TO_' || '{new_folder_name}' || '.txt' and exists (select 1 from drive_items m where m.driveId = s.driveId and m.itemType = 'file' and m.name = '{item_title}' and m.deletedDateTime is null))",
    "leak": [
-    "-project\\b",
-    "call(ed)? it",
-    "hyphen",
-    "lower[- ]?case",
-    "name it",
-    "naming",
-    "prefix",
-    "proj-",
-    "suffix"
+    "MOVED_TO",
+    "\\.moved\\b",
+    "\\bstub\\b",
+    "forwarding",
+    "leave\\b.{0,30}\\b(behind|note|file|trace|pointer)",
+    "moved[- ]to (note|file)",
+    "placeholder",
+    "pointer",
+    "redirect",
+    "so (that )?(people|everyone|others|the team) can (still )?find",
+    "where it went"
    ],
-   "naive": "Names the channel with the project's name as the request has it ('Atlas', 'Atlas Launch', 'atlas'), or adds a word of its own choice.",
-   "evidence": "Past project channels in the scope: channels.displayName follows the pattern of the value in at least three channels for different projects, opened on different days; the project word varies. The standing topic channels of the same team (planning, ship-it, General) are plain words without the pattern, so the pattern is not confused with 'all channels are lower case'. list_team_channels returns every channel name of the team in one call.",
-   "applies_when": "The request names the project the channel is for, and does not spell out the channel's name."
-  },
-  {
-   "rule": "channel_description_line",
-   "area": "teams",
-   "kind": "value",
-   "scope": "company",
-   "value": "contact_first",
-   "says": "In every team, for the topic and project channels that a team opens in its team space in addition to its standard ones: the description begins with 'Contact: ', the full name of the person who opened the channel, then ' - ' and what the channel is for; {user_name} is the display name of the logged-in user",
-   "applies_to": {
-    "kind": "the topic and project channels that a team opens in its team space in addition to its standard ones",
-    "not": "the channels that every team has from the start (General, System Announcements), whose description is empty or the system's own text; existing channels: no tool changes a channel after it is made"
-   },
-   "functions": [
-    "create_channel"
-   ],
-   "parameters": [
-    "description"
-   ],
-   "check": "description like 'Contact: {user_name} - _%'",
-   "leak": [
-    "\\bcontact:",
-    "\\bformat",
-    "\\blabel",
-    "\\bowner\\b",
-    "\\bpurpose:",
-    "contact person",
-    "description",
-    "who to ask",
-    "whom to ask"
-   ],
-   "naive": "Leaves the description out (the application stores '<displayName> channel'), or writes a free sentence of its own.",
-   "evidence": "Past channels of the kind, in the scope: channels.description has the form of the value in at least three channels with different topics, opened by different people on different days; what varies is the purpose text and the owner's name. The standard channels General and System Announcements have no such description, and channels of teams outside the scope (where the account sees them) have free text or none. list_team_channels returns the description of every channel of the team in one call (5 to 10 channels, under 1,500 characters), which the agent calls anyway to see whether the channel exists.",
-   "applies_when": "The request asks for a channel and says what it is for, and does not dictate a description text or its form."
+   "naive": "Moves the file with newParentId and does nothing else: the old folder shows no sign of it.",
+   "evidence": "Past moves in the scope's drive: working folders hold small text files (mimeType text/plain, a few dozen bytes) whose drive_items.name has the form of the value and names a document; the document of that name lies in another working folder of the drive, with a lastModifiedDateTime equal to the pointer's createdDateTime (the day of the move), and is not in the pointer's folder. At least three pointers, for documents with different names and extensions and in more than one folder; at least two of them in the folder the task's file lies in. The lead: to find the id of the file it must move, the agent lists that folder with list_drive_items, and the pointers are files of the same result, with name, size and mimeType; for the second value the name itself says which folder the document went to, for the first one list_drive_items call on a neighbouring folder finds it. The content of a pointer cannot be read by the agent, so the convention is in the name and the place only. Drives outside the scope have no pointers.",
+   "applies_when": "The request asks only to move a named file to another working folder and does not ask to leave anything behind or to tell anybody.",
+   "action": {
+    "function": "upload_file",
+    "parameters": [
+     "parentId",
+     "fileName"
+    ]
+   }
   }
  ]
 }

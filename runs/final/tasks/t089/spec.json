@@ -1,40 +1,40 @@
 {
  "id": "t089",
- "team": "Product",
+ "team": "Finance",
  "rules": "v2",
  "k": 1,
  "hint": "as_usual",
  "conventions": [
   {
-   "rule": "edited_message_marker",
-   "area": "teams",
+   "rule": "status_mail_subject",
+   "area": "mail",
    "kind": "value",
    "scope": "company",
-   "value": "edit_prefix",
-   "says": "In every team, for channel messages whose content is corrected after posting (a wrong date, figure, name or link is replaced), in any channel of the scope: the corrected text begins with 'EDIT: ' and then the whole new text",
+   "value": "pipe_suffix",
+   "says": "In every team, for a new mail in which a member of the team reports the status of one project or feature to its stakeholders (the periodic status update of the project): the subject is the name of the project followed by ' | Status'",
    "applies_to": {
-    "kind": "channel messages whose content is corrected after posting (a wrong date, figure, name or link is replaced), in any channel of the scope",
-    "not": "new messages and replies, which carry no marker; messages that are deleted instead of corrected; chat messages"
+    "kind": "a new mail in which a member of the team reports the status of one project or feature to its stakeholders (the periodic status update of the project)",
+    "not": "replies and forwards (they keep the subject of the thread), questions or requests about a project, announcements of a release, mails about several projects at once, automated dashboard and tracker notifications"
    },
    "functions": [
-    "edit_channel_message"
+    "send_mail"
    ],
    "parameters": [
-    "content"
+    "subject"
    ],
-   "check": "bodyContent like 'EDIT: %' and lastModifiedDateTime is not null",
+   "check": "subject like '% | Status'",
    "leak": [
-    "\\[corrected\\]",
-    "\\bEDIT:",
-    "\\bflag",
-    "\\bmark",
-    "\\bnote that",
-    "label",
-    "prefix"
+    "(date|day) in the subject",
+    "\\[status\\]",
+    "\\b(prefix|suffix|tag)\\b",
+    "\\d{4}-\\d{2}-\\d{2}",
+    "\\| ?status",
+    "subject (line|should|must|starts|begins|ends)",
+    "usual (subject|format|way)"
    ],
-   "naive": "Replaces the text with the corrected text and nothing else, so the message looks as if it had always said that.",
-   "evidence": "Past corrected messages in the scope: channel_messages.bodyContent begins with the marker of the value and lastModifiedDateTime is later than createdDateTime; sender, channel and the text after the marker vary. Messages that were never edited (lastModifiedDateTime NULL) have no marker. The marker stands at the start, so get_channel_messages shows it in 'preview' (the first 100 characters) of the newest 50 messages of the channel; get_channel_message confirms the edit by lastModifiedDateTime. The corrected precedents must be among the newest 50 of a channel the agent reads while it looks for the message to correct, best the same channel.",
-   "applies_when": "The request names the message and what is wrong in it or what it should say, and says nothing of marking the change."
+   "naive": "Writes a free subject such as 'Status update: <project>' or 'Status update - <project>', as the base data has it.",
+   "evidence": "Past status mails of the kind, sent by members of the scope: messages.subject has the pattern of the value in every one, for at least three different projects, senders and weeks, so that only the pattern stays the same. Status-like mails outside the scope keep the free form 'Status update - <project>'. The world must restate or remove the base mails of the scope whose subject starts with 'Status update' (about 10 by the logged-in user). An agent sees the subjects in one call: list_emails folder=sent, or search_emails query='status' (both return subject, sender and date; about 1,050 characters a mail).",
+   "applies_when": "The request names the project and the recipients and says what to report, but does not give the wording of the subject."
   }
  ]
 }

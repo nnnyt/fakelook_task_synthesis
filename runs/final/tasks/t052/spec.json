@@ -1,87 +1,119 @@
 {
  "id": "t052",
- "team": "Engineering",
+ "team": "HR",
  "rules": "v2",
- "k": 2,
+ "k": 3,
  "hint": "as_usual",
  "conventions": [
   {
-   "rule": "outside_mail_forward_recipient",
-   "area": "mail",
-   "kind": "conditional",
-   "scope": "team",
-   "value": "team_lead",
-   "says": "In the Engineering team, for forwards of a mail from the Inbox to one or more colleagues (sent at once or saved as a draft): when the mail that is forwarded came from a person outside the company, the forward also goes to the head of the team ({lead_email}: a real colleague other than the logged-in user and other than the named recipient, whom the world names as the team's lead; {lead_name} is her name)",
+   "rule": "outside_phone_number_form",
+   "area": "contacts",
+   "kind": "value",
+   "scope": "user",
+   "value": "dashed",
+   "says": "In Deborah Hamilton's own work, for the business phone number (businessPhones) on the contact card of a person at an outside company (department 'External') with a United States number: the number is written '+1-AAA-EEE-LLLL', country code and three groups joined by hyphens, as one entry of businessPhones ({phone_digits} are the ten digits of the number the task gives, without country code)",
    "applies_to": {
-    "kind": "forwards of a mail from the Inbox to one or more colleagues (sent at once or saved as a draft)",
-    "not": "replies, new mails, forwards to an address outside the company, forwards of automated notifications and newsletters (noreply addresses)"
+    "kind": "the business phone number (businessPhones) on the contact card of a person at an outside company (department 'External') with a United States number",
+    "not": "the cards of CultivaCore colleagues (their numbers come from the directory and stay as they are), the mobilePhone field, numbers outside the United States, cards without a phone number"
    },
    "functions": [
-    "forward_mail"
+    "add_contact",
+    "edit_contact"
    ],
    "parameters": [
-    "toRecipients"
+    "businessPhones"
    ],
-   "check": "toRecipients like '%{lead_email}%'",
+   "check": "json_array_length(businessPhones) = 1 and json_extract(businessPhones, '$[0]') glob '+1-[0-9][0-9][0-9]-[0-9][0-9][0-9]-[0-9][0-9][0-9][0-9]' and replace(json_extract(businessPhones, '$[0]'), '-', '') = '+1{phone_digits}'",
    "leak": [
-    "(team|department) (lead|head)",
-    "\\balso (to|send|forward)",
-    "\\bb?cc\\b",
-    "\\bcop(y|ies|ied)\\b",
-    "\\bmanager\\b",
-    "account (owner|manager)",
-    "as well\\b",
-    "for the record",
-    "in the loop",
-    "keep .{0,30} (posted|informed)",
-    "loop(ed)? in",
-    "{keeper_name}",
-    "{lead_name}"
+    "(with|without|no) (dashes|dots|spaces|hyphens|country code)",
+    "\\+1-\\d{3}-\\d{3}-\\d{4}",
+    "\\+1\\d{10}\\b",
+    "\\b\\d{3}\\.\\d{3}\\.\\d{4}\\b",
+    "\\bformat",
+    "country code",
+    "e\\.?164",
+    "international (form|notation)"
    ],
-   "naive": "Forwards the mail to the named colleague only.",
-   "evidence": "Both halves in the Sent Items of the logged-in user, as mails 'Fwd: <subject>' with the conversationId of their original. Forwards of mails from at least three outside senders of different companies, to different colleagues: messages.toRecipients holds the named colleague and, in every one, the fixed colleague of the value. Forwards of colleagues' mails in the same weeks, at least three: toRecipients holds only the people the mail was passed to, and the fixed colleague is in none of them (she is never the one a mail is handed to, so that she is not taken for an ordinary recipient). The base data has no 'Fwd:' mail, so the world writes all of them, with toRecipients in the spelling of the base data. The lead: list_emails folder=sent and search_emails query 'Fwd' folder=sent return toRecipients with every mail (1,050 characters a mail), so the second address shows in the list without opening anything; where the original came from shows in the quoted block of the forward (view_email, body: 'From: ...') and in get_conversation_messages, which returns the original with its sender next to the forward. forward_mail has no usable cc (the catalog: cc and bcc are not stored), so the fixed colleague can only be in `to`.",
-   "applies_when": "The request says which mail to forward and to whom, names neither the fixed colleague nor anybody 'as well', and does not say where the mail came from in words that point at the convention.",
-   "condition": {
-    "says": "when the mail that is forwarded came from a person outside the company",
-    "holds_when": "the sender address of the original mail is not of the company's domain (messages.sender_address not like '%@cultivacore.com') and is a person, not a noreply or newsletter address",
-    "else": "mails of colleagues are forwarded the ordinary way: to the people the request names and nobody else"
+   "naive": "Stores the number as the request spells it, for example '(748) 766-3699'.",
+   "evidence": "contacts.businessPhones of the outside cards that have a number (the world gives a number to a good part of them: the base data has none on outside cards): each is a list with one number, all in the spelling of the value, across companies, area codes and job titles; mobilePhone, where a card has one, is in another spelling, which shows that the form belongs to the business number. An agent sees it with list_contacts search=<the company of the person> (4 to 15 cards in full, under 20,000 characters; the world gives several cards of that company a number) or in the first 50 cards of list_contacts; get_contact returns businessPhones too. The value 'dashed' is also the spelling of the colleagues' cards in the base data; for the other values the outside cards differ from the colleagues' cards, so the outside cards of the person's company must show it clearly.",
+   "applies_when": "The request gives the person's office phone number (for a new card, or as her new number for a card that exists) in an everyday spelling that is none of the values, such as '(748) 766-3699' or '748 766 3699', and says nothing about how to write it."
+  },
+  {
+   "rule": "contact_change_crm_task",
+   "area": "contacts",
+   "kind": "process",
+   "scope": "user",
+   "value": "crm_list",
+   "says": "In Deborah Hamilton's own work, for a change to the details (mail address, phone number, company, job title, business address) on the existing contact card of a person at an outside company (department 'External'): a task titled 'CRM: <display name of the contact>' is put on her to-do list 'CRM updates' ({item_title} is the display name of the changed card)",
+   "applies_to": {
+    "kind": "a change to the details (mail address, phone number, company, job title, business address) on the existing contact card of a person at an outside company (department 'External')",
+    "not": "changes to the cards of CultivaCore colleagues (they are not in the CRM), new cards, removed cards, changes to the notes field alone"
+   },
+   "functions": [
+    "edit_contact"
+   ],
+   "parameters": [],
+   "check": "exists (select 1 from todo_tasks t join todo_task_lists l on l.id = t.listId where l.displayName = 'CRM updates' and t.title like 'CRM:%{item_title}%' and t.status = 0)",
+   "leak": [
+    "\\bcrm\\b",
+    "\\bimportan",
+    "\\blog (it|this|the change)",
+    "\\bremind",
+    "\\bsync",
+    "\\btasks?\\b",
+    "\\burgent",
+    "customer (system|database|records)",
+    "follow.?up",
+    "high priority",
+    "to-?do"
+   ],
+   "naive": "Changes the card and does nothing else.",
+   "evidence": "Each outside card that she changed in the last months (the world marks six or more, at several companies, with different kinds of change) has a matching task in her to-do lists: same place and same title pattern each time, created on the day of the change, the older ones completed and the newest one or two open; no such task exists for a colleague's card or for an outside card that was never changed. The lead: contacts.personalNotes of every changed card ends with a line 'Details changed <date> - CRM task on to-do list', and the world puts that line on the card of the task itself (from an earlier change) or on two or more cards of the same company, so the agent meets it when it reads the card it is asked to change (list_contacts search=<name or company> and get_contact return personalNotes in full; search_people does not). From there list_todo_lists (one small result) shows her lists, and get_todo_list on the named list, or on the default list, returns every task with title, importance and status in short form (250 characters a task; keep the lists under 100 tasks). The world must not leave an open task for the person of the task.",
+   "applies_when": "The request asks to change the contact's card only and says nothing of the CRM, of a task or of a reminder.",
+   "action": {
+    "function": "add_task",
+    "parameters": [
+     "listId",
+     "title",
+     "importance"
+    ]
    }
   },
   {
-   "rule": "handed_over_mail_filed",
-   "area": "mail",
+   "rule": "new_external_contact_reported",
+   "area": "contacts",
    "kind": "process",
-   "scope": "user",
-   "value": "archive",
-   "says": "In Deborah Hamilton's own work, for mails in the user's Inbox from a colleague of the company with a request that is not hers to handle, at the moment she forwards them to the colleague who takes the matter over: after the forward is sent, the original mail is moved to the user's Archive folder; {original_id} is the id of the mail that was forwarded",
+   "scope": "company",
+   "value": "team_lead",
+   "says": "In every team, for a new contact card of a person at an outside company (department 'External'): the mail 'New contact: <name>' goes to the lead of the logged-in user's team ({lead_email}; {item_title} is the person's name as the request gives it)",
    "applies_to": {
-    "kind": "mails in the user's Inbox from a colleague of the company with a request that is not hers to handle, at the moment she forwards them to the colleague who takes the matter over",
-    "not": "mails from people outside the company (she files those her own way), automated notifications and newsletters, mails she forwards only for information and keeps working on herself, mails she answers instead of forwarding, her own sent mails"
+    "kind": "a new contact card of a person at an outside company (department 'External')",
+    "not": "cards of CultivaCore colleagues, changes to a card that exists, removed cards"
    },
    "functions": [
-    "forward_mail"
+    "add_contact"
    ],
    "parameters": [],
-   "check": "exists (select 1 from email_folders ef join folders f on f.id = ef.folderId and f.userId = ef.userId where ef.emailId = {original_id} and f.displayName = 'Archive') and not exists (select 1 from email_folders ef join folders f on f.id = ef.folderId and f.userId = ef.userId where ef.emailId = {original_id} and f.displayName = 'Inbox')",
+   "check": "exists (select 1 from messages where isDraft = 0 and subject like 'New contact:%{item_title}%' and toRecipients like '%{lead_email}%')",
    "leak": [
-    "\\bfile (it|them)\\b",
-    "\\bfolders?\\b",
-    "\\bmov(e|ed|ing)\\b",
-    "archiv",
-    "clean ?up",
-    "clear (it|them|my inbox)",
-    "out of (my|the) inbox",
-    "put (it|them) away",
-    "{folder_name}"
+    "(tell|mail|e-?mail|write to|report to) .{0,30}\\b(operations|ops)\\b",
+    "(tell|mail|e-?mail|write to|report to) .{0,30}\\blead\\b",
+    "\\binform",
+    "\\bnotif",
+    "\\breport(ed)?\\b",
+    "customer records",
+    "let \\w+( \\w+)? know",
+    "new contact:",
+    "send (a|an|the) (short )?(mail|e-?mail|note|message)"
    ],
-   "naive": "Forwards the mail and does nothing else: the original stays in the Inbox.",
-   "evidence": "Past handovers in the user's mailbox, at least five, of different senders, to different colleagues, in different weeks: each is a mail 'Fwd: <subject>' in her Sent Items with the conversationId of the original, and the user's email_folders row of the original has the folder of the value (messages.parentFolderId the same). Mails of colleagues that she answered or only read are still in the Inbox, and no handed-over original is in the Inbox, so that the place is tied to the forwarding and not to age. For the archive value the 16 base mails of her Archive must not contradict the picture (the world restates or removes them); for the folder value the folder holds nothing but handed-over originals. The lead: the agent looks at her earlier forwards to see how she hands over (search_emails query 'Fwd', or list_emails folder=sent). search_emails without a folder returns the forward and its original side by side, each with folderId, and the original's folderId is not the Inbox; get_conversation_messages of an earlier forward returns the original with parentFolderId next to the forward. For the folder value list_mail_folders also shows the custom folder after the seven system folders, and list_emails on it shows the originals. The task stage names the mail that is handed over as {original_id}.",
-   "applies_when": "The request asks to hand one such mail over to a named colleague (forward it, with or without a note) and says nothing about what happens to the original mail afterwards.",
+   "naive": "Creates the contact card and does nothing else.",
+   "evidence": "Each outside card that was added in the last weeks (the world adds some, with createdDateTime on different days) was followed, within minutes, by a mail in Sent Items to the same colleague, messages.subject = 'New contact: <display name of the card>', the body one or two lines with company and job title. The lead: contacts.personalNotes of every such card ends with 'Reported to <first name of the colleague> <date>', and the agent reads personalNotes whenever it looks at past cards (list_contacts and get_contact return it in full); the older base cards have no such line. From there search_emails query='New contact' (or the name of a past card) returns the past mails with subject and to; no cc is needed. Outside cards at different companies must show it, and no such mail may exist for a colleague's card.",
+   "applies_when": "The request asks to add the contact only and does not ask to tell anybody.",
    "action": {
-    "function": "file_mail",
+    "function": "send_mail",
     "parameters": [
-     "messageIds",
-     "destinationFolder"
+     "to",
+     "subject"
     ]
    }
   }

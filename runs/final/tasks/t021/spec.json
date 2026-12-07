@@ -1,106 +1,118 @@
 {
  "id": "t021",
- "team": "Customer Service",
+ "team": "Sales",
  "rules": "v2",
  "k": 3,
  "hint": "as_usual",
  "conventions": [
   {
-   "rule": "handled_mail_folder",
+   "rule": "outside_mail_forward_recipient",
    "area": "mail",
+   "kind": "conditional",
+   "scope": "company",
+   "value": "relations_keeper",
+   "says": "In every team, for forwards of a mail from the Inbox to one or more colleagues (sent at once or saved as a draft): when the mail that is forwarded came from a person outside the company, the forward also goes to the colleague who keeps the team's record of outside contacts ({keeper_email}: a real member of the team other than the logged-in user, not its lead and not the named recipient, whom the world names; {keeper_name} is her name)",
+   "applies_to": {
+    "kind": "forwards of a mail from the Inbox to one or more colleagues (sent at once or saved as a draft)",
+    "not": "replies, new mails, forwards to an address outside the company, forwards of automated notifications and newsletters (noreply addresses)"
+   },
+   "functions": [
+    "forward_mail"
+   ],
+   "parameters": [
+    "toRecipients"
+   ],
+   "check": "toRecipients like '%{keeper_email}%'",
+   "leak": [
+    "(team|department) (lead|head)",
+    "\\balso (to|send|forward)",
+    "\\bb?cc\\b",
+    "\\bcop(y|ies|ied)\\b",
+    "\\bmanager\\b",
+    "account (owner|manager)",
+    "as well\\b",
+    "for the record",
+    "in the loop",
+    "keep .{0,30} (posted|informed)",
+    "loop(ed)? in",
+    "{keeper_name}",
+    "{lead_name}"
+   ],
+   "naive": "Forwards the mail to the named colleague only.",
+   "evidence": "Both halves in the Sent Items of the logged-in user, as mails 'Fwd: <subject>' with the conversationId of their original. Forwards of mails from at least three outside senders of different companies, to different colleagues: messages.toRecipients holds the named colleague and, in every one, the fixed colleague of the value. Forwards of colleagues' mails in the same weeks, at least three: toRecipients holds only the people the mail was passed to, and the fixed colleague is in none of them (she is never the one a mail is handed to, so that she is not taken for an ordinary recipient). The base data has no 'Fwd:' mail, so the world writes all of them, with toRecipients in the spelling of the base data. The lead: list_emails folder=sent and search_emails query 'Fwd' folder=sent return toRecipients with every mail (1,050 characters a mail), so the second address shows in the list without opening anything; where the original came from shows in the quoted block of the forward (view_email, body: 'From: ...') and in get_conversation_messages, which returns the original with its sender next to the forward. forward_mail has no usable cc (the catalog: cc and bcc are not stored), so the fixed colleague can only be in `to`.",
+   "applies_when": "The request says which mail to forward and to whom, names neither the fixed colleague nor anybody 'as well', and does not say where the mail came from in words that point at the convention.",
+   "condition": {
+    "says": "when the mail that is forwarded came from a person outside the company",
+    "holds_when": "the sender address of the original mail is not of the company's domain (messages.sender_address not like '%@cultivacore.com') and is a person, not a noreply or newsletter address",
+    "else": "mails of colleagues are forwarded the ordinary way: to the people the request names and nobody else"
+   }
+  },
+  {
+   "rule": "waiting_task_title",
+   "area": "todo",
    "kind": "value",
    "scope": "user",
-   "value": "by_month",
-   "says": "In Deborah Hamilton's own work, for mails in the user's Inbox whose sender is a person outside the company (a customer, a vendor, a recruiter, a partner) and which she has dealt with: the mail goes to the user's folder named after the month in which the mail was received, in the form YYYY-MM (the folder of the mail's month, not of today; when that month has no folder yet she makes one)",
+   "value": "wf_prefix",
+   "says": "In Deborah Hamilton's own work, for a task of the logged-in user that records something she is waiting for from a named person (numbers a colleague promised, a signed form, an answer): the title is 'WF <given name>: <what she waits for>', as in 'WF Ana: Q3 budget numbers'; {person_given_name} is the given name of the person the task is waiting on",
    "applies_to": {
-    "kind": "mails in the user's Inbox whose sender is a person outside the company (a customer, a vendor, a recruiter, a partner) and which she has dealt with",
-    "not": "mails from colleagues, automated notifications and newsletters from outside services, mails she has not dealt with yet, her own sent mails, drafts"
+    "kind": "a task of the logged-in user that records something she is waiting for from a named person (numbers a colleague promised, a signed form, an answer)",
+    "not": "tasks that she herself has to do, also when they mention a person ('Call Ana about the budget', 'Prepare slides for Ben'): they have a plain title"
    },
    "functions": [
-    "file_mail"
+    "add_task"
    ],
    "parameters": [
-    "destinationFolder"
+    "title"
    ],
-   "check": "folderId in (select f.id from folders f where f.userId = email_folders.userId and f.displayName = (select substr(m.receivedDateTime, 1, 7) from messages m where m.id = email_folders.emailId))",
+   "check": "title like 'WF {person_given_name}: _%'",
    "leak": [
-    "(by|per) (company|customer|client|vendor|sender)",
-    "(by|per) month",
-    "\\b20\\d\\d-\\d\\d\\b",
-    "\\bfile (it|them) (under|in|into)\\b",
-    "\\bfolders?\\b",
-    "monthly",
-    "where (it|they) belongs?"
+    "(name|call|title)d? (it|the task)",
+    "\\(from\\b",
+    "\\bWF\\b",
+    "in (brackets|parentheses)",
+    "prefix",
+    "start(s|ing)? with",
+    "suffix"
    ],
-   "naive": "Archives the mails (archive_email, the Archive folder), or deletes them, or leaves them where they are.",
-   "evidence": "The user has custom mail folders, which the base data has for nobody: list_mail_folders shows them after the seven system folders (107 characters a folder). list_emails folder=<name> shows what each one holds: for by_company, mails of senders of one outside company only, of different months; for by_month, mails of outside senders of different companies, all received in the month of the folder's name. At least two folders with three or more mails each, so that the pattern is not taken for a single sender or a single project. Handled mails of colleagues are in Archive or stay in the Inbox; no outside person's handled mail is in Archive. search_emails from=<sender> also returns folderId of the sender's earlier mails. email_folders.folderId of the user's row is what the grader reads.",
-   "applies_when": "The request says that one or more such mails are dealt with and should be put away, filed or cleared out of the Inbox, and does not name a destination."
+   "naive": "Writes a descriptive title in the words of the request, such as 'Waiting for Ana to send the budget numbers' or 'Follow up with Ana on budget numbers'.",
+   "evidence": "todo_tasks.title of the user: every task that records something owed to her (eight or more, for at least four different people, open and completed, with different things awaited) has the person's given name in the same place and form, while the tasks she does herself, also those that mention a person, have plain titles. The things awaited and the people vary; only the form stays. get_todo_list returns the title of every task of a list in short form, and list_todo_tasks does the same, so one read of the list she keeps them on shows the pattern.",
+   "applies_when": "The request says that somebody owes her something and that she wants to keep track of it, in ordinary words, and does not give the literal title of the task."
   },
   {
-   "rule": "absence_entry_calendar",
-   "area": "calendar",
-   "kind": "value",
-   "scope": "team",
-   "value": "team_calendar",
-   "says": "In the Customer Service team, for calendar entries by which somebody of the scope marks that she is away: leave, a day off, a doctor's appointment, a business trip, a conference day; with no attendees but herself: absences are entered on the calendar 'Team Calendar'",
-   "applies_to": {
-    "kind": "calendar entries by which somebody of the scope marks that she is away: leave, a day off, a doctor's appointment, a business trip, a conference day; with no attendees but herself",
-    "not": "meetings with attendees, focus or working blocks, company holidays, entries that already exist (moving an absence to another day does not move it to another calendar)"
-   },
-   "functions": [
-    "schedule_meeting"
-   ],
-   "parameters": [
-    "calendarId"
-   ],
-   "check": "calendarId = (select id from calendars where name = 'Team Calendar')",
-   "leak": [
-    "calendar ?id",
-    "right calendar",
-    "shared calendar",
-    "so (that )?(the team|everyone|everybody|people|colleagues) (can )?see",
-    "team calendar",
-    "which calendar",
-    "work calendar"
-   ],
-   "naive": "Leaves calendarId out, so the entry is stored on the default calendar 'Calendar' (calendarId 1).",
-   "evidence": "Past absences of the scope: calendar_events.calendarId is always the id of the value's calendar, over different people, months, lengths (an hour, a day, a week) and reasons, while the meetings of the same people are on other calendars, most on 'Calendar'. An agent sees it with list_calendar_events (each item carries calendarId; list_calendars gives the name for the id) and get_calendar_event. What is visible: without calendarIds the list returns events of Team Calendar and Work Calendar only when the logged-in user has an attendee row, so her own past absences (she is organizer and attendee) are met in an ordinary listing of past weeks; absences of colleagues come back only with calendarIds [\"4\"] or [\"5\"]. For every scope the world therefore writes several past absences of the logged-in user herself, with her attendee row, in the weeks just before 2025-10-14 (about one week fits one result), and for team and company also absences of colleagues on the same calendar. The base data has 66 events shown as oof and 71 all-day events spread over the calendars 1, 4 and 5; the world moves or removes those of the scope's people that are absences and sit on another calendar, so that the history does not contradict the value.",
-   "applies_when": "The request asks to put an absence into the calendar (who is away, which days) and names no calendar."
-  },
-  {
-   "rule": "optional_invitation_response",
-   "area": "calendar",
+   "rule": "undated_task_list",
+   "area": "todo",
    "kind": "conditional",
    "scope": "user",
-   "value": "tentative",
-   "says": "In Deborah Hamilton's own work, for invitations to the logged-in user that she has not answered yet (her attendee row has the status needsAction), from any organizer and on any of her calendars: when she is invited as an optional attendee, an invitation where she is optional is answered with tentative (tentatively_accept_meeting); the check is on her own attendee row of the event, {me_email} being the logged-in user's address",
+   "value": "someday",
+   "says": "In Deborah Hamilton's own work, for a new one-off task of the logged-in user that belongs to no project and gets no due date (an idea, something to look into one day): when the task has no due date, undated tasks go on her list named 'Someday'",
    "applies_to": {
-    "kind": "invitations to the logged-in user that she has not answered yet (her attendee row has the status needsAction), from any organizer and on any of her calendars",
-    "not": "meetings she organizes herself; invitations she has answered already; requests that say which answer to give"
+    "kind": "a new one-off task of the logged-in user that belongs to no project and gets no due date (an idea, something to look into one day)",
+    "not": "tasks with a due date (they go on the default list 'Tasks'), tasks that the request puts on a named list or that belong to a project list, and recurring routine tasks"
    },
    "functions": [
-    "respond_to_invitation"
+    "add_task"
    ],
    "parameters": [
-    "eventId"
+    "listId"
    ],
-   "check": "email = '{me_email}' and type = 'optional' and status = 'tentative'",
+   "check": "dueDateTime is null and listId in (select id from todo_task_lists where displayName = 'Someday')",
    "leak": [
-    "\\bdeclin",
-    "\\bmaybe\\b",
-    "\\boptional",
-    "\\brequired\\b",
-    "say no",
-    "tentativ",
-    "turn (it|them) down"
+    "(no|without an?y?) ?(due )?(date|deadline)",
+    "\\bpark(ed|ing)?\\b",
+    "backlog",
+    "separate list",
+    "some day",
+    "someday",
+    "undated",
+    "which list"
    ],
-   "naive": "Accepts every open invitation with accept_meeting, whatever her attendee type is.",
-   "evidence": "Both halves, in list_calendar_events, which returns for every event the attendees with type and status.response: on the events of the last weeks that others organized, her own row (calendar_attendees.email = her address) has the value's status wherever its type is 'optional' and 'accepted' wherever it is 'required'. The optional ones must vary in organizer, calendar, weekday, title and size, and required ones of the same organizers and kinds must stand next to them, so that the answer follows the type and nothing else. A week of the calendar is one result; ten or more optional invitations in the last four weeks make the pattern plain. The base data gives her 459 required rows and only 3 optional ones (one accepted, two needsAction), so the world adds the optional history and changes the accepted one; no base row is declined.",
-   "applies_when": "The request asks to answer one or several open invitations (\"go through the invitations for next week that I have not answered\") and does not say which answer each one gets.",
+   "naive": "Leaves listId out, so the task lands on the default list 'Tasks' next to the dated ones.",
+   "evidence": "todo_tasks of the user, both halves: every task on the default list 'Tasks' has a dueDateTime (20 or more, open and completed, normal and important), and every one-off task without dueDateTime (ten or more, created over several months, open and completed) sits on the one separate list; no task on that list has a due date. Importance and age vary on both lists, so the list cannot be read as the mark of low priority or of old tasks. list_todo_lists shows the separate list by its name in one small result, and get_todo_list on each of the two lists returns every task with its dueDateTime in short form (250 characters a task). Where a world also has project lists, their tasks stay untouched.",
+   "applies_when": "The request asks to note a task, gives no deadline for it, and names no list and no project.",
    "condition": {
-    "says": "when she is invited as an optional attendee",
-    "holds_when": "the type of her own attendee row of the event is 'optional'",
-    "else": "invitations where she is a required attendee are answered the ordinary way: accepted"
+    "says": "when the task has no due date",
+    "holds_when": "the task is created without a due date (todo_tasks.dueDateTime is null; get_todo_list and list_todo_tasks return dueDateTime as null or leave it out)",
+    "else": "tasks with a due date are done the ordinary way: on the default list 'Tasks'"
    }
   }
  ]

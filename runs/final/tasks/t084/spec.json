@@ -1,45 +1,45 @@
 {
  "id": "t084",
- "team": "All Company",
+ "team": "HR",
  "rules": "v2",
  "k": 1,
  "hint": "as_usual",
  "conventions": [
   {
-   "rule": "announcement_subject_label",
-   "area": "teams",
+   "rule": "project_mail_folder_name",
+   "area": "mail",
    "kind": "value",
-   "scope": "team",
-   "value": "fyi_action",
-   "says": "In the All Company team, for announcements to a whole team or to the company: first-level channel posts (not replies) by a person that tell of a decision, a date, a change or something people must do, in any channel of the scope: the subject begins with 'ACTION | ' when the announcement asks people to do something and with 'FYI | ' when it only informs, then the topic",
+   "scope": "user",
+   "value": "numbered",
+   "says": "In Deborah Hamilton's own work, for the mail folders the user makes for a project or an initiative of her own work (a launch, a migration, a study), one folder a project: the folder name is the next free two-digit running number, a space and the project's name ('05 Atlas' after '04 Harbor'); {next_number} is that number with two digits, which the world fixes by the folders it creates, {project_name} the name of the project in the request",
    "applies_to": {
-    "kind": "announcements to a whole team or to the company: first-level channel posts (not replies) by a person that tell of a decision, a date, a change or something people must do, in any channel of the scope",
-    "not": "replies in a thread, ordinary chat and questions, the System Bot's posts in the System Announcements channels (they have plain subjects without a label), chat messages"
+    "kind": "the mail folders the user makes for a project or an initiative of her own work (a launch, a migration, a study), one folder a project",
+    "not": "the seven system folders; folders for an outside company's correspondence or for a month; folders for handed-over or waiting mails; to-do lists and drive folders of the same project"
    },
    "functions": [
-    "post_channel_message"
+    "make_folder"
    ],
    "parameters": [
-    "subject"
+    "displayName"
    ],
-   "check": "(subject like 'ACTION | %' or subject like 'FYI | %') and replyToId is null",
+   "check": "displayName = '{next_number} {project_name}'",
    "leak": [
-    "ACTION \\|",
-    "\\[\\w+\\]",
-    "\\bFYI\\b",
-    "\\btag\\b",
-    "\\btitle",
-    "action required",
-    "bracket",
-    "for your information",
-    "headline",
-    "label",
+    "\\b0\\d\\b",
+    "\\bnext (free|number)",
+    "\\bproj\\b",
+    "call(ed)? it",
+    "in (order|sequence)",
+    "like the (other|rest)",
+    "name(d)? it",
+    "number(ed|ing)?\\b",
     "prefix",
-    "subject"
+    "proj -",
+    "usual (name|naming|way)",
+    "{next_number}"
    ],
-   "naive": "Posts the text without a subject (channel_messages.subject stays NULL), or with a plain subject of its own wording.",
-   "evidence": "Past announcements of the kind, in the scope: channel_messages.subject is set and begins with the label of the value; what follows the label, the sender, the day and the channel vary. Replies and chat in the same channels have subject NULL, and the System Bot's subjects have no label. get_channel_messages returns subject for each of the newest 50 messages of a channel, so the announcements must be among the newest 50 of the channel the task posts in (All Company/Announcements and wins reach back months; in the busy Product channels the precedents must be of the last days before 2025-10-14).",
-   "applies_when": "The request says what to announce and in which channel or to which team, and says nothing of a subject, a headline or a label."
+   "naive": "Names the folder with the bare name of the project ('Atlas').",
+   "evidence": "The user has custom mail folders for earlier projects, which the base data has for nobody: list_mail_folders returns them after the seven system folders, in the order they were made (107 characters a folder, the whole list in one call). At least four project folders, of projects whose names appear in her mails, each with a few mails of that project in it (list_emails folder=<name>), all with the form of the value in folders.displayName; one or two custom folders that are not for a project (a company, 'Receipts') have plain names, so that the form is tied to projects and not to every folder. For numbered, the numbers run without a gap in the order of creation (01, 02, 03, 04, ...), so that the next one is plain. The agent meets the list anyway: no tool renames or deletes a mail folder and a second folder of the same name is made without an error, so it has every reason to call list_mail_folders before it makes one.",
+   "applies_when": "The request asks for a mail folder for a named project and gives the name of the project, not the name of the folder."
   }
  ]
 }

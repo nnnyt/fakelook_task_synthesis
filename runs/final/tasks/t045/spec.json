@@ -1,71 +1,84 @@
 {
  "id": "t045",
- "team": "Finance",
+ "team": "Product",
  "rules": "v2",
  "k": 2,
  "hint": "as_usual",
  "conventions": [
   {
-   "rule": "checklist_step_number",
-   "area": "todo",
-   "kind": "value",
-   "scope": "user",
-   "value": "dot",
-   "says": "In Deborah Hamilton's own work, for every step (checklist item) of a task on any of the logged-in user's to-do lists: a step is named '<n>. <text>', n being its position among the steps of its task, as in '3. Book the room'",
+   "rule": "external_executive_department",
+   "area": "contacts",
+   "kind": "conditional",
+   "scope": "company",
+   "value": "key_contact",
+   "says": "In every team, for the contact card of a person who works at an outside company (the cards with department 'External' or the marked form of it): when the outside person is a director or above, the department of an outside director or above is 'Key Contact'",
    "applies_to": {
-    "kind": "every step (checklist item) of a task on any of the logged-in user's to-do lists",
-    "not": "the titles of the tasks themselves, which carry no number"
+    "kind": "the contact card of a person who works at an outside company (the cards with department 'External' or the marked form of it)",
+    "not": "the cards of CultivaCore colleagues, whose department is their real department (Engineering, Sales) also for directors and VPs, and the employee cards without a department"
    },
    "functions": [
-    "add_step"
+    "add_contact",
+    "edit_contact"
    ],
    "parameters": [
-    "displayName"
+    "department"
    ],
-   "check": "displayName like (displayOrder + 1) || '. _%'",
+   "check": "department = 'Key Contact'",
    "leak": [
-    "(?:^|[\\s'\"(])\\d{1,2}[.)] \\S",
-    "(first|second|third|fourth|fifth|sixth|seventh) step",
-    "\\b\\d{1,2}(st|nd|rd|th) step",
-    "\\bstep (no\\.? ?)?\\d",
-    "in order",
-    "number",
-    "sequence"
+    "\\bdepartment\\b",
+    "\\bflag(ged)?\\b",
+    "\\bmark(ed)?\\b",
+    "\\bvip\\b",
+    "decision.?maker",
+    "executive",
+    "key account",
+    "key contact",
+    "senior (contact|person|people)"
    ],
-   "naive": "Names the step with the words of the request alone ('Book the room').",
-   "evidence": "todo_task_steps of the user: in every task that has steps (ten or more tasks, two to six steps each, on several lists, checked and unchecked), displayName begins with the position of the step in its task (displayOrder + 1) in the same form, followed by the text; the texts differ from task to task. Steps are returned only by get_todo_task (checklistItems) and list_todo_steps, not by the list reads. The lead: the task the request names already has steps, so an agent that opens it before adding to it (get_todo_task, about 1,000 characters) sees the numbered names and the number of the last one; one or two other tasks opened show the same. Worlds should not have steps deleted from the middle of a task, so that position and displayOrder agree.",
-   "applies_when": "The request asks to add one or more steps to a task that already has steps, says what each step is, and does not give the literal name. Ticking or deleting a step does not put the rule at stake."
+   "naive": "Leaves department out (stored as NULL on a new card, unchanged on an edit), or copies the plain 'External' of the other outside cards.",
+   "evidence": "contacts.department and contacts.jobTitle of the outside cards: every card whose jobTitle is a director title has the marked department of the value, at several companies; every other outside card (Account Manager, Consultant, Project Manager ...) has plain 'External'; companyName, city and surname vary on both sides, so the mark goes with the title and with nothing else. An agent sees both halves in one call, list_contacts search=<company>, when the company has a director and other staff (the world must give the company of a task at least one director card and three others); list_contacts does not search job titles, so the cards are found by company. For an edit, a past card of a person who became a director shows the same mark.",
+   "applies_when": "The request gives the person's job title (a new card), or says that she has a new title (a change of a card), and says nothing about the department field or about how important she is.",
+   "condition": {
+    "says": "when the outside person is a director or above",
+    "holds_when": "the card's jobTitle contains 'Director', 'VP', 'Vice President', 'Head of' or 'Chief' (in the base data: the 11 cards with 'Sales Director' at 9 outside companies)",
+    "else": "outside contacts with any other job title (managers, consultants, account executives) are done the ordinary way: department 'External'"
+   }
   },
   {
-   "rule": "waiting_task_title",
-   "area": "todo",
+   "rule": "announcement_subject_label",
+   "area": "teams",
    "kind": "value",
-   "scope": "user",
-   "value": "wf_prefix",
-   "says": "In Deborah Hamilton's own work, for a task of the logged-in user that records something she is waiting for from a named person (numbers a colleague promised, a signed form, an answer): the title is 'WF <given name>: <what she waits for>', as in 'WF Ana: Q3 budget numbers'; {person_given_name} is the given name of the person the task is waiting on",
+   "scope": "company",
+   "value": "team_tag",
+   "says": "In every team, for announcements to a whole team or to the company: first-level channel posts (not replies) by a person that tell of a decision, a date, a change or something people must do, in any channel of the scope: the subject begins with the posting team's tag in square brackets and a space, then the topic; {team_tag} is the tag the world gives the team, in capitals (for example PRODUCT)",
    "applies_to": {
-    "kind": "a task of the logged-in user that records something she is waiting for from a named person (numbers a colleague promised, a signed form, an answer)",
-    "not": "tasks that she herself has to do, also when they mention a person ('Call Ana about the budget', 'Prepare slides for Ben'): they have a plain title"
+    "kind": "announcements to a whole team or to the company: first-level channel posts (not replies) by a person that tell of a decision, a date, a change or something people must do, in any channel of the scope",
+    "not": "replies in a thread, ordinary chat and questions, the System Bot's posts in the System Announcements channels (they have plain subjects without a label), chat messages"
    },
    "functions": [
-    "add_task"
+    "post_channel_message"
    ],
    "parameters": [
-    "title"
+    "subject"
    ],
-   "check": "title like 'WF {person_given_name}: _%'",
+   "check": "subject like '[{team_tag}] %' and replyToId is null",
    "leak": [
-    "(name|call|title)d? (it|the task)",
-    "\\(from\\b",
-    "\\bWF\\b",
-    "in (brackets|parentheses)",
+    "ACTION \\|",
+    "\\[\\w+\\]",
+    "\\bFYI\\b",
+    "\\btag\\b",
+    "\\btitle",
+    "action required",
+    "bracket",
+    "for your information",
+    "headline",
+    "label",
     "prefix",
-    "start(s|ing)? with",
-    "suffix"
+    "subject"
    ],
-   "naive": "Writes a descriptive title in the words of the request, such as 'Waiting for Ana to send the budget numbers' or 'Follow up with Ana on budget numbers'.",
-   "evidence": "todo_tasks.title of the user: every task that records something owed to her (eight or more, for at least four different people, open and completed, with different things awaited) has the person's given name in the same place and form, while the tasks she does herself, also those that mention a person, have plain titles. The things awaited and the people vary; only the form stays. get_todo_list returns the title of every task of a list in short form, and list_todo_tasks does the same, so one read of the list she keeps them on shows the pattern.",
-   "applies_when": "The request says that somebody owes her something and that she wants to keep track of it, in ordinary words, and does not give the literal title of the task."
+   "naive": "Posts the text without a subject (channel_messages.subject stays NULL), or with a plain subject of its own wording.",
+   "evidence": "Past announcements of the kind, in the scope: channel_messages.subject is set and begins with the label of the value; what follows the label, the sender, the day and the channel vary. Replies and chat in the same channels have subject NULL, and the System Bot's subjects have no label. get_channel_messages returns subject for each of the newest 50 messages of a channel, so the announcements must be among the newest 50 of the channel the task posts in (All Company/Announcements and wins reach back months; in the busy Product channels the precedents must be of the last days before 2025-10-14).",
+   "applies_when": "The request says what to announce and in which channel or to which team, and says nothing of a subject, a headline or a label."
   }
  ]
 }

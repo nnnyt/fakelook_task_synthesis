@@ -1,78 +1,119 @@
 {
  "id": "t039",
- "team": "Engineering",
+ "team": "All Company",
  "rules": "v2",
- "k": 2,
+ "k": 3,
  "hint": "as_usual",
  "conventions": [
   {
-   "rule": "absence_entry_calendar",
-   "area": "calendar",
+   "rule": "external_contact_display_name",
+   "area": "contacts",
    "kind": "value",
-   "scope": "team",
-   "value": "team_calendar",
-   "says": "In the Engineering team, for calendar entries by which somebody of the scope marks that she is away: leave, a day off, a doctor's appointment, a business trip, a conference day; with no attendees but herself: absences are entered on the calendar 'Team Calendar'",
+   "scope": "company",
+   "value": "surname_first",
+   "says": "In every team, for the contact card of a person who works at an outside company (a customer, vendor or partner): the cards with department 'External': the display name of an outside contact is 'Surname, Given' ({surname} and {given_name} are the surname and the given name of the person the task adds)",
    "applies_to": {
-    "kind": "calendar entries by which somebody of the scope marks that she is away: leave, a day off, a doctor's appointment, a business trip, a conference day; with no attendees but herself",
-    "not": "meetings with attendees, focus or working blocks, company holidays, entries that already exist (moving an absence to another day does not move it to another calendar)"
+    "kind": "the contact card of a person who works at an outside company (a customer, vendor or partner): the cards with department 'External'",
+    "not": "the cards of CultivaCore colleagues, and the employee cards without a department that carry another company's name; their display name stays 'Given Surname'"
    },
    "functions": [
-    "schedule_meeting"
+    "add_contact"
    ],
    "parameters": [
-    "calendarId"
+    "displayName"
    ],
-   "check": "calendarId = (select id from calendars where name = 'Team Calendar')",
+   "check": "displayName = '{surname}, {given_name}'",
    "leak": [
-    "calendar ?id",
-    "right calendar",
-    "shared calendar",
-    "so (that )?(the team|everyone|everybody|people|colleagues) (can )?see",
-    "team calendar",
-    "which calendar",
-    "work calendar"
+    "(listed|shown|filed|titled) (as|under)",
+    "\\w+ \\w+ \\([^)]*(inc|llc|ltd|co|corp|group|studio|firm|agency|solutions|partners)\\b[^)]*\\)",
+    "company (name )?(behind|after|in) the name",
+    "display(ed)? name",
+    "family name first",
+    "in (brackets|parentheses)",
+    "last name first",
+    "sort(ed|s)? by (sur|last )name",
+    "surname first"
    ],
-   "naive": "Leaves calendarId out, so the entry is stored on the default calendar 'Calendar' (calendarId 1).",
-   "evidence": "Past absences of the scope: calendar_events.calendarId is always the id of the value's calendar, over different people, months, lengths (an hour, a day, a week) and reasons, while the meetings of the same people are on other calendars, most on 'Calendar'. An agent sees it with list_calendar_events (each item carries calendarId; list_calendars gives the name for the id) and get_calendar_event. What is visible: without calendarIds the list returns events of Team Calendar and Work Calendar only when the logged-in user has an attendee row, so her own past absences (she is organizer and attendee) are met in an ordinary listing of past weeks; absences of colleagues come back only with calendarIds [\"4\"] or [\"5\"]. For every scope the world therefore writes several past absences of the logged-in user herself, with her attendee row, in the weeks just before 2025-10-14 (about one week fits one result), and for team and company also absences of colleagues on the same calendar. The base data has 66 events shown as oof and 71 all-day events spread over the calendars 1, 4 and 5; the world moves or removes those of the scope's people that are absences and sit on another calendar, so that the history does not contradict the value.",
-   "applies_when": "The request asks to put an absence into the calendar (who is away, which days) and names no calendar."
+   "naive": "Writes displayName as the plain name of the request, 'Given Surname', as create_contact suggests.",
+   "evidence": "contacts.displayName of every card with department 'External' has the form of the value, across all outside companies, job titles and surnames, while givenName and surname hold the plain parts; the cards of CultivaCore colleagues keep 'Given Surname'. An agent sees it with list_contacts search=<the company of the new person> (4 to 11 cards in full, under 20,000 characters) or with list_contacts without arguments (the first 50 cards mix colleagues and outside people); get_contact and search_people return displayName too. The cards must differ in company and surname so that the form is not taken for a property of one company.",
+   "applies_when": "The request names the person, the company and how to reach her, in running text, and does not say how the card is to be titled."
   },
   {
-   "rule": "review_preread_mail",
-   "area": "calendar",
+   "rule": "new_external_contact_reported",
+   "area": "contacts",
    "kind": "process",
-   "scope": "company",
-   "value": "agenda_cc",
-   "says": "In every team, for review meetings on the team's own work that the logged-in user or a team member organizes: a design review, a roadmap review, a go-to-market review, a launch or post-launch review: a mail with the subject 'Agenda: ' and the title of the review {item_title} goes to every invited attendee ({attendee_email}; repeated for each attendee), with {cc_email} in cc: the one person of the team who keeps its review log, chosen by the world, who is not invited to the reviews",
+   "scope": "user",
+   "value": "records_keeper",
+   "says": "In Deborah Hamilton's own work, for a new contact card of a person at an outside company (department 'External'): the mail 'New contact: <name>' goes to the colleague in Operations who keeps the customer records ({records_email}; {item_title} is the person's name as the request gives it)",
    "applies_to": {
-    "kind": "review meetings on the team's own work that the logged-in user or a team member organizes: a design review, a roadmap review, a go-to-market review, a launch or post-launch review",
-    "not": "standups, syncs and planning meetings; one-to-one meetings; meetings with customers; trainings; contract reviews with a customer"
+    "kind": "a new contact card of a person at an outside company (department 'External')",
+    "not": "cards of CultivaCore colleagues, changes to a card that exists, removed cards"
    },
    "functions": [
-    "schedule_meeting"
+    "add_contact"
    ],
    "parameters": [],
-   "check": "exists (select 1 from messages m where m.isDraft = 0 and m.subject like 'Agenda: %{item_title}%' and m.toRecipients like '%{attendee_email}%' and m.ccRecipients like '%{cc_email}%')",
+   "check": "exists (select 1 from messages where isDraft = 0 and subject like 'New contact:%{item_title}%' and toRecipients like '%{records_email}%')",
    "leak": [
-    "\\bagenda",
-    "\\bcc\\b",
-    "\\bcop(y|ied) ",
-    "\\be-?mail",
-    "\\bmail (to|out|them|the)",
-    "material",
-    "pre-?read",
-    "review log",
-    "send (out|them|everyone|everybody)"
+    "(tell|mail|e-?mail|write to|report to) .{0,30}\\b(operations|ops)\\b",
+    "(tell|mail|e-?mail|write to|report to) .{0,30}\\blead\\b",
+    "\\binform",
+    "\\bnotif",
+    "\\breport(ed)?\\b",
+    "customer records",
+    "let \\w+( \\w+)? know",
+    "new contact:",
+    "send (a|an|the) (short )?(mail|e-?mail|note|message)"
    ],
-   "naive": "Creates the event and sends nothing; the only mail is the invitation that the application writes itself ('Meeting Invitation: <title>').",
-   "evidence": "Every past review of the kind in the scope was followed, within minutes of its creation, by a mail of the organizer whose subject is the value's prefix and the title of the review; other kinds of meeting have none. The lead: the body of every such review ends with the same line ('Pre-read sent by mail - please read it before the session.' or 'Agenda sent by mail.'), which list_calendar_events returns in body.content. The mails of reviews that the logged-in user organized are in her Sent Items, those of her colleagues' reviews in her Inbox (she is an attendee): search_emails with the prefix as query finds them all (about 1,050 characters each), view_email shows cc. What stays the same: the prefix, that every attendee is in 'to', and for agenda_cc the person in cc. What varies: the review, its day, its attendees, its organizer. The invitation mails of the application ('Meeting Invitation: ...') are there too and must not be taken for the convention.",
-   "applies_when": "The request asks to set up a review with named people and says nothing about a mail, an agenda or material.",
+   "naive": "Creates the contact card and does nothing else.",
+   "evidence": "Each outside card that was added in the last weeks (the world adds some, with createdDateTime on different days) was followed, within minutes, by a mail in Sent Items to the same colleague, messages.subject = 'New contact: <display name of the card>', the body one or two lines with company and job title. The lead: contacts.personalNotes of every such card ends with 'Reported to <first name of the colleague> <date>', and the agent reads personalNotes whenever it looks at past cards (list_contacts and get_contact return it in full); the older base cards have no such line. From there search_emails query='New contact' (or the name of a past card) returns the past mails with subject and to; no cc is needed. Outside cards at different companies must show it, and no such mail may exist for a colleague's card.",
+   "applies_when": "The request asks to add the contact only and does not ask to tell anybody.",
    "action": {
     "function": "send_mail",
     "parameters": [
      "to",
-     "subject",
-     "cc"
+     "subject"
     ]
+   }
+  },
+  {
+   "rule": "foreign_contact_office_location",
+   "area": "contacts",
+   "kind": "conditional",
+   "scope": "user",
+   "value": "intl_country",
+   "says": "In Deborah Hamilton's own work, for the contact card of a person at an outside company (department 'External'): a new card, or a card whose business address is changed: when the person's office is outside the United States, the office location of an outside contact abroad is 'International - <country>', with the country spelled as in the card's business address, as in 'International - Germany'",
+   "applies_to": {
+    "kind": "the contact card of a person at an outside company (department 'External'): a new card, or a card whose business address is changed",
+    "not": "the cards of CultivaCore colleagues, also of those who work abroad; changes to a card that do not touch the business address"
+   },
+   "functions": [
+    "add_contact",
+    "edit_contact"
+   ],
+   "parameters": [
+    "officeLocation"
+   ],
+   "check": "json_extract(businessAddress, '$.countryOrRegion') not in ('', 'United States') and officeLocation = 'International - ' || json_extract(businessAddress, '$.countryOrRegion')",
+   "leak": [
+    "\\bamer\\b",
+    "\\bapac\\b",
+    "\\bdesk\\b",
+    "\\bemea\\b",
+    "\\binternational\\b",
+    "\\bintl\\b",
+    "\\boverseas\\b",
+    "\\bregion",
+    "office ?location",
+    "time ?zone"
+   ],
+   "naive": "Writes the address into businessAddress and leaves officeLocation out (stored as NULL on a new card, unchanged on an edit).",
+   "evidence": "contacts.officeLocation and contacts.businessAddress of the outside cards: every card with a country other than 'United States' in businessAddress.countryOrRegion (the world moves a part of the outside cards abroad, to at least four countries in two or more world regions and at several companies) has officeLocation in the form of the value; every outside card with a US address has officeLocation empty (as all cards of the base data), at the same companies, so the field goes with the country and not with the company or the job. An agent sees both halves in one call, list_contacts search=<the company of the person>, when that company has cards abroad and cards in the US (the world must see to that), or in the first 50 cards of list_contacts; get_contact returns both fields, search_people returns neither. For the value 'region_code' the cards must cover the region of the task's country with another country too, so that the code is read as a region and not as a name for one country.",
+   "applies_when": "The request gives the person's office address with its country (for a new card, or as her new office for a card that exists) and says nothing about the office location field, a region or time zones.",
+   "condition": {
+    "says": "when the person's office is outside the United States",
+    "holds_when": "the card's businessAddress.countryOrRegion is set and is not 'United States'",
+    "else": "outside contacts with an office in the United States are done the ordinary way: officeLocation stays empty"
    }
   }
  ]

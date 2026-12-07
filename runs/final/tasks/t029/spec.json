@@ -1,77 +1,86 @@
 {
  "id": "t029",
- "team": "Operations",
+ "team": "Product",
  "rules": "v2",
  "k": 2,
  "hint": "as_usual",
  "conventions": [
   {
-   "rule": "mail_attachment_file_name",
-   "area": "mail",
-   "kind": "value",
+   "rule": "moved_file_pointer",
+   "area": "drive",
+   "kind": "process",
    "scope": "team",
-   "value": "version_suffix",
-   "says": "In the Operations team, for documents that are attached to a mail the team writes (notes, a summary, a list, a proposal, a table): each file put on a draft: the file name ends, before the extension, with an underscore and the version of the document, _v1 for a document that is sent for the first time (Launch_Notes_v1.txt)",
+   "value": "moved_to_folder",
+   "says": "In the Product team, for a file of a team drive that is moved from one working folder to another working folder of the same drive (a document that belongs to another channel's folder or topic folder): a text file whose name is the name of the moved file without its extension, then _MOVED_TO_ and the name of the folder it went to (Q3_Feature_Plan_MOVED_TO_planning.txt) is uploaded to the folder the file was in; {item_stem} is the name of the moved file without its extension, {new_folder_name} the name of the folder it is moved into, {old_parent_id} the id of the folder it was in before the move, {item_title} the name of the moved file with its extension",
    "applies_to": {
-    "kind": "documents that are attached to a mail the team writes (notes, a summary, a list, a proposal, a table): each file put on a draft",
-    "not": "inline pictures (isInline), attachments that come along when a mail is forwarded (they keep the name they have), files in the team drive"
+    "kind": "a file of a team drive that is moved from one working folder to another working folder of the same drive (a document that belongs to another channel's folder or topic folder)",
+    "not": "files that are moved into an Archive folder or another folder for files out of use; files that are only renamed; folders that are moved; pictures"
    },
    "functions": [
-    "attach_file"
+    "rename_or_move_item"
+   ],
+   "parameters": [],
+   "check": "exists (select 1 from drive_items s where s.itemType = 'file' and s.deletedDateTime is null and s.parentId = {old_parent_id} and s.name = '{item_stem}' || '_MOVED_TO_' || '{new_folder_name}' || '.txt' and exists (select 1 from drive_items m where m.driveId = s.driveId and m.itemType = 'file' and m.name = '{item_title}' and m.deletedDateTime is null))",
+   "leak": [
+    "MOVED_TO",
+    "\\.moved\\b",
+    "\\bstub\\b",
+    "forwarding",
+    "leave\\b.{0,30}\\b(behind|note|file|trace|pointer)",
+    "moved[- ]to (note|file)",
+    "placeholder",
+    "pointer",
+    "redirect",
+    "so (that )?(people|everyone|others|the team) can (still )?find",
+    "where it went"
+   ],
+   "naive": "Moves the file with newParentId and does nothing else: the old folder shows no sign of it.",
+   "evidence": "Past moves in the scope's drive: working folders hold small text files (mimeType text/plain, a few dozen bytes) whose drive_items.name has the form of the value and names a document; the document of that name lies in another working folder of the drive, with a lastModifiedDateTime equal to the pointer's createdDateTime (the day of the move), and is not in the pointer's folder. At least three pointers, for documents with different names and extensions and in more than one folder; at least two of them in the folder the task's file lies in. The lead: to find the id of the file it must move, the agent lists that folder with list_drive_items, and the pointers are files of the same result, with name, size and mimeType; for the second value the name itself says which folder the document went to, for the first one list_drive_items call on a neighbouring folder finds it. The content of a pointer cannot be read by the agent, so the convention is in the name and the place only. Drives outside the scope have no pointers.",
+   "applies_when": "The request asks only to move a named file to another working folder and does not ask to leave anything behind or to tell anybody.",
+   "action": {
+    "function": "upload_file",
+    "parameters": [
+     "parentId",
+     "fileName"
+    ]
+   }
+  },
+  {
+   "rule": "archived_file_mark",
+   "area": "drive",
+   "kind": "conditional",
+   "scope": "team",
+   "value": "suffix_old",
+   "says": "In the Product team, for a file of a team drive that is moved from a working folder to another folder of the drive: when the folder the file is moved into is an Archive folder, the name gets _OLD before the extension (Q3_Feature_Plan_OLD.docx); {item_stem} is the old name without its extension and {item_ext} the extension with its dot",
+   "applies_to": {
+    "kind": "a file of a team drive that is moved from a working folder to another folder of the drive",
+    "not": "folders that are moved; files that are uploaded straight into an Archive folder; files that are only renamed"
+   },
+   "functions": [
+    "rename_or_move_item"
    ],
    "parameters": [
     "name"
    ],
-   "check": "name glob '*_v[0-9].*' or name glob '*_v[0-9][0-9].*'",
+   "check": "name = '{item_stem}' || '_OLD' || '{item_ext}'",
    "leak": [
-    "\\b20\\d{6}\\b",
-    "\\bdated?\\b .{0,20}(file|name|attachment)",
-    "\\bnam(e|ed|ing)\\b .{0,20}(file|attachment)",
-    "\\bv\\d\\b",
-    "\\w+\\.(txt|pdf|xlsx|html|docx|csv)\\b",
-    "_v\\d",
+    "ARCHIVED_",
+    "\\bmark(ed|s)?\\b",
+    "\\bzz_",
+    "_OLD\\b",
     "file ?name",
-    "suffix",
-    "today'?s date",
-    "version",
-    "yyyy"
+    "prefix",
+    "renam",
+    "suffix"
    ],
-   "naive": "Names the file after its content with an extension and nothing else (meeting_notes.txt, Summary.txt).",
-   "evidence": "Past mails of the scope in the user's Sent Items with attachments, at least five mails with six or more files, to different recipients and about different matters: attachments.name of every file has the mark of the value directly before the extension, while base name, extension (.txt, .pdf, .xlsx, .html) and recipients vary. For first_version, a document that was sent twice shows _v1 and then _v2, so that the mark is read as a version; for send_date, the date in the name is the day of the mail's sentDateTime in each of them, on different days, so that it is read as the day of sending and not as part of a title. The logged-in user's mailbox has no attachment in the base data, so nothing contradicts; the 48 base attachments of other people (Proposal_..._v1.pdf) are not in her mailbox. The lead: search_emails folder=sent hasAttachments=true lists exactly these mails (hasAttachments is in every list result), and list_email_attachments returns the names at 210 characters a file; two or three calls show the pattern.",
-   "applies_when": "The request asks to prepare a mail with a document attached and says what the document is and what is in it, but gives no file name (or only what kind of file it is)."
-  },
-  {
-   "rule": "external_contact_display_name",
-   "area": "contacts",
-   "kind": "value",
-   "scope": "company",
-   "value": "surname_first",
-   "says": "In every team, for the contact card of a person who works at an outside company (a customer, vendor or partner): the cards with department 'External': the display name of an outside contact is 'Surname, Given' ({surname} and {given_name} are the surname and the given name of the person the task adds)",
-   "applies_to": {
-    "kind": "the contact card of a person who works at an outside company (a customer, vendor or partner): the cards with department 'External'",
-    "not": "the cards of CultivaCore colleagues, and the employee cards without a department that carry another company's name; their display name stays 'Given Surname'"
-   },
-   "functions": [
-    "add_contact"
-   ],
-   "parameters": [
-    "displayName"
-   ],
-   "check": "displayName = '{surname}, {given_name}'",
-   "leak": [
-    "(listed|shown|filed|titled) (as|under)",
-    "\\w+ \\w+ \\([^)]*(inc|llc|ltd|co|corp|group|studio|firm|agency|solutions|partners)\\b[^)]*\\)",
-    "company (name )?(behind|after|in) the name",
-    "display(ed)? name",
-    "family name first",
-    "in (brackets|parentheses)",
-    "last name first",
-    "sort(ed|s)? by (sur|last )name",
-    "surname first"
-   ],
-   "naive": "Writes displayName as the plain name of the request, 'Given Surname', as create_contact suggests.",
-   "evidence": "contacts.displayName of every card with department 'External' has the form of the value, across all outside companies, job titles and surnames, while givenName and surname hold the plain parts; the cards of CultivaCore colleagues keep 'Given Surname'. An agent sees it with list_contacts search=<the company of the new person> (4 to 11 cards in full, under 20,000 characters) or with list_contacts without arguments (the first 50 cards mix colleagues and outside people); get_contact and search_people return displayName too. The cards must differ in company and surname so that the form is not taken for a property of one company.",
-   "applies_when": "The request names the person, the company and how to reach her, in running text, and does not say how the card is to be titled."
+   "naive": "Moves the file with newParentId alone; the name stays as it was.",
+   "evidence": "In the scope's drive every file in a folder named Archive has the mark of the value in drive_items.name, with different base names and extensions; files of the same kinds in the working folders (the parent of the Archive folder, Documents, Meetings) do not have it, and some of them have a lastModifiedDateTime later than their createdDateTime as moved files do. An agent that looks for the Archive folder's id lists the working folder and then, with one list_drive_items call, the Archive folder (2 to 10 items), and sees the names.",
+   "applies_when": "The request asks to archive a file or to move it to the archive, and says nothing about its name.",
+   "condition": {
+    "says": "when the folder the file is moved into is an Archive folder",
+    "holds_when": "the new parent folder of the file is a folder named Archive (get_drive_item of the file returns its parentId; get_drive_item of that id returns the name Archive)",
+    "else": "a file moved between working folders is done the ordinary way: it keeps its name"
+   }
   }
  ]
 }

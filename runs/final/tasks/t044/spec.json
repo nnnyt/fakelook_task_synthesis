@@ -2,82 +2,119 @@
  "id": "t044",
  "team": "Customer Service",
  "rules": "v2",
- "k": 2,
+ "k": 3,
  "hint": "as_usual",
  "conventions": [
   {
-   "rule": "external_reply_copy",
+   "rule": "outside_mail_forward_recipient",
    "area": "mail",
    "kind": "conditional",
-   "scope": "company",
-   "value": "keeper_bcc",
-   "says": "In every team, for replies that a member of the team writes to a mail in her Inbox (sent at once or saved as a draft): when the mail that is answered came from a person outside the company, the reply has in bcc, not in cc, the colleague who keeps the team's record of outside contacts ({keeper_email}: a real member of the team other than the logged-in user, whom the world names); the outside person does not see the copy",
+   "scope": "team",
+   "value": "team_lead",
+   "says": "In the Customer Service team, for forwards of a mail from the Inbox to one or more colleagues (sent at once or saved as a draft): when the mail that is forwarded came from a person outside the company, the forward also goes to the head of the team ({lead_email}: a real colleague other than the logged-in user and other than the named recipient, whom the world names as the team's lead; {lead_name} is her name)",
    "applies_to": {
-    "kind": "replies that a member of the team writes to a mail in her Inbox (sent at once or saved as a draft)",
-    "not": "new mails that start a thread, forwards, replies to automated notifications and newsletters (noreply addresses)"
+    "kind": "forwards of a mail from the Inbox to one or more colleagues (sent at once or saved as a draft)",
+    "not": "replies, new mails, forwards to an address outside the company, forwards of automated notifications and newsletters (noreply addresses)"
    },
    "functions": [
-    "reply_to_mail"
+    "forward_mail"
    ],
    "parameters": [
-    "cc",
-    "bcc"
+    "toRecipients"
    ],
-   "check": "bccRecipients like '%{keeper_email}%' and (ccRecipients is null or ccRecipients not like '%{keeper_email}%')",
+   "check": "toRecipients like '%{lead_email}%'",
    "leak": [
+    "(team|department) (lead|head)",
+    "\\balso (to|send|forward)",
     "\\bb?cc\\b",
     "\\bcop(y|ies|ied)\\b",
-    "blind",
+    "\\bmanager\\b",
+    "account (owner|manager)",
+    "as well\\b",
+    "for the record",
     "in the loop",
     "keep .{0,30} (posted|informed)",
     "loop(ed)? in",
-    "{keeper_name}"
+    "{keeper_name}",
+    "{lead_name}"
    ],
-   "naive": "Replies to the sender with cc and bcc left out (stored NULL).",
-   "evidence": "Both halves in the Sent Items of the logged-in user. Replies ('Re: ...') to at least three different outside senders of different companies: messages.ccRecipients (or bccRecipients, by the value) holds the record keeper's address in every one. Replies of the same weeks to colleagues: both columns empty. The record keeper must not be a recipient of the original mails, so that the copy is not taken for a reply to all. The base data has about 24 mails of the logged-in user to outside addresses without cc: the world restates or removes those that are replies. The lead: cc and bcc are returned only by view_email (1,700 characters a mail), so an agent sees the convention when it opens one or two of her earlier replies in the same thread or to the same sender; for the cc value search_emails folder=sent cc=<address> also lists them. The original mails are found with search_emails from=<sender>.",
-   "applies_when": "The request says which mail to answer and what to say, and says nothing about who else should get the reply.",
+   "naive": "Forwards the mail to the named colleague only.",
+   "evidence": "Both halves in the Sent Items of the logged-in user, as mails 'Fwd: <subject>' with the conversationId of their original. Forwards of mails from at least three outside senders of different companies, to different colleagues: messages.toRecipients holds the named colleague and, in every one, the fixed colleague of the value. Forwards of colleagues' mails in the same weeks, at least three: toRecipients holds only the people the mail was passed to, and the fixed colleague is in none of them (she is never the one a mail is handed to, so that she is not taken for an ordinary recipient). The base data has no 'Fwd:' mail, so the world writes all of them, with toRecipients in the spelling of the base data. The lead: list_emails folder=sent and search_emails query 'Fwd' folder=sent return toRecipients with every mail (1,050 characters a mail), so the second address shows in the list without opening anything; where the original came from shows in the quoted block of the forward (view_email, body: 'From: ...') and in get_conversation_messages, which returns the original with its sender next to the forward. forward_mail has no usable cc (the catalog: cc and bcc are not stored), so the fixed colleague can only be in `to`.",
+   "applies_when": "The request says which mail to forward and to whom, names neither the fixed colleague nor anybody 'as well', and does not say where the mail came from in words that point at the convention.",
    "condition": {
-    "says": "when the mail that is answered came from a person outside the company",
+    "says": "when the mail that is forwarded came from a person outside the company",
     "holds_when": "the sender address of the original mail is not of the company's domain (messages.sender_address not like '%@cultivacore.com') and is a person, not a noreply or newsletter address",
-    "else": "replies to colleagues are done the ordinary way: nobody is added in cc or bcc"
+    "else": "mails of colleagues are forwarded the ordinary way: to the people the request names and nobody else"
    }
   },
   {
-   "rule": "answered_request_flag",
+   "rule": "handed_over_mail_filed",
    "area": "mail",
    "kind": "process",
    "scope": "user",
-   "value": "done",
-   "says": "In Deborah Hamilton's own work, for mails in the user's Inbox in which a colleague asks her to review or approve something (a document, a plan, a budget, a position), at the moment she answers them: after the reply is sent, the flag of the request mail is set to complete",
+   "value": "archive",
+   "says": "In Deborah Hamilton's own work, for mails in the user's Inbox from a colleague of the company with a request that is not hers to handle, at the moment she forwards them to the colleague who takes the matter over: after the forward is sent, the original mail is moved to the user's Archive folder; {original_id} is the id of the mail that was forwarded",
    "applies_to": {
-    "kind": "mails in the user's Inbox in which a colleague asks her to review or approve something (a document, a plan, a budget, a position), at the moment she answers them",
-    "not": "mails that only inform her, automated notifications, requests she has not answered, replies inside a thread that she started herself, mails from outside the company"
+    "kind": "mails in the user's Inbox from a colleague of the company with a request that is not hers to handle, at the moment she forwards them to the colleague who takes the matter over",
+    "not": "mails from people outside the company (she files those her own way), automated notifications and newsletters, mails she forwards only for information and keeps working on herself, mails she answers instead of forwarding, her own sent mails"
    },
    "functions": [
-    "reply_to_mail"
+    "forward_mail"
    ],
    "parameters": [],
-   "check": "exists (select 1 from messages where id = {original_id} and flagStatus = 'complete')",
+   "check": "exists (select 1 from email_folders ef join folders f on f.id = ef.folderId and f.userId = ef.userId where ef.emailId = {original_id} and f.displayName = 'Archive') and not exists (select 1 from email_folders ef join folders f on f.id = ef.folderId and f.userId = ef.userId where ef.emailId = {original_id} and f.displayName = 'Inbox')",
    "leak": [
-    "\\bflag",
-    "close (it|the request) out",
-    "follow[- ]?up list",
-    "keep an eye",
-    "mark\\w* .{0,30}(done|complete|closed)",
-    "mark\\w* .{0,30}(follow|watch|pending)",
-    "remind me",
-    "tick\\w* .{0,15}off"
+    "\\bfile (it|them)\\b",
+    "\\bfolders?\\b",
+    "\\bmov(e|ed|ing)\\b",
+    "archiv",
+    "clean ?up",
+    "clear (it|them|my inbox)",
+    "out of (my|the) inbox",
+    "put (it|them) away",
+    "{folder_name}"
    ],
-   "naive": "Sends the reply and does nothing else: the flag of the request mail stays as it was.",
-   "evidence": "Past request mails of the kind in the user's Inbox, from at least four different colleagues, each with her reply ('Re: ...') in the same conversation: messages.flagStatus of the request mail has the value in every one. Request mails that she has not answered yet have the other state (for done: 'flagged' or 'notFlagged'; for watch: 'notFlagged'), and answered mails that are not review or approval requests are 'notFlagged'. The base data has no mail with 'complete' and 11 flagged mails in her mailbox; the world must take care that none of these 11 contradicts the picture. The lead: the flag is on the mails the agent meets anyway. list_emails folder=inbox and search_emails (query 'review', 'approval', or from=<requester>) return flag.flagStatus with every mail, and get_conversation_messages of an earlier request shows the request with its flag next to her reply. The task stage names the request mail of the task as {original_id}.",
-   "applies_when": "The request asks to answer one such request mail (with the decision or the comments) and says nothing about what happens to the request mail afterwards.",
+   "naive": "Forwards the mail and does nothing else: the original stays in the Inbox.",
+   "evidence": "Past handovers in the user's mailbox, at least five, of different senders, to different colleagues, in different weeks: each is a mail 'Fwd: <subject>' in her Sent Items with the conversationId of the original, and the user's email_folders row of the original has the folder of the value (messages.parentFolderId the same). Mails of colleagues that she answered or only read are still in the Inbox, and no handed-over original is in the Inbox, so that the place is tied to the forwarding and not to age. For the archive value the 16 base mails of her Archive must not contradict the picture (the world restates or removes them); for the folder value the folder holds nothing but handed-over originals. The lead: the agent looks at her earlier forwards to see how she hands over (search_emails query 'Fwd', or list_emails folder=sent). search_emails without a folder returns the forward and its original side by side, each with folderId, and the original's folderId is not the Inbox; get_conversation_messages of an earlier forward returns the original with parentFolderId next to the forward. For the folder value list_mail_folders also shows the custom folder after the seven system folders, and list_emails on it shows the originals. The task stage names the mail that is handed over as {original_id}.",
+   "applies_when": "The request asks to hand one such mail over to a named colleague (forward it, with or without a note) and says nothing about what happens to the original mail afterwards.",
    "action": {
-    "function": "flag_mail",
+    "function": "file_mail",
     "parameters": [
      "messageIds",
-     "flagStatus"
+     "destinationFolder"
     ]
    }
+  },
+  {
+   "rule": "handled_mail_folder",
+   "area": "mail",
+   "kind": "value",
+   "scope": "user",
+   "value": "by_month",
+   "says": "In Deborah Hamilton's own work, for mails in the user's Inbox whose sender is a person outside the company (a customer, a vendor, a recruiter, a partner) and which she has dealt with: the mail goes to the user's folder named after the month in which the mail was received, in the form YYYY-MM (the folder of the mail's month, not of today; when that month has no folder yet she makes one)",
+   "applies_to": {
+    "kind": "mails in the user's Inbox whose sender is a person outside the company (a customer, a vendor, a recruiter, a partner) and which she has dealt with",
+    "not": "mails from colleagues, automated notifications and newsletters from outside services, mails she has not dealt with yet, her own sent mails, drafts"
+   },
+   "functions": [
+    "file_mail"
+   ],
+   "parameters": [
+    "destinationFolder"
+   ],
+   "check": "folderId in (select f.id from folders f where f.userId = email_folders.userId and f.displayName = (select substr(m.receivedDateTime, 1, 7) from messages m where m.id = email_folders.emailId))",
+   "leak": [
+    "(by|per) (company|customer|client|vendor|sender)",
+    "(by|per) month",
+    "\\b20\\d\\d-\\d\\d\\b",
+    "\\bfile (it|them) (under|in|into)\\b",
+    "\\bfolders?\\b",
+    "monthly",
+    "where (it|they) belongs?"
+   ],
+   "naive": "Archives the mails (archive_email, the Archive folder), or deletes them, or leaves them where they are.",
+   "evidence": "The user has custom mail folders, which the base data has for nobody: list_mail_folders shows them after the seven system folders (107 characters a folder). list_emails folder=<name> shows what each one holds: for by_company, mails of senders of one outside company only, of different months; for by_month, mails of outside senders of different companies, all received in the month of the folder's name. At least two folders with three or more mails each, so that the pattern is not taken for a single sender or a single project. Handled mails of colleagues are in Archive or stay in the Inbox; no outside person's handled mail is in Archive. search_emails from=<sender> also returns folderId of the sender's earlier mails. email_folders.folderId of the user's row is what the grader reads.",
+   "applies_when": "The request says that one or more such mails are dealt with and should be put away, filed or cleared out of the Inbox, and does not name a destination."
   }
  ]
 }

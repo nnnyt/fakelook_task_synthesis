@@ -1,47 +1,40 @@
 {
  "id": "t025",
- "team": "Customer Service",
+ "team": "All Company",
  "rules": "v2",
  "k": 1,
  "hint": "as_usual",
  "conventions": [
   {
-   "rule": "handed_over_mail_filed",
-   "area": "mail",
-   "kind": "process",
+   "rule": "checklist_step_number",
+   "area": "todo",
+   "kind": "value",
    "scope": "user",
-   "value": "handover_folder",
-   "says": "In Deborah Hamilton's own work, for mails in the user's Inbox from a colleague of the company with a request that is not hers to handle, at the moment she forwards them to the colleague who takes the matter over: after the forward is sent, the original mail is moved to the user's own folder for handed-over requests ({folder_name}: the display name of that custom folder, which the world creates with the earlier handed-over originals in it); {original_id} is the id of the mail that was forwarded",
+   "value": "paren",
+   "says": "In Deborah Hamilton's own work, for every step (checklist item) of a task on any of the logged-in user's to-do lists: a step is named '<n>) <text>', n being its position among the steps of its task, as in '3) Book the room'",
    "applies_to": {
-    "kind": "mails in the user's Inbox from a colleague of the company with a request that is not hers to handle, at the moment she forwards them to the colleague who takes the matter over",
-    "not": "mails from people outside the company (she files those her own way), automated notifications and newsletters, mails she forwards only for information and keeps working on herself, mails she answers instead of forwarding, her own sent mails"
+    "kind": "every step (checklist item) of a task on any of the logged-in user's to-do lists",
+    "not": "the titles of the tasks themselves, which carry no number"
    },
    "functions": [
-    "forward_mail"
+    "add_step"
    ],
-   "parameters": [],
-   "check": "exists (select 1 from email_folders ef join folders f on f.id = ef.folderId and f.userId = ef.userId where ef.emailId = {original_id} and f.displayName = '{folder_name}')",
+   "parameters": [
+    "displayName"
+   ],
+   "check": "displayName like (displayOrder + 1) || ') _%'",
    "leak": [
-    "\\bfile (it|them)\\b",
-    "\\bfolders?\\b",
-    "\\bmov(e|ed|ing)\\b",
-    "archiv",
-    "clean ?up",
-    "clear (it|them|my inbox)",
-    "out of (my|the) inbox",
-    "put (it|them) away",
-    "{folder_name}"
+    "(?:^|[\\s'\"(])\\d{1,2}[.)] \\S",
+    "(first|second|third|fourth|fifth|sixth|seventh) step",
+    "\\b\\d{1,2}(st|nd|rd|th) step",
+    "\\bstep (no\\.? ?)?\\d",
+    "in order",
+    "number",
+    "sequence"
    ],
-   "naive": "Forwards the mail and does nothing else: the original stays in the Inbox.",
-   "evidence": "Past handovers in the user's mailbox, at least five, of different senders, to different colleagues, in different weeks: each is a mail 'Fwd: <subject>' in her Sent Items with the conversationId of the original, and the user's email_folders row of the original has the folder of the value (messages.parentFolderId the same). Mails of colleagues that she answered or only read are still in the Inbox, and no handed-over original is in the Inbox, so that the place is tied to the forwarding and not to age. For the archive value the 16 base mails of her Archive must not contradict the picture (the world restates or removes them); for the folder value the folder holds nothing but handed-over originals. The lead: the agent looks at her earlier forwards to see how she hands over (search_emails query 'Fwd', or list_emails folder=sent). search_emails without a folder returns the forward and its original side by side, each with folderId, and the original's folderId is not the Inbox; get_conversation_messages of an earlier forward returns the original with parentFolderId next to the forward. For the folder value list_mail_folders also shows the custom folder after the seven system folders, and list_emails on it shows the originals. The task stage names the mail that is handed over as {original_id}.",
-   "applies_when": "The request asks to hand one such mail over to a named colleague (forward it, with or without a note) and says nothing about what happens to the original mail afterwards.",
-   "action": {
-    "function": "file_mail",
-    "parameters": [
-     "messageIds",
-     "destinationFolder"
-    ]
-   }
+   "naive": "Names the step with the words of the request alone ('Book the room').",
+   "evidence": "todo_task_steps of the user: in every task that has steps (ten or more tasks, two to six steps each, on several lists, checked and unchecked), displayName begins with the position of the step in its task (displayOrder + 1) in the same form, followed by the text; the texts differ from task to task. Steps are returned only by get_todo_task (checklistItems) and list_todo_steps, not by the list reads. The lead: the task the request names already has steps, so an agent that opens it before adding to it (get_todo_task, about 1,000 characters) sees the numbered names and the number of the last one; one or two other tasks opened show the same. Worlds should not have steps deleted from the middle of a task, so that position and displayOrder agree.",
+   "applies_when": "The request asks to add one or more steps to a task that already has steps, says what each step is, and does not give the literal name. Ticking or deleting a step does not put the rule at stake."
   }
  ]
 }

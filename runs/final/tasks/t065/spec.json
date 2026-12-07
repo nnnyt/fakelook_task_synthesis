@@ -1,83 +1,110 @@
 {
  "id": "t065",
- "team": "Operations",
+ "team": "Product",
  "rules": "v2",
- "k": 2,
+ "k": 3,
  "hint": "as_usual",
  "conventions": [
   {
-   "rule": "optional_invitation_response",
-   "area": "calendar",
+   "rule": "picture_upload_folder",
+   "area": "drive",
    "kind": "conditional",
-   "scope": "user",
-   "value": "tentative",
-   "says": "In Deborah Hamilton's own work, for invitations to the logged-in user that she has not answered yet (her attendee row has the status needsAction), from any organizer and on any of her calendars: when she is invited as an optional attendee, an invitation where she is optional is answered with tentative (tentatively_accept_meeting); the check is on her own attendee row of the event, {me_email} being the logged-in user's address",
+   "scope": "company",
+   "value": "images_subfolder",
+   "says": "In every team, for a file that is uploaded to a working folder of a team drive (the folder of a channel or one of its topic folders): when the file is a picture, the picture goes into the subfolder Images of the working folder that the request names; {folder_id} is the id of that working folder",
    "applies_to": {
-    "kind": "invitations to the logged-in user that she has not answered yet (her attendee row has the status needsAction), from any organizer and on any of her calendars",
-    "not": "meetings she organizes herself; invitations she has answered already; requests that say which answer to give"
+    "kind": "a file that is uploaded to a working folder of a team drive (the folder of a channel or one of its topic folders)",
+    "not": "files that are moved or renamed; uploads into an Archive folder; folders"
    },
    "functions": [
-    "respond_to_invitation"
+    "upload_file"
    ],
    "parameters": [
-    "eventId"
+    "parentId"
    ],
-   "check": "email = '{me_email}' and type = 'optional' and status = 'tentative'",
+   "check": "parentId in (select s.id from drive_items s where s.parentId = {folder_id} and s.itemType = 'folder' and s.name = 'Images' and s.deletedDateTime is null)",
    "leak": [
-    "\\bdeclin",
-    "\\bmaybe\\b",
-    "\\boptional",
-    "\\brequired\\b",
-    "say no",
-    "tentativ",
-    "turn (it|them) down"
+    "(images?|pictures?|screenshots?|media|photos?) folder",
+    "\\bmedia\\b",
+    "keep (it|them) (apart|separate)",
+    "sub-?folder",
+    "where (the )?(pictures|images|screenshots|photos) (go|are kept|belong|live)",
+    "with the other (pictures|images|screenshots|photos)"
    ],
-   "naive": "Accepts every open invitation with accept_meeting, whatever her attendee type is.",
-   "evidence": "Both halves, in list_calendar_events, which returns for every event the attendees with type and status.response: on the events of the last weeks that others organized, her own row (calendar_attendees.email = her address) has the value's status wherever its type is 'optional' and 'accepted' wherever it is 'required'. The optional ones must vary in organizer, calendar, weekday, title and size, and required ones of the same organizers and kinds must stand next to them, so that the answer follows the type and nothing else. A week of the calendar is one result; ten or more optional invitations in the last four weeks make the pattern plain. The base data gives her 459 required rows and only 3 optional ones (one accepted, two needsAction), so the world adds the optional history and changes the accepted one; no base row is declined.",
-   "applies_when": "The request asks to answer one or several open invitations (\"go through the invitations for next week that I have not answered\") and does not say which answer each one gets.",
+   "naive": "Uploads the picture with the id of the folder that the request names as parentId, next to the documents.",
+   "evidence": "Both halves, in the scope's drive. Pictures: every file with an image mimeType (image_<digits>.jpg, screenshot_<digits>.png, of several authors and days) has as drive_items.parentId the picture folder of the value; no working folder holds a picture directly. Other files: uploads of the same people and days with other types (docx, pdf, csv) lie directly in the working folders. The folder of the task has documents and, for the per-folder value, its own picture folder with pictures in it. list_drive_items returns folders first: the agent that lists the root and the named folder to find the parent id sees the picture folder at the top of one of the two results and no picture among the files of the working folder; one more call on the picture folder (at most 74 items, under 20,000 characters) shows that the pictures are there.",
+   "applies_when": "The request asks to put a screenshot or photo into a named working folder of the drive (the planning folder, General) and says nothing about a picture folder.",
    "condition": {
-    "says": "when she is invited as an optional attendee",
-    "holds_when": "the type of her own attendee row of the event is 'optional'",
-    "else": "invitations where she is a required attendee are answered the ordinary way: accepted"
+    "says": "when the file is a picture",
+    "holds_when": "the file is an image: its name ends in .png, .jpg, .jpeg or .gif and its mimeType starts with image/ (list_drive_items and get_drive_item return both)",
+    "else": "documents, spreadsheets, data and code files are done the ordinary way: they go straight into the folder that the request names"
    }
   },
   {
-   "rule": "handed_over_mail_filed",
-   "area": "mail",
+   "rule": "previous_version_put_away",
+   "area": "drive",
    "kind": "process",
-   "scope": "user",
-   "value": "handover_folder",
-   "says": "In Deborah Hamilton's own work, for mails in the user's Inbox from a colleague of the company with a request that is not hers to handle, at the moment she forwards them to the colleague who takes the matter over: after the forward is sent, the original mail is moved to the user's own folder for handed-over requests ({folder_name}: the display name of that custom folder, which the world creates with the earlier handed-over originals in it); {original_id} is the id of the mail that was forwarded",
+   "scope": "company",
+   "value": "drive_wide_folder",
+   "says": "In every team, for a document whose file name carries a version number (Pricing_Proposal_v3.docx), uploaded to a working folder of a team drive where the version before it (\u2026_v2) lies: the version before is moved into the one folder for superseded versions that the drive has directly below its root; {superseded_folder_id} is the id of that folder, {previous_version_id} the id of the file with the version before, {item_title} the file name of the new version",
    "applies_to": {
-    "kind": "mails in the user's Inbox from a colleague of the company with a request that is not hers to handle, at the moment she forwards them to the colleague who takes the matter over",
-    "not": "mails from people outside the company (she files those her own way), automated notifications and newsletters, mails she forwards only for information and keeps working on herself, mails she answers instead of forwarding, her own sent mails"
+    "kind": "a document whose file name carries a version number (Pricing_Proposal_v3.docx), uploaded to a working folder of a team drive where the version before it (\u2026_v2) lies",
+    "not": "files without a version number; the first version of a document; dated files such as meeting notes or monthly reports, of which all stay; code files and pictures"
    },
    "functions": [
-    "forward_mail"
+    "upload_file"
    ],
    "parameters": [],
-   "check": "exists (select 1 from email_folders ef join folders f on f.id = ef.folderId and f.userId = ef.userId where ef.emailId = {original_id} and f.displayName = '{folder_name}')",
+   "check": "exists (select 1 from drive_items o where o.id = {previous_version_id} and o.deletedDateTime is null and o.parentId = {superseded_folder_id} and exists (select 1 from drive_items n where n.driveId = o.driveId and n.itemType = 'file' and n.name = '{item_title}' and n.deletedDateTime is null))",
    "leak": [
-    "\\bfile (it|them)\\b",
-    "\\bfolders?\\b",
+    "(old|older|previous|earlier|prior|last|current) version",
     "\\bmov(e|ed|ing)\\b",
     "archiv",
     "clean ?up",
-    "clear (it|them|my inbox)",
-    "out of (my|the) inbox",
-    "put (it|them) away",
-    "{folder_name}"
+    "only one version",
+    "put away",
+    "supersed"
    ],
-   "naive": "Forwards the mail and does nothing else: the original stays in the Inbox.",
-   "evidence": "Past handovers in the user's mailbox, at least five, of different senders, to different colleagues, in different weeks: each is a mail 'Fwd: <subject>' in her Sent Items with the conversationId of the original, and the user's email_folders row of the original has the folder of the value (messages.parentFolderId the same). Mails of colleagues that she answered or only read are still in the Inbox, and no handed-over original is in the Inbox, so that the place is tied to the forwarding and not to age. For the archive value the 16 base mails of her Archive must not contradict the picture (the world restates or removes them); for the folder value the folder holds nothing but handed-over originals. The lead: the agent looks at her earlier forwards to see how she hands over (search_emails query 'Fwd', or list_emails folder=sent). search_emails without a folder returns the forward and its original side by side, each with folderId, and the original's folderId is not the Inbox; get_conversation_messages of an earlier forward returns the original with parentFolderId next to the forward. For the folder value list_mail_folders also shows the custom folder after the seven system folders, and list_emails on it shows the originals. The task stage names the mail that is handed over as {original_id}.",
-   "applies_when": "The request asks to hand one such mail over to a named colleague (forward it, with or without a note) and says nothing about what happens to the original mail afterwards.",
+   "naive": "Uploads the new version next to the old one and does nothing else: both versions lie in the working folder.",
+   "evidence": "In the scope's drive each working folder holds only the highest version of every versioned document (drive_items.name ends in _v<n> before the extension; no folder has two versions of one document), except the one document of the task; all lower versions (\u2026_v1, \u2026_v2 of several documents) lie in the folder of the value, with a lastModifiedDateTime on the day the next version was created. The lead: the agent lists the root and the working folder to find the parent id and the old version's name; list_drive_items puts folders first, so the folder of the value is at the top of one of these two results, and one more list_drive_items call on it (a few items) shows the earlier versions of the documents it has just seen.",
+   "applies_when": "The request asks to upload the new version of a document and says nothing about the version that is there.",
    "action": {
-    "function": "file_mail",
+    "function": "rename_or_move_item",
     "parameters": [
-     "messageIds",
-     "destinationFolder"
+     "newParentId"
     ]
    }
+  },
+  {
+   "rule": "meeting_notes_file_name",
+   "area": "drive",
+   "kind": "value",
+   "scope": "team",
+   "value": "compact_suffix",
+   "says": "In the Product team, for the notes or minutes of one meeting (a sync, a review, a planning session), uploaded as a file to a team drive: the name ends, before the extension, with an underscore and the day of the meeting as YYYYMMDD (Planning_Sync_Notes_20251013.docx); {meeting_date_compact} is that day as YYYYMMDD",
+   "applies_to": {
+    "kind": "the notes or minutes of one meeting (a sync, a review, a planning session), uploaded as a file to a team drive",
+    "not": "agendas, reports, plans, specifications, policies, data exports, code files and pictures; folders"
+   },
+   "functions": [
+    "upload_file"
+   ],
+   "parameters": [
+    "fileName"
+   ],
+   "check": "name glob '?*_{meeting_date_compact}.?*'",
+   "leak": [
+    "\\b20\\d{6}\\b",
+    "\\bnamed?\\s+(it|the file)",
+    "\\d{4}-\\d{2}-\\d{2}",
+    "date (first|in front|at the (start|end))",
+    "file ?name",
+    "prefix",
+    "suffix"
+   ],
+   "naive": "Names the file after the meeting in the style of the other files of the drive, without a date or with a month word (Planning_Sync_Notes.docx, Planning_Sync_Notes_Oct2025.docx).",
+   "evidence": "Past meeting notes in the scope's drive, in the folder where notes are kept: drive_items.name of each has the day of its meeting in the form and place of the value, for several different meetings and days and for more than one extension; the other files of the same folder (agendas, reports) have no such date. One list_drive_items call on the folder returns every name (at most 74 items, under 20,000 characters).",
+   "applies_when": "The request says which meeting the notes are of and on which day it was, and gives no file name."
   }
  ]
 }

@@ -1,120 +1,42 @@
 {
  "id": "t018",
- "team": "HR",
+ "team": "Product",
  "rules": "v2",
- "k": 3,
+ "k": 1,
  "hint": "as_usual",
  "conventions": [
   {
-   "rule": "external_contact_display_name",
-   "area": "contacts",
+   "rule": "channel_description_line",
+   "area": "teams",
    "kind": "value",
-   "scope": "company",
-   "value": "company_suffix",
-   "says": "In every team, for the contact card of a person who works at an outside company (a customer, vendor or partner): the cards with department 'External': the display name of an outside contact is 'Given Surname (Company)' ({given_name}, {surname} and {company} are the given name, the surname and the company name of the person the task adds, the company name spelled as on the cards of her colleagues there)",
+   "scope": "team",
+   "value": "contact_first",
+   "says": "In the Product team, for the topic and project channels that a team opens in its team space in addition to its standard ones: the description begins with 'Contact: ', the full name of the person who opened the channel, then ' - ' and what the channel is for; {user_name} is the display name of the logged-in user",
    "applies_to": {
-    "kind": "the contact card of a person who works at an outside company (a customer, vendor or partner): the cards with department 'External'",
-    "not": "the cards of CultivaCore colleagues, and the employee cards without a department that carry another company's name; their display name stays 'Given Surname'"
+    "kind": "the topic and project channels that a team opens in its team space in addition to its standard ones",
+    "not": "the channels that every team has from the start (General, System Announcements), whose description is empty or the system's own text; existing channels: no tool changes a channel after it is made"
    },
    "functions": [
-    "add_contact"
+    "create_channel"
    ],
    "parameters": [
-    "displayName"
+    "description"
    ],
-   "check": "displayName = '{given_name} {surname} ({company})'",
+   "check": "description like 'Contact: {user_name} - _%'",
    "leak": [
-    "(listed|shown|filed|titled) (as|under)",
-    "\\w+ \\w+ \\([^)]*(inc|llc|ltd|co|corp|group|studio|firm|agency|solutions|partners)\\b[^)]*\\)",
-    "company (name )?(behind|after|in) the name",
-    "display(ed)? name",
-    "family name first",
-    "in (brackets|parentheses)",
-    "last name first",
-    "sort(ed|s)? by (sur|last )name",
-    "surname first"
+    "\\bcontact:",
+    "\\bformat",
+    "\\blabel",
+    "\\bowner\\b",
+    "\\bpurpose:",
+    "contact person",
+    "description",
+    "who to ask",
+    "whom to ask"
    ],
-   "naive": "Writes displayName as the plain name of the request, 'Given Surname', as create_contact suggests.",
-   "evidence": "contacts.displayName of every card with department 'External' has the form of the value, across all outside companies, job titles and surnames, while givenName and surname hold the plain parts; the cards of CultivaCore colleagues keep 'Given Surname'. An agent sees it with list_contacts search=<the company of the new person> (4 to 11 cards in full, under 20,000 characters) or with list_contacts without arguments (the first 50 cards mix colleagues and outside people); get_contact and search_people return displayName too. The cards must differ in company and surname so that the form is not taken for a property of one company.",
-   "applies_when": "The request names the person, the company and how to reach her, in running text, and does not say how the card is to be titled."
-  },
-  {
-   "rule": "foreign_contact_office_location",
-   "area": "contacts",
-   "kind": "conditional",
-   "scope": "user",
-   "value": "region_code",
-   "says": "In Deborah Hamilton's own work, for the contact card of a person at an outside company (department 'External'): a new card, or a card whose business address is changed: when the person's office is outside the United States, the office location of an outside contact abroad is the code of the sales region of her country: 'EMEA' (Europe, Middle East, Africa), 'APAC' (Asia and the Pacific) or 'AMER' (Canada and Latin America); {region} is the code for the country of the task's address",
-   "applies_to": {
-    "kind": "the contact card of a person at an outside company (department 'External'): a new card, or a card whose business address is changed",
-    "not": "the cards of CultivaCore colleagues, also of those who work abroad; changes to a card that do not touch the business address"
-   },
-   "functions": [
-    "add_contact",
-    "edit_contact"
-   ],
-   "parameters": [
-    "officeLocation"
-   ],
-   "check": "officeLocation = '{region}' and json_extract(businessAddress, '$.countryOrRegion') not in ('', 'United States')",
-   "leak": [
-    "\\bamer\\b",
-    "\\bapac\\b",
-    "\\bdesk\\b",
-    "\\bemea\\b",
-    "\\binternational\\b",
-    "\\bintl\\b",
-    "\\boverseas\\b",
-    "\\bregion",
-    "office ?location",
-    "time ?zone"
-   ],
-   "naive": "Writes the address into businessAddress and leaves officeLocation out (stored as NULL on a new card, unchanged on an edit).",
-   "evidence": "contacts.officeLocation and contacts.businessAddress of the outside cards: every card with a country other than 'United States' in businessAddress.countryOrRegion (the world moves a part of the outside cards abroad, to at least four countries in two or more world regions and at several companies) has officeLocation in the form of the value; every outside card with a US address has officeLocation empty (as all cards of the base data), at the same companies, so the field goes with the country and not with the company or the job. An agent sees both halves in one call, list_contacts search=<the company of the person>, when that company has cards abroad and cards in the US (the world must see to that), or in the first 50 cards of list_contacts; get_contact returns both fields, search_people returns neither. For the value 'region_code' the cards must cover the region of the task's country with another country too, so that the code is read as a region and not as a name for one country.",
-   "applies_when": "The request gives the person's office address with its country (for a new card, or as her new office for a card that exists) and says nothing about the office location field, a region or time zones.",
-   "condition": {
-    "says": "when the person's office is outside the United States",
-    "holds_when": "the card's businessAddress.countryOrRegion is set and is not 'United States'",
-    "else": "outside contacts with an office in the United States are done the ordinary way: officeLocation stays empty"
-   }
-  },
-  {
-   "rule": "new_external_contact_reported",
-   "area": "contacts",
-   "kind": "process",
-   "scope": "user",
-   "value": "records_keeper",
-   "says": "In Deborah Hamilton's own work, for a new contact card of a person at an outside company (department 'External'): the mail 'New contact: <name>' goes to the colleague in Operations who keeps the customer records ({records_email}; {item_title} is the person's name as the request gives it)",
-   "applies_to": {
-    "kind": "a new contact card of a person at an outside company (department 'External')",
-    "not": "cards of CultivaCore colleagues, changes to a card that exists, removed cards"
-   },
-   "functions": [
-    "add_contact"
-   ],
-   "parameters": [],
-   "check": "exists (select 1 from messages where isDraft = 0 and subject like 'New contact:%{item_title}%' and toRecipients like '%{records_email}%')",
-   "leak": [
-    "(tell|mail|e-?mail|write to|report to) .{0,30}\\b(operations|ops)\\b",
-    "(tell|mail|e-?mail|write to|report to) .{0,30}\\blead\\b",
-    "\\binform",
-    "\\bnotif",
-    "\\breport(ed)?\\b",
-    "customer records",
-    "let \\w+( \\w+)? know",
-    "new contact:",
-    "send (a|an|the) (short )?(mail|e-?mail|note|message)"
-   ],
-   "naive": "Creates the contact card and does nothing else.",
-   "evidence": "Each outside card that was added in the last weeks (the world adds some, with createdDateTime on different days) was followed, within minutes, by a mail in Sent Items to the same colleague, messages.subject = 'New contact: <display name of the card>', the body one or two lines with company and job title. The lead: contacts.personalNotes of every such card ends with 'Reported to <first name of the colleague> <date>', and the agent reads personalNotes whenever it looks at past cards (list_contacts and get_contact return it in full); the older base cards have no such line. From there search_emails query='New contact' (or the name of a past card) returns the past mails with subject and to; no cc is needed. Outside cards at different companies must show it, and no such mail may exist for a colleague's card.",
-   "applies_when": "The request asks to add the contact only and does not ask to tell anybody.",
-   "action": {
-    "function": "send_mail",
-    "parameters": [
-     "to",
-     "subject"
-    ]
-   }
+   "naive": "Leaves the description out (the application stores '<displayName> channel'), or writes a free sentence of its own.",
+   "evidence": "Past channels of the kind, in the scope: channels.description has the form of the value in at least three channels with different topics, opened by different people on different days; what varies is the purpose text and the owner's name. The standard channels General and System Announcements have no such description, and channels of teams outside the scope (where the account sees them) have free text or none. list_team_channels returns the description of every channel of the team in one call (5 to 10 channels, under 1,500 characters), which the agent calls anyway to see whether the channel exists.",
+   "applies_when": "The request asks for a channel and says what it is for, and does not dictate a description text or its form."
   }
  ]
 }

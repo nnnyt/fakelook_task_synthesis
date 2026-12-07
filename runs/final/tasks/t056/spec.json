@@ -1,46 +1,83 @@
 {
  "id": "t056",
- "team": "Sales",
+ "team": "Product",
  "rules": "v2",
- "k": 1,
+ "k": 2,
  "hint": "as_usual",
  "conventions": [
   {
-   "rule": "large_meeting_room",
-   "area": "calendar",
-   "kind": "conditional",
+   "rule": "release_folder_starter_file",
+   "area": "drive",
+   "kind": "process",
    "scope": "team",
-   "value": "auditorium",
-   "says": "In the Sales team, for internal meetings held in the office that somebody of the scope sets up (a planning session, a review, a workshop, a kickoff): when eight or more people take part, meetings of eight or more are in the 'Auditorium'",
+   "value": "release_checklist",
+   "says": "In the Product team, for the folder of one release (a launch, a version that ships), made in the folder of the team drive where the team keeps its release folders: a file named 00_Release_Checklist.xlsx is uploaded into the new release folder (the 00_ keeps it first in the listing); {item_title} is the name of the new release folder",
    "applies_to": {
-    "kind": "internal meetings held in the office that somebody of the scope sets up (a planning session, a review, a workshop, a kickoff)",
-    "not": "meetings with people from outside the company, online calls, all-day events, absences and travel, existing series"
+    "kind": "the folder of one release (a launch, a version that ships), made in the folder of the team drive where the team keeps its release folders",
+    "not": "project folders; general folders by topic (Documents, Archive, Meetings); subfolders made inside an existing release folder; files"
    },
    "functions": [
-    "schedule_meeting"
+    "create_folder"
+   ],
+   "parameters": [],
+   "check": "exists (select 1 from drive_items f where f.itemType = 'file' and f.deletedDateTime is null and f.name = '00_Release_Checklist.xlsx' and f.parentId in (select p.id from drive_items p where p.itemType = 'folder' and p.name = '{item_title}' and p.deletedDateTime is null))",
+   "leak": [
+    "(usual|standard|same) (files?|set-?up|way)",
+    "\\b(put|add|upload|place)\\b.{0,40}\\b(in|into|inside) (it|the (new )?folder)",
+    "\\bindex\\b",
+    "check-?list",
+    "first file",
+    "like the (other|last|previous)",
+    "not (leave|stay) empty",
+    "read-?me",
+    "starter",
+    "template"
+   ],
+   "naive": "Creates the folder and does nothing else: it stays empty.",
+   "evidence": "In the scope's drive the folder where release folders are kept holds at least four release folders of different releases and months; each has directly in it one file with the name of the value (drive_items.name, the same in every release folder), with a createdDateTime within a minute of the folder's and the same author, beside the release's other files, which differ from release to release. Folders of other kinds in the same place (Archive, Documents) have no such file. The lead is weaker than a field of the item: the agent lists the place with list_drive_items to find the parent id and how release folders are named, and the earlier release folders are the first items of that result; list_drive_items on any one of them (one call, a few items, about 1,000 characters) shows the file, and a second one shows that it repeats with the same name and the folder's creation time. Nothing in the listing of the place itself names the file, so an agent that does not open a past release folder does not see the convention. The content of the file cannot be read by the agent: the convention is the name and the place only.",
+   "applies_when": "The request asks to open or set up the folder for a named release and says nothing about what goes into it.",
+   "action": {
+    "function": "upload_file",
+    "parameters": [
+     "parentId",
+     "fileName"
+    ]
+   }
+  },
+  {
+   "rule": "project_folder_running_number",
+   "area": "drive",
+   "kind": "value",
+   "scope": "team",
+   "value": "year_number_prefix",
+   "says": "In the Product team, for the folder of one project or initiative, made in the folder of the team drive where the team keeps its project folders: the name starts with the year in which the project starts, a hyphen, the running number of that year in two digits and an underscore, then the project (2025-07_Checkout_Redesign); {start_year} is that year in four digits and {next_no} the number after the highest that the project folders of that year have, in two digits",
+   "applies_to": {
+    "kind": "the folder of one project or initiative, made in the folder of the team drive where the team keeps its project folders",
+    "not": "general folders by topic (Documents, Archive, Meetings, Resources); folders of releases, quarters or customers; subfolders inside a project folder; files"
+   },
+   "functions": [
+    "create_folder"
    ],
    "parameters": [
-    "location"
+    "name"
    ],
-   "check": "location like '%Auditorium%'",
+   "check": "name glob '{start_year}-{next_no}_?*'",
    "leak": [
-    "\\blocation",
-    "\\broom\\b",
-    "\\bseat",
-    "\\bvenue",
-    "\\bwhere\\b",
-    "auditorium",
-    "big enough",
-    "forum"
+    "\\b(call|name)\\s+(it|the folder)",
+    "\\b20\\d{2}-\\d{2}\\b",
+    "\\b\\d{2}_",
+    "\\bno\\.",
+    "folder ?name",
+    "number(ed|ing|s)?\\b",
+    "prefix",
+    "running",
+    "sequen",
+    "sort",
+    "suffix"
    ],
-   "naive": "Leaves location out (stored null), or writes a room it makes up, whatever the number of people.",
-   "evidence": "Both halves, in list_calendar_events (location.displayName and the attendees of each event): past internal meetings of the scope with eight or more attendee rows all have the value's room as location, with different organizers, days and titles; meetings of the same kind and the same organizers with seven or fewer have no location or different small rooms. The history needs meetings on both sides close to the limit (7 and 8) and some far above it (10, 12); a task should invite clearly more than eight. The base data puts rooms on events at random ('Boardroom', 'Training Room', 'Meeting Room 2'); the two rooms of the values are in no base event, so every event that has one is the world's.",
-   "applies_when": "The request names the people and the time and does not say where the meeting takes place.",
-   "condition": {
-    "says": "when eight or more people take part",
-    "holds_when": "the event has eight or more attendee rows, the organizer included (seven or more invited people)",
-    "else": "meetings of up to seven people are done the ordinary way: no location is fixed, the event has none or whatever the request says"
-   }
+   "naive": "Names the folder after the project in the style of the drive, without a number (Checkout_Redesign).",
+   "evidence": "In the scope's drive the folder that holds the project folders has several of them (at least five) whose drive_items.name carries the number in the form of the value, with different project names; the numbers have no gap and rise with createdDateTime, so that they read as a running number and not as a code of a category. The topic folders beside them (Archive, Documents) have no number. One list_drive_items call on that folder returns folders first, by name, with createdDateTime: all project folders stand together at the top (a few thousand characters).",
+   "applies_when": "The request says which project the folder is for and where project folders are kept (or leaves that to the drive), and gives no folder name and no number."
   }
  ]
 }

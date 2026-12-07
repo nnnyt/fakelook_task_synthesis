@@ -1,10 +1,43 @@
 {
  "id": "t013",
- "team": "Engineering",
+ "team": "Finance",
  "rules": "v2",
  "k": 3,
  "hint": "as_usual",
  "conventions": [
+  {
+   "rule": "outside_phone_number_form",
+   "area": "contacts",
+   "kind": "value",
+   "scope": "company",
+   "value": "dotted",
+   "says": "In every team, for the business phone number (businessPhones) on the contact card of a person at an outside company (department 'External') with a United States number: the number is written 'AAA.EEE.LLLL', ten digits in three groups joined by dots and no country code, as one entry of businessPhones ({phone_digits} are the ten digits of the number the task gives)",
+   "applies_to": {
+    "kind": "the business phone number (businessPhones) on the contact card of a person at an outside company (department 'External') with a United States number",
+    "not": "the cards of CultivaCore colleagues (their numbers come from the directory and stay as they are), the mobilePhone field, numbers outside the United States, cards without a phone number"
+   },
+   "functions": [
+    "add_contact",
+    "edit_contact"
+   ],
+   "parameters": [
+    "businessPhones"
+   ],
+   "check": "json_array_length(businessPhones) = 1 and json_extract(businessPhones, '$[0]') glob '[0-9][0-9][0-9].[0-9][0-9][0-9].[0-9][0-9][0-9][0-9]' and replace(json_extract(businessPhones, '$[0]'), '.', '') = '{phone_digits}'",
+   "leak": [
+    "(with|without|no) (dashes|dots|spaces|hyphens|country code)",
+    "\\+1-\\d{3}-\\d{3}-\\d{4}",
+    "\\+1\\d{10}\\b",
+    "\\b\\d{3}\\.\\d{3}\\.\\d{4}\\b",
+    "\\bformat",
+    "country code",
+    "e\\.?164",
+    "international (form|notation)"
+   ],
+   "naive": "Stores the number as the request spells it, for example '(748) 766-3699'.",
+   "evidence": "contacts.businessPhones of the outside cards that have a number (the world gives a number to a good part of them: the base data has none on outside cards): each is a list with one number, all in the spelling of the value, across companies, area codes and job titles; mobilePhone, where a card has one, is in another spelling, which shows that the form belongs to the business number. An agent sees it with list_contacts search=<the company of the person> (4 to 15 cards in full, under 20,000 characters; the world gives several cards of that company a number) or in the first 50 cards of list_contacts; get_contact returns businessPhones too. The value 'dashed' is also the spelling of the colleagues' cards in the base data; for the other values the outside cards differ from the colleagues' cards, so the outside cards of the person's company must show it clearly.",
+   "applies_when": "The request gives the person's office phone number (for a new card, or as her new number for a card that exists) in an everyday spelling that is none of the values, such as '(748) 766-3699' or '748 766 3699', and says nothing about how to write it."
+  },
   {
    "rule": "answered_request_flag",
    "area": "mail",
@@ -46,9 +79,9 @@
    "rule": "external_reply_copy",
    "area": "mail",
    "kind": "conditional",
-   "scope": "team",
+   "scope": "company",
    "value": "keeper_bcc",
-   "says": "In the Engineering team, for replies that a member of the team writes to a mail in her Inbox (sent at once or saved as a draft): when the mail that is answered came from a person outside the company, the reply has in bcc, not in cc, the colleague who keeps the team's record of outside contacts ({keeper_email}: a real member of the team other than the logged-in user, whom the world names); the outside person does not see the copy",
+   "says": "In every team, for replies that a member of the team writes to a mail in her Inbox (sent at once or saved as a draft): when the mail that is answered came from a person outside the company, the reply has in bcc, not in cc, the colleague who keeps the team's record of outside contacts ({keeper_email}: a real member of the team other than the logged-in user, whom the world names); the outside person does not see the copy",
    "applies_to": {
     "kind": "replies that a member of the team writes to a mail in her Inbox (sent at once or saved as a draft)",
     "not": "new mails that start a thread, forwards, replies to automated notifications and newsletters (noreply addresses)"
@@ -77,45 +110,6 @@
     "says": "when the mail that is answered came from a person outside the company",
     "holds_when": "the sender address of the original mail is not of the company's domain (messages.sender_address not like '%@cultivacore.com') and is a person, not a noreply or newsletter address",
     "else": "replies to colleagues are done the ordinary way: nobody is added in cc or bcc"
-   }
-  },
-  {
-   "rule": "cancellation_reason_note",
-   "area": "calendar",
-   "kind": "process",
-   "scope": "team",
-   "value": "cancellation_note",
-   "says": "In the Engineering team, for meetings with attendees that somebody of the scope cancels: a team meeting, a review, a call with a customer or partner; single events with a start and an end time: the text of the cancelled meeting {item_title} starts with the line 'Cancellation note: ' and the reason",
-   "applies_to": {
-    "kind": "meetings with attendees that somebody of the scope cancels: a team meeting, a review, a call with a customer or partner; single events with a start and an end time",
-    "not": "events that are deleted instead of cancelled, declined invitations, absences and blocks without attendees, all-day events (the application refuses to update the ones it created), single occurrences of a series"
-   },
-   "functions": [
-    "cancel_meeting"
-   ],
-   "parameters": [],
-   "check": "exists (select 1 from calendar_events e where e.title like 'Canceled:%{item_title}%' and ltrim(e.description, ' ' || char(9) || char(10) || char(13)) like 'Cancellation note: %')",
-   "leak": [
-    "(note|record|state|put|add|write|enter|leave)\\w* (down |in )?(the |a )?(reason|why)",
-    "\\bbody\\b",
-    "\\bnote\\b",
-    "\\bnotes\\b",
-    "annotat",
-    "called off",
-    "description",
-    "for the record",
-    "in the (entry|event|invitation|invite) (itself|text)",
-    "update the (entry|event|invitation|invite|meeting)"
-   ],
-   "naive": "Cancels the event (the application puts 'Canceled: ' before the title and mails the attendees) and leaves its text as it was; at most it passes the reason as the comment of the cancel tool, which no tool and no mail ever shows.",
-   "evidence": "Every past cancelled meeting of the scope (title starts with 'Canceled: ', isCancelled=true in the read tools) has a text whose first line is the value's label followed by a reason, with the old text of the invitation below it when there was one; calendar_events.description starts with the label and bodyHtml holds the same. The reasons, organizers, days and kinds of meeting differ; the label does not. Meetings of the scope that were not cancelled have no such line, and cancelled meetings outside the scope (for scope team: other teams) have their old text only. The lead is the item itself: the agent lists the calendar to find the meeting it has to cancel, and list_calendar_events returns cancelled events with isCancelled=true and their body.content, description and bodyPreview, so the note is read in the same result as the title, without opening anything. The base data has no cancelled event (no title starts with 'Canceled:'), so every one an agent meets is the world's. The world writes at least four of them, two or more in the week of the meeting to cancel or the week before (one week fits one result), on the default calendar or with an attendee row of the logged-in user so that an ordinary listing returns them, and sets showAs 'free' on them as the application does. Not probed by stage 1: update_calendar_event on an event that is already cancelled; the same row is updated, so it is expected to work, and writing the note first and cancelling second gives the same row. The check reads description, where the application stores the text of an update with the tags removed. {item_title} is the title of the meeting before it was cancelled.",
-   "applies_when": "The request asks to cancel a meeting and mentions in passing why (somebody is ill, the customer postponed, the topic is settled), and does not ask to write anything into the entry.",
-   "action": {
-    "function": "change_meeting",
-    "parameters": [
-     "eventId",
-     "body"
-    ]
    }
   }
  ]

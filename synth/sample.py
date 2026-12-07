@@ -14,10 +14,11 @@ written from the spec gets its own world: a history that shows exactly these k
 conventions, and a request whose work needs every one of them. So k is known before
 anything is written, and no convention of the world is left out of the grading.
 
-The team is drawn from the teams of the base database. Each convention is a rule, drawn
-from the rules that pass --areas, --kinds and --only and that this team can use, with one
-of its scopes and one of its values. The first rule is drawn from those that this run
-used least, so that a run covers the rule set. Two rules that decide the same thing are
+Each convention is a rule, drawn from the rules that pass --areas, --kinds and --only,
+with one of its scopes and one of its values. The first rule is drawn from those that
+this run used least, so that a run covers the rule set evenly. The team is then drawn
+from the teams of the base database that this rule can have, and the other rules from
+those that the team can use. Two rules that decide the same thing are
 never in one spec. With probability --cohesion a further rule is drawn from those that
 share a function with a rule already chosen (the conventions can then meet on one item),
 or, when there is none, from the same area; otherwise from all rules, and the task is
@@ -100,16 +101,21 @@ def tasks(a):
     used = collections.Counter(c["rule"] for s in specs for c in s["conventions"])
     number = 1 + max([int(s["id"][1:]) for s in specs] or [0])
     for _ in range(a.n):
-        team = rng.choice(teams)
+        # The first rule: among those this run used least. Then a team that this rule can have
+        # (some rules hold only for teams whose data the account reaches), and the other rules
+        # from those the team can use.
+        usable = [r for r in pool if set(r.get("teams", teams)) & set(teams)]
+        least = min(used[r["id"]] for r in usable)
+        first = rng.choice([r for r in usable if used[r["id"]] == least])
+        team = rng.choice(sorted(set(first.get("teams", teams)) & set(teams)))
         mine = [r for r in pool if team in r.get("teams", [team])]
         chosen, taken = [], set()
         for _ in range(rng.randint(lo, hi)):
             free = [r for r in mine if r not in chosen and not rules_mod.slots(r) & taken]
             if not free:
                 break
-            if not chosen:                 # the first rule: among those this run used least
-                least = min(used[r["id"]] for r in free)
-                free = [r for r in free if used[r["id"]] == least]
+            if not chosen:
+                free = [first]
             near = ([r for r in free if any(set(r["functions"]) & set(c["functions"]) for c in chosen)]
                     or [r for r in free if any(r["area"] == c["area"] for c in chosen)])
             r = rng.choice(near if near and rng.random() < a.cohesion else free)

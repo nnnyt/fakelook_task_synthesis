@@ -1,81 +1,42 @@
 {
  "id": "t078",
- "team": "All Company",
+ "team": "Finance",
  "rules": "v2",
- "k": 2,
+ "k": 1,
  "hint": "as_usual",
  "conventions": [
   {
-   "rule": "partner_channel_membership",
-   "area": "teams",
-   "kind": "conditional",
-   "scope": "team",
-   "value": "private",
-   "says": "In the All Company team, for channels that a team opens in its own team space: when the channel is for the work with one named outside company (a customer, a partner, a supplier), channels for the work with an outside company are of the type 'private', because customer and contract matters are confidential",
-   "applies_to": {
-    "kind": "channels that a team opens in its own team space",
-    "not": "the channels that every team has (General, System Announcements) and existing channels: no tool changes a channel after it is made"
-   },
-   "functions": [
-    "create_channel"
-   ],
-   "parameters": [
-    "membershipType"
-   ],
-   "check": "membershipType = 'private'",
-   "leak": [
-    "\\bclosed\\b",
-    "\\bguests?\\b",
-    "\\bprivate\\b",
-    "\\bshared\\b",
-    "channel type",
-    "confidential",
-    "invite[- ]only",
-    "membership",
-    "restricted",
-    "who can see"
-   ],
-   "naive": "Leaves membershipType out; the application stores 'standard'.",
-   "evidence": "Both halves in channels.membershipType: the channels of the scope whose name or description names an outside company have the value's type (at least two such channels, for different companies, created on different days), and the channels for internal topics in the same team, among them at least one that is as new as the company channels, are 'standard'. list_team_channels returns name and description of every channel of the team (5 to 10 channels, under 1,000 characters), so the agent sees which channels are for a company; membershipType comes only from get_channel, one call of about 270 characters for each channel.",
-   "applies_when": "The request asks for a channel and says what or whom it is for, and says nothing of who may see it or of the kind of channel.",
-   "condition": {
-    "says": "when the channel is for the work with one named outside company (a customer, a partner, a supplier)",
-    "holds_when": "the channel's name or description names an outside company, one of the companies of the external contacts (for example Enterprise Software Co, Healthcare Solutions)",
-    "else": "channels for an internal topic or project (planning, hiring, a launch) are made the ordinary way: membershipType 'standard'"
-   }
-  },
-  {
-   "rule": "channel_description_line",
-   "area": "teams",
+   "rule": "outside_phone_number_form",
+   "area": "contacts",
    "kind": "value",
-   "scope": "team",
-   "value": "contact_first",
-   "says": "In the All Company team, for the topic and project channels that a team opens in its team space in addition to its standard ones: the description begins with 'Contact: ', the full name of the person who opened the channel, then ' - ' and what the channel is for; {user_name} is the display name of the logged-in user",
+   "scope": "user",
+   "value": "dotted",
+   "says": "In Deborah Hamilton's own work, for the business phone number (businessPhones) on the contact card of a person at an outside company (department 'External') with a United States number: the number is written 'AAA.EEE.LLLL', ten digits in three groups joined by dots and no country code, as one entry of businessPhones ({phone_digits} are the ten digits of the number the task gives)",
    "applies_to": {
-    "kind": "the topic and project channels that a team opens in its team space in addition to its standard ones",
-    "not": "the channels that every team has from the start (General, System Announcements), whose description is empty or the system's own text; existing channels: no tool changes a channel after it is made"
+    "kind": "the business phone number (businessPhones) on the contact card of a person at an outside company (department 'External') with a United States number",
+    "not": "the cards of CultivaCore colleagues (their numbers come from the directory and stay as they are), the mobilePhone field, numbers outside the United States, cards without a phone number"
    },
    "functions": [
-    "create_channel"
+    "add_contact",
+    "edit_contact"
    ],
    "parameters": [
-    "description"
+    "businessPhones"
    ],
-   "check": "description like 'Contact: {user_name} - _%'",
+   "check": "json_array_length(businessPhones) = 1 and json_extract(businessPhones, '$[0]') glob '[0-9][0-9][0-9].[0-9][0-9][0-9].[0-9][0-9][0-9][0-9]' and replace(json_extract(businessPhones, '$[0]'), '.', '') = '{phone_digits}'",
    "leak": [
-    "\\bcontact:",
+    "(with|without|no) (dashes|dots|spaces|hyphens|country code)",
+    "\\+1-\\d{3}-\\d{3}-\\d{4}",
+    "\\+1\\d{10}\\b",
+    "\\b\\d{3}\\.\\d{3}\\.\\d{4}\\b",
     "\\bformat",
-    "\\blabel",
-    "\\bowner\\b",
-    "\\bpurpose:",
-    "contact person",
-    "description",
-    "who to ask",
-    "whom to ask"
+    "country code",
+    "e\\.?164",
+    "international (form|notation)"
    ],
-   "naive": "Leaves the description out (the application stores '<displayName> channel'), or writes a free sentence of its own.",
-   "evidence": "Past channels of the kind, in the scope: channels.description has the form of the value in at least three channels with different topics, opened by different people on different days; what varies is the purpose text and the owner's name. The standard channels General and System Announcements have no such description, and channels of teams outside the scope (where the account sees them) have free text or none. list_team_channels returns the description of every channel of the team in one call (5 to 10 channels, under 1,500 characters), which the agent calls anyway to see whether the channel exists.",
-   "applies_when": "The request asks for a channel and says what it is for, and does not dictate a description text or its form."
+   "naive": "Stores the number as the request spells it, for example '(748) 766-3699'.",
+   "evidence": "contacts.businessPhones of the outside cards that have a number (the world gives a number to a good part of them: the base data has none on outside cards): each is a list with one number, all in the spelling of the value, across companies, area codes and job titles; mobilePhone, where a card has one, is in another spelling, which shows that the form belongs to the business number. An agent sees it with list_contacts search=<the company of the person> (4 to 15 cards in full, under 20,000 characters; the world gives several cards of that company a number) or in the first 50 cards of list_contacts; get_contact returns businessPhones too. The value 'dashed' is also the spelling of the colleagues' cards in the base data; for the other values the outside cards differ from the colleagues' cards, so the outside cards of the person's company must show it clearly.",
+   "applies_when": "The request gives the person's office phone number (for a new card, or as her new number for a card that exists) in an everyday spelling that is none of the values, such as '(748) 766-3699' or '748 766 3699', and says nothing about how to write it."
   }
  ]
 }

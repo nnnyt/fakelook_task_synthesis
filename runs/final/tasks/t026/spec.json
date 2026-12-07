@@ -1,83 +1,110 @@
 {
  "id": "t026",
- "team": "Sales",
+ "team": "Product",
  "rules": "v2",
- "k": 2,
+ "k": 3,
  "hint": "as_usual",
  "conventions": [
   {
-   "rule": "answered_request_flag",
-   "area": "mail",
-   "kind": "process",
-   "scope": "user",
-   "value": "watch",
-   "says": "In Deborah Hamilton's own work, for mails in the user's Inbox in which a colleague asks her to review or approve something (a document, a plan, a budget, a position), at the moment she answers them: after the reply is sent, the request mail is flagged for follow-up (flagged), and it stays so until the requester confirms",
+   "rule": "external_contact_display_name",
+   "area": "contacts",
+   "kind": "value",
+   "scope": "company",
+   "value": "company_suffix",
+   "says": "In every team, for the contact card of a person who works at an outside company (a customer, vendor or partner): the cards with department 'External': the display name of an outside contact is 'Given Surname (Company)' ({given_name}, {surname} and {company} are the given name, the surname and the company name of the person the task adds, the company name spelled as on the cards of her colleagues there)",
    "applies_to": {
-    "kind": "mails in the user's Inbox in which a colleague asks her to review or approve something (a document, a plan, a budget, a position), at the moment she answers them",
-    "not": "mails that only inform her, automated notifications, requests she has not answered, replies inside a thread that she started herself, mails from outside the company"
+    "kind": "the contact card of a person who works at an outside company (a customer, vendor or partner): the cards with department 'External'",
+    "not": "the cards of CultivaCore colleagues, and the employee cards without a department that carry another company's name; their display name stays 'Given Surname'"
    },
    "functions": [
-    "reply_to_mail"
+    "add_contact"
+   ],
+   "parameters": [
+    "displayName"
+   ],
+   "check": "displayName = '{given_name} {surname} ({company})'",
+   "leak": [
+    "(listed|shown|filed|titled) (as|under)",
+    "\\w+ \\w+ \\([^)]*(inc|llc|ltd|co|corp|group|studio|firm|agency|solutions|partners)\\b[^)]*\\)",
+    "company (name )?(behind|after|in) the name",
+    "display(ed)? name",
+    "family name first",
+    "in (brackets|parentheses)",
+    "last name first",
+    "sort(ed|s)? by (sur|last )name",
+    "surname first"
+   ],
+   "naive": "Writes displayName as the plain name of the request, 'Given Surname', as create_contact suggests.",
+   "evidence": "contacts.displayName of every card with department 'External' has the form of the value, across all outside companies, job titles and surnames, while givenName and surname hold the plain parts; the cards of CultivaCore colleagues keep 'Given Surname'. An agent sees it with list_contacts search=<the company of the new person> (4 to 11 cards in full, under 20,000 characters) or with list_contacts without arguments (the first 50 cards mix colleagues and outside people); get_contact and search_people return displayName too. The cards must differ in company and surname so that the form is not taken for a property of one company.",
+   "applies_when": "The request names the person, the company and how to reach her, in running text, and does not say how the card is to be titled."
+  },
+  {
+   "rule": "new_external_contact_reported",
+   "area": "contacts",
+   "kind": "process",
+   "scope": "user",
+   "value": "team_lead",
+   "says": "In Deborah Hamilton's own work, for a new contact card of a person at an outside company (department 'External'): the mail 'New contact: <name>' goes to the lead of the logged-in user's team ({lead_email}; {item_title} is the person's name as the request gives it)",
+   "applies_to": {
+    "kind": "a new contact card of a person at an outside company (department 'External')",
+    "not": "cards of CultivaCore colleagues, changes to a card that exists, removed cards"
+   },
+   "functions": [
+    "add_contact"
    ],
    "parameters": [],
-   "check": "exists (select 1 from messages where id = {original_id} and flagStatus = 'flagged')",
+   "check": "exists (select 1 from messages where isDraft = 0 and subject like 'New contact:%{item_title}%' and toRecipients like '%{lead_email}%')",
    "leak": [
-    "\\bflag",
-    "close (it|the request) out",
-    "follow[- ]?up list",
-    "keep an eye",
-    "mark\\w* .{0,30}(done|complete|closed)",
-    "mark\\w* .{0,30}(follow|watch|pending)",
-    "remind me",
-    "tick\\w* .{0,15}off"
+    "(tell|mail|e-?mail|write to|report to) .{0,30}\\b(operations|ops)\\b",
+    "(tell|mail|e-?mail|write to|report to) .{0,30}\\blead\\b",
+    "\\binform",
+    "\\bnotif",
+    "\\breport(ed)?\\b",
+    "customer records",
+    "let \\w+( \\w+)? know",
+    "new contact:",
+    "send (a|an|the) (short )?(mail|e-?mail|note|message)"
    ],
-   "naive": "Sends the reply and does nothing else: the flag of the request mail stays as it was.",
-   "evidence": "Past request mails of the kind in the user's Inbox, from at least four different colleagues, each with her reply ('Re: ...') in the same conversation: messages.flagStatus of the request mail has the value in every one. Request mails that she has not answered yet have the other state (for done: 'flagged' or 'notFlagged'; for watch: 'notFlagged'), and answered mails that are not review or approval requests are 'notFlagged'. The base data has no mail with 'complete' and 11 flagged mails in her mailbox; the world must take care that none of these 11 contradicts the picture. The lead: the flag is on the mails the agent meets anyway. list_emails folder=inbox and search_emails (query 'review', 'approval', or from=<requester>) return flag.flagStatus with every mail, and get_conversation_messages of an earlier request shows the request with its flag next to her reply. The task stage names the request mail of the task as {original_id}.",
-   "applies_when": "The request asks to answer one such request mail (with the decision or the comments) and says nothing about what happens to the request mail afterwards.",
+   "naive": "Creates the contact card and does nothing else.",
+   "evidence": "Each outside card that was added in the last weeks (the world adds some, with createdDateTime on different days) was followed, within minutes, by a mail in Sent Items to the same colleague, messages.subject = 'New contact: <display name of the card>', the body one or two lines with company and job title. The lead: contacts.personalNotes of every such card ends with 'Reported to <first name of the colleague> <date>', and the agent reads personalNotes whenever it looks at past cards (list_contacts and get_contact return it in full); the older base cards have no such line. From there search_emails query='New contact' (or the name of a past card) returns the past mails with subject and to; no cc is needed. Outside cards at different companies must show it, and no such mail may exist for a colleague's card.",
+   "applies_when": "The request asks to add the contact only and does not ask to tell anybody.",
    "action": {
-    "function": "flag_mail",
+    "function": "send_mail",
     "parameters": [
-     "messageIds",
-     "flagStatus"
+     "to",
+     "subject"
     ]
    }
   },
   {
-   "rule": "external_reply_copy",
-   "area": "mail",
-   "kind": "conditional",
-   "scope": "team",
-   "value": "keeper_cc",
-   "says": "In the Sales team, for replies that a member of the team writes to a mail in her Inbox (sent at once or saved as a draft): when the mail that is answered came from a person outside the company, the reply has in cc the colleague who keeps the team's record of outside contacts ({keeper_email}: a real member of the team other than the logged-in user, whom the world names)",
+   "rule": "customer_meeting_category",
+   "area": "calendar",
+   "kind": "value",
+   "scope": "company",
+   "value": "customer",
+   "says": "In every team, for meetings with at least one person of a customer's company (a demo, a contract review, a client call, a customer feedback session): customer meetings have the category 'Customer'",
    "applies_to": {
-    "kind": "replies that a member of the team writes to a mail in her Inbox (sent at once or saved as a draft)",
-    "not": "new mails that start a thread, forwards, replies to automated notifications and newsletters (noreply addresses)"
+    "kind": "meetings with at least one person of a customer's company (a demo, a contract review, a client call, a customer feedback session)",
+    "not": "internal meetings, also those that are about a customer without anyone from the customer in them; interviews with job candidates; absences and travel blocks"
    },
    "functions": [
-    "reply_to_mail"
+    "schedule_meeting"
    ],
    "parameters": [
-    "cc",
-    "bcc"
+    "categories"
    ],
-   "check": "ccRecipients like '%{keeper_email}%'",
+   "check": "categories like '%\"Customer\"%'",
    "leak": [
-    "\\bb?cc\\b",
-    "\\bcop(y|ies|ied)\\b",
-    "blind",
-    "in the loop",
-    "keep .{0,30} (posted|informed)",
-    "loop(ed)? in",
-    "{keeper_name}"
+    "\\blabel(s|ed|led)?\\b",
+    "\\bmark(ed)? (it )?as client",
+    "\\bmark(ed)? (it )?as external",
+    "\\btag(s|ged)?\\b",
+    "categor",
+    "external (meeting|event)"
    ],
-   "naive": "Replies to the sender with cc and bcc left out (stored NULL).",
-   "evidence": "Both halves in the Sent Items of the logged-in user. Replies ('Re: ...') to at least three different outside senders of different companies: messages.ccRecipients (or bccRecipients, by the value) holds the record keeper's address in every one. Replies of the same weeks to colleagues: both columns empty. The record keeper must not be a recipient of the original mails, so that the copy is not taken for a reply to all. The base data has about 24 mails of the logged-in user to outside addresses without cc: the world restates or removes those that are replies. The lead: cc and bcc are returned only by view_email (1,700 characters a mail), so an agent sees the convention when it opens one or two of her earlier replies in the same thread or to the same sender; for the cc value search_emails folder=sent cc=<address> also lists them. The original mails are found with search_emails from=<sender>.",
-   "applies_when": "The request says which mail to answer and what to say, and says nothing about who else should get the reply.",
-   "condition": {
-    "says": "when the mail that is answered came from a person outside the company",
-    "holds_when": "the sender address of the original mail is not of the company's domain (messages.sender_address not like '%@cultivacore.com') and is a person, not a noreply or newsletter address",
-    "else": "replies to colleagues are done the ordinary way: nobody is added in cc or bcc"
-   }
+   "naive": "Leaves categories out; the application stores null, and the event is read with categories [].",
+   "evidence": "Past and coming customer meetings of the scope: calendar_events.categories is the JSON text of a list with the value's name, on different days, by different organizers, with different customers, with and without an online location. Internal meetings of the same people have no category, so the category is not confused with the team or the organizer. The base data has null in all 825 events, so every category is the world's. list_calendar_events and get_calendar_event return categories as a list of names; one week of the calendar fits into one result.",
+   "applies_when": "The request asks for a meeting with somebody from a customer and says nothing about a category or a tag."
   }
  ]
 }

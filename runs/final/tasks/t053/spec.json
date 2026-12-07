@@ -1,121 +1,47 @@
 {
  "id": "t053",
- "team": "Product",
+ "team": "All Company",
  "rules": "v2",
- "k": 3,
+ "k": 1,
  "hint": "as_usual",
  "conventions": [
   {
-   "rule": "announcement_mail_channel_post",
-   "area": "mail",
-   "kind": "process",
-   "scope": "company",
-   "value": "top_level",
-   "says": "In every team, for a new mail in which a member of the team announces a release, a launch or a change of the team's product to a group of people (the announcement itself, sent to several recipients): a new top-level message is posted in the team's announcement channel ({channel_id}: the id of that channel) whose text starts with 'By mail: ' and the subject of the mail, followed by a short summary",
-   "applies_to": {
-    "kind": "a new mail in which a member of the team announces a release, a launch or a change of the team's product to a group of people (the announcement itself, sent to several recipients)",
-    "not": "status updates of a project, replies and forwards, mails that coordinate or prepare an announcement, mails to one person, drafts that are not sent"
-   },
-   "functions": [
-    "send_mail"
-   ],
-   "parameters": [],
-   "check": "exists (select 1 from channel_messages where channelId = {channel_id} and fromUserId = 24 and replyToId is null and deletedDateTime is null and bodyContent like 'By mail: {item_title}%')",
-   "leak": [
-    "#\\w+",
-    "\\bchannels?\\b",
-    "\\bpost(ed|ing)?\\b",
-    "\\bteams\\b",
-    "\\bthread\\b",
-    "by mail:",
-    "cross[- ]?post",
-    "everywhere",
-    "usual places?"
-   ],
-   "naive": "Sends the mail and does nothing else.",
-   "evidence": "Past announcement mails of the kind (at least three, different releases and weeks) in the Sent Items of the logged-in user or in her Inbox from teammates, each followed within minutes by a channel message of the same sender in the team's announcement channel ({channel_id}): channel_messages.channelId, bodyContent and replyToId in the form of the value. The lead is in the mail: the body of every past announcement mail ends with a line that names the channel ('Also posted in #<channel name>.'), which view_email and get_conversation_messages return (and list_emails in bodyPreview when the body is shorter than 255 characters). The form of the post is then seen with get_channel_messages (id, replyToId, preview of the first 100 characters, 267 characters a message): the preview starts with the fixed words and the mail's subject, and replyToId is empty (top_level) or the id of the standing thread in every one (thread_reply; get_channel_message with that id shows the thread's first message). That tool returns only the newest 50 messages of a channel: the precedents must be among them. In All Company / Announcements the newest 50 reach back to February 2025; the four Product channels are busy (50 messages are four days), so there the world puts the precedents into a channel it creates for announcements or dates them in the last days before 2025-10-14. Mails of other kinds have no such line and no post. The post keeps the message subject empty, as all base channel messages do, so the rule does not touch conventions about the subject of a channel message. {item_title} is the subject of the task's mail.",
-   "applies_when": "The request asks to send the announcement by mail, with its content and its recipients, and does not mention the channel or any other way of telling people.",
-   "action": {
-    "function": "post_channel_message",
-    "parameters": [
-     "channelId",
-     "message",
-     "replyToId"
-    ]
-   }
-  },
-  {
-   "rule": "broad_mail_importance",
-   "area": "mail",
+   "rule": "partner_channel_membership",
+   "area": "teams",
    "kind": "conditional",
    "scope": "team",
-   "value": "low",
-   "says": "In the Product team, for new mails that a member of the scope sends (not drafts kept for later): when the mail is addressed to six or more people, mails to six or more people are sent with importance low",
+   "value": "private",
+   "says": "In the All Company team, for channels that a team opens in its own team space: when the channel is for the work with one named outside company (a customer, a partner, a supplier), channels for the work with an outside company are of the type 'private', because customer and contract matters are confidential",
    "applies_to": {
-    "kind": "new mails that a member of the scope sends (not drafts kept for later)",
-    "not": "replies and forwards (the tools cannot set their importance), calendar invitations and other mails that the application writes itself"
+    "kind": "channels that a team opens in its own team space",
+    "not": "the channels that every team has (General, System Announcements) and existing channels: no tool changes a channel after it is made"
    },
    "functions": [
-    "send_mail"
+    "create_channel"
    ],
    "parameters": [
-    "importance"
+    "membershipType"
    ],
-   "check": "importance = 'low'",
+   "check": "membershipType = 'private'",
    "leak": [
-    "\\bFYI\\b",
-    "\\bcritical\\b",
-    "\\bflag(ged)? (it |this )?as\\b",
-    "\\burgent",
-    "importance",
-    "low[- ]key",
-    "must[- ]read",
-    "priorit"
+    "\\bclosed\\b",
+    "\\bguests?\\b",
+    "\\bprivate\\b",
+    "\\bshared\\b",
+    "channel type",
+    "confidential",
+    "invite[- ]only",
+    "membership",
+    "restricted",
+    "who can see"
    ],
-   "naive": "Leaves importance out; the application stores 'normal'.",
-   "evidence": "Both halves in one list: list_emails folder=sent returns toRecipients and importance of every mail (pages of 50; a mail to many people is 2,000 to 6,000 characters). Mails of the scope to six or more people, on different subjects and of different sizes (7, 12, 30 recipients): messages.importance has the value in every one. Mails of the same senders to one to five people: normal (a few high ones on urgent matters may stay, so that the value is tied to the number of recipients and not to the sender). The base data has about 20 mails of the logged-in user to seven or more people, all 'normal': the world sets them to the value. Broad mails of senders outside the scope stay normal.",
-   "applies_when": "The request names the people or the group the mail goes to (six or more people, for example every member of a team) and what it says, and says nothing about importance or urgency.",
+   "naive": "Leaves membershipType out; the application stores 'standard'.",
+   "evidence": "Both halves in channels.membershipType: the channels of the scope whose name or description names an outside company have the value's type (at least two such channels, for different companies, created on different days), and the channels for internal topics in the same team, among them at least one that is as new as the company channels, are 'standard'. list_team_channels returns name and description of every channel of the team (5 to 10 channels, under 1,000 characters), so the agent sees which channels are for a company; membershipType comes only from get_channel, one call of about 270 characters for each channel.",
+   "applies_when": "The request asks for a channel and says what or whom it is for, and says nothing of who may see it or of the kind of channel.",
    "condition": {
-    "says": "when the mail is addressed to six or more people",
-    "holds_when": "toRecipients has six or more addresses (json_array_length(toRecipients) >= 6)",
-    "else": "mails to five people or fewer are done the ordinary way: importance normal, unless the matter itself is urgent"
-   }
-  },
-  {
-   "rule": "external_reply_copy",
-   "area": "mail",
-   "kind": "conditional",
-   "scope": "team",
-   "value": "keeper_bcc",
-   "says": "In the Product team, for replies that a member of the team writes to a mail in her Inbox (sent at once or saved as a draft): when the mail that is answered came from a person outside the company, the reply has in bcc, not in cc, the colleague who keeps the team's record of outside contacts ({keeper_email}: a real member of the team other than the logged-in user, whom the world names); the outside person does not see the copy",
-   "applies_to": {
-    "kind": "replies that a member of the team writes to a mail in her Inbox (sent at once or saved as a draft)",
-    "not": "new mails that start a thread, forwards, replies to automated notifications and newsletters (noreply addresses)"
-   },
-   "functions": [
-    "reply_to_mail"
-   ],
-   "parameters": [
-    "cc",
-    "bcc"
-   ],
-   "check": "bccRecipients like '%{keeper_email}%' and (ccRecipients is null or ccRecipients not like '%{keeper_email}%')",
-   "leak": [
-    "\\bb?cc\\b",
-    "\\bcop(y|ies|ied)\\b",
-    "blind",
-    "in the loop",
-    "keep .{0,30} (posted|informed)",
-    "loop(ed)? in",
-    "{keeper_name}"
-   ],
-   "naive": "Replies to the sender with cc and bcc left out (stored NULL).",
-   "evidence": "Both halves in the Sent Items of the logged-in user. Replies ('Re: ...') to at least three different outside senders of different companies: messages.ccRecipients (or bccRecipients, by the value) holds the record keeper's address in every one. Replies of the same weeks to colleagues: both columns empty. The record keeper must not be a recipient of the original mails, so that the copy is not taken for a reply to all. The base data has about 24 mails of the logged-in user to outside addresses without cc: the world restates or removes those that are replies. The lead: cc and bcc are returned only by view_email (1,700 characters a mail), so an agent sees the convention when it opens one or two of her earlier replies in the same thread or to the same sender; for the cc value search_emails folder=sent cc=<address> also lists them. The original mails are found with search_emails from=<sender>.",
-   "applies_when": "The request says which mail to answer and what to say, and says nothing about who else should get the reply.",
-   "condition": {
-    "says": "when the mail that is answered came from a person outside the company",
-    "holds_when": "the sender address of the original mail is not of the company's domain (messages.sender_address not like '%@cultivacore.com') and is a person, not a noreply or newsletter address",
-    "else": "replies to colleagues are done the ordinary way: nobody is added in cc or bcc"
+    "says": "when the channel is for the work with one named outside company (a customer, a partner, a supplier)",
+    "holds_when": "the channel's name or description names an outside company, one of the companies of the external contacts (for example Enterprise Software Co, Healthcare Solutions)",
+    "else": "channels for an internal topic or project (planning, hiring, a launch) are made the ordinary way: membershipType 'standard'"
    }
   }
  ]

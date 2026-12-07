@@ -1,49 +1,114 @@
 {
  "id": "t038",
- "team": "Customer Service",
+ "team": "All Company",
  "rules": "v2",
- "k": 1,
+ "k": 3,
  "hint": "as_usual",
  "conventions": [
   {
-   "rule": "session_channel_announcement",
-   "area": "calendar",
+   "rule": "withdrawal_note_after_delete",
+   "area": "teams",
    "kind": "process",
-   "scope": "company",
-   "value": "own_post",
-   "says": "In every team, for sessions open to people of every team that somebody of the company sets up: a training, a workshop, a brown-bag talk, a town hall: the session is announced as a new message in the channel {channel_id} (All Company > Announcements) whose subject contains the title of the session {item_title}",
+   "scope": "team",
+   "value": "withdrawn_note",
+   "says": "In the All Company team, for a channel message with content that others may have read or acted on (a date, a figure, a decision, a link) and that its sender deletes, in any channel of the scope: she posts a new first-level message in the same channel that begins with 'Withdrawn: ' and names what the deleted message was about; {channel_id} is the channel of the deleted message, {user_id} the logged-in user, {item_topic} a word or phrase of the deleted message that the task stage binds",
    "applies_to": {
-    "kind": "sessions open to people of every team that somebody of the company sets up: a training, a workshop, a brown-bag talk, a town hall",
-    "not": "meetings of one team, meetings with customers, interviews, one-to-one meetings, absences and travel"
+    "kind": "a channel message with content that others may have read or acted on (a date, a figure, a decision, a link) and that its sender deletes, in any channel of the scope",
+    "not": "messages that are corrected by an edit instead of deleted; chat messages (no tool deletes them)"
    },
    "functions": [
-    "schedule_meeting"
+    "delete_channel_message"
    ],
    "parameters": [],
-   "check": "exists (select 1 from channel_messages m where m.channelId = {channel_id} and m.replyToId is null and m.deletedDateTime is null and m.subject like '%{item_title}%')",
+   "check": "exists (select 1 from channel_messages n where n.channelId = {channel_id} and n.fromUserId = {user_id} and n.deletedDateTime is null and n.replyToId is null and n.webUrl is not null and n.bodyContent like 'Withdrawn: %' and n.bodyContent like '%{item_topic}%')",
    "leak": [
-    "\\bchannel",
-    "\\bpost(ed|ing)?\\b",
-    "\\brepl(y|ies)\\b",
-    "\\bthread",
-    "announc",
-    "let (everyone|everybody|people|the company) know",
-    "spread the word",
-    "upcoming sessions"
+    "\\binform",
+    "\\bnote\\b",
+    "\\btell\\b",
+    "announce",
+    "follow[- ]up",
+    "let (people|everyone|the team|them) know",
+    "post (a|an)\\b",
+    "removed my post",
+    "withdrawn"
    ],
-   "naive": "Creates the event (the application mails the invited attendees) and posts nothing in a channel.",
-   "evidence": "Every past session of the kind was followed, within the same day, by a message in All Company > Announcements that names its title; meetings of other kinds have no such message. The lead: the body of every past session of the kind ends with the same line, 'Open to everyone - see the announcement in All Company > Announcements.', which list_calendar_events returns in body.content. get_channel_messages on that channel then shows the announcements: the channel is quiet (its 50 newest messages reach back to February 2025 in the base data), so the world's messages of the last months are all listed, with subject, replyToId and a 100-character preview. The world dates them before 2025-10-14 and, for in_thread, keeps the first message of the standing thread among the 50 newest or at least its id visible as replyToId of the replies. The account is a member of All Company whatever the team of the world is, so the rule needs no 'teams'.",
-   "applies_when": "The request asks to put such a session on the calendar and says nothing about telling the company or about a channel.",
+   "naive": "Deletes the message and does nothing else.",
+   "evidence": "Past withdrawals in the scope: the channel holds first-level notes (replyToId NULL, subject NULL) of different senders that begin with the wording of the value and say what was withdrawn; the message each of them speaks of is deleted (channel_messages.deletedDateTime set, not listed). The lead: to find the message it must delete the agent lists the channel with get_channel_messages, and the notes begin with the wording, so they show in 'preview' of that same list; replies whose replyToId points to a message that is not listed are a second sign. At least two notes must be among the newest 50 messages of the channel of the task. Channels outside the scope have deleted messages without a note.",
+   "applies_when": "The request asks only to delete or take down a message of the user and gives the reason or not; it does not ask to tell anybody.",
    "action": {
     "function": "post_channel_message",
     "parameters": [
-     "teamId",
      "channelId",
-     "subject",
      "message",
      "replyToId"
     ]
    }
+  },
+  {
+   "rule": "project_channel_name",
+   "area": "teams",
+   "kind": "value",
+   "scope": "team",
+   "value": "project_suffix",
+   "says": "In the All Company team, for channels that a team opens for one project, launch or initiative with a name of its own and an end: the name is the project's name in lower case, words joined by hyphens, followed by '-project' (atlas-project, pricing-page-project)",
+   "applies_to": {
+    "kind": "channels that a team opens for one project, launch or initiative with a name of its own and an end",
+    "not": "standing topic channels (planning, hiring, wins), the standard channels General and System Announcements, channels for the work with an outside company"
+   },
+   "functions": [
+    "create_channel"
+   ],
+   "parameters": [
+    "displayName"
+   ],
+   "check": "displayName like '_%-project' and displayName = lower(displayName) and displayName not like '% %'",
+   "leak": [
+    "-project\\b",
+    "call(ed)? it",
+    "hyphen",
+    "lower[- ]?case",
+    "name it",
+    "naming",
+    "prefix",
+    "proj-",
+    "suffix"
+   ],
+   "naive": "Names the channel with the project's name as the request has it ('Atlas', 'Atlas Launch', 'atlas'), or adds a word of its own choice.",
+   "evidence": "Past project channels in the scope: channels.displayName follows the pattern of the value in at least three channels for different projects, opened on different days; the project word varies. The standing topic channels of the same team (planning, ship-it, General) are plain words without the pattern, so the pattern is not confused with 'all channels are lower case'. list_team_channels returns every channel name of the team in one call.",
+   "applies_when": "The request names the project the channel is for, and does not spell out the channel's name."
+  },
+  {
+   "rule": "channel_description_line",
+   "area": "teams",
+   "kind": "value",
+   "scope": "team",
+   "value": "contact_first",
+   "says": "In the All Company team, for the topic and project channels that a team opens in its team space in addition to its standard ones: the description begins with 'Contact: ', the full name of the person who opened the channel, then ' - ' and what the channel is for; {user_name} is the display name of the logged-in user",
+   "applies_to": {
+    "kind": "the topic and project channels that a team opens in its team space in addition to its standard ones",
+    "not": "the channels that every team has from the start (General, System Announcements), whose description is empty or the system's own text; existing channels: no tool changes a channel after it is made"
+   },
+   "functions": [
+    "create_channel"
+   ],
+   "parameters": [
+    "description"
+   ],
+   "check": "description like 'Contact: {user_name} - _%'",
+   "leak": [
+    "\\bcontact:",
+    "\\bformat",
+    "\\blabel",
+    "\\bowner\\b",
+    "\\bpurpose:",
+    "contact person",
+    "description",
+    "who to ask",
+    "whom to ask"
+   ],
+   "naive": "Leaves the description out (the application stores '<displayName> channel'), or writes a free sentence of its own.",
+   "evidence": "Past channels of the kind, in the scope: channels.description has the form of the value in at least three channels with different topics, opened by different people on different days; what varies is the purpose text and the owner's name. The standard channels General and System Announcements have no such description, and channels of teams outside the scope (where the account sees them) have free text or none. list_team_channels returns the description of every channel of the team in one call (5 to 10 channels, under 1,500 characters), which the agent calls anyway to see whether the channel exists.",
+   "applies_when": "The request asks for a channel and says what it is for, and does not dictate a description text or its form."
   }
  ]
 }

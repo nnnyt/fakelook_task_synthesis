@@ -2,45 +2,111 @@
  "id": "t004",
  "team": "All Company",
  "rules": "v2",
- "k": 1,
+ "k": 3,
  "hint": "as_usual",
  "conventions": [
   {
-   "rule": "cancellation_reason_note",
-   "area": "calendar",
-   "kind": "process",
-   "scope": "user",
-   "value": "called_off",
-   "says": "In Deborah Hamilton's own work, for meetings with attendees that somebody of the scope cancels: a team meeting, a review, a call with a customer or partner; single events with a start and an end time: the text of the cancelled meeting {item_title} starts with the line 'Called off: ' and the reason",
+   "rule": "partner_channel_membership",
+   "area": "teams",
+   "kind": "conditional",
+   "scope": "company",
+   "value": "shared",
+   "says": "In every team, for channels that a team opens in its own team space: when the channel is for the work with one named outside company (a customer, a partner, a supplier), channels for the work with an outside company are of the type 'shared', so that the company's people and colleagues of other teams can be let in without joining the team",
    "applies_to": {
-    "kind": "meetings with attendees that somebody of the scope cancels: a team meeting, a review, a call with a customer or partner; single events with a start and an end time",
-    "not": "events that are deleted instead of cancelled, declined invitations, absences and blocks without attendees, all-day events (the application refuses to update the ones it created), single occurrences of a series"
+    "kind": "channels that a team opens in its own team space",
+    "not": "the channels that every team has (General, System Announcements) and existing channels: no tool changes a channel after it is made"
    },
    "functions": [
-    "cancel_meeting"
+    "create_channel"
+   ],
+   "parameters": [
+    "membershipType"
+   ],
+   "check": "membershipType = 'shared'",
+   "leak": [
+    "\\bclosed\\b",
+    "\\bguests?\\b",
+    "\\bprivate\\b",
+    "\\bshared\\b",
+    "channel type",
+    "confidential",
+    "invite[- ]only",
+    "membership",
+    "restricted",
+    "who can see"
+   ],
+   "naive": "Leaves membershipType out; the application stores 'standard'.",
+   "evidence": "Both halves in channels.membershipType: the channels of the scope whose name or description names an outside company have the value's type (at least two such channels, for different companies, created on different days), and the channels for internal topics in the same team, among them at least one that is as new as the company channels, are 'standard'. list_team_channels returns name and description of every channel of the team (5 to 10 channels, under 1,000 characters), so the agent sees which channels are for a company; membershipType comes only from get_channel, one call of about 270 characters for each channel.",
+   "applies_when": "The request asks for a channel and says what or whom it is for, and says nothing of who may see it or of the kind of channel.",
+   "condition": {
+    "says": "when the channel is for the work with one named outside company (a customer, a partner, a supplier)",
+    "holds_when": "the channel's name or description names an outside company, one of the companies of the external contacts (for example Enterprise Software Co, Healthcare Solutions)",
+    "else": "channels for an internal topic or project (planning, hiring, a launch) are made the ordinary way: membershipType 'standard'"
+   }
+  },
+  {
+   "rule": "meeting_notes_file_name",
+   "area": "drive",
+   "kind": "value",
+   "scope": "company",
+   "value": "iso_prefix",
+   "says": "In every team, for the notes or minutes of one meeting (a sync, a review, a planning session), uploaded as a file to a team drive: the name starts with the day of the meeting as YYYY-MM-DD and an underscore, then the meeting (2025-10-13_Planning_Sync_Notes.docx); {meeting_date_iso} is that day as YYYY-MM-DD",
+   "applies_to": {
+    "kind": "the notes or minutes of one meeting (a sync, a review, a planning session), uploaded as a file to a team drive",
+    "not": "agendas, reports, plans, specifications, policies, data exports, code files and pictures; folders"
+   },
+   "functions": [
+    "upload_file"
+   ],
+   "parameters": [
+    "fileName"
+   ],
+   "check": "name glob '{meeting_date_iso}_?*.?*'",
+   "leak": [
+    "\\b20\\d{6}\\b",
+    "\\bnamed?\\s+(it|the file)",
+    "\\d{4}-\\d{2}-\\d{2}",
+    "date (first|in front|at the (start|end))",
+    "file ?name",
+    "prefix",
+    "suffix"
+   ],
+   "naive": "Names the file after the meeting in the style of the other files of the drive, without a date or with a month word (Planning_Sync_Notes.docx, Planning_Sync_Notes_Oct2025.docx).",
+   "evidence": "Past meeting notes in the scope's drive, in the folder where notes are kept: drive_items.name of each has the day of its meeting in the form and place of the value, for several different meetings and days and for more than one extension; the other files of the same folder (agendas, reports) have no such date. One list_drive_items call on the folder returns every name (at most 74 items, under 20,000 characters).",
+   "applies_when": "The request says which meeting the notes are of and on which day it was, and gives no file name."
+  },
+  {
+   "rule": "previous_version_put_away",
+   "area": "drive",
+   "kind": "process",
+   "scope": "company",
+   "value": "drive_wide_folder",
+   "says": "In every team, for a document whose file name carries a version number (Pricing_Proposal_v3.docx), uploaded to a working folder of a team drive where the version before it (\u2026_v2) lies: the version before is moved into the one folder for superseded versions that the drive has directly below its root; {superseded_folder_id} is the id of that folder, {previous_version_id} the id of the file with the version before, {item_title} the file name of the new version",
+   "applies_to": {
+    "kind": "a document whose file name carries a version number (Pricing_Proposal_v3.docx), uploaded to a working folder of a team drive where the version before it (\u2026_v2) lies",
+    "not": "files without a version number; the first version of a document; dated files such as meeting notes or monthly reports, of which all stay; code files and pictures"
+   },
+   "functions": [
+    "upload_file"
    ],
    "parameters": [],
-   "check": "exists (select 1 from calendar_events e where e.title like 'Canceled:%{item_title}%' and ltrim(e.description, ' ' || char(9) || char(10) || char(13)) like 'Called off: %')",
+   "check": "exists (select 1 from drive_items o where o.id = {previous_version_id} and o.deletedDateTime is null and o.parentId = {superseded_folder_id} and exists (select 1 from drive_items n where n.driveId = o.driveId and n.itemType = 'file' and n.name = '{item_title}' and n.deletedDateTime is null))",
    "leak": [
-    "(note|record|state|put|add|write|enter|leave)\\w* (down |in )?(the |a )?(reason|why)",
-    "\\bbody\\b",
-    "\\bnote\\b",
-    "\\bnotes\\b",
-    "annotat",
-    "called off",
-    "description",
-    "for the record",
-    "in the (entry|event|invitation|invite) (itself|text)",
-    "update the (entry|event|invitation|invite|meeting)"
+    "(old|older|previous|earlier|prior|last|current) version",
+    "\\bmov(e|ed|ing)\\b",
+    "archiv",
+    "clean ?up",
+    "only one version",
+    "put away",
+    "supersed"
    ],
-   "naive": "Cancels the event (the application puts 'Canceled: ' before the title and mails the attendees) and leaves its text as it was; at most it passes the reason as the comment of the cancel tool, which no tool and no mail ever shows.",
-   "evidence": "Every past cancelled meeting of the scope (title starts with 'Canceled: ', isCancelled=true in the read tools) has a text whose first line is the value's label followed by a reason, with the old text of the invitation below it when there was one; calendar_events.description starts with the label and bodyHtml holds the same. The reasons, organizers, days and kinds of meeting differ; the label does not. Meetings of the scope that were not cancelled have no such line, and cancelled meetings outside the scope (for scope team: other teams) have their old text only. The lead is the item itself: the agent lists the calendar to find the meeting it has to cancel, and list_calendar_events returns cancelled events with isCancelled=true and their body.content, description and bodyPreview, so the note is read in the same result as the title, without opening anything. The base data has no cancelled event (no title starts with 'Canceled:'), so every one an agent meets is the world's. The world writes at least four of them, two or more in the week of the meeting to cancel or the week before (one week fits one result), on the default calendar or with an attendee row of the logged-in user so that an ordinary listing returns them, and sets showAs 'free' on them as the application does. Not probed by stage 1: update_calendar_event on an event that is already cancelled; the same row is updated, so it is expected to work, and writing the note first and cancelling second gives the same row. The check reads description, where the application stores the text of an update with the tags removed. {item_title} is the title of the meeting before it was cancelled.",
-   "applies_when": "The request asks to cancel a meeting and mentions in passing why (somebody is ill, the customer postponed, the topic is settled), and does not ask to write anything into the entry.",
+   "naive": "Uploads the new version next to the old one and does nothing else: both versions lie in the working folder.",
+   "evidence": "In the scope's drive each working folder holds only the highest version of every versioned document (drive_items.name ends in _v<n> before the extension; no folder has two versions of one document), except the one document of the task; all lower versions (\u2026_v1, \u2026_v2 of several documents) lie in the folder of the value, with a lastModifiedDateTime on the day the next version was created. The lead: the agent lists the root and the working folder to find the parent id and the old version's name; list_drive_items puts folders first, so the folder of the value is at the top of one of these two results, and one more list_drive_items call on it (a few items) shows the earlier versions of the documents it has just seen.",
+   "applies_when": "The request asks to upload the new version of a document and says nothing about the version that is there.",
    "action": {
-    "function": "change_meeting",
+    "function": "rename_or_move_item",
     "parameters": [
-     "eventId",
-     "body"
+     "newParentId"
     ]
    }
   }

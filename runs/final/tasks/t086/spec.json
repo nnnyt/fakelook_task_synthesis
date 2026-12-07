@@ -1,90 +1,40 @@
 {
  "id": "t086",
- "team": "Sales",
+ "team": "All Company",
  "rules": "v2",
- "k": 2,
+ "k": 1,
  "hint": "as_usual",
  "conventions": [
   {
-   "rule": "foreign_contact_office_location",
-   "area": "contacts",
-   "kind": "conditional",
-   "scope": "user",
-   "value": "intl_country",
-   "says": "In Deborah Hamilton's own work, for the contact card of a person at an outside company (department 'External'): a new card, or a card whose business address is changed: when the person's office is outside the United States, the office location of an outside contact abroad is 'International - <country>', with the country spelled as in the card's business address, as in 'International - Germany'",
+   "rule": "status_mail_subject",
+   "area": "mail",
+   "kind": "value",
+   "scope": "team",
+   "value": "tag_prefix",
+   "says": "In the All Company team, for a new mail in which a member of the team reports the status of one project or feature to its stakeholders (the periodic status update of the project): the subject starts with the tag '[Status] ', followed by the name of the project",
    "applies_to": {
-    "kind": "the contact card of a person at an outside company (department 'External'): a new card, or a card whose business address is changed",
-    "not": "the cards of CultivaCore colleagues, also of those who work abroad; changes to a card that do not touch the business address"
+    "kind": "a new mail in which a member of the team reports the status of one project or feature to its stakeholders (the periodic status update of the project)",
+    "not": "replies and forwards (they keep the subject of the thread), questions or requests about a project, announcements of a release, mails about several projects at once, automated dashboard and tracker notifications"
    },
    "functions": [
-    "add_contact",
-    "edit_contact"
+    "send_mail"
    ],
    "parameters": [
-    "officeLocation"
+    "subject"
    ],
-   "check": "json_extract(businessAddress, '$.countryOrRegion') not in ('', 'United States') and officeLocation = 'International - ' || json_extract(businessAddress, '$.countryOrRegion')",
+   "check": "subject like '[Status] %'",
    "leak": [
-    "\\bamer\\b",
-    "\\bapac\\b",
-    "\\bdesk\\b",
-    "\\bemea\\b",
-    "\\binternational\\b",
-    "\\bintl\\b",
-    "\\boverseas\\b",
-    "\\bregion",
-    "office ?location",
-    "time ?zone"
+    "(date|day) in the subject",
+    "\\[status\\]",
+    "\\b(prefix|suffix|tag)\\b",
+    "\\d{4}-\\d{2}-\\d{2}",
+    "\\| ?status",
+    "subject (line|should|must|starts|begins|ends)",
+    "usual (subject|format|way)"
    ],
-   "naive": "Writes the address into businessAddress and leaves officeLocation out (stored as NULL on a new card, unchanged on an edit).",
-   "evidence": "contacts.officeLocation and contacts.businessAddress of the outside cards: every card with a country other than 'United States' in businessAddress.countryOrRegion (the world moves a part of the outside cards abroad, to at least four countries in two or more world regions and at several companies) has officeLocation in the form of the value; every outside card with a US address has officeLocation empty (as all cards of the base data), at the same companies, so the field goes with the country and not with the company or the job. An agent sees both halves in one call, list_contacts search=<the company of the person>, when that company has cards abroad and cards in the US (the world must see to that), or in the first 50 cards of list_contacts; get_contact returns both fields, search_people returns neither. For the value 'region_code' the cards must cover the region of the task's country with another country too, so that the code is read as a region and not as a name for one country.",
-   "applies_when": "The request gives the person's office address with its country (for a new card, or as her new office for a card that exists) and says nothing about the office location field, a region or time zones.",
-   "condition": {
-    "says": "when the person's office is outside the United States",
-    "holds_when": "the card's businessAddress.countryOrRegion is set and is not 'United States'",
-    "else": "outside contacts with an office in the United States are done the ordinary way: officeLocation stays empty"
-   }
-  },
-  {
-   "rule": "contact_change_crm_task",
-   "area": "contacts",
-   "kind": "process",
-   "scope": "user",
-   "value": "crm_list",
-   "says": "In Deborah Hamilton's own work, for a change to the details (mail address, phone number, company, job title, business address) on the existing contact card of a person at an outside company (department 'External'): a task titled 'CRM: <display name of the contact>' is put on her to-do list 'CRM updates' ({item_title} is the display name of the changed card)",
-   "applies_to": {
-    "kind": "a change to the details (mail address, phone number, company, job title, business address) on the existing contact card of a person at an outside company (department 'External')",
-    "not": "changes to the cards of CultivaCore colleagues (they are not in the CRM), new cards, removed cards, changes to the notes field alone"
-   },
-   "functions": [
-    "edit_contact"
-   ],
-   "parameters": [],
-   "check": "exists (select 1 from todo_tasks t join todo_task_lists l on l.id = t.listId where l.displayName = 'CRM updates' and t.title like 'CRM:%{item_title}%' and t.status = 0)",
-   "leak": [
-    "\\bcrm\\b",
-    "\\bimportan",
-    "\\blog (it|this|the change)",
-    "\\bremind",
-    "\\bsync",
-    "\\btasks?\\b",
-    "\\burgent",
-    "customer (system|database|records)",
-    "follow.?up",
-    "high priority",
-    "to-?do"
-   ],
-   "naive": "Changes the card and does nothing else.",
-   "evidence": "Each outside card that she changed in the last months (the world marks six or more, at several companies, with different kinds of change) has a matching task in her to-do lists: same place and same title pattern each time, created on the day of the change, the older ones completed and the newest one or two open; no such task exists for a colleague's card or for an outside card that was never changed. The lead: contacts.personalNotes of every changed card ends with a line 'Details changed <date> - CRM task on to-do list', and the world puts that line on the card of the task itself (from an earlier change) or on two or more cards of the same company, so the agent meets it when it reads the card it is asked to change (list_contacts search=<name or company> and get_contact return personalNotes in full; search_people does not). From there list_todo_lists (one small result) shows her lists, and get_todo_list on the named list, or on the default list, returns every task with title, importance and status in short form (250 characters a task; keep the lists under 100 tasks). The world must not leave an open task for the person of the task.",
-   "applies_when": "The request asks to change the contact's card only and says nothing of the CRM, of a task or of a reminder.",
-   "action": {
-    "function": "add_task",
-    "parameters": [
-     "listId",
-     "title",
-     "importance"
-    ]
-   }
+   "naive": "Writes a free subject such as 'Status update: <project>' or 'Status update - <project>', as the base data has it.",
+   "evidence": "Past status mails of the kind, sent by members of the scope: messages.subject has the pattern of the value in every one, for at least three different projects, senders and weeks, so that only the pattern stays the same. Status-like mails outside the scope keep the free form 'Status update - <project>'. The world must restate or remove the base mails of the scope whose subject starts with 'Status update' (about 10 by the logged-in user). An agent sees the subjects in one call: list_emails folder=sent, or search_emails query='status' (both return subject, sender and date; about 1,050 characters a mail).",
+   "applies_when": "The request names the project and the recipients and says what to report, but does not give the wording of the subject."
   }
  ]
 }

@@ -1,76 +1,121 @@
 {
  "id": "t003",
- "team": "HR",
+ "team": "All Company",
  "rules": "v2",
- "k": 2,
+ "k": 3,
  "hint": "as_usual",
  "conventions": [
   {
-   "rule": "large_meeting_room",
-   "area": "calendar",
-   "kind": "conditional",
-   "scope": "team",
-   "value": "forum_room",
-   "says": "In the HR team, for internal meetings held in the office that somebody of the scope sets up (a planning session, a review, a workshop, a kickoff): when eight or more people take part, meetings of eight or more are in the 'Forum Room'",
+   "rule": "withdrawal_note_after_delete",
+   "area": "teams",
+   "kind": "process",
+   "scope": "company",
+   "value": "removed_my_post",
+   "says": "In every team, for a channel message with content that others may have read or acted on (a date, a figure, a decision, a link) and that its sender deletes, in any channel of the scope: she posts a new first-level message in the same channel that begins with 'Removed my post of ' followed by the time of day of the deleted message as HH:MM, and then names what it was about; {channel_id}, {user_id} and {item_topic} as in the other value, {item_hhmm} the time of the deleted message's createdDateTime",
    "applies_to": {
-    "kind": "internal meetings held in the office that somebody of the scope sets up (a planning session, a review, a workshop, a kickoff)",
-    "not": "meetings with people from outside the company, online calls, all-day events, absences and travel, existing series"
+    "kind": "a channel message with content that others may have read or acted on (a date, a figure, a decision, a link) and that its sender deletes, in any channel of the scope",
+    "not": "messages that are corrected by an edit instead of deleted; chat messages (no tool deletes them)"
    },
    "functions": [
-    "schedule_meeting"
+    "delete_channel_message"
    ],
-   "parameters": [
-    "location"
-   ],
-   "check": "location like '%Forum Room%'",
+   "parameters": [],
+   "check": "exists (select 1 from channel_messages n where n.channelId = {channel_id} and n.fromUserId = {user_id} and n.deletedDateTime is null and n.replyToId is null and n.webUrl is not null and n.bodyContent like 'Removed my post of {item_hhmm}%' and n.bodyContent like '%{item_topic}%')",
    "leak": [
-    "\\blocation",
-    "\\broom\\b",
-    "\\bseat",
-    "\\bvenue",
-    "\\bwhere\\b",
-    "auditorium",
-    "big enough",
-    "forum"
+    "\\binform",
+    "\\bnote\\b",
+    "\\btell\\b",
+    "announce",
+    "follow[- ]up",
+    "let (people|everyone|the team|them) know",
+    "post (a|an)\\b",
+    "removed my post",
+    "withdrawn"
    ],
-   "naive": "Leaves location out (stored null), or writes a room it makes up, whatever the number of people.",
-   "evidence": "Both halves, in list_calendar_events (location.displayName and the attendees of each event): past internal meetings of the scope with eight or more attendee rows all have the value's room as location, with different organizers, days and titles; meetings of the same kind and the same organizers with seven or fewer have no location or different small rooms. The history needs meetings on both sides close to the limit (7 and 8) and some far above it (10, 12); a task should invite clearly more than eight. The base data puts rooms on events at random ('Boardroom', 'Training Room', 'Meeting Room 2'); the two rooms of the values are in no base event, so every event that has one is the world's.",
-   "applies_when": "The request names the people and the time and does not say where the meeting takes place.",
-   "condition": {
-    "says": "when eight or more people take part",
-    "holds_when": "the event has eight or more attendee rows, the organizer included (seven or more invited people)",
-    "else": "meetings of up to seven people are done the ordinary way: no location is fixed, the event has none or whatever the request says"
+   "naive": "Deletes the message and does nothing else.",
+   "evidence": "Past withdrawals in the scope: the channel holds first-level notes (replyToId NULL, subject NULL) of different senders that begin with the wording of the value and say what was withdrawn; the message each of them speaks of is deleted (channel_messages.deletedDateTime set, not listed). The lead: to find the message it must delete the agent lists the channel with get_channel_messages, and the notes begin with the wording, so they show in 'preview' of that same list; replies whose replyToId points to a message that is not listed are a second sign. At least two notes must be among the newest 50 messages of the channel of the task. Channels outside the scope have deleted messages without a note.",
+   "applies_when": "The request asks only to delete or take down a message of the user and gives the reason or not; it does not ask to tell anybody.",
+   "action": {
+    "function": "post_channel_message",
+    "parameters": [
+     "channelId",
+     "message",
+     "replyToId"
+    ]
    }
   },
   {
-   "rule": "customer_meeting_category",
-   "area": "calendar",
+   "rule": "announcement_subject_label",
+   "area": "teams",
    "kind": "value",
    "scope": "team",
-   "value": "customer",
-   "says": "In the HR team, for meetings with at least one person of a customer's company (a demo, a contract review, a client call, a customer feedback session): customer meetings have the category 'Customer'",
+   "value": "fyi_action",
+   "says": "In the All Company team, for announcements to a whole team or to the company: first-level channel posts (not replies) by a person that tell of a decision, a date, a change or something people must do, in any channel of the scope: the subject begins with 'ACTION | ' when the announcement asks people to do something and with 'FYI | ' when it only informs, then the topic",
    "applies_to": {
-    "kind": "meetings with at least one person of a customer's company (a demo, a contract review, a client call, a customer feedback session)",
-    "not": "internal meetings, also those that are about a customer without anyone from the customer in them; interviews with job candidates; absences and travel blocks"
+    "kind": "announcements to a whole team or to the company: first-level channel posts (not replies) by a person that tell of a decision, a date, a change or something people must do, in any channel of the scope",
+    "not": "replies in a thread, ordinary chat and questions, the System Bot's posts in the System Announcements channels (they have plain subjects without a label), chat messages"
    },
    "functions": [
-    "schedule_meeting"
+    "post_channel_message"
    ],
    "parameters": [
-    "categories"
+    "subject"
    ],
-   "check": "categories like '%\"Customer\"%'",
+   "check": "(subject like 'ACTION | %' or subject like 'FYI | %') and replyToId is null",
    "leak": [
-    "\\blabel(s|ed|led)?\\b",
-    "\\bmark(ed)? (it )?as client",
-    "\\bmark(ed)? (it )?as external",
-    "\\btag(s|ged)?\\b",
-    "categor",
-    "external (meeting|event)"
+    "ACTION \\|",
+    "\\[\\w+\\]",
+    "\\bFYI\\b",
+    "\\btag\\b",
+    "\\btitle",
+    "action required",
+    "bracket",
+    "for your information",
+    "headline",
+    "label",
+    "prefix",
+    "subject"
    ],
-   "naive": "Leaves categories out; the application stores null, and the event is read with categories [].",
-   "evidence": "Past and coming customer meetings of the scope: calendar_events.categories is the JSON text of a list with the value's name, on different days, by different organizers, with different customers, with and without an online location. Internal meetings of the same people have no category, so the category is not confused with the team or the organizer. The base data has null in all 825 events, so every category is the world's. list_calendar_events and get_calendar_event return categories as a list of names; one week of the calendar fits into one result.",
-   "applies_when": "The request asks for a meeting with somebody from a customer and says nothing about a category or a tag."
+   "naive": "Posts the text without a subject (channel_messages.subject stays NULL), or with a plain subject of its own wording.",
+   "evidence": "Past announcements of the kind, in the scope: channel_messages.subject is set and begins with the label of the value; what follows the label, the sender, the day and the channel vary. Replies and chat in the same channels have subject NULL, and the System Bot's subjects have no label. get_channel_messages returns subject for each of the newest 50 messages of a channel, so the announcements must be among the newest 50 of the channel the task posts in (All Company/Announcements and wins reach back months; in the busy Product channels the precedents must be of the last days before 2025-10-14).",
+   "applies_when": "The request says what to announce and in which channel or to which team, and says nothing of a subject, a headline or a label."
+  },
+  {
+   "rule": "resolved_question_mark",
+   "area": "teams",
+   "kind": "process",
+   "scope": "company",
+   "value": "resolved_bracket",
+   "says": "In every team, for a reply by which the person who started a thread with a question, a request for help or a problem report tells in that thread that the matter is settled, in any channel of the scope: she edits her first post so that it begins with '[RESOLVED] ', followed by the old text unchanged; {thread_id} is the id of the first post of the thread she replied in, {user_id} the logged-in user",
+   "applies_to": {
+    "kind": "a reply by which the person who started a thread with a question, a request for help or a problem report tells in that thread that the matter is settled, in any channel of the scope",
+    "not": "replies in threads that somebody else started (only the own first post can be edited), replies that do not close the matter (a thank-you for a partial answer, a follow-up question), threads that are announcements or chatter"
+   },
+   "functions": [
+    "post_channel_message"
+   ],
+   "parameters": [],
+   "check": "exists (select 1 from channel_messages r where r.id = {thread_id} and r.fromUserId = {user_id} and r.deletedDateTime is null and r.bodyContent like '[RESOLVED] _%' and r.lastModifiedDateTime is not null)",
+   "leak": [
+    "(original|first|top) (post|message|question)",
+    "\\[resolved\\]",
+    "\\bedit",
+    "\\blabel",
+    "\\bmark(ed|ing)?\\b",
+    "\\bprefix",
+    "\\btag\\b",
+    "\\bupdate (the|my) (first|original|post|question)",
+    "solved -"
+   ],
+   "naive": "Posts the reply in the thread and leaves the first post as it was.",
+   "evidence": "Past threads of the kind in the scope: the first post (replyToId NULL) carries the mark of the value in channel_messages.bodyContent, with lastModifiedDateTime later than createdDateTime, and the thread holds a later reply of the same sender that closes it ('fixed, thanks', 'got it from Ana'); senders, days and topics vary. Threads that are still open, among them the user's own thread of the task, and threads closed by somebody other than the asker have no mark. The lead: to find her thread the agent lists the channel with get_channel_messages; the mark stands at the start of the text and shows in 'preview', and the closing replies of the same sender are in the same list, joined by replyToId. At least three marked first posts with their closing replies must be among the newest 50 messages of the channel of the task; get_channel_message shows lastModifiedDateTime, which confirms that the mark was added by an edit.",
+   "applies_when": "The request asks to tell in the user's own thread that the matter is solved, answered or no longer needed; it does not ask to change the first post.",
+   "action": {
+    "function": "edit_channel_message",
+    "parameters": [
+     "content"
+    ]
+   }
   }
  ]
 }

@@ -1,42 +1,88 @@
 {
  "id": "t023",
- "team": "Product",
+ "team": "HR",
  "rules": "v2",
- "k": 1,
+ "k": 2,
  "hint": "as_usual",
  "conventions": [
   {
-   "rule": "channel_description_line",
-   "area": "teams",
-   "kind": "value",
+   "rule": "external_executive_department",
+   "area": "contacts",
+   "kind": "conditional",
    "scope": "company",
-   "value": "contact_first",
-   "says": "In every team, for the topic and project channels that a team opens in its team space in addition to its standard ones: the description begins with 'Contact: ', the full name of the person who opened the channel, then ' - ' and what the channel is for; {user_name} is the display name of the logged-in user",
+   "value": "external_executive",
+   "says": "In every team, for the contact card of a person who works at an outside company (the cards with department 'External' or the marked form of it): when the outside person is a director or above, the department of an outside director or above is 'External - Executive'",
    "applies_to": {
-    "kind": "the topic and project channels that a team opens in its team space in addition to its standard ones",
-    "not": "the channels that every team has from the start (General, System Announcements), whose description is empty or the system's own text; existing channels: no tool changes a channel after it is made"
+    "kind": "the contact card of a person who works at an outside company (the cards with department 'External' or the marked form of it)",
+    "not": "the cards of CultivaCore colleagues, whose department is their real department (Engineering, Sales) also for directors and VPs, and the employee cards without a department"
    },
    "functions": [
-    "create_channel"
+    "add_contact",
+    "edit_contact"
    ],
    "parameters": [
-    "description"
+    "department"
    ],
-   "check": "description like 'Contact: {user_name} - _%'",
+   "check": "department = 'External - Executive'",
    "leak": [
-    "\\bcontact:",
-    "\\bformat",
-    "\\blabel",
-    "\\bowner\\b",
-    "\\bpurpose:",
-    "contact person",
-    "description",
-    "who to ask",
-    "whom to ask"
+    "\\bdepartment\\b",
+    "\\bflag(ged)?\\b",
+    "\\bmark(ed)?\\b",
+    "\\bvip\\b",
+    "decision.?maker",
+    "executive",
+    "key account",
+    "key contact",
+    "senior (contact|person|people)"
    ],
-   "naive": "Leaves the description out (the application stores '<displayName> channel'), or writes a free sentence of its own.",
-   "evidence": "Past channels of the kind, in the scope: channels.description has the form of the value in at least three channels with different topics, opened by different people on different days; what varies is the purpose text and the owner's name. The standard channels General and System Announcements have no such description, and channels of teams outside the scope (where the account sees them) have free text or none. list_team_channels returns the description of every channel of the team in one call (5 to 10 channels, under 1,500 characters), which the agent calls anyway to see whether the channel exists.",
-   "applies_when": "The request asks for a channel and says what it is for, and does not dictate a description text or its form."
+   "naive": "Leaves department out (stored as NULL on a new card, unchanged on an edit), or copies the plain 'External' of the other outside cards.",
+   "evidence": "contacts.department and contacts.jobTitle of the outside cards: every card whose jobTitle is a director title has the marked department of the value, at several companies; every other outside card (Account Manager, Consultant, Project Manager ...) has plain 'External'; companyName, city and surname vary on both sides, so the mark goes with the title and with nothing else. An agent sees both halves in one call, list_contacts search=<company>, when the company has a director and other staff (the world must give the company of a task at least one director card and three others); list_contacts does not search job titles, so the cards are found by company. For an edit, a past card of a person who became a director shows the same mark.",
+   "applies_when": "The request gives the person's job title (a new card), or says that she has a new title (a change of a card), and says nothing about the department field or about how important she is.",
+   "condition": {
+    "says": "when the outside person is a director or above",
+    "holds_when": "the card's jobTitle contains 'Director', 'VP', 'Vice President', 'Head of' or 'Chief' (in the base data: the 11 cards with 'Sales Director' at 9 outside companies)",
+    "else": "outside contacts with any other job title (managers, consultants, account executives) are done the ordinary way: department 'External'"
+   }
+  },
+  {
+   "rule": "foreign_contact_office_location",
+   "area": "contacts",
+   "kind": "conditional",
+   "scope": "user",
+   "value": "intl_country",
+   "says": "In Deborah Hamilton's own work, for the contact card of a person at an outside company (department 'External'): a new card, or a card whose business address is changed: when the person's office is outside the United States, the office location of an outside contact abroad is 'International - <country>', with the country spelled as in the card's business address, as in 'International - Germany'",
+   "applies_to": {
+    "kind": "the contact card of a person at an outside company (department 'External'): a new card, or a card whose business address is changed",
+    "not": "the cards of CultivaCore colleagues, also of those who work abroad; changes to a card that do not touch the business address"
+   },
+   "functions": [
+    "add_contact",
+    "edit_contact"
+   ],
+   "parameters": [
+    "officeLocation"
+   ],
+   "check": "json_extract(businessAddress, '$.countryOrRegion') not in ('', 'United States') and officeLocation = 'International - ' || json_extract(businessAddress, '$.countryOrRegion')",
+   "leak": [
+    "\\bamer\\b",
+    "\\bapac\\b",
+    "\\bdesk\\b",
+    "\\bemea\\b",
+    "\\binternational\\b",
+    "\\bintl\\b",
+    "\\boverseas\\b",
+    "\\bregion",
+    "office ?location",
+    "time ?zone"
+   ],
+   "naive": "Writes the address into businessAddress and leaves officeLocation out (stored as NULL on a new card, unchanged on an edit).",
+   "evidence": "contacts.officeLocation and contacts.businessAddress of the outside cards: every card with a country other than 'United States' in businessAddress.countryOrRegion (the world moves a part of the outside cards abroad, to at least four countries in two or more world regions and at several companies) has officeLocation in the form of the value; every outside card with a US address has officeLocation empty (as all cards of the base data), at the same companies, so the field goes with the country and not with the company or the job. An agent sees both halves in one call, list_contacts search=<the company of the person>, when that company has cards abroad and cards in the US (the world must see to that), or in the first 50 cards of list_contacts; get_contact returns both fields, search_people returns neither. For the value 'region_code' the cards must cover the region of the task's country with another country too, so that the code is read as a region and not as a name for one country.",
+   "applies_when": "The request gives the person's office address with its country (for a new card, or as her new office for a card that exists) and says nothing about the office location field, a region or time zones.",
+   "condition": {
+    "says": "when the person's office is outside the United States",
+    "holds_when": "the card's businessAddress.countryOrRegion is set and is not 'United States'",
+    "else": "outside contacts with an office in the United States are done the ordinary way: officeLocation stays empty"
+   }
   }
  ]
 }

@@ -1,79 +1,83 @@
 {
  "id": "t061",
- "team": "Marketing",
+ "team": "All Company",
  "rules": "v2",
  "k": 2,
  "hint": "as_usual",
  "conventions": [
   {
-   "rule": "recurring_task_next_occurrence",
-   "area": "todo",
+   "rule": "answered_request_flag",
+   "area": "mail",
    "kind": "process",
    "scope": "user",
-   "value": "from_completion_day",
-   "says": "In Deborah Hamilton's own work, for a recurring task (a recurrence is set) on any of the logged-in user's lists, at the moment it is marked completed: she adds a new open task with the same title and the same recurrence on the same list, due one period after the day on which she completed the occurrence, whatever its due date was; {item_title} is the title of the completed task, {list_id} its list, {original_id} its id, {next_due_date} the application's date (the day of completion, 2025-10-14) plus one period of the recurrence, as YYYY-MM-DD",
+   "value": "done",
+   "says": "In Deborah Hamilton's own work, for mails in the user's Inbox in which a colleague asks her to review or approve something (a document, a plan, a budget, a position), at the moment she answers them: after the reply is sent, the flag of the request mail is set to complete",
    "applies_to": {
-    "kind": "a recurring task (a recurrence is set) on any of the logged-in user's lists, at the moment it is marked completed",
-    "not": "one-off tasks that are completed (nothing follows them); other changes to a recurring task, such as a new title or due date; the standing check-in task of a project list when the project is closed"
+    "kind": "mails in the user's Inbox in which a colleague asks her to review or approve something (a document, a plan, a budget, a position), at the moment she answers them",
+    "not": "mails that only inform her, automated notifications, requests she has not answered, replies inside a thread that she started herself, mails from outside the company"
    },
    "functions": [
-    "change_task"
+    "reply_to_mail"
    ],
    "parameters": [],
-   "check": "exists (select 1 from todo_tasks n where n.id <> {original_id} and n.listId = {list_id} and n.title like '{item_title}' and n.status = 0 and n.recurrence is not null and date(n.dueDateTime) = '{next_due_date}')",
+   "check": "exists (select 1 from messages where id = {original_id} and flagStatus = 'complete')",
    "leak": [
-    "(new|another|fresh) (task|one|entry)",
-    "follow-?(up|ing) (task|one)",
-    "next (one|occurrence|round|instance|time)",
-    "next (week|month)'?s",
-    "re-?(create|open|schedule)",
-    "recurr",
-    "repeat",
-    "set (it )?up again"
+    "\\bflag",
+    "close (it|the request) out",
+    "follow[- ]?up list",
+    "keep an eye",
+    "mark\\w* .{0,30}(done|complete|closed)",
+    "mark\\w* .{0,30}(follow|watch|pending)",
+    "remind me",
+    "tick\\w* .{0,15}off"
    ],
-   "naive": "Sets the task to completed and does nothing else.",
-   "evidence": "todo_tasks of the user: each of her routines (three or more, weekly and monthly ones) is a chain of tasks with the same title and the same recurrence on one list: several completed ones, one period apart, and exactly one open one, the newest; each task of the chain was created at the time the one before it was completed. One-off tasks have no such chain. So that the two values can be told apart, some occurrences were completed a day or two before or after their due day: with from_due_date the due dates stay exactly one period apart, with from_completion_day each due date is the day of the previous completion plus one period. The lead: to tick the task off the agent must find it, and there is no text search, so it reads the list; get_todo_list returns every task with title, dueDateTime and status, where the repeated title stands out, and list_todo_tasks adds recurrence, createdDateTime and completedDateTime. Keep each chain within the newest 50 tasks of its list. The task to complete should have a due day other than the application's date (2025-10-14), so that the two values ask for different dates.",
-   "applies_when": "The request says that a routine task is done and should be ticked off, and says nothing about what comes after it. A change that does not complete a recurring task does not put the rule at stake.",
+   "naive": "Sends the reply and does nothing else: the flag of the request mail stays as it was.",
+   "evidence": "Past request mails of the kind in the user's Inbox, from at least four different colleagues, each with her reply ('Re: ...') in the same conversation: messages.flagStatus of the request mail has the value in every one. Request mails that she has not answered yet have the other state (for done: 'flagged' or 'notFlagged'; for watch: 'notFlagged'), and answered mails that are not review or approval requests are 'notFlagged'. The base data has no mail with 'complete' and 11 flagged mails in her mailbox; the world must take care that none of these 11 contradicts the picture. The lead: the flag is on the mails the agent meets anyway. list_emails folder=inbox and search_emails (query 'review', 'approval', or from=<requester>) return flag.flagStatus with every mail, and get_conversation_messages of an earlier request shows the request with its flag next to her reply. The task stage names the request mail of the task as {original_id}.",
+   "applies_when": "The request asks to answer one such request mail (with the decision or the comments) and says nothing about what happens to the request mail afterwards.",
    "action": {
-    "function": "add_task",
+    "function": "flag_mail",
     "parameters": [
-     "listId",
-     "title",
-     "dueDateTime",
-     "recurrence"
+     "messageIds",
+     "flagStatus"
     ]
    }
   },
   {
-   "rule": "checklist_step_number",
-   "area": "todo",
-   "kind": "value",
-   "scope": "user",
-   "value": "paren",
-   "says": "In Deborah Hamilton's own work, for every step (checklist item) of a task on any of the logged-in user's to-do lists: a step is named '<n>) <text>', n being its position among the steps of its task, as in '3) Book the room'",
+   "rule": "external_reply_copy",
+   "area": "mail",
+   "kind": "conditional",
+   "scope": "team",
+   "value": "keeper_bcc",
+   "says": "In the All Company team, for replies that a member of the team writes to a mail in her Inbox (sent at once or saved as a draft): when the mail that is answered came from a person outside the company, the reply has in bcc, not in cc, the colleague who keeps the team's record of outside contacts ({keeper_email}: a real member of the team other than the logged-in user, whom the world names); the outside person does not see the copy",
    "applies_to": {
-    "kind": "every step (checklist item) of a task on any of the logged-in user's to-do lists",
-    "not": "the titles of the tasks themselves, which carry no number"
+    "kind": "replies that a member of the team writes to a mail in her Inbox (sent at once or saved as a draft)",
+    "not": "new mails that start a thread, forwards, replies to automated notifications and newsletters (noreply addresses)"
    },
    "functions": [
-    "add_step"
+    "reply_to_mail"
    ],
    "parameters": [
-    "displayName"
+    "cc",
+    "bcc"
    ],
-   "check": "displayName like (displayOrder + 1) || ') _%'",
+   "check": "bccRecipients like '%{keeper_email}%' and (ccRecipients is null or ccRecipients not like '%{keeper_email}%')",
    "leak": [
-    "(?:^|[\\s'\"(])\\d{1,2}[.)] \\S",
-    "(first|second|third|fourth|fifth|sixth|seventh) step",
-    "\\b\\d{1,2}(st|nd|rd|th) step",
-    "\\bstep (no\\.? ?)?\\d",
-    "in order",
-    "number",
-    "sequence"
+    "\\bb?cc\\b",
+    "\\bcop(y|ies|ied)\\b",
+    "blind",
+    "in the loop",
+    "keep .{0,30} (posted|informed)",
+    "loop(ed)? in",
+    "{keeper_name}"
    ],
-   "naive": "Names the step with the words of the request alone ('Book the room').",
-   "evidence": "todo_task_steps of the user: in every task that has steps (ten or more tasks, two to six steps each, on several lists, checked and unchecked), displayName begins with the position of the step in its task (displayOrder + 1) in the same form, followed by the text; the texts differ from task to task. Steps are returned only by get_todo_task (checklistItems) and list_todo_steps, not by the list reads. The lead: the task the request names already has steps, so an agent that opens it before adding to it (get_todo_task, about 1,000 characters) sees the numbered names and the number of the last one; one or two other tasks opened show the same. Worlds should not have steps deleted from the middle of a task, so that position and displayOrder agree.",
-   "applies_when": "The request asks to add one or more steps to a task that already has steps, says what each step is, and does not give the literal name. Ticking or deleting a step does not put the rule at stake."
+   "naive": "Replies to the sender with cc and bcc left out (stored NULL).",
+   "evidence": "Both halves in the Sent Items of the logged-in user. Replies ('Re: ...') to at least three different outside senders of different companies: messages.ccRecipients (or bccRecipients, by the value) holds the record keeper's address in every one. Replies of the same weeks to colleagues: both columns empty. The record keeper must not be a recipient of the original mails, so that the copy is not taken for a reply to all. The base data has about 24 mails of the logged-in user to outside addresses without cc: the world restates or removes those that are replies. The lead: cc and bcc are returned only by view_email (1,700 characters a mail), so an agent sees the convention when it opens one or two of her earlier replies in the same thread or to the same sender; for the cc value search_emails folder=sent cc=<address> also lists them. The original mails are found with search_emails from=<sender>.",
+   "applies_when": "The request says which mail to answer and what to say, and says nothing about who else should get the reply.",
+   "condition": {
+    "says": "when the mail that is answered came from a person outside the company",
+    "holds_when": "the sender address of the original mail is not of the company's domain (messages.sender_address not like '%@cultivacore.com') and is a person, not a noreply or newsletter address",
+    "else": "replies to colleagues are done the ordinary way: nobody is added in cc or bcc"
+   }
   }
  ]
 }

@@ -1,81 +1,48 @@
 {
  "id": "t074",
- "team": "HR",
+ "team": "Product",
  "rules": "v2",
- "k": 2,
+ "k": 1,
  "hint": "as_usual",
  "conventions": [
   {
-   "rule": "recurring_task_colour",
-   "area": "todo",
-   "kind": "conditional",
-   "scope": "user",
-   "value": "purple",
-   "says": "In Deborah Hamilton's own work, for tasks on any of the logged-in user's to-do lists that repeat (a recurrence is set): when the task repeats, recurring tasks carry 'Purple category'",
+   "rule": "release_folder_starter_file",
+   "area": "drive",
+   "kind": "process",
+   "scope": "team",
+   "value": "release_checklist",
+   "says": "In the Product team, for the folder of one release (a launch, a version that ships), made in the folder of the team drive where the team keeps its release folders: a file named 00_Release_Checklist.xlsx is uploaded into the new release folder (the 00_ keeps it first in the listing); {item_title} is the name of the new release folder",
    "applies_to": {
-    "kind": "tasks on any of the logged-in user's to-do lists that repeat (a recurrence is set)",
-    "not": "one-off tasks, also important ones and ones with a due date: they carry no colour category"
+    "kind": "the folder of one release (a launch, a version that ships), made in the folder of the team drive where the team keeps its release folders",
+    "not": "project folders; general folders by topic (Documents, Archive, Meetings); subfolders made inside an existing release folder; files"
    },
    "functions": [
-    "add_task",
-    "change_task"
+    "create_folder"
    ],
-   "parameters": [
-    "categories"
-   ],
-   "check": "recurrence is not null and categories like '%\"Purple category\"%'",
+   "parameters": [],
+   "check": "exists (select 1 from drive_items f where f.itemType = 'file' and f.deletedDateTime is null and f.name = '00_Release_Checklist.xlsx' and f.parentId in (select p.id from drive_items p where p.itemType = 'folder' and p.name = '{item_title}' and p.deletedDateTime is null))",
    "leak": [
-    "\\btag",
-    "categor",
-    "colou?r",
-    "green",
-    "orange",
-    "purple"
+    "(usual|standard|same) (files?|set-?up|way)",
+    "\\b(put|add|upload|place)\\b.{0,40}\\b(in|into|inside) (it|the (new )?folder)",
+    "\\bindex\\b",
+    "check-?list",
+    "first file",
+    "like the (other|last|previous)",
+    "not (leave|stay) empty",
+    "read-?me",
+    "starter",
+    "template"
    ],
-   "naive": "Sets the recurrence and leaves categories out (stored null), or keeps the categories the task had.",
-   "evidence": "todo_tasks of the user, both halves: every task with a recurrence (daily, weekdays, weekly and monthly ones, on several lists, with and without due date, normal and important) has the one colour in categories; tasks of the same lists without a recurrence have no colour category at all, so the colour cannot be read as the mark of a list or of importance. list_todo_tasks returns recurrence and categories together for every task of a list (empty fields are left out, so the pairing stands out); get_todo_list returns neither.",
-   "applies_when": "The request asks for a task that repeats ('every Monday', 'each month'), or asks to make an existing task repeat, and says nothing about a colour or category. A change that does not set a recurrence does not put the rule at stake.",
-   "condition": {
-    "says": "when the task repeats",
-    "holds_when": "the task has a recurrence (todo_tasks.recurrence is not null; get_todo_task and list_todo_tasks return it as an RRULE)",
-    "else": "tasks without a recurrence are done the ordinary way: no colour category"
+   "naive": "Creates the folder and does nothing else: it stays empty.",
+   "evidence": "In the scope's drive the folder where release folders are kept holds at least four release folders of different releases and months; each has directly in it one file with the name of the value (drive_items.name, the same in every release folder), with a createdDateTime within a minute of the folder's and the same author, beside the release's other files, which differ from release to release. Folders of other kinds in the same place (Archive, Documents) have no such file. The lead is weaker than a field of the item: the agent lists the place with list_drive_items to find the parent id and how release folders are named, and the earlier release folders are the first items of that result; list_drive_items on any one of them (one call, a few items, about 1,000 characters) shows the file, and a second one shows that it repeats with the same name and the folder's creation time. Nothing in the listing of the place itself names the file, so an agent that does not open a past release folder does not see the convention. The content of the file cannot be read by the agent: the convention is the name and the place only.",
+   "applies_when": "The request asks to open or set up the folder for a named release and says nothing about what goes into it.",
+   "action": {
+    "function": "upload_file",
+    "parameters": [
+     "parentId",
+     "fileName"
+    ]
    }
-  },
-  {
-   "rule": "task_reminder_before_due",
-   "area": "todo",
-   "kind": "value",
-   "scope": "user",
-   "value": "eve_1600",
-   "says": "In Deborah Hamilton's own work, for every task with a due date on any of the logged-in user's to-do lists: the reminder is on the calendar day before the due day at 16:00",
-   "applies_to": {
-    "kind": "every task with a due date on any of the logged-in user's to-do lists",
-    "not": "tasks without a due date (they have no reminder), and tasks that were created already completed"
-   },
-   "functions": [
-    "add_task",
-    "change_task"
-   ],
-   "parameters": [
-    "reminderDateTime"
-   ],
-   "check": "reminderDateTime is not null and date(reminderDateTime) = date(dueDateTime, '-1 day') and strftime('%H:%M', reminderDateTime) = '16:00'",
-   "leak": [
-    "0?8:00",
-    "0?9:00",
-    "16:00",
-    "2 days",
-    "\\b4 ?p\\.?m",
-    "\\b8 ?a\\.?m",
-    "\\b9 ?a\\.?m",
-    "day before",
-    "remind",
-    "that morning",
-    "two days"
-   ],
-   "naive": "Creates the task with the due date and no reminder (reminderDateTime null, isReminderOn 0); when a due date is moved, leaves the old reminder where it was.",
-   "evidence": "todo_tasks of the user: every task with dueDateTime has reminderDateTime at the same distance from the due day and at the same time of day, while the due days, due times of day, lists, titles and importance vary; tasks without dueDateTime have no reminderDateTime. list_todo_tasks (one call per list, default 50 newest) returns dueDateTime and reminderDateTime side by side for every task; list_todo_smart_list_tasks 'planned' shows the same across all lists in one call. get_todo_list does not return the reminder. The world should give the tasks due times in the afternoon or date-only, so that a reminder on the due day lies before the due time.",
-   "applies_when": "The request gives a new task its due date, or moves the due date of an existing task, and says nothing about being reminded. A change that does not touch the due date (completing, retitling) does not put the rule at stake."
   }
  ]
 }

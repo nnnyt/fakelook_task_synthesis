@@ -1,116 +1,117 @@
 {
  "id": "t088",
- "team": "Product",
+ "team": "Sales",
  "rules": "v2",
  "k": 3,
  "hint": "as_usual",
  "conventions": [
   {
-   "rule": "resolved_question_mark",
-   "area": "teams",
-   "kind": "process",
+   "rule": "absence_entry_calendar",
+   "area": "calendar",
+   "kind": "value",
    "scope": "team",
-   "value": "solved_tick",
-   "says": "In the Product team, for a reply by which the person who started a thread with a question, a request for help or a problem report tells in that thread that the matter is settled, in any channel of the scope: she edits her first post so that it begins with 'SOLVED - ', followed by the old text unchanged; {thread_id} is the id of the first post of the thread she replied in, {user_id} the logged-in user",
+   "value": "team_calendar",
+   "says": "In the Sales team, for calendar entries by which somebody of the scope marks that she is away: leave, a day off, a doctor's appointment, a business trip, a conference day; with no attendees but herself: absences are entered on the calendar 'Team Calendar'",
    "applies_to": {
-    "kind": "a reply by which the person who started a thread with a question, a request for help or a problem report tells in that thread that the matter is settled, in any channel of the scope",
-    "not": "replies in threads that somebody else started (only the own first post can be edited), replies that do not close the matter (a thank-you for a partial answer, a follow-up question), threads that are announcements or chatter"
+    "kind": "calendar entries by which somebody of the scope marks that she is away: leave, a day off, a doctor's appointment, a business trip, a conference day; with no attendees but herself",
+    "not": "meetings with attendees, focus or working blocks, company holidays, entries that already exist (moving an absence to another day does not move it to another calendar)"
    },
    "functions": [
-    "post_channel_message"
+    "schedule_meeting"
+   ],
+   "parameters": [
+    "calendarId"
+   ],
+   "check": "calendarId = (select id from calendars where name = 'Team Calendar')",
+   "leak": [
+    "calendar ?id",
+    "right calendar",
+    "shared calendar",
+    "so (that )?(the team|everyone|everybody|people|colleagues) (can )?see",
+    "team calendar",
+    "which calendar",
+    "work calendar"
+   ],
+   "naive": "Leaves calendarId out, so the entry is stored on the default calendar 'Calendar' (calendarId 1).",
+   "evidence": "Past absences of the scope: calendar_events.calendarId is always the id of the value's calendar, over different people, months, lengths (an hour, a day, a week) and reasons, while the meetings of the same people are on other calendars, most on 'Calendar'. An agent sees it with list_calendar_events (each item carries calendarId; list_calendars gives the name for the id) and get_calendar_event. What is visible: without calendarIds the list returns events of Team Calendar and Work Calendar only when the logged-in user has an attendee row, so her own past absences (she is organizer and attendee) are met in an ordinary listing of past weeks; absences of colleagues come back only with calendarIds [\"4\"] or [\"5\"]. For every scope the world therefore writes several past absences of the logged-in user herself, with her attendee row, in the weeks just before 2025-10-14 (about one week fits one result), and for team and company also absences of colleagues on the same calendar. The base data has 66 events shown as oof and 71 all-day events spread over the calendars 1, 4 and 5; the world moves or removes those of the scope's people that are absences and sit on another calendar, so that the history does not contradict the value.",
+   "applies_when": "The request asks to put an absence into the calendar (who is away, which days) and names no calendar."
+  },
+  {
+   "rule": "session_channel_announcement",
+   "area": "calendar",
+   "kind": "process",
+   "scope": "company",
+   "value": "own_post",
+   "says": "In every team, for sessions open to people of every team that somebody of the company sets up: a training, a workshop, a brown-bag talk, a town hall: the session is announced as a new message in the channel {channel_id} (All Company > Announcements) whose subject contains the title of the session {item_title}",
+   "applies_to": {
+    "kind": "sessions open to people of every team that somebody of the company sets up: a training, a workshop, a brown-bag talk, a town hall",
+    "not": "meetings of one team, meetings with customers, interviews, one-to-one meetings, absences and travel"
+   },
+   "functions": [
+    "schedule_meeting"
    ],
    "parameters": [],
-   "check": "exists (select 1 from channel_messages r where r.id = {thread_id} and r.fromUserId = {user_id} and r.deletedDateTime is null and r.bodyContent like 'SOLVED - _%' and r.lastModifiedDateTime is not null)",
+   "check": "exists (select 1 from channel_messages m where m.channelId = {channel_id} and m.replyToId is null and m.deletedDateTime is null and m.subject like '%{item_title}%')",
    "leak": [
-    "(original|first|top) (post|message|question)",
-    "\\[resolved\\]",
-    "\\bedit",
-    "\\blabel",
-    "\\bmark(ed|ing)?\\b",
-    "\\bprefix",
-    "\\btag\\b",
-    "\\bupdate (the|my) (first|original|post|question)",
-    "solved -"
+    "\\bchannel",
+    "\\bpost(ed|ing)?\\b",
+    "\\brepl(y|ies)\\b",
+    "\\bthread",
+    "announc",
+    "let (everyone|everybody|people|the company) know",
+    "spread the word",
+    "upcoming sessions"
    ],
-   "naive": "Posts the reply in the thread and leaves the first post as it was.",
-   "evidence": "Past threads of the kind in the scope: the first post (replyToId NULL) carries the mark of the value in channel_messages.bodyContent, with lastModifiedDateTime later than createdDateTime, and the thread holds a later reply of the same sender that closes it ('fixed, thanks', 'got it from Ana'); senders, days and topics vary. Threads that are still open, among them the user's own thread of the task, and threads closed by somebody other than the asker have no mark. The lead: to find her thread the agent lists the channel with get_channel_messages; the mark stands at the start of the text and shows in 'preview', and the closing replies of the same sender are in the same list, joined by replyToId. At least three marked first posts with their closing replies must be among the newest 50 messages of the channel of the task; get_channel_message shows lastModifiedDateTime, which confirms that the mark was added by an edit.",
-   "applies_when": "The request asks to tell in the user's own thread that the matter is solved, answered or no longer needed; it does not ask to change the first post.",
+   "naive": "Creates the event (the application mails the invited attendees) and posts nothing in a channel.",
+   "evidence": "Every past session of the kind was followed, within the same day, by a message in All Company > Announcements that names its title; meetings of other kinds have no such message. The lead: the body of every past session of the kind ends with the same line, 'Open to everyone - see the announcement in All Company > Announcements.', which list_calendar_events returns in body.content. get_channel_messages on that channel then shows the announcements: the channel is quiet (its 50 newest messages reach back to February 2025 in the base data), so the world's messages of the last months are all listed, with subject, replyToId and a 100-character preview. The world dates them before 2025-10-14 and, for in_thread, keeps the first message of the standing thread among the 50 newest or at least its id visible as replyToId of the replies. The account is a member of All Company whatever the team of the world is, so the rule needs no 'teams'.",
+   "applies_when": "The request asks to put such a session on the calendar and says nothing about telling the company or about a channel.",
    "action": {
-    "function": "edit_channel_message",
+    "function": "post_channel_message",
     "parameters": [
-     "content"
+     "teamId",
+     "channelId",
+     "subject",
+     "message",
+     "replyToId"
     ]
    }
   },
   {
-   "rule": "announcement_subject_label",
-   "area": "teams",
-   "kind": "value",
-   "scope": "team",
-   "value": "team_tag",
-   "says": "In the Product team, for announcements to a whole team or to the company: first-level channel posts (not replies) by a person that tell of a decision, a date, a change or something people must do, in any channel of the scope: the subject begins with the posting team's tag in square brackets and a space, then the topic; {team_tag} is the tag the world gives the team, in capitals (for example PRODUCT)",
+   "rule": "large_meeting_room",
+   "area": "calendar",
+   "kind": "conditional",
+   "scope": "company",
+   "value": "auditorium",
+   "says": "In every team, for internal meetings held in the office that somebody of the scope sets up (a planning session, a review, a workshop, a kickoff): when eight or more people take part, meetings of eight or more are in the 'Auditorium'",
    "applies_to": {
-    "kind": "announcements to a whole team or to the company: first-level channel posts (not replies) by a person that tell of a decision, a date, a change or something people must do, in any channel of the scope",
-    "not": "replies in a thread, ordinary chat and questions, the System Bot's posts in the System Announcements channels (they have plain subjects without a label), chat messages"
+    "kind": "internal meetings held in the office that somebody of the scope sets up (a planning session, a review, a workshop, a kickoff)",
+    "not": "meetings with people from outside the company, online calls, all-day events, absences and travel, existing series"
    },
    "functions": [
-    "post_channel_message"
+    "schedule_meeting"
    ],
    "parameters": [
-    "subject"
+    "location"
    ],
-   "check": "subject like '[{team_tag}] %' and replyToId is null",
+   "check": "location like '%Auditorium%'",
    "leak": [
-    "ACTION \\|",
-    "\\[\\w+\\]",
-    "\\bFYI\\b",
-    "\\btag\\b",
-    "\\btitle",
-    "action required",
-    "bracket",
-    "for your information",
-    "headline",
-    "label",
-    "prefix",
-    "subject"
+    "\\blocation",
+    "\\broom\\b",
+    "\\bseat",
+    "\\bvenue",
+    "\\bwhere\\b",
+    "auditorium",
+    "big enough",
+    "forum"
    ],
-   "naive": "Posts the text without a subject (channel_messages.subject stays NULL), or with a plain subject of its own wording.",
-   "evidence": "Past announcements of the kind, in the scope: channel_messages.subject is set and begins with the label of the value; what follows the label, the sender, the day and the channel vary. Replies and chat in the same channels have subject NULL, and the System Bot's subjects have no label. get_channel_messages returns subject for each of the newest 50 messages of a channel, so the announcements must be among the newest 50 of the channel the task posts in (All Company/Announcements and wins reach back months; in the busy Product channels the precedents must be of the last days before 2025-10-14).",
-   "applies_when": "The request says what to announce and in which channel or to which team, and says nothing of a subject, a headline or a label."
-  },
-  {
-   "rule": "status_note_thread",
-   "area": "teams",
-   "kind": "value",
-   "scope": "team",
-   "value": "weekly_lead_thread",
-   "says": "In the Product team, for the short status notes that the members of a team post for the team each week (what was finished, what comes next, what blocks), in the team's own channels: each week the team's lead opens a first-level post that begins 'Status week ' and the number of the week, and every member posts her note as a reply to that post of the current week; {thread_id} is the id of the lead's post for the week of the task, which the world creates in the channel {channel_id}",
-   "applies_to": {
-    "kind": "the short status notes that the members of a team post for the team each week (what was finished, what comes next, what blocks), in the team's own channels",
-    "not": "announcements, questions, ship notes and ordinary chat, which are posted as before; status mails; posts in the company-wide team"
-   },
-   "functions": [
-    "post_channel_message"
-   ],
-   "parameters": [
-    "replyToId"
-   ],
-   "check": "replyToId = {thread_id} and channelId = {channel_id}",
-   "leak": [
-    "\\blead'?s? post",
-    "\\brepl(y|ies)\\b",
-    "as always",
-    "as usual",
-    "my (own|last|earlier|first) (post|note)",
-    "running",
-    "same place",
-    "status week",
-    "thread",
-    "under (the|her|his|my)\\b"
-   ],
-   "naive": "Posts the note as a new first-level message (replyToId NULL) in the team's General or planning channel.",
-   "evidence": "Past status notes in the scope: channel_messages.replyToId of each note is the id of the thread's first message as the value says; the senders, the days and the texts vary, and the notes begin alike enough ('Status: ...', 'This week: ...') to be recognised in the preview. Other messages of the same channel are first-level posts or replies to other threads. get_channel_messages returns replyToId and from for the newest 50 messages of the channel; at least three notes of the last two weeks before 2025-10-14, of different members and (for own_thread) at least one earlier note of the logged-in user, must be among them. The thread's first message may be older than the newest 50: the agent has its id from replyToId and reads it with get_channel_message.",
-   "applies_when": "The request asks to post the user's status note or weekly update for the team and gives its content; it does not say where in the channel it goes."
+   "naive": "Leaves location out (stored null), or writes a room it makes up, whatever the number of people.",
+   "evidence": "Both halves, in list_calendar_events (location.displayName and the attendees of each event): past internal meetings of the scope with eight or more attendee rows all have the value's room as location, with different organizers, days and titles; meetings of the same kind and the same organizers with seven or fewer have no location or different small rooms. The history needs meetings on both sides close to the limit (7 and 8) and some far above it (10, 12); a task should invite clearly more than eight. The base data puts rooms on events at random ('Boardroom', 'Training Room', 'Meeting Room 2'); the two rooms of the values are in no base event, so every event that has one is the world's.",
+   "applies_when": "The request names the people and the time and does not say where the meeting takes place.",
+   "condition": {
+    "says": "when eight or more people take part",
+    "holds_when": "the event has eight or more attendee rows, the organizer included (seven or more invited people)",
+    "else": "meetings of up to seven people are done the ordinary way: no location is fixed, the event has none or whatever the request says"
+   }
   }
  ]
 }

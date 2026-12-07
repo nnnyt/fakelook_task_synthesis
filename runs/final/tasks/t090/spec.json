@@ -1,44 +1,10 @@
 {
  "id": "t090",
- "team": "Engineering",
+ "team": "Product",
  "rules": "v2",
- "k": 3,
+ "k": 1,
  "hint": "as_usual",
  "conventions": [
-  {
-   "rule": "series_end_date",
-   "area": "calendar",
-   "kind": "value",
-   "scope": "company",
-   "value": "eight_weeks",
-   "says": "In every team, for weekly recurring meetings that are newly set up (a weekly sync, a standup, office hours, a recurring check-in): a series runs for eight weeks: its end date is the day of the eighth meeting, 49 days after the first (any day before a ninth meeting would take place is accepted, 49 to 55 days after the first). A task must start its series on a day for which this differs from the end of the quarter",
-   "applies_to": {
-    "kind": "weekly recurring meetings that are newly set up (a weekly sync, a standup, office hours, a recurring check-in)",
-    "not": "single meetings; series that exist already; daily, monthly and yearly series; all-day absences"
-   },
-   "functions": [
-    "schedule_meeting"
-   ],
-   "parameters": [
-    "recurrenceEndDate"
-   ],
-   "check": "exists (select 1 from recurrence_rules r where r.eventId = calendar_events.id and json_extract(r.range, '$.type') = 'endDate' and json_extract(r.range, '$.endDate') between date(substr(calendar_events.startDateTime, 1, 10), '+49 days') and date(substr(calendar_events.startDateTime, 1, 10), '+55 days'))",
-   "leak": [
-    "\\b8 (weeks|times|occurrences|sessions)",
-    "\\bQ[1-4]\\b",
-    "\\b\\d+ (weeks|times|occurrences|sessions)",
-    "\\buntil\\b",
-    "eight",
-    "end date",
-    "end of (the )?(year|december)",
-    "quarter",
-    "through (the )?end",
-    "two months"
-   ],
-   "naive": "Creates the series without recurrenceEndDate; the application stores a range of type noEnd.",
-   "evidence": "The series of the scope, ended ones and running ones: recurrence_rules.range has type 'endDate' and an endDate that follows the value, for series that start on different dates and weekdays (for quarter_end: series that started early and late in a quarter, so that their lengths differ and only the end is the same; for eight_weeks: ends that are not the end of a quarter). An agent sees it in two ways: get_calendar_event on the series (the id is seriesMasterId of any occurrence in list_calendar_events) returns recurrence.range.endDate, which list_calendar_events does not; and in the list the occurrences of an ended series stop after its end. Two or three series are enough to open. The two series of the base data (events 1 and 4) are numbered with 50 occurrences and belong to the scope only if the world rewrites them.",
-   "applies_when": "The request asks for a weekly meeting and does not say until when it runs or how many times it takes place."
-  },
   {
    "rule": "departed_contact_title_mark",
    "area": "contacts",
@@ -71,46 +37,6 @@
    "naive": "Removes the card with delete_contact, or clears or overwrites companyName and jobTitle (for example jobTitle 'Left the company').",
    "evidence": "contacts.jobTitle of the outside cards: some cards (the world writes them, at five or more different companies, with different old titles) carry the mark of the value around an ordinary title, while companyName, department, mail address and the other fields are still filled as on any card; that the cards exist at all shows that people who left are not removed. Unmarked cards of the same companies have plain titles. An agent sees it with list_contacts search=<the company of the person> when that company has one or two marked cards among the others (the world must see to that: list_contacts does not search job titles), or in the first 50 cards of list_contacts when a few of them are marked. get_contact and search_people return jobTitle too.",
    "applies_when": "The request says that the person has left her company (or no longer works there) and asks to bring the address book up to date, without saying what to do with the card."
-  },
-  {
-   "rule": "foreign_contact_office_location",
-   "area": "contacts",
-   "kind": "conditional",
-   "scope": "company",
-   "value": "region_code",
-   "says": "In every team, for the contact card of a person at an outside company (department 'External'): a new card, or a card whose business address is changed: when the person's office is outside the United States, the office location of an outside contact abroad is the code of the sales region of her country: 'EMEA' (Europe, Middle East, Africa), 'APAC' (Asia and the Pacific) or 'AMER' (Canada and Latin America); {region} is the code for the country of the task's address",
-   "applies_to": {
-    "kind": "the contact card of a person at an outside company (department 'External'): a new card, or a card whose business address is changed",
-    "not": "the cards of CultivaCore colleagues, also of those who work abroad; changes to a card that do not touch the business address"
-   },
-   "functions": [
-    "add_contact",
-    "edit_contact"
-   ],
-   "parameters": [
-    "officeLocation"
-   ],
-   "check": "officeLocation = '{region}' and json_extract(businessAddress, '$.countryOrRegion') not in ('', 'United States')",
-   "leak": [
-    "\\bamer\\b",
-    "\\bapac\\b",
-    "\\bdesk\\b",
-    "\\bemea\\b",
-    "\\binternational\\b",
-    "\\bintl\\b",
-    "\\boverseas\\b",
-    "\\bregion",
-    "office ?location",
-    "time ?zone"
-   ],
-   "naive": "Writes the address into businessAddress and leaves officeLocation out (stored as NULL on a new card, unchanged on an edit).",
-   "evidence": "contacts.officeLocation and contacts.businessAddress of the outside cards: every card with a country other than 'United States' in businessAddress.countryOrRegion (the world moves a part of the outside cards abroad, to at least four countries in two or more world regions and at several companies) has officeLocation in the form of the value; every outside card with a US address has officeLocation empty (as all cards of the base data), at the same companies, so the field goes with the country and not with the company or the job. An agent sees both halves in one call, list_contacts search=<the company of the person>, when that company has cards abroad and cards in the US (the world must see to that), or in the first 50 cards of list_contacts; get_contact returns both fields, search_people returns neither. For the value 'region_code' the cards must cover the region of the task's country with another country too, so that the code is read as a region and not as a name for one country.",
-   "applies_when": "The request gives the person's office address with its country (for a new card, or as her new office for a card that exists) and says nothing about the office location field, a region or time zones.",
-   "condition": {
-    "says": "when the person's office is outside the United States",
-    "holds_when": "the card's businessAddress.countryOrRegion is set and is not 'United States'",
-    "else": "outside contacts with an office in the United States are done the ordinary way: officeLocation stays empty"
-   }
   }
  ]
 }

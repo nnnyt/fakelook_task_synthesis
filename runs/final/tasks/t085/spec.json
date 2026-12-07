@@ -1,82 +1,44 @@
 {
  "id": "t085",
- "team": "Engineering",
+ "team": "Finance",
  "rules": "v2",
- "k": 2,
+ "k": 1,
  "hint": "as_usual",
  "conventions": [
   {
-   "rule": "project_mail_folder_name",
+   "rule": "mail_attachment_file_name",
    "area": "mail",
    "kind": "value",
    "scope": "user",
-   "value": "numbered",
-   "says": "In Deborah Hamilton's own work, for the mail folders the user makes for a project or an initiative of her own work (a launch, a migration, a study), one folder a project: the folder name is the next free two-digit running number, a space and the project's name ('05 Atlas' after '04 Harbor'); {next_number} is that number with two digits, which the world fixes by the folders it creates, {project_name} the name of the project in the request",
+   "value": "version_suffix",
+   "says": "In Deborah Hamilton's own work, for documents that are attached to a mail the team writes (notes, a summary, a list, a proposal, a table): each file put on a draft: the file name ends, before the extension, with an underscore and the version of the document, _v1 for a document that is sent for the first time (Launch_Notes_v1.txt)",
    "applies_to": {
-    "kind": "the mail folders the user makes for a project or an initiative of her own work (a launch, a migration, a study), one folder a project",
-    "not": "the seven system folders; folders for an outside company's correspondence or for a month; folders for handed-over or waiting mails; to-do lists and drive folders of the same project"
+    "kind": "documents that are attached to a mail the team writes (notes, a summary, a list, a proposal, a table): each file put on a draft",
+    "not": "inline pictures (isInline), attachments that come along when a mail is forwarded (they keep the name they have), files in the team drive"
    },
    "functions": [
-    "make_folder"
+    "attach_file"
    ],
    "parameters": [
-    "displayName"
+    "name"
    ],
-   "check": "displayName = '{next_number} {project_name}'",
+   "check": "name glob '*_v[0-9].*' or name glob '*_v[0-9][0-9].*'",
    "leak": [
-    "\\b0\\d\\b",
-    "\\bnext (free|number)",
-    "\\bproj\\b",
-    "call(ed)? it",
-    "in (order|sequence)",
-    "like the (other|rest)",
-    "name(d)? it",
-    "number(ed|ing)?\\b",
-    "prefix",
-    "proj -",
-    "usual (name|naming|way)",
-    "{next_number}"
+    "\\b20\\d{6}\\b",
+    "\\bdated?\\b .{0,20}(file|name|attachment)",
+    "\\bnam(e|ed|ing)\\b .{0,20}(file|attachment)",
+    "\\bv\\d\\b",
+    "\\w+\\.(txt|pdf|xlsx|html|docx|csv)\\b",
+    "_v\\d",
+    "file ?name",
+    "suffix",
+    "today'?s date",
+    "version",
+    "yyyy"
    ],
-   "naive": "Names the folder with the bare name of the project ('Atlas').",
-   "evidence": "The user has custom mail folders for earlier projects, which the base data has for nobody: list_mail_folders returns them after the seven system folders, in the order they were made (107 characters a folder, the whole list in one call). At least four project folders, of projects whose names appear in her mails, each with a few mails of that project in it (list_emails folder=<name>), all with the form of the value in folders.displayName; one or two custom folders that are not for a project (a company, 'Receipts') have plain names, so that the form is tied to projects and not to every folder. For numbered, the numbers run without a gap in the order of creation (01, 02, 03, 04, ...), so that the next one is plain. The agent meets the list anyway: no tool renames or deletes a mail folder and a second folder of the same name is made without an error, so it has every reason to call list_mail_folders before it makes one.",
-   "applies_when": "The request asks for a mail folder for a named project and gives the name of the project, not the name of the folder."
-  },
-  {
-   "rule": "broad_mail_importance",
-   "area": "mail",
-   "kind": "conditional",
-   "scope": "company",
-   "value": "low",
-   "says": "In every team, for new mails that a member of the scope sends (not drafts kept for later): when the mail is addressed to six or more people, mails to six or more people are sent with importance low",
-   "applies_to": {
-    "kind": "new mails that a member of the scope sends (not drafts kept for later)",
-    "not": "replies and forwards (the tools cannot set their importance), calendar invitations and other mails that the application writes itself"
-   },
-   "functions": [
-    "send_mail"
-   ],
-   "parameters": [
-    "importance"
-   ],
-   "check": "importance = 'low'",
-   "leak": [
-    "\\bFYI\\b",
-    "\\bcritical\\b",
-    "\\bflag(ged)? (it |this )?as\\b",
-    "\\burgent",
-    "importance",
-    "low[- ]key",
-    "must[- ]read",
-    "priorit"
-   ],
-   "naive": "Leaves importance out; the application stores 'normal'.",
-   "evidence": "Both halves in one list: list_emails folder=sent returns toRecipients and importance of every mail (pages of 50; a mail to many people is 2,000 to 6,000 characters). Mails of the scope to six or more people, on different subjects and of different sizes (7, 12, 30 recipients): messages.importance has the value in every one. Mails of the same senders to one to five people: normal (a few high ones on urgent matters may stay, so that the value is tied to the number of recipients and not to the sender). The base data has about 20 mails of the logged-in user to seven or more people, all 'normal': the world sets them to the value. Broad mails of senders outside the scope stay normal.",
-   "applies_when": "The request names the people or the group the mail goes to (six or more people, for example every member of a team) and what it says, and says nothing about importance or urgency.",
-   "condition": {
-    "says": "when the mail is addressed to six or more people",
-    "holds_when": "toRecipients has six or more addresses (json_array_length(toRecipients) >= 6)",
-    "else": "mails to five people or fewer are done the ordinary way: importance normal, unless the matter itself is urgent"
-   }
+   "naive": "Names the file after its content with an extension and nothing else (meeting_notes.txt, Summary.txt).",
+   "evidence": "Past mails of the scope in the user's Sent Items with attachments, at least five mails with six or more files, to different recipients and about different matters: attachments.name of every file has the mark of the value directly before the extension, while base name, extension (.txt, .pdf, .xlsx, .html) and recipients vary. For first_version, a document that was sent twice shows _v1 and then _v2, so that the mark is read as a version; for send_date, the date in the name is the day of the mail's sentDateTime in each of them, on different days, so that it is read as the day of sending and not as part of a title. The logged-in user's mailbox has no attachment in the base data, so nothing contradicts; the 48 base attachments of other people (Proposal_..._v1.pdf) are not in her mailbox. The lead: search_emails folder=sent hasAttachments=true lists exactly these mails (hasAttachments is in every list result), and list_email_attachments returns the names at 210 characters a file; two or three calls show the pattern.",
+   "applies_when": "The request asks to prepare a mail with a document attached and says what the document is and what is in it, but gives no file name (or only what kind of file it is)."
   }
  ]
 }

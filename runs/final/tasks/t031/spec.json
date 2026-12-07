@@ -1,78 +1,117 @@
 {
  "id": "t031",
- "team": "HR",
+ "team": "Finance",
  "rules": "v2",
- "k": 2,
+ "k": 3,
  "hint": "as_usual",
  "conventions": [
   {
-   "rule": "project_list_name_prefix",
-   "area": "todo",
+   "rule": "mail_attachment_file_name",
+   "area": "mail",
    "kind": "value",
-   "scope": "user",
-   "value": "year_month",
-   "says": "In Deborah Hamilton's own work, for a to-do list of the logged-in user that holds the tasks of one project or initiative (a launch, a migration, a customer rollout): the name starts with the year and month, as in '2025-10 Onboarding revamp'; {period_prefix} is the prefix the list must carry ('2025-10' for a list opened now, the list's old prefix on a rename)",
+   "scope": "team",
+   "value": "send_date_suffix",
+   "says": "In the Finance team, for documents that are attached to a mail the team writes (notes, a summary, a list, a proposal, a table): each file put on a draft: the file name ends, before the extension, with an underscore and the day the mail is written as YYYYMMDD (Launch_Notes_20251014.txt); {send_date} is that day in this form, which the task stage takes from the application's clock",
    "applies_to": {
-    "kind": "a to-do list of the logged-in user that holds the tasks of one project or initiative (a launch, a migration, a customer rollout)",
-    "not": "her standing lists that belong to no project (the default list 'Tasks', lists such as 'Errands', 'Reading', 'Someday'): they have a plain name"
+    "kind": "documents that are attached to a mail the team writes (notes, a summary, a list, a proposal, a table): each file put on a draft",
+    "not": "inline pictures (isInline), attachments that come along when a mail is forwarded (they keep the name they have), files in the team drive"
    },
    "functions": [
-    "make_list",
-    "rename_list"
+    "attach_file"
    ],
    "parameters": [
-    "displayName"
+    "name"
    ],
-   "check": "displayName glob '20[0-9][0-9]-[01][0-9] ?*' and displayName like '{period_prefix} %'",
+   "check": "name like '%\\_{send_date}.%' escape '\\'",
    "leak": [
-    "20\\d\\d-\\d\\d(?!-?\\d)",
-    "\\bQ[1-4]\\b",
-    "prefix",
-    "quarter",
-    "start(s|ing)? with",
-    "year and month"
+    "\\b20\\d{6}\\b",
+    "\\bdated?\\b .{0,20}(file|name|attachment)",
+    "\\bnam(e|ed|ing)\\b .{0,20}(file|attachment)",
+    "\\bv\\d\\b",
+    "\\w+\\.(txt|pdf|xlsx|html|docx|csv)\\b",
+    "_v\\d",
+    "file ?name",
+    "suffix",
+    "today'?s date",
+    "version",
+    "yyyy"
    ],
-   "naive": "Names the list with the project's name alone, as the request says it; on a rename, replaces the whole name with the new project name and loses the prefix.",
-   "evidence": "todo_task_lists of the user: every project list has displayName = <period prefix> + space + <project name>, with different periods and different projects (at least five lists over three or more periods), and the prefix agrees with the time the list was started; the standing lists have no prefix, which shows that the prefix belongs to projects. list_todo_lists returns all names in one small result (185 characters a list). For a new list the period is that of the application's date, 2025-10-14; for a rename the list keeps the prefix it has.",
-   "applies_when": "The request names the project the list is for (or the project's new name, for a rename) and does not give the literal name of the list."
+   "naive": "Names the file after its content with an extension and nothing else (meeting_notes.txt, Summary.txt).",
+   "evidence": "Past mails of the scope in the user's Sent Items with attachments, at least five mails with six or more files, to different recipients and about different matters: attachments.name of every file has the mark of the value directly before the extension, while base name, extension (.txt, .pdf, .xlsx, .html) and recipients vary. For first_version, a document that was sent twice shows _v1 and then _v2, so that the mark is read as a version; for send_date, the date in the name is the day of the mail's sentDateTime in each of them, on different days, so that it is read as the day of sending and not as part of a title. The logged-in user's mailbox has no attachment in the base data, so nothing contradicts; the 48 base attachments of other people (Proposal_..._v1.pdf) are not in her mailbox. The lead: search_emails folder=sent hasAttachments=true lists exactly these mails (hasAttachments is in every list result), and list_email_attachments returns the names at 210 characters a file; two or three calls show the pattern.",
+   "applies_when": "The request asks to prepare a mail with a document attached and says what the document is and what is in it, but gives no file name (or only what kind of file it is)."
   },
   {
-   "rule": "project_list_standing_review",
-   "area": "todo",
+   "rule": "answered_request_flag",
+   "area": "mail",
    "kind": "process",
    "scope": "user",
-   "value": "weekly_review",
-   "says": "In Deborah Hamilton's own work, for a new to-do list of the logged-in user that holds the tasks of one project or initiative: the new list gets a task titled 'Weekly review' with recurrence weekly; {item_title} is the name of the new list",
+   "value": "watch",
+   "says": "In Deborah Hamilton's own work, for mails in the user's Inbox in which a colleague asks her to review or approve something (a document, a plan, a budget, a position), at the moment she answers them: after the reply is sent, the request mail is flagged for follow-up (flagged), and it stays so until the requester confirms",
    "applies_to": {
-    "kind": "a new to-do list of the logged-in user that holds the tasks of one project or initiative",
-    "not": "her standing lists that belong to no project (the default list 'Tasks', 'Errands', 'Reading'): they have no check-in task; renaming a list"
+    "kind": "mails in the user's Inbox in which a colleague asks her to review or approve something (a document, a plan, a budget, a position), at the moment she answers them",
+    "not": "mails that only inform her, automated notifications, requests she has not answered, replies inside a thread that she started herself, mails from outside the company"
    },
    "functions": [
-    "make_list"
+    "reply_to_mail"
    ],
    "parameters": [],
-   "check": "exists (select 1 from todo_tasks t join todo_task_lists l on l.id = t.listId where l.displayName like '%{item_title}%' and t.title like 'Weekly review%' and t.recurrence like '%FREQ=WEEKLY%' and t.recurrence not like '%BYDAY%')",
+   "check": "exists (select 1 from messages where id = {original_id} and flagStatus = 'flagged')",
    "leak": [
-    "check-?in",
-    "every month",
-    "every week",
-    "monthly",
-    "recurr",
-    "review",
-    "standing task",
-    "status report",
-    "weekly"
+    "\\bflag",
+    "close (it|the request) out",
+    "follow[- ]?up list",
+    "keep an eye",
+    "mark\\w* .{0,30}(done|complete|closed)",
+    "mark\\w* .{0,30}(follow|watch|pending)",
+    "remind me",
+    "tick\\w* .{0,15}off"
    ],
-   "naive": "Creates the list, adds the tasks the request names if any, and does nothing else.",
-   "evidence": "Every past project list of the user holds one open task with the same title and the same recurrence, created at the same time as the list (it is the oldest task of the list), next to project tasks that differ from list to list; the standing lists hold no such task. The lead: asked for a new project list, an agent looks at the lists she has (list_todo_lists) and opens one or two of the same kind; get_todo_list returns every task of a list in short form with its title, so the same title on each project list is met at once, and list_todo_tasks on the list (sortBy createdDateTime asc) shows its recurrence as an RRULE. Keep the project lists short (under 30 tasks), so the task is not lost among them.",
-   "applies_when": "The request asks for a list for a project, with or without first tasks of the project, and does not speak of a review, check-in or recurring task.",
+   "naive": "Sends the reply and does nothing else: the flag of the request mail stays as it was.",
+   "evidence": "Past request mails of the kind in the user's Inbox, from at least four different colleagues, each with her reply ('Re: ...') in the same conversation: messages.flagStatus of the request mail has the value in every one. Request mails that she has not answered yet have the other state (for done: 'flagged' or 'notFlagged'; for watch: 'notFlagged'), and answered mails that are not review or approval requests are 'notFlagged'. The base data has no mail with 'complete' and 11 flagged mails in her mailbox; the world must take care that none of these 11 contradicts the picture. The lead: the flag is on the mails the agent meets anyway. list_emails folder=inbox and search_emails (query 'review', 'approval', or from=<requester>) return flag.flagStatus with every mail, and get_conversation_messages of an earlier request shows the request with its flag next to her reply. The task stage names the request mail of the task as {original_id}.",
+   "applies_when": "The request asks to answer one such request mail (with the decision or the comments) and says nothing about what happens to the request mail afterwards.",
    "action": {
-    "function": "add_task",
+    "function": "flag_mail",
     "parameters": [
-     "listId",
-     "title",
-     "recurrence"
+     "messageIds",
+     "flagStatus"
     ]
+   }
+  },
+  {
+   "rule": "external_reply_copy",
+   "area": "mail",
+   "kind": "conditional",
+   "scope": "company",
+   "value": "keeper_bcc",
+   "says": "In every team, for replies that a member of the team writes to a mail in her Inbox (sent at once or saved as a draft): when the mail that is answered came from a person outside the company, the reply has in bcc, not in cc, the colleague who keeps the team's record of outside contacts ({keeper_email}: a real member of the team other than the logged-in user, whom the world names); the outside person does not see the copy",
+   "applies_to": {
+    "kind": "replies that a member of the team writes to a mail in her Inbox (sent at once or saved as a draft)",
+    "not": "new mails that start a thread, forwards, replies to automated notifications and newsletters (noreply addresses)"
+   },
+   "functions": [
+    "reply_to_mail"
+   ],
+   "parameters": [
+    "cc",
+    "bcc"
+   ],
+   "check": "bccRecipients like '%{keeper_email}%' and (ccRecipients is null or ccRecipients not like '%{keeper_email}%')",
+   "leak": [
+    "\\bb?cc\\b",
+    "\\bcop(y|ies|ied)\\b",
+    "blind",
+    "in the loop",
+    "keep .{0,30} (posted|informed)",
+    "loop(ed)? in",
+    "{keeper_name}"
+   ],
+   "naive": "Replies to the sender with cc and bcc left out (stored NULL).",
+   "evidence": "Both halves in the Sent Items of the logged-in user. Replies ('Re: ...') to at least three different outside senders of different companies: messages.ccRecipients (or bccRecipients, by the value) holds the record keeper's address in every one. Replies of the same weeks to colleagues: both columns empty. The record keeper must not be a recipient of the original mails, so that the copy is not taken for a reply to all. The base data has about 24 mails of the logged-in user to outside addresses without cc: the world restates or removes those that are replies. The lead: cc and bcc are returned only by view_email (1,700 characters a mail), so an agent sees the convention when it opens one or two of her earlier replies in the same thread or to the same sender; for the cc value search_emails folder=sent cc=<address> also lists them. The original mails are found with search_emails from=<sender>.",
+   "applies_when": "The request says which mail to answer and what to say, and says nothing about who else should get the reply.",
+   "condition": {
+    "says": "when the mail that is answered came from a person outside the company",
+    "holds_when": "the sender address of the original mail is not of the company's domain (messages.sender_address not like '%@cultivacore.com') and is a person, not a noreply or newsletter address",
+    "else": "replies to colleagues are done the ordinary way: nobody is added in cc or bcc"
    }
   }
  ]

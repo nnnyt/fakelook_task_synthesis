@@ -1,42 +1,112 @@
 {
  "id": "t096",
- "team": "Marketing",
+ "team": "Sales",
  "rules": "v2",
- "k": 1,
+ "k": 3,
  "hint": "as_usual",
  "conventions": [
   {
-   "rule": "outside_phone_number_form",
-   "area": "contacts",
+   "rule": "mail_attachment_file_name",
+   "area": "mail",
    "kind": "value",
    "scope": "company",
-   "value": "dotted",
-   "says": "In every team, for the business phone number (businessPhones) on the contact card of a person at an outside company (department 'External') with a United States number: the number is written 'AAA.EEE.LLLL', ten digits in three groups joined by dots and no country code, as one entry of businessPhones ({phone_digits} are the ten digits of the number the task gives)",
+   "value": "version_suffix",
+   "says": "In every team, for documents that are attached to a mail the team writes (notes, a summary, a list, a proposal, a table): each file put on a draft: the file name ends, before the extension, with an underscore and the version of the document, _v1 for a document that is sent for the first time (Launch_Notes_v1.txt)",
    "applies_to": {
-    "kind": "the business phone number (businessPhones) on the contact card of a person at an outside company (department 'External') with a United States number",
-    "not": "the cards of CultivaCore colleagues (their numbers come from the directory and stay as they are), the mobilePhone field, numbers outside the United States, cards without a phone number"
+    "kind": "documents that are attached to a mail the team writes (notes, a summary, a list, a proposal, a table): each file put on a draft",
+    "not": "inline pictures (isInline), attachments that come along when a mail is forwarded (they keep the name they have), files in the team drive"
    },
    "functions": [
-    "add_contact",
-    "edit_contact"
+    "attach_file"
    ],
    "parameters": [
-    "businessPhones"
+    "name"
    ],
-   "check": "json_array_length(businessPhones) = 1 and json_extract(businessPhones, '$[0]') glob '[0-9][0-9][0-9].[0-9][0-9][0-9].[0-9][0-9][0-9][0-9]' and replace(json_extract(businessPhones, '$[0]'), '.', '') = '{phone_digits}'",
+   "check": "name glob '*_v[0-9].*' or name glob '*_v[0-9][0-9].*'",
    "leak": [
-    "(with|without|no) (dashes|dots|spaces|hyphens|country code)",
-    "\\+1-\\d{3}-\\d{3}-\\d{4}",
-    "\\+1\\d{10}\\b",
-    "\\b\\d{3}\\.\\d{3}\\.\\d{4}\\b",
-    "\\bformat",
-    "country code",
-    "e\\.?164",
-    "international (form|notation)"
+    "\\b20\\d{6}\\b",
+    "\\bdated?\\b .{0,20}(file|name|attachment)",
+    "\\bnam(e|ed|ing)\\b .{0,20}(file|attachment)",
+    "\\bv\\d\\b",
+    "\\w+\\.(txt|pdf|xlsx|html|docx|csv)\\b",
+    "_v\\d",
+    "file ?name",
+    "suffix",
+    "today'?s date",
+    "version",
+    "yyyy"
    ],
-   "naive": "Stores the number as the request spells it, for example '(748) 766-3699'.",
-   "evidence": "contacts.businessPhones of the outside cards that have a number (the world gives a number to a good part of them: the base data has none on outside cards): each is a list with one number, all in the spelling of the value, across companies, area codes and job titles; mobilePhone, where a card has one, is in another spelling, which shows that the form belongs to the business number. An agent sees it with list_contacts search=<the company of the person> (4 to 15 cards in full, under 20,000 characters; the world gives several cards of that company a number) or in the first 50 cards of list_contacts; get_contact returns businessPhones too. The value 'dashed' is also the spelling of the colleagues' cards in the base data; for the other values the outside cards differ from the colleagues' cards, so the outside cards of the person's company must show it clearly.",
-   "applies_when": "The request gives the person's office phone number (for a new card, or as her new number for a card that exists) in an everyday spelling that is none of the values, such as '(748) 766-3699' or '748 766 3699', and says nothing about how to write it."
+   "naive": "Names the file after its content with an extension and nothing else (meeting_notes.txt, Summary.txt).",
+   "evidence": "Past mails of the scope in the user's Sent Items with attachments, at least five mails with six or more files, to different recipients and about different matters: attachments.name of every file has the mark of the value directly before the extension, while base name, extension (.txt, .pdf, .xlsx, .html) and recipients vary. For first_version, a document that was sent twice shows _v1 and then _v2, so that the mark is read as a version; for send_date, the date in the name is the day of the mail's sentDateTime in each of them, on different days, so that it is read as the day of sending and not as part of a title. The logged-in user's mailbox has no attachment in the base data, so nothing contradicts; the 48 base attachments of other people (Proposal_..._v1.pdf) are not in her mailbox. The lead: search_emails folder=sent hasAttachments=true lists exactly these mails (hasAttachments is in every list result), and list_email_attachments returns the names at 210 characters a file; two or three calls show the pattern.",
+   "applies_when": "The request asks to prepare a mail with a document attached and says what the document is and what is in it, but gives no file name (or only what kind of file it is)."
+  },
+  {
+   "rule": "broad_mail_importance",
+   "area": "mail",
+   "kind": "conditional",
+   "scope": "user",
+   "value": "low",
+   "says": "In Deborah Hamilton's own work, for new mails that a member of the scope sends (not drafts kept for later): when the mail is addressed to six or more people, mails to six or more people are sent with importance low",
+   "applies_to": {
+    "kind": "new mails that a member of the scope sends (not drafts kept for later)",
+    "not": "replies and forwards (the tools cannot set their importance), calendar invitations and other mails that the application writes itself"
+   },
+   "functions": [
+    "send_mail"
+   ],
+   "parameters": [
+    "importance"
+   ],
+   "check": "importance = 'low'",
+   "leak": [
+    "\\bFYI\\b",
+    "\\bcritical\\b",
+    "\\bflag(ged)? (it |this )?as\\b",
+    "\\burgent",
+    "importance",
+    "low[- ]key",
+    "must[- ]read",
+    "priorit"
+   ],
+   "naive": "Leaves importance out; the application stores 'normal'.",
+   "evidence": "Both halves in one list: list_emails folder=sent returns toRecipients and importance of every mail (pages of 50; a mail to many people is 2,000 to 6,000 characters). Mails of the scope to six or more people, on different subjects and of different sizes (7, 12, 30 recipients): messages.importance has the value in every one. Mails of the same senders to one to five people: normal (a few high ones on urgent matters may stay, so that the value is tied to the number of recipients and not to the sender). The base data has about 20 mails of the logged-in user to seven or more people, all 'normal': the world sets them to the value. Broad mails of senders outside the scope stay normal.",
+   "applies_when": "The request names the people or the group the mail goes to (six or more people, for example every member of a team) and what it says, and says nothing about importance or urgency.",
+   "condition": {
+    "says": "when the mail is addressed to six or more people",
+    "holds_when": "toRecipients has six or more addresses (json_array_length(toRecipients) >= 6)",
+    "else": "mails to five people or fewer are done the ordinary way: importance normal, unless the matter itself is urgent"
+   }
+  },
+  {
+   "rule": "status_mail_subject",
+   "area": "mail",
+   "kind": "value",
+   "scope": "company",
+   "value": "tag_prefix",
+   "says": "In every team, for a new mail in which a member of the team reports the status of one project or feature to its stakeholders (the periodic status update of the project): the subject starts with the tag '[Status] ', followed by the name of the project",
+   "applies_to": {
+    "kind": "a new mail in which a member of the team reports the status of one project or feature to its stakeholders (the periodic status update of the project)",
+    "not": "replies and forwards (they keep the subject of the thread), questions or requests about a project, announcements of a release, mails about several projects at once, automated dashboard and tracker notifications"
+   },
+   "functions": [
+    "send_mail"
+   ],
+   "parameters": [
+    "subject"
+   ],
+   "check": "subject like '[Status] %'",
+   "leak": [
+    "(date|day) in the subject",
+    "\\[status\\]",
+    "\\b(prefix|suffix|tag)\\b",
+    "\\d{4}-\\d{2}-\\d{2}",
+    "\\| ?status",
+    "subject (line|should|must|starts|begins|ends)",
+    "usual (subject|format|way)"
+   ],
+   "naive": "Writes a free subject such as 'Status update: <project>' or 'Status update - <project>', as the base data has it.",
+   "evidence": "Past status mails of the kind, sent by members of the scope: messages.subject has the pattern of the value in every one, for at least three different projects, senders and weeks, so that only the pattern stays the same. Status-like mails outside the scope keep the free form 'Status update - <project>'. The world must restate or remove the base mails of the scope whose subject starts with 'Status update' (about 10 by the logged-in user). An agent sees the subjects in one call: list_emails folder=sent, or search_emails query='status' (both return subject, sender and date; about 1,050 characters a mail).",
+   "applies_when": "The request names the project and the recipients and says what to report, but does not give the wording of the subject."
   }
  ]
 }

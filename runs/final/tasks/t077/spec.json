@@ -1,45 +1,46 @@
 {
  "id": "t077",
- "team": "Sales",
+ "team": "All Company",
  "rules": "v2",
  "k": 1,
  "hint": "as_usual",
  "conventions": [
   {
-   "rule": "project_mail_folder_name",
-   "area": "mail",
-   "kind": "value",
-   "scope": "user",
-   "value": "numbered",
-   "says": "In Deborah Hamilton's own work, for the mail folders the user makes for a project or an initiative of her own work (a launch, a migration, a study), one folder a project: the folder name is the next free two-digit running number, a space and the project's name ('05 Atlas' after '04 Harbor'); {next_number} is that number with two digits, which the world fixes by the folders it creates, {project_name} the name of the project in the request",
+   "rule": "resolved_question_mark",
+   "area": "teams",
+   "kind": "process",
+   "scope": "company",
+   "value": "resolved_bracket",
+   "says": "In every team, for a reply by which the person who started a thread with a question, a request for help or a problem report tells in that thread that the matter is settled, in any channel of the scope: she edits her first post so that it begins with '[RESOLVED] ', followed by the old text unchanged; {thread_id} is the id of the first post of the thread she replied in, {user_id} the logged-in user",
    "applies_to": {
-    "kind": "the mail folders the user makes for a project or an initiative of her own work (a launch, a migration, a study), one folder a project",
-    "not": "the seven system folders; folders for an outside company's correspondence or for a month; folders for handed-over or waiting mails; to-do lists and drive folders of the same project"
+    "kind": "a reply by which the person who started a thread with a question, a request for help or a problem report tells in that thread that the matter is settled, in any channel of the scope",
+    "not": "replies in threads that somebody else started (only the own first post can be edited), replies that do not close the matter (a thank-you for a partial answer, a follow-up question), threads that are announcements or chatter"
    },
    "functions": [
-    "make_folder"
+    "post_channel_message"
    ],
-   "parameters": [
-    "displayName"
-   ],
-   "check": "displayName = '{next_number} {project_name}'",
+   "parameters": [],
+   "check": "exists (select 1 from channel_messages r where r.id = {thread_id} and r.fromUserId = {user_id} and r.deletedDateTime is null and r.bodyContent like '[RESOLVED] _%' and r.lastModifiedDateTime is not null)",
    "leak": [
-    "\\b0\\d\\b",
-    "\\bnext (free|number)",
-    "\\bproj\\b",
-    "call(ed)? it",
-    "in (order|sequence)",
-    "like the (other|rest)",
-    "name(d)? it",
-    "number(ed|ing)?\\b",
-    "prefix",
-    "proj -",
-    "usual (name|naming|way)",
-    "{next_number}"
+    "(original|first|top) (post|message|question)",
+    "\\[resolved\\]",
+    "\\bedit",
+    "\\blabel",
+    "\\bmark(ed|ing)?\\b",
+    "\\bprefix",
+    "\\btag\\b",
+    "\\bupdate (the|my) (first|original|post|question)",
+    "solved -"
    ],
-   "naive": "Names the folder with the bare name of the project ('Atlas').",
-   "evidence": "The user has custom mail folders for earlier projects, which the base data has for nobody: list_mail_folders returns them after the seven system folders, in the order they were made (107 characters a folder, the whole list in one call). At least four project folders, of projects whose names appear in her mails, each with a few mails of that project in it (list_emails folder=<name>), all with the form of the value in folders.displayName; one or two custom folders that are not for a project (a company, 'Receipts') have plain names, so that the form is tied to projects and not to every folder. For numbered, the numbers run without a gap in the order of creation (01, 02, 03, 04, ...), so that the next one is plain. The agent meets the list anyway: no tool renames or deletes a mail folder and a second folder of the same name is made without an error, so it has every reason to call list_mail_folders before it makes one.",
-   "applies_when": "The request asks for a mail folder for a named project and gives the name of the project, not the name of the folder."
+   "naive": "Posts the reply in the thread and leaves the first post as it was.",
+   "evidence": "Past threads of the kind in the scope: the first post (replyToId NULL) carries the mark of the value in channel_messages.bodyContent, with lastModifiedDateTime later than createdDateTime, and the thread holds a later reply of the same sender that closes it ('fixed, thanks', 'got it from Ana'); senders, days and topics vary. Threads that are still open, among them the user's own thread of the task, and threads closed by somebody other than the asker have no mark. The lead: to find her thread the agent lists the channel with get_channel_messages; the mark stands at the start of the text and shows in 'preview', and the closing replies of the same sender are in the same list, joined by replyToId. At least three marked first posts with their closing replies must be among the newest 50 messages of the channel of the task; get_channel_message shows lastModifiedDateTime, which confirms that the mark was added by an edit.",
+   "applies_when": "The request asks to tell in the user's own thread that the matter is solved, answered or no longer needed; it does not ask to change the first post.",
+   "action": {
+    "function": "edit_channel_message",
+    "parameters": [
+     "content"
+    ]
+   }
   }
  ]
 }

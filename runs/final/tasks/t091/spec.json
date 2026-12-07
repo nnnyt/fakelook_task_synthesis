@@ -1,48 +1,56 @@
 {
  "id": "t091",
- "team": "Operations",
+ "team": "All Company",
  "rules": "v2",
  "k": 3,
  "hint": "as_usual",
  "conventions": [
   {
-   "rule": "handled_mail_folder",
+   "rule": "announcement_mail_channel_post",
    "area": "mail",
-   "kind": "value",
-   "scope": "user",
-   "value": "by_company",
-   "says": "In Deborah Hamilton's own work, for mails in the user's Inbox whose sender is a person outside the company (a customer, a vendor, a recruiter, a partner) and which she has dealt with: the mail goes to the user's folder that is named after the sender's company ({folder_name}: the display name of that folder, which the world creates with earlier mails of the same company in it)",
+   "kind": "process",
+   "scope": "team",
+   "value": "top_level",
+   "says": "In the All Company team, for a new mail in which a member of the team announces a release, a launch or a change of the team's product to a group of people (the announcement itself, sent to several recipients): a new top-level message is posted in the team's announcement channel ({channel_id}: the id of that channel) whose text starts with 'By mail: ' and the subject of the mail, followed by a short summary",
    "applies_to": {
-    "kind": "mails in the user's Inbox whose sender is a person outside the company (a customer, a vendor, a recruiter, a partner) and which she has dealt with",
-    "not": "mails from colleagues, automated notifications and newsletters from outside services, mails she has not dealt with yet, her own sent mails, drafts"
+    "kind": "a new mail in which a member of the team announces a release, a launch or a change of the team's product to a group of people (the announcement itself, sent to several recipients)",
+    "not": "status updates of a project, replies and forwards, mails that coordinate or prepare an announcement, mails to one person, drafts that are not sent"
    },
    "functions": [
-    "file_mail"
+    "send_mail"
    ],
-   "parameters": [
-    "destinationFolder"
-   ],
-   "check": "folderId in (select f.id from folders f where f.userId = email_folders.userId and f.displayName = '{folder_name}')",
+   "parameters": [],
+   "check": "exists (select 1 from channel_messages where channelId = {channel_id} and fromUserId = 24 and replyToId is null and deletedDateTime is null and bodyContent like 'By mail: {item_title}%')",
    "leak": [
-    "(by|per) (company|customer|client|vendor|sender)",
-    "(by|per) month",
-    "\\b20\\d\\d-\\d\\d\\b",
-    "\\bfile (it|them) (under|in|into)\\b",
-    "\\bfolders?\\b",
-    "monthly",
-    "where (it|they) belongs?"
+    "#\\w+",
+    "\\bchannels?\\b",
+    "\\bpost(ed|ing)?\\b",
+    "\\bteams\\b",
+    "\\bthread\\b",
+    "by mail:",
+    "cross[- ]?post",
+    "everywhere",
+    "usual places?"
    ],
-   "naive": "Archives the mails (archive_email, the Archive folder), or deletes them, or leaves them where they are.",
-   "evidence": "The user has custom mail folders, which the base data has for nobody: list_mail_folders shows them after the seven system folders (107 characters a folder). list_emails folder=<name> shows what each one holds: for by_company, mails of senders of one outside company only, of different months; for by_month, mails of outside senders of different companies, all received in the month of the folder's name. At least two folders with three or more mails each, so that the pattern is not taken for a single sender or a single project. Handled mails of colleagues are in Archive or stay in the Inbox; no outside person's handled mail is in Archive. search_emails from=<sender> also returns folderId of the sender's earlier mails. email_folders.folderId of the user's row is what the grader reads.",
-   "applies_when": "The request says that one or more such mails are dealt with and should be put away, filed or cleared out of the Inbox, and does not name a destination."
+   "naive": "Sends the mail and does nothing else.",
+   "evidence": "Past announcement mails of the kind (at least three, different releases and weeks) in the Sent Items of the logged-in user or in her Inbox from teammates, each followed within minutes by a channel message of the same sender in the team's announcement channel ({channel_id}): channel_messages.channelId, bodyContent and replyToId in the form of the value. The lead is in the mail: the body of every past announcement mail ends with a line that names the channel ('Also posted in #<channel name>.'), which view_email and get_conversation_messages return (and list_emails in bodyPreview when the body is shorter than 255 characters). The form of the post is then seen with get_channel_messages (id, replyToId, preview of the first 100 characters, 267 characters a message): the preview starts with the fixed words and the mail's subject, and replyToId is empty (top_level) or the id of the standing thread in every one (thread_reply; get_channel_message with that id shows the thread's first message). That tool returns only the newest 50 messages of a channel: the precedents must be among them. In All Company / Announcements the newest 50 reach back to February 2025; the four Product channels are busy (50 messages are four days), so there the world puts the precedents into a channel it creates for announcements or dates them in the last days before 2025-10-14. Mails of other kinds have no such line and no post. The post keeps the message subject empty, as all base channel messages do, so the rule does not touch conventions about the subject of a channel message. {item_title} is the subject of the task's mail.",
+   "applies_when": "The request asks to send the announcement by mail, with its content and its recipients, and does not mention the channel or any other way of telling people.",
+   "action": {
+    "function": "post_channel_message",
+    "parameters": [
+     "channelId",
+     "message",
+     "replyToId"
+    ]
+   }
   },
   {
    "rule": "status_mail_subject",
    "area": "mail",
    "kind": "value",
    "scope": "team",
-   "value": "pipe_suffix",
-   "says": "In the Operations team, for a new mail in which a member of the team reports the status of one project or feature to its stakeholders (the periodic status update of the project): the subject is the name of the project followed by ' | Status'",
+   "value": "tag_prefix",
+   "says": "In the All Company team, for a new mail in which a member of the team reports the status of one project or feature to its stakeholders (the periodic status update of the project): the subject starts with the tag '[Status] ', followed by the name of the project",
    "applies_to": {
     "kind": "a new mail in which a member of the team reports the status of one project or feature to its stakeholders (the periodic status update of the project)",
     "not": "replies and forwards (they keep the subject of the thread), questions or requests about a project, announcements of a release, mails about several projects at once, automated dashboard and tracker notifications"
@@ -53,7 +61,7 @@
    "parameters": [
     "subject"
    ],
-   "check": "subject like '% | Status'",
+   "check": "subject like '[Status] %'",
    "leak": [
     "(date|day) in the subject",
     "\\[status\\]",
@@ -68,41 +76,37 @@
    "applies_when": "The request names the project and the recipients and says what to report, but does not give the wording of the subject."
   },
   {
-   "rule": "broad_mail_importance",
-   "area": "mail",
-   "kind": "conditional",
-   "scope": "user",
-   "value": "low",
-   "says": "In Deborah Hamilton's own work, for new mails that a member of the scope sends (not drafts kept for later): when the mail is addressed to six or more people, mails to six or more people are sent with importance low",
+   "rule": "project_channel_name",
+   "area": "teams",
+   "kind": "value",
+   "scope": "team",
+   "value": "proj_prefix",
+   "says": "In the All Company team, for channels that a team opens for one project, launch or initiative with a name of its own and an end: the name is 'proj-' followed by the project's name in lower case, words joined by hyphens (proj-atlas, proj-pricing-page)",
    "applies_to": {
-    "kind": "new mails that a member of the scope sends (not drafts kept for later)",
-    "not": "replies and forwards (the tools cannot set their importance), calendar invitations and other mails that the application writes itself"
+    "kind": "channels that a team opens for one project, launch or initiative with a name of its own and an end",
+    "not": "standing topic channels (planning, hiring, wins), the standard channels General and System Announcements, channels for the work with an outside company"
    },
    "functions": [
-    "send_mail"
+    "create_channel"
    ],
    "parameters": [
-    "importance"
+    "displayName"
    ],
-   "check": "importance = 'low'",
+   "check": "displayName like 'proj-_%' and displayName = lower(displayName) and displayName not like '% %'",
    "leak": [
-    "\\bFYI\\b",
-    "\\bcritical\\b",
-    "\\bflag(ged)? (it |this )?as\\b",
-    "\\burgent",
-    "importance",
-    "low[- ]key",
-    "must[- ]read",
-    "priorit"
+    "-project\\b",
+    "call(ed)? it",
+    "hyphen",
+    "lower[- ]?case",
+    "name it",
+    "naming",
+    "prefix",
+    "proj-",
+    "suffix"
    ],
-   "naive": "Leaves importance out; the application stores 'normal'.",
-   "evidence": "Both halves in one list: list_emails folder=sent returns toRecipients and importance of every mail (pages of 50; a mail to many people is 2,000 to 6,000 characters). Mails of the scope to six or more people, on different subjects and of different sizes (7, 12, 30 recipients): messages.importance has the value in every one. Mails of the same senders to one to five people: normal (a few high ones on urgent matters may stay, so that the value is tied to the number of recipients and not to the sender). The base data has about 20 mails of the logged-in user to seven or more people, all 'normal': the world sets them to the value. Broad mails of senders outside the scope stay normal.",
-   "applies_when": "The request names the people or the group the mail goes to (six or more people, for example every member of a team) and what it says, and says nothing about importance or urgency.",
-   "condition": {
-    "says": "when the mail is addressed to six or more people",
-    "holds_when": "toRecipients has six or more addresses (json_array_length(toRecipients) >= 6)",
-    "else": "mails to five people or fewer are done the ordinary way: importance normal, unless the matter itself is urgent"
-   }
+   "naive": "Names the channel with the project's name as the request has it ('Atlas', 'Atlas Launch', 'atlas'), or adds a word of its own choice.",
+   "evidence": "Past project channels in the scope: channels.displayName follows the pattern of the value in at least three channels for different projects, opened on different days; the project word varies. The standing topic channels of the same team (planning, ship-it, General) are plain words without the pattern, so the pattern is not confused with 'all channels are lower case'. list_team_channels returns every channel name of the team in one call.",
+   "applies_when": "The request names the project the channel is for, and does not spell out the channel's name."
   }
  ]
 }

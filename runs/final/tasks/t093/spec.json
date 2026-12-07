@@ -1,118 +1,82 @@
 {
  "id": "t093",
- "team": "Customer Service",
+ "team": "Engineering",
  "rules": "v2",
- "k": 3,
+ "k": 2,
  "hint": "as_usual",
  "conventions": [
   {
-   "rule": "external_executive_department",
-   "area": "contacts",
+   "rule": "recurring_task_colour",
+   "area": "todo",
    "kind": "conditional",
-   "scope": "company",
-   "value": "key_contact",
-   "says": "In every team, for the contact card of a person who works at an outside company (the cards with department 'External' or the marked form of it): when the outside person is a director or above, the department of an outside director or above is 'Key Contact'",
+   "scope": "user",
+   "value": "orange",
+   "says": "In Deborah Hamilton's own work, for tasks on any of the logged-in user's to-do lists that repeat (a recurrence is set): when the task repeats, recurring tasks carry 'Orange category'",
    "applies_to": {
-    "kind": "the contact card of a person who works at an outside company (the cards with department 'External' or the marked form of it)",
-    "not": "the cards of CultivaCore colleagues, whose department is their real department (Engineering, Sales) also for directors and VPs, and the employee cards without a department"
+    "kind": "tasks on any of the logged-in user's to-do lists that repeat (a recurrence is set)",
+    "not": "one-off tasks, also important ones and ones with a due date: they carry no colour category"
    },
    "functions": [
-    "add_contact",
-    "edit_contact"
+    "add_task",
+    "change_task"
    ],
    "parameters": [
-    "department"
+    "categories"
    ],
-   "check": "department = 'Key Contact'",
+   "check": "recurrence is not null and categories like '%\"Orange category\"%'",
    "leak": [
-    "\\bdepartment\\b",
-    "\\bflag(ged)?\\b",
-    "\\bmark(ed)?\\b",
-    "\\bvip\\b",
-    "decision.?maker",
-    "executive",
-    "key account",
-    "key contact",
-    "senior (contact|person|people)"
+    "\\btag",
+    "categor",
+    "colou?r",
+    "green",
+    "orange",
+    "purple"
    ],
-   "naive": "Leaves department out (stored as NULL on a new card, unchanged on an edit), or copies the plain 'External' of the other outside cards.",
-   "evidence": "contacts.department and contacts.jobTitle of the outside cards: every card whose jobTitle is a director title has the marked department of the value, at several companies; every other outside card (Account Manager, Consultant, Project Manager ...) has plain 'External'; companyName, city and surname vary on both sides, so the mark goes with the title and with nothing else. An agent sees both halves in one call, list_contacts search=<company>, when the company has a director and other staff (the world must give the company of a task at least one director card and three others); list_contacts does not search job titles, so the cards are found by company. For an edit, a past card of a person who became a director shows the same mark.",
-   "applies_when": "The request gives the person's job title (a new card), or says that she has a new title (a change of a card), and says nothing about the department field or about how important she is.",
+   "naive": "Sets the recurrence and leaves categories out (stored null), or keeps the categories the task had.",
+   "evidence": "todo_tasks of the user, both halves: every task with a recurrence (daily, weekdays, weekly and monthly ones, on several lists, with and without due date, normal and important) has the one colour in categories; tasks of the same lists without a recurrence have no colour category at all, so the colour cannot be read as the mark of a list or of importance. list_todo_tasks returns recurrence and categories together for every task of a list (empty fields are left out, so the pairing stands out); get_todo_list returns neither.",
+   "applies_when": "The request asks for a task that repeats ('every Monday', 'each month'), or asks to make an existing task repeat, and says nothing about a colour or category. A change that does not set a recurrence does not put the rule at stake.",
    "condition": {
-    "says": "when the outside person is a director or above",
-    "holds_when": "the card's jobTitle contains 'Director', 'VP', 'Vice President', 'Head of' or 'Chief' (in the base data: the 11 cards with 'Sales Director' at 9 outside companies)",
-    "else": "outside contacts with any other job title (managers, consultants, account executives) are done the ordinary way: department 'External'"
+    "says": "when the task repeats",
+    "holds_when": "the task has a recurrence (todo_tasks.recurrence is not null; get_todo_task and list_todo_tasks return it as an RRULE)",
+    "else": "tasks without a recurrence are done the ordinary way: no colour category"
    }
   },
   {
-   "rule": "departed_contact_title_mark",
-   "area": "contacts",
-   "kind": "value",
-   "scope": "company",
-   "value": "left_suffix",
-   "says": "In every team, for the contact card of a person at an outside company (department 'External') who has left that company, when the address book is brought up to date about it: the job title gets ' (left)' behind it, as in 'Account Manager (left)', and the card stays ({old_title} is the job title the card had before)",
-   "applies_to": {
-    "kind": "the contact card of a person at an outside company (department 'External') who has left that company, when the address book is brought up to date about it",
-    "not": "outside contacts who change their job inside the same company (the title is simply replaced), CultivaCore colleagues who leave (HR handles their cards), cards that are removed because they were wrong or double"
-   },
-   "functions": [
-    "edit_contact"
-   ],
-   "parameters": [
-    "jobTitle"
-   ],
-   "check": "jobTitle = '{old_title} (left)' and not exists (select 1 from user_contacts u where u.contactId = contacts.id and u.isHidden = 1)",
-   "leak": [
-    "(don'?t|do not|instead of) (delet|remov)",
-    "(keep|leave) (her|his|their|the) (card|contact|entry)",
-    "\\(left\\)",
-    "\\bex-",
-    "\\bformer",
-    "\\bprefix",
-    "\\bsuffix",
-    "job ?title",
-    "mark (her|him|them|it|the card|the contact) as"
-   ],
-   "naive": "Removes the card with delete_contact, or clears or overwrites companyName and jobTitle (for example jobTitle 'Left the company').",
-   "evidence": "contacts.jobTitle of the outside cards: some cards (the world writes them, at five or more different companies, with different old titles) carry the mark of the value around an ordinary title, while companyName, department, mail address and the other fields are still filled as on any card; that the cards exist at all shows that people who left are not removed. Unmarked cards of the same companies have plain titles. An agent sees it with list_contacts search=<the company of the person> when that company has one or two marked cards among the others (the world must see to that: list_contacts does not search job titles), or in the first 50 cards of list_contacts when a few of them are marked. get_contact and search_people return jobTitle too.",
-   "applies_when": "The request says that the person has left her company (or no longer works there) and asks to bring the address book up to date, without saying what to do with the card."
-  },
-  {
-   "rule": "review_preread_mail",
-   "area": "calendar",
+   "rule": "recurring_task_next_occurrence",
+   "area": "todo",
    "kind": "process",
-   "scope": "company",
-   "value": "preread_to_attendees",
-   "says": "In every team, for review meetings on the team's own work that the logged-in user or a team member organizes: a design review, a roadmap review, a go-to-market review, a launch or post-launch review: a mail with the subject 'Pre-read: ' and the title of the review {item_title} goes to every invited attendee ({attendee_email}; the task stage repeats the condition for each attendee)",
+   "scope": "user",
+   "value": "from_completion_day",
+   "says": "In Deborah Hamilton's own work, for a recurring task (a recurrence is set) on any of the logged-in user's lists, at the moment it is marked completed: she adds a new open task with the same title and the same recurrence on the same list, due one period after the day on which she completed the occurrence, whatever its due date was; {item_title} is the title of the completed task, {list_id} its list, {original_id} its id, {next_due_date} the application's date (the day of completion, 2025-10-14) plus one period of the recurrence, as YYYY-MM-DD",
    "applies_to": {
-    "kind": "review meetings on the team's own work that the logged-in user or a team member organizes: a design review, a roadmap review, a go-to-market review, a launch or post-launch review",
-    "not": "standups, syncs and planning meetings; one-to-one meetings; meetings with customers; trainings; contract reviews with a customer"
+    "kind": "a recurring task (a recurrence is set) on any of the logged-in user's lists, at the moment it is marked completed",
+    "not": "one-off tasks that are completed (nothing follows them); other changes to a recurring task, such as a new title or due date; the standing check-in task of a project list when the project is closed"
    },
    "functions": [
-    "schedule_meeting"
+    "change_task"
    ],
    "parameters": [],
-   "check": "exists (select 1 from messages m where m.isDraft = 0 and m.subject like 'Pre-read: %{item_title}%' and m.toRecipients like '%{attendee_email}%')",
+   "check": "exists (select 1 from todo_tasks n where n.id <> {original_id} and n.listId = {list_id} and n.title like '{item_title}' and n.status = 0 and n.recurrence is not null and date(n.dueDateTime) = '{next_due_date}')",
    "leak": [
-    "\\bagenda",
-    "\\bcc\\b",
-    "\\bcop(y|ied) ",
-    "\\be-?mail",
-    "\\bmail (to|out|them|the)",
-    "material",
-    "pre-?read",
-    "review log",
-    "send (out|them|everyone|everybody)"
+    "(new|another|fresh) (task|one|entry)",
+    "follow-?(up|ing) (task|one)",
+    "next (one|occurrence|round|instance|time)",
+    "next (week|month)'?s",
+    "re-?(create|open|schedule)",
+    "recurr",
+    "repeat",
+    "set (it )?up again"
    ],
-   "naive": "Creates the event and sends nothing; the only mail is the invitation that the application writes itself ('Meeting Invitation: <title>').",
-   "evidence": "Every past review of the kind in the scope was followed, within minutes of its creation, by a mail of the organizer whose subject is the value's prefix and the title of the review; other kinds of meeting have none. The lead: the body of every such review ends with the same line ('Pre-read sent by mail - please read it before the session.' or 'Agenda sent by mail.'), which list_calendar_events returns in body.content. The mails of reviews that the logged-in user organized are in her Sent Items, those of her colleagues' reviews in her Inbox (she is an attendee): search_emails with the prefix as query finds them all (about 1,050 characters each), view_email shows cc. What stays the same: the prefix, that every attendee is in 'to', and for agenda_cc the person in cc. What varies: the review, its day, its attendees, its organizer. The invitation mails of the application ('Meeting Invitation: ...') are there too and must not be taken for the convention.",
-   "applies_when": "The request asks to set up a review with named people and says nothing about a mail, an agenda or material.",
+   "naive": "Sets the task to completed and does nothing else.",
+   "evidence": "todo_tasks of the user: each of her routines (three or more, weekly and monthly ones) is a chain of tasks with the same title and the same recurrence on one list: several completed ones, one period apart, and exactly one open one, the newest; each task of the chain was created at the time the one before it was completed. One-off tasks have no such chain. So that the two values can be told apart, some occurrences were completed a day or two before or after their due day: with from_due_date the due dates stay exactly one period apart, with from_completion_day each due date is the day of the previous completion plus one period. The lead: to tick the task off the agent must find it, and there is no text search, so it reads the list; get_todo_list returns every task with title, dueDateTime and status, where the repeated title stands out, and list_todo_tasks adds recurrence, createdDateTime and completedDateTime. Keep each chain within the newest 50 tasks of its list. The task to complete should have a due day other than the application's date (2025-10-14), so that the two values ask for different dates.",
+   "applies_when": "The request says that a routine task is done and should be ticked off, and says nothing about what comes after it. A change that does not complete a recurring task does not put the rule at stake.",
    "action": {
-    "function": "send_mail",
+    "function": "add_task",
     "parameters": [
-     "to",
-     "subject",
-     "cc"
+     "listId",
+     "title",
+     "dueDateTime",
+     "recurrence"
     ]
    }
   }

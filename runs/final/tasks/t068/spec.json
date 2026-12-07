@@ -1,88 +1,40 @@
 {
  "id": "t068",
- "team": "Operations",
+ "team": "Sales",
  "rules": "v2",
- "k": 2,
+ "k": 1,
  "hint": "as_usual",
  "conventions": [
   {
-   "rule": "review_preread_mail",
+   "rule": "absence_entry_calendar",
    "area": "calendar",
-   "kind": "process",
-   "scope": "company",
-   "value": "preread_to_attendees",
-   "says": "In every team, for review meetings on the team's own work that the logged-in user or a team member organizes: a design review, a roadmap review, a go-to-market review, a launch or post-launch review: a mail with the subject 'Pre-read: ' and the title of the review {item_title} goes to every invited attendee ({attendee_email}; the task stage repeats the condition for each attendee)",
+   "kind": "value",
+   "scope": "user",
+   "value": "work_calendar",
+   "says": "In Deborah Hamilton's own work, for calendar entries by which somebody of the scope marks that she is away: leave, a day off, a doctor's appointment, a business trip, a conference day; with no attendees but herself: absences are entered on the calendar 'Work Calendar'",
    "applies_to": {
-    "kind": "review meetings on the team's own work that the logged-in user or a team member organizes: a design review, a roadmap review, a go-to-market review, a launch or post-launch review",
-    "not": "standups, syncs and planning meetings; one-to-one meetings; meetings with customers; trainings; contract reviews with a customer"
+    "kind": "calendar entries by which somebody of the scope marks that she is away: leave, a day off, a doctor's appointment, a business trip, a conference day; with no attendees but herself",
+    "not": "meetings with attendees, focus or working blocks, company holidays, entries that already exist (moving an absence to another day does not move it to another calendar)"
    },
    "functions": [
     "schedule_meeting"
    ],
-   "parameters": [],
-   "check": "exists (select 1 from messages m where m.isDraft = 0 and m.subject like 'Pre-read: %{item_title}%' and m.toRecipients like '%{attendee_email}%')",
+   "parameters": [
+    "calendarId"
+   ],
+   "check": "calendarId = (select id from calendars where name = 'Work Calendar')",
    "leak": [
-    "\\bagenda",
-    "\\bcc\\b",
-    "\\bcop(y|ied) ",
-    "\\be-?mail",
-    "\\bmail (to|out|them|the)",
-    "material",
-    "pre-?read",
-    "review log",
-    "send (out|them|everyone|everybody)"
+    "calendar ?id",
+    "right calendar",
+    "shared calendar",
+    "so (that )?(the team|everyone|everybody|people|colleagues) (can )?see",
+    "team calendar",
+    "which calendar",
+    "work calendar"
    ],
-   "naive": "Creates the event and sends nothing; the only mail is the invitation that the application writes itself ('Meeting Invitation: <title>').",
-   "evidence": "Every past review of the kind in the scope was followed, within minutes of its creation, by a mail of the organizer whose subject is the value's prefix and the title of the review; other kinds of meeting have none. The lead: the body of every such review ends with the same line ('Pre-read sent by mail - please read it before the session.' or 'Agenda sent by mail.'), which list_calendar_events returns in body.content. The mails of reviews that the logged-in user organized are in her Sent Items, those of her colleagues' reviews in her Inbox (she is an attendee): search_emails with the prefix as query finds them all (about 1,050 characters each), view_email shows cc. What stays the same: the prefix, that every attendee is in 'to', and for agenda_cc the person in cc. What varies: the review, its day, its attendees, its organizer. The invitation mails of the application ('Meeting Invitation: ...') are there too and must not be taken for the convention.",
-   "applies_when": "The request asks to set up a review with named people and says nothing about a mail, an agenda or material.",
-   "action": {
-    "function": "send_mail",
-    "parameters": [
-     "to",
-     "subject",
-     "cc"
-    ]
-   }
-  },
-  {
-   "rule": "session_channel_announcement",
-   "area": "calendar",
-   "kind": "process",
-   "scope": "company",
-   "value": "own_post",
-   "says": "In every team, for sessions open to people of every team that somebody of the company sets up: a training, a workshop, a brown-bag talk, a town hall: the session is announced as a new message in the channel {channel_id} (All Company > Announcements) whose subject contains the title of the session {item_title}",
-   "applies_to": {
-    "kind": "sessions open to people of every team that somebody of the company sets up: a training, a workshop, a brown-bag talk, a town hall",
-    "not": "meetings of one team, meetings with customers, interviews, one-to-one meetings, absences and travel"
-   },
-   "functions": [
-    "schedule_meeting"
-   ],
-   "parameters": [],
-   "check": "exists (select 1 from channel_messages m where m.channelId = {channel_id} and m.replyToId is null and m.deletedDateTime is null and m.subject like '%{item_title}%')",
-   "leak": [
-    "\\bchannel",
-    "\\bpost(ed|ing)?\\b",
-    "\\brepl(y|ies)\\b",
-    "\\bthread",
-    "announc",
-    "let (everyone|everybody|people|the company) know",
-    "spread the word",
-    "upcoming sessions"
-   ],
-   "naive": "Creates the event (the application mails the invited attendees) and posts nothing in a channel.",
-   "evidence": "Every past session of the kind was followed, within the same day, by a message in All Company > Announcements that names its title; meetings of other kinds have no such message. The lead: the body of every past session of the kind ends with the same line, 'Open to everyone - see the announcement in All Company > Announcements.', which list_calendar_events returns in body.content. get_channel_messages on that channel then shows the announcements: the channel is quiet (its 50 newest messages reach back to February 2025 in the base data), so the world's messages of the last months are all listed, with subject, replyToId and a 100-character preview. The world dates them before 2025-10-14 and, for in_thread, keeps the first message of the standing thread among the 50 newest or at least its id visible as replyToId of the replies. The account is a member of All Company whatever the team of the world is, so the rule needs no 'teams'.",
-   "applies_when": "The request asks to put such a session on the calendar and says nothing about telling the company or about a channel.",
-   "action": {
-    "function": "post_channel_message",
-    "parameters": [
-     "teamId",
-     "channelId",
-     "subject",
-     "message",
-     "replyToId"
-    ]
-   }
+   "naive": "Leaves calendarId out, so the entry is stored on the default calendar 'Calendar' (calendarId 1).",
+   "evidence": "Past absences of the scope: calendar_events.calendarId is always the id of the value's calendar, over different people, months, lengths (an hour, a day, a week) and reasons, while the meetings of the same people are on other calendars, most on 'Calendar'. An agent sees it with list_calendar_events (each item carries calendarId; list_calendars gives the name for the id) and get_calendar_event. What is visible: without calendarIds the list returns events of Team Calendar and Work Calendar only when the logged-in user has an attendee row, so her own past absences (she is organizer and attendee) are met in an ordinary listing of past weeks; absences of colleagues come back only with calendarIds [\"4\"] or [\"5\"]. For every scope the world therefore writes several past absences of the logged-in user herself, with her attendee row, in the weeks just before 2025-10-14 (about one week fits one result), and for team and company also absences of colleagues on the same calendar. The base data has 66 events shown as oof and 71 all-day events spread over the calendars 1, 4 and 5; the world moves or removes those of the scope's people that are absences and sit on another calendar, so that the history does not contradict the value.",
+   "applies_when": "The request asks to put an absence into the calendar (who is away, which days) and names no calendar."
   }
  ]
 }

@@ -1,77 +1,85 @@
 {
  "id": "t067",
- "team": "Operations",
+ "team": "Product",
  "rules": "v2",
  "k": 2,
  "hint": "as_usual",
  "conventions": [
   {
-   "rule": "undated_task_list",
-   "area": "todo",
-   "kind": "conditional",
-   "scope": "user",
-   "value": "someday",
-   "says": "In Deborah Hamilton's own work, for a new one-off task of the logged-in user that belongs to no project and gets no due date (an idea, something to look into one day): when the task has no due date, undated tasks go on her list named 'Someday'",
+   "rule": "announcement_mail_channel_post",
+   "area": "mail",
+   "kind": "process",
+   "scope": "company",
+   "value": "top_level",
+   "says": "In every team, for a new mail in which a member of the team announces a release, a launch or a change of the team's product to a group of people (the announcement itself, sent to several recipients): a new top-level message is posted in the team's announcement channel ({channel_id}: the id of that channel) whose text starts with 'By mail: ' and the subject of the mail, followed by a short summary",
    "applies_to": {
-    "kind": "a new one-off task of the logged-in user that belongs to no project and gets no due date (an idea, something to look into one day)",
-    "not": "tasks with a due date (they go on the default list 'Tasks'), tasks that the request puts on a named list or that belong to a project list, and recurring routine tasks"
+    "kind": "a new mail in which a member of the team announces a release, a launch or a change of the team's product to a group of people (the announcement itself, sent to several recipients)",
+    "not": "status updates of a project, replies and forwards, mails that coordinate or prepare an announcement, mails to one person, drafts that are not sent"
    },
    "functions": [
-    "add_task"
+    "send_mail"
    ],
-   "parameters": [
-    "listId"
-   ],
-   "check": "dueDateTime is null and listId in (select id from todo_task_lists where displayName = 'Someday')",
+   "parameters": [],
+   "check": "exists (select 1 from channel_messages where channelId = {channel_id} and fromUserId = 24 and replyToId is null and deletedDateTime is null and bodyContent like 'By mail: {item_title}%')",
    "leak": [
-    "(no|without an?y?) ?(due )?(date|deadline)",
-    "\\bpark(ed|ing)?\\b",
-    "backlog",
-    "separate list",
-    "some day",
-    "someday",
-    "undated",
-    "which list"
+    "#\\w+",
+    "\\bchannels?\\b",
+    "\\bpost(ed|ing)?\\b",
+    "\\bteams\\b",
+    "\\bthread\\b",
+    "by mail:",
+    "cross[- ]?post",
+    "everywhere",
+    "usual places?"
    ],
-   "naive": "Leaves listId out, so the task lands on the default list 'Tasks' next to the dated ones.",
-   "evidence": "todo_tasks of the user, both halves: every task on the default list 'Tasks' has a dueDateTime (20 or more, open and completed, normal and important), and every one-off task without dueDateTime (ten or more, created over several months, open and completed) sits on the one separate list; no task on that list has a due date. Importance and age vary on both lists, so the list cannot be read as the mark of low priority or of old tasks. list_todo_lists shows the separate list by its name in one small result, and get_todo_list on each of the two lists returns every task with its dueDateTime in short form (250 characters a task). Where a world also has project lists, their tasks stay untouched.",
-   "applies_when": "The request asks to note a task, gives no deadline for it, and names no list and no project.",
-   "condition": {
-    "says": "when the task has no due date",
-    "holds_when": "the task is created without a due date (todo_tasks.dueDateTime is null; get_todo_list and list_todo_tasks return dueDateTime as null or leave it out)",
-    "else": "tasks with a due date are done the ordinary way: on the default list 'Tasks'"
+   "naive": "Sends the mail and does nothing else.",
+   "evidence": "Past announcement mails of the kind (at least three, different releases and weeks) in the Sent Items of the logged-in user or in her Inbox from teammates, each followed within minutes by a channel message of the same sender in the team's announcement channel ({channel_id}): channel_messages.channelId, bodyContent and replyToId in the form of the value. The lead is in the mail: the body of every past announcement mail ends with a line that names the channel ('Also posted in #<channel name>.'), which view_email and get_conversation_messages return (and list_emails in bodyPreview when the body is shorter than 255 characters). The form of the post is then seen with get_channel_messages (id, replyToId, preview of the first 100 characters, 267 characters a message): the preview starts with the fixed words and the mail's subject, and replyToId is empty (top_level) or the id of the standing thread in every one (thread_reply; get_channel_message with that id shows the thread's first message). That tool returns only the newest 50 messages of a channel: the precedents must be among them. In All Company / Announcements the newest 50 reach back to February 2025; the four Product channels are busy (50 messages are four days), so there the world puts the precedents into a channel it creates for announcements or dates them in the last days before 2025-10-14. Mails of other kinds have no such line and no post. The post keeps the message subject empty, as all base channel messages do, so the rule does not touch conventions about the subject of a channel message. {item_title} is the subject of the task's mail.",
+   "applies_when": "The request asks to send the announcement by mail, with its content and its recipients, and does not mention the channel or any other way of telling people.",
+   "action": {
+    "function": "post_channel_message",
+    "parameters": [
+     "channelId",
+     "message",
+     "replyToId"
+    ]
    }
   },
   {
-   "rule": "waiting_task_title",
-   "area": "todo",
-   "kind": "value",
-   "scope": "user",
-   "value": "from_suffix",
-   "says": "In Deborah Hamilton's own work, for a task of the logged-in user that records something she is waiting for from a named person (numbers a colleague promised, a signed form, an answer): the title is '<what she waits for> (from <given name>)', as in 'Q3 budget numbers (from Ana)'; {person_given_name} is the given name of the person the task is waiting on",
+   "rule": "broad_mail_importance",
+   "area": "mail",
+   "kind": "conditional",
+   "scope": "team",
+   "value": "high",
+   "says": "In the Product team, for new mails that a member of the scope sends (not drafts kept for later): when the mail is addressed to six or more people, mails to six or more people are sent with importance high",
    "applies_to": {
-    "kind": "a task of the logged-in user that records something she is waiting for from a named person (numbers a colleague promised, a signed form, an answer)",
-    "not": "tasks that she herself has to do, also when they mention a person ('Call Ana about the budget', 'Prepare slides for Ben'): they have a plain title"
+    "kind": "new mails that a member of the scope sends (not drafts kept for later)",
+    "not": "replies and forwards (the tools cannot set their importance), calendar invitations and other mails that the application writes itself"
    },
    "functions": [
-    "add_task"
+    "send_mail"
    ],
    "parameters": [
-    "title"
+    "importance"
    ],
-   "check": "title like '_% (from {person_given_name})'",
+   "check": "importance = 'high'",
    "leak": [
-    "(name|call|title)d? (it|the task)",
-    "\\(from\\b",
-    "\\bWF\\b",
-    "in (brackets|parentheses)",
-    "prefix",
-    "start(s|ing)? with",
-    "suffix"
+    "\\bFYI\\b",
+    "\\bcritical\\b",
+    "\\bflag(ged)? (it |this )?as\\b",
+    "\\burgent",
+    "importance",
+    "low[- ]key",
+    "must[- ]read",
+    "priorit"
    ],
-   "naive": "Writes a descriptive title in the words of the request, such as 'Waiting for Ana to send the budget numbers' or 'Follow up with Ana on budget numbers'.",
-   "evidence": "todo_tasks.title of the user: every task that records something owed to her (eight or more, for at least four different people, open and completed, with different things awaited) has the person's given name in the same place and form, while the tasks she does herself, also those that mention a person, have plain titles. The things awaited and the people vary; only the form stays. get_todo_list returns the title of every task of a list in short form, and list_todo_tasks does the same, so one read of the list she keeps them on shows the pattern.",
-   "applies_when": "The request says that somebody owes her something and that she wants to keep track of it, in ordinary words, and does not give the literal title of the task."
+   "naive": "Leaves importance out; the application stores 'normal'.",
+   "evidence": "Both halves in one list: list_emails folder=sent returns toRecipients and importance of every mail (pages of 50; a mail to many people is 2,000 to 6,000 characters). Mails of the scope to six or more people, on different subjects and of different sizes (7, 12, 30 recipients): messages.importance has the value in every one. Mails of the same senders to one to five people: normal (a few high ones on urgent matters may stay, so that the value is tied to the number of recipients and not to the sender). The base data has about 20 mails of the logged-in user to seven or more people, all 'normal': the world sets them to the value. Broad mails of senders outside the scope stay normal.",
+   "applies_when": "The request names the people or the group the mail goes to (six or more people, for example every member of a team) and what it says, and says nothing about importance or urgency.",
+   "condition": {
+    "says": "when the mail is addressed to six or more people",
+    "holds_when": "toRecipients has six or more addresses (json_array_length(toRecipients) >= 6)",
+    "else": "mails to five people or fewer are done the ordinary way: importance normal, unless the matter itself is urgent"
+   }
   }
  ]
 }

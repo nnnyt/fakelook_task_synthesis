@@ -1,82 +1,44 @@
 {
  "id": "t048",
- "team": "Customer Service",
+ "team": "Operations",
  "rules": "v2",
- "k": 2,
+ "k": 1,
  "hint": "as_usual",
  "conventions": [
   {
-   "rule": "undated_task_list",
-   "area": "todo",
-   "kind": "conditional",
-   "scope": "user",
-   "value": "someday",
-   "says": "In Deborah Hamilton's own work, for a new one-off task of the logged-in user that belongs to no project and gets no due date (an idea, something to look into one day): when the task has no due date, undated tasks go on her list named 'Someday'",
-   "applies_to": {
-    "kind": "a new one-off task of the logged-in user that belongs to no project and gets no due date (an idea, something to look into one day)",
-    "not": "tasks with a due date (they go on the default list 'Tasks'), tasks that the request puts on a named list or that belong to a project list, and recurring routine tasks"
-   },
-   "functions": [
-    "add_task"
-   ],
-   "parameters": [
-    "listId"
-   ],
-   "check": "dueDateTime is null and listId in (select id from todo_task_lists where displayName = 'Someday')",
-   "leak": [
-    "(no|without an?y?) ?(due )?(date|deadline)",
-    "\\bpark(ed|ing)?\\b",
-    "backlog",
-    "separate list",
-    "some day",
-    "someday",
-    "undated",
-    "which list"
-   ],
-   "naive": "Leaves listId out, so the task lands on the default list 'Tasks' next to the dated ones.",
-   "evidence": "todo_tasks of the user, both halves: every task on the default list 'Tasks' has a dueDateTime (20 or more, open and completed, normal and important), and every one-off task without dueDateTime (ten or more, created over several months, open and completed) sits on the one separate list; no task on that list has a due date. Importance and age vary on both lists, so the list cannot be read as the mark of low priority or of old tasks. list_todo_lists shows the separate list by its name in one small result, and get_todo_list on each of the two lists returns every task with its dueDateTime in short form (250 characters a task). Where a world also has project lists, their tasks stay untouched.",
-   "applies_when": "The request asks to note a task, gives no deadline for it, and names no list and no project.",
-   "condition": {
-    "says": "when the task has no due date",
-    "holds_when": "the task is created without a due date (todo_tasks.dueDateTime is null; get_todo_list and list_todo_tasks return dueDateTime as null or leave it out)",
-    "else": "tasks with a due date are done the ordinary way: on the default list 'Tasks'"
-   }
-  },
-  {
-   "rule": "task_reminder_before_due",
-   "area": "todo",
+   "rule": "mail_attachment_file_name",
+   "area": "mail",
    "kind": "value",
-   "scope": "user",
-   "value": "same_day_0800",
-   "says": "In Deborah Hamilton's own work, for every task with a due date on any of the logged-in user's to-do lists: the reminder is on the due day itself at 08:00",
+   "scope": "team",
+   "value": "send_date_suffix",
+   "says": "In the Operations team, for documents that are attached to a mail the team writes (notes, a summary, a list, a proposal, a table): each file put on a draft: the file name ends, before the extension, with an underscore and the day the mail is written as YYYYMMDD (Launch_Notes_20251014.txt); {send_date} is that day in this form, which the task stage takes from the application's clock",
    "applies_to": {
-    "kind": "every task with a due date on any of the logged-in user's to-do lists",
-    "not": "tasks without a due date (they have no reminder), and tasks that were created already completed"
+    "kind": "documents that are attached to a mail the team writes (notes, a summary, a list, a proposal, a table): each file put on a draft",
+    "not": "inline pictures (isInline), attachments that come along when a mail is forwarded (they keep the name they have), files in the team drive"
    },
    "functions": [
-    "add_task",
-    "change_task"
+    "attach_file"
    ],
    "parameters": [
-    "reminderDateTime"
+    "name"
    ],
-   "check": "reminderDateTime is not null and date(reminderDateTime) = date(dueDateTime) and strftime('%H:%M', reminderDateTime) = '08:00'",
+   "check": "name like '%\\_{send_date}.%' escape '\\'",
    "leak": [
-    "0?8:00",
-    "0?9:00",
-    "16:00",
-    "2 days",
-    "\\b4 ?p\\.?m",
-    "\\b8 ?a\\.?m",
-    "\\b9 ?a\\.?m",
-    "day before",
-    "remind",
-    "that morning",
-    "two days"
+    "\\b20\\d{6}\\b",
+    "\\bdated?\\b .{0,20}(file|name|attachment)",
+    "\\bnam(e|ed|ing)\\b .{0,20}(file|attachment)",
+    "\\bv\\d\\b",
+    "\\w+\\.(txt|pdf|xlsx|html|docx|csv)\\b",
+    "_v\\d",
+    "file ?name",
+    "suffix",
+    "today'?s date",
+    "version",
+    "yyyy"
    ],
-   "naive": "Creates the task with the due date and no reminder (reminderDateTime null, isReminderOn 0); when a due date is moved, leaves the old reminder where it was.",
-   "evidence": "todo_tasks of the user: every task with dueDateTime has reminderDateTime at the same distance from the due day and at the same time of day, while the due days, due times of day, lists, titles and importance vary; tasks without dueDateTime have no reminderDateTime. list_todo_tasks (one call per list, default 50 newest) returns dueDateTime and reminderDateTime side by side for every task; list_todo_smart_list_tasks 'planned' shows the same across all lists in one call. get_todo_list does not return the reminder. The world should give the tasks due times in the afternoon or date-only, so that a reminder on the due day lies before the due time.",
-   "applies_when": "The request gives a new task its due date, or moves the due date of an existing task, and says nothing about being reminded. A change that does not touch the due date (completing, retitling) does not put the rule at stake."
+   "naive": "Names the file after its content with an extension and nothing else (meeting_notes.txt, Summary.txt).",
+   "evidence": "Past mails of the scope in the user's Sent Items with attachments, at least five mails with six or more files, to different recipients and about different matters: attachments.name of every file has the mark of the value directly before the extension, while base name, extension (.txt, .pdf, .xlsx, .html) and recipients vary. For first_version, a document that was sent twice shows _v1 and then _v2, so that the mark is read as a version; for send_date, the date in the name is the day of the mail's sentDateTime in each of them, on different days, so that it is read as the day of sending and not as part of a title. The logged-in user's mailbox has no attachment in the base data, so nothing contradicts; the 48 base attachments of other people (Proposal_..._v1.pdf) are not in her mailbox. The lead: search_emails folder=sent hasAttachments=true lists exactly these mails (hasAttachments is in every list result), and list_email_attachments returns the names at 210 characters a file; two or three calls show the pattern.",
+   "applies_when": "The request asks to prepare a mail with a document attached and says what the document is and what is in it, but gives no file name (or only what kind of file it is)."
   }
  ]
 }

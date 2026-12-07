@@ -1,40 +1,48 @@
 {
  "id": "t035",
- "team": "Engineering",
+ "team": "Marketing",
  "rules": "v2",
  "k": 1,
  "hint": "as_usual",
  "conventions": [
   {
-   "rule": "handled_mail_folder",
-   "area": "mail",
-   "kind": "value",
+   "rule": "project_list_standing_review",
+   "area": "todo",
+   "kind": "process",
    "scope": "user",
-   "value": "by_company",
-   "says": "In Deborah Hamilton's own work, for mails in the user's Inbox whose sender is a person outside the company (a customer, a vendor, a recruiter, a partner) and which she has dealt with: the mail goes to the user's folder that is named after the sender's company ({folder_name}: the display name of that folder, which the world creates with earlier mails of the same company in it)",
+   "value": "weekly_review",
+   "says": "In Deborah Hamilton's own work, for a new to-do list of the logged-in user that holds the tasks of one project or initiative: the new list gets a task titled 'Weekly review' with recurrence weekly; {item_title} is the name of the new list",
    "applies_to": {
-    "kind": "mails in the user's Inbox whose sender is a person outside the company (a customer, a vendor, a recruiter, a partner) and which she has dealt with",
-    "not": "mails from colleagues, automated notifications and newsletters from outside services, mails she has not dealt with yet, her own sent mails, drafts"
+    "kind": "a new to-do list of the logged-in user that holds the tasks of one project or initiative",
+    "not": "her standing lists that belong to no project (the default list 'Tasks', 'Errands', 'Reading'): they have no check-in task; renaming a list"
    },
    "functions": [
-    "file_mail"
+    "make_list"
    ],
-   "parameters": [
-    "destinationFolder"
-   ],
-   "check": "folderId in (select f.id from folders f where f.userId = email_folders.userId and f.displayName = '{folder_name}')",
+   "parameters": [],
+   "check": "exists (select 1 from todo_tasks t join todo_task_lists l on l.id = t.listId where l.displayName like '%{item_title}%' and t.title like 'Weekly review%' and t.recurrence like '%FREQ=WEEKLY%' and t.recurrence not like '%BYDAY%')",
    "leak": [
-    "(by|per) (company|customer|client|vendor|sender)",
-    "(by|per) month",
-    "\\b20\\d\\d-\\d\\d\\b",
-    "\\bfile (it|them) (under|in|into)\\b",
-    "\\bfolders?\\b",
+    "check-?in",
+    "every month",
+    "every week",
     "monthly",
-    "where (it|they) belongs?"
+    "recurr",
+    "review",
+    "standing task",
+    "status report",
+    "weekly"
    ],
-   "naive": "Archives the mails (archive_email, the Archive folder), or deletes them, or leaves them where they are.",
-   "evidence": "The user has custom mail folders, which the base data has for nobody: list_mail_folders shows them after the seven system folders (107 characters a folder). list_emails folder=<name> shows what each one holds: for by_company, mails of senders of one outside company only, of different months; for by_month, mails of outside senders of different companies, all received in the month of the folder's name. At least two folders with three or more mails each, so that the pattern is not taken for a single sender or a single project. Handled mails of colleagues are in Archive or stay in the Inbox; no outside person's handled mail is in Archive. search_emails from=<sender> also returns folderId of the sender's earlier mails. email_folders.folderId of the user's row is what the grader reads.",
-   "applies_when": "The request says that one or more such mails are dealt with and should be put away, filed or cleared out of the Inbox, and does not name a destination."
+   "naive": "Creates the list, adds the tasks the request names if any, and does nothing else.",
+   "evidence": "Every past project list of the user holds one open task with the same title and the same recurrence, created at the same time as the list (it is the oldest task of the list), next to project tasks that differ from list to list; the standing lists hold no such task. The lead: asked for a new project list, an agent looks at the lists she has (list_todo_lists) and opens one or two of the same kind; get_todo_list returns every task of a list in short form with its title, so the same title on each project list is met at once, and list_todo_tasks on the list (sortBy createdDateTime asc) shows its recurrence as an RRULE. Keep the project lists short (under 30 tasks), so the task is not lost among them.",
+   "applies_when": "The request asks for a list for a project, with or without first tasks of the project, and does not speak of a review, check-in or recurring task.",
+   "action": {
+    "function": "add_task",
+    "parameters": [
+     "listId",
+     "title",
+     "recurrence"
+    ]
+   }
   }
  ]
 }

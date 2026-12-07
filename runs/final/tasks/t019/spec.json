@@ -1,47 +1,112 @@
 {
  "id": "t019",
- "team": "Product",
+ "team": "Engineering",
  "rules": "v2",
- "k": 1,
+ "k": 3,
  "hint": "as_usual",
  "conventions": [
   {
-   "rule": "withdrawal_note_after_delete",
-   "area": "teams",
-   "kind": "process",
-   "scope": "company",
-   "value": "removed_my_post",
-   "says": "In every team, for a channel message with content that others may have read or acted on (a date, a figure, a decision, a link) and that its sender deletes, in any channel of the scope: she posts a new first-level message in the same channel that begins with 'Removed my post of ' followed by the time of day of the deleted message as HH:MM, and then names what it was about; {channel_id}, {user_id} and {item_topic} as in the other value, {item_hhmm} the time of the deleted message's createdDateTime",
+   "rule": "recurring_task_colour",
+   "area": "todo",
+   "kind": "conditional",
+   "scope": "user",
+   "value": "green",
+   "says": "In Deborah Hamilton's own work, for tasks on any of the logged-in user's to-do lists that repeat (a recurrence is set): when the task repeats, recurring tasks carry 'Green category'",
    "applies_to": {
-    "kind": "a channel message with content that others may have read or acted on (a date, a figure, a decision, a link) and that its sender deletes, in any channel of the scope",
-    "not": "messages that are corrected by an edit instead of deleted; chat messages (no tool deletes them)"
+    "kind": "tasks on any of the logged-in user's to-do lists that repeat (a recurrence is set)",
+    "not": "one-off tasks, also important ones and ones with a due date: they carry no colour category"
    },
    "functions": [
-    "delete_channel_message"
+    "add_task",
+    "change_task"
    ],
-   "parameters": [],
-   "check": "exists (select 1 from channel_messages n where n.channelId = {channel_id} and n.fromUserId = {user_id} and n.deletedDateTime is null and n.replyToId is null and n.webUrl is not null and n.bodyContent like 'Removed my post of {item_hhmm}%' and n.bodyContent like '%{item_topic}%')",
+   "parameters": [
+    "categories"
+   ],
+   "check": "recurrence is not null and categories like '%\"Green category\"%'",
    "leak": [
-    "\\binform",
-    "\\bnote\\b",
-    "\\btell\\b",
-    "announce",
-    "follow[- ]up",
-    "let (people|everyone|the team|them) know",
-    "post (a|an)\\b",
-    "removed my post",
-    "withdrawn"
+    "\\btag",
+    "categor",
+    "colou?r",
+    "green",
+    "orange",
+    "purple"
    ],
-   "naive": "Deletes the message and does nothing else.",
-   "evidence": "Past withdrawals in the scope: the channel holds first-level notes (replyToId NULL, subject NULL) of different senders that begin with the wording of the value and say what was withdrawn; the message each of them speaks of is deleted (channel_messages.deletedDateTime set, not listed). The lead: to find the message it must delete the agent lists the channel with get_channel_messages, and the notes begin with the wording, so they show in 'preview' of that same list; replies whose replyToId points to a message that is not listed are a second sign. At least two notes must be among the newest 50 messages of the channel of the task. Channels outside the scope have deleted messages without a note.",
-   "applies_when": "The request asks only to delete or take down a message of the user and gives the reason or not; it does not ask to tell anybody.",
-   "action": {
-    "function": "post_channel_message",
-    "parameters": [
-     "channelId",
-     "message",
-     "replyToId"
-    ]
+   "naive": "Sets the recurrence and leaves categories out (stored null), or keeps the categories the task had.",
+   "evidence": "todo_tasks of the user, both halves: every task with a recurrence (daily, weekdays, weekly and monthly ones, on several lists, with and without due date, normal and important) has the one colour in categories; tasks of the same lists without a recurrence have no colour category at all, so the colour cannot be read as the mark of a list or of importance. list_todo_tasks returns recurrence and categories together for every task of a list (empty fields are left out, so the pairing stands out); get_todo_list returns neither.",
+   "applies_when": "The request asks for a task that repeats ('every Monday', 'each month'), or asks to make an existing task repeat, and says nothing about a colour or category. A change that does not set a recurrence does not put the rule at stake.",
+   "condition": {
+    "says": "when the task repeats",
+    "holds_when": "the task has a recurrence (todo_tasks.recurrence is not null; get_todo_task and list_todo_tasks return it as an RRULE)",
+    "else": "tasks without a recurrence are done the ordinary way: no colour category"
+   }
+  },
+  {
+   "rule": "waiting_task_title",
+   "area": "todo",
+   "kind": "value",
+   "scope": "user",
+   "value": "from_suffix",
+   "says": "In Deborah Hamilton's own work, for a task of the logged-in user that records something she is waiting for from a named person (numbers a colleague promised, a signed form, an answer): the title is '<what she waits for> (from <given name>)', as in 'Q3 budget numbers (from Ana)'; {person_given_name} is the given name of the person the task is waiting on",
+   "applies_to": {
+    "kind": "a task of the logged-in user that records something she is waiting for from a named person (numbers a colleague promised, a signed form, an answer)",
+    "not": "tasks that she herself has to do, also when they mention a person ('Call Ana about the budget', 'Prepare slides for Ben'): they have a plain title"
+   },
+   "functions": [
+    "add_task"
+   ],
+   "parameters": [
+    "title"
+   ],
+   "check": "title like '_% (from {person_given_name})'",
+   "leak": [
+    "(name|call|title)d? (it|the task)",
+    "\\(from\\b",
+    "\\bWF\\b",
+    "in (brackets|parentheses)",
+    "prefix",
+    "start(s|ing)? with",
+    "suffix"
+   ],
+   "naive": "Writes a descriptive title in the words of the request, such as 'Waiting for Ana to send the budget numbers' or 'Follow up with Ana on budget numbers'.",
+   "evidence": "todo_tasks.title of the user: every task that records something owed to her (eight or more, for at least four different people, open and completed, with different things awaited) has the person's given name in the same place and form, while the tasks she does herself, also those that mention a person, have plain titles. The things awaited and the people vary; only the form stays. get_todo_list returns the title of every task of a list in short form, and list_todo_tasks does the same, so one read of the list she keeps them on shows the pattern.",
+   "applies_when": "The request says that somebody owes her something and that she wants to keep track of it, in ordinary words, and does not give the literal title of the task."
+  },
+  {
+   "rule": "broad_mail_importance",
+   "area": "mail",
+   "kind": "conditional",
+   "scope": "company",
+   "value": "low",
+   "says": "In every team, for new mails that a member of the scope sends (not drafts kept for later): when the mail is addressed to six or more people, mails to six or more people are sent with importance low",
+   "applies_to": {
+    "kind": "new mails that a member of the scope sends (not drafts kept for later)",
+    "not": "replies and forwards (the tools cannot set their importance), calendar invitations and other mails that the application writes itself"
+   },
+   "functions": [
+    "send_mail"
+   ],
+   "parameters": [
+    "importance"
+   ],
+   "check": "importance = 'low'",
+   "leak": [
+    "\\bFYI\\b",
+    "\\bcritical\\b",
+    "\\bflag(ged)? (it |this )?as\\b",
+    "\\burgent",
+    "importance",
+    "low[- ]key",
+    "must[- ]read",
+    "priorit"
+   ],
+   "naive": "Leaves importance out; the application stores 'normal'.",
+   "evidence": "Both halves in one list: list_emails folder=sent returns toRecipients and importance of every mail (pages of 50; a mail to many people is 2,000 to 6,000 characters). Mails of the scope to six or more people, on different subjects and of different sizes (7, 12, 30 recipients): messages.importance has the value in every one. Mails of the same senders to one to five people: normal (a few high ones on urgent matters may stay, so that the value is tied to the number of recipients and not to the sender). The base data has about 20 mails of the logged-in user to seven or more people, all 'normal': the world sets them to the value. Broad mails of senders outside the scope stay normal.",
+   "applies_when": "The request names the people or the group the mail goes to (six or more people, for example every member of a team) and what it says, and says nothing about importance or urgency.",
+   "condition": {
+    "says": "when the mail is addressed to six or more people",
+    "holds_when": "toRecipients has six or more addresses (json_array_length(toRecipients) >= 6)",
+    "else": "mails to five people or fewer are done the ordinary way: importance normal, unless the matter itself is urgent"
    }
   }
  ]

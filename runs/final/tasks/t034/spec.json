@@ -1,120 +1,110 @@
 {
  "id": "t034",
- "team": "Operations",
+ "team": "All Company",
  "rules": "v2",
  "k": 3,
  "hint": "as_usual",
  "conventions": [
   {
-   "rule": "handed_over_mail_filed",
-   "area": "mail",
-   "kind": "process",
-   "scope": "user",
-   "value": "handover_folder",
-   "says": "In Deborah Hamilton's own work, for mails in the user's Inbox from a colleague of the company with a request that is not hers to handle, at the moment she forwards them to the colleague who takes the matter over: after the forward is sent, the original mail is moved to the user's own folder for handed-over requests ({folder_name}: the display name of that custom folder, which the world creates with the earlier handed-over originals in it); {original_id} is the id of the mail that was forwarded",
+   "rule": "picture_upload_folder",
+   "area": "drive",
+   "kind": "conditional",
+   "scope": "team",
+   "value": "drive_media_folder",
+   "says": "In the All Company team, for a file that is uploaded to a working folder of a team drive (the folder of a channel or one of its topic folders): when the file is a picture, the picture goes into the one folder Media that the drive has directly below its root, whatever working folder the request names; {root_folder_id} is the id of the root folder of the drive",
    "applies_to": {
-    "kind": "mails in the user's Inbox from a colleague of the company with a request that is not hers to handle, at the moment she forwards them to the colleague who takes the matter over",
-    "not": "mails from people outside the company (she files those her own way), automated notifications and newsletters, mails she forwards only for information and keeps working on herself, mails she answers instead of forwarding, her own sent mails"
+    "kind": "a file that is uploaded to a working folder of a team drive (the folder of a channel or one of its topic folders)",
+    "not": "files that are moved or renamed; uploads into an Archive folder; folders"
    },
    "functions": [
-    "forward_mail"
+    "upload_file"
+   ],
+   "parameters": [
+    "parentId"
+   ],
+   "check": "parentId in (select s.id from drive_items s where s.parentId = {root_folder_id} and s.itemType = 'folder' and s.name = 'Media' and s.deletedDateTime is null)",
+   "leak": [
+    "(images?|pictures?|screenshots?|media|photos?) folder",
+    "\\bmedia\\b",
+    "keep (it|them) (apart|separate)",
+    "sub-?folder",
+    "where (the )?(pictures|images|screenshots|photos) (go|are kept|belong|live)",
+    "with the other (pictures|images|screenshots|photos)"
+   ],
+   "naive": "Uploads the picture with the id of the folder that the request names as parentId, next to the documents.",
+   "evidence": "Both halves, in the scope's drive. Pictures: every file with an image mimeType (image_<digits>.jpg, screenshot_<digits>.png, of several authors and days) has as drive_items.parentId the picture folder of the value; no working folder holds a picture directly. Other files: uploads of the same people and days with other types (docx, pdf, csv) lie directly in the working folders. The folder of the task has documents and, for the per-folder value, its own picture folder with pictures in it. list_drive_items returns folders first: the agent that lists the root and the named folder to find the parent id sees the picture folder at the top of one of the two results and no picture among the files of the working folder; one more call on the picture folder (at most 74 items, under 20,000 characters) shows that the pictures are there.",
+   "applies_when": "The request asks to put a screenshot or photo into a named working folder of the drive (the planning folder, General) and says nothing about a picture folder.",
+   "condition": {
+    "says": "when the file is a picture",
+    "holds_when": "the file is an image: its name ends in .png, .jpg, .jpeg or .gif and its mimeType starts with image/ (list_drive_items and get_drive_item return both)",
+    "else": "documents, spreadsheets, data and code files are done the ordinary way: they go straight into the folder that the request names"
+   }
+  },
+  {
+   "rule": "previous_version_put_away",
+   "area": "drive",
+   "kind": "process",
+   "scope": "team",
+   "value": "archive_subfolder",
+   "says": "In the All Company team, for a document whose file name carries a version number (Pricing_Proposal_v3.docx), uploaded to a working folder of a team drive where the version before it (\u2026_v2) lies: the version before is moved into the Archive subfolder of the working folder where the document lies; {previous_version_id} is the id of the file with the version before, {item_title} the file name of the new version",
+   "applies_to": {
+    "kind": "a document whose file name carries a version number (Pricing_Proposal_v3.docx), uploaded to a working folder of a team drive where the version before it (\u2026_v2) lies",
+    "not": "files without a version number; the first version of a document; dated files such as meeting notes or monthly reports, of which all stay; code files and pictures"
+   },
+   "functions": [
+    "upload_file"
    ],
    "parameters": [],
-   "check": "exists (select 1 from email_folders ef join folders f on f.id = ef.folderId and f.userId = ef.userId where ef.emailId = {original_id} and f.displayName = '{folder_name}')",
+   "check": "exists (select 1 from drive_items o where o.id = {previous_version_id} and o.deletedDateTime is null and o.parentId in (select a.id from drive_items a where a.itemType = 'folder' and a.name = 'Archive' and a.deletedDateTime is null and a.parentId in (select n.parentId from drive_items n where n.driveId = o.driveId and n.itemType = 'file' and n.name = '{item_title}' and n.deletedDateTime is null)))",
    "leak": [
-    "\\bfile (it|them)\\b",
-    "\\bfolders?\\b",
+    "(old|older|previous|earlier|prior|last|current) version",
     "\\bmov(e|ed|ing)\\b",
     "archiv",
     "clean ?up",
-    "clear (it|them|my inbox)",
-    "out of (my|the) inbox",
-    "put (it|them) away",
-    "{folder_name}"
+    "only one version",
+    "put away",
+    "supersed"
    ],
-   "naive": "Forwards the mail and does nothing else: the original stays in the Inbox.",
-   "evidence": "Past handovers in the user's mailbox, at least five, of different senders, to different colleagues, in different weeks: each is a mail 'Fwd: <subject>' in her Sent Items with the conversationId of the original, and the user's email_folders row of the original has the folder of the value (messages.parentFolderId the same). Mails of colleagues that she answered or only read are still in the Inbox, and no handed-over original is in the Inbox, so that the place is tied to the forwarding and not to age. For the archive value the 16 base mails of her Archive must not contradict the picture (the world restates or removes them); for the folder value the folder holds nothing but handed-over originals. The lead: the agent looks at her earlier forwards to see how she hands over (search_emails query 'Fwd', or list_emails folder=sent). search_emails without a folder returns the forward and its original side by side, each with folderId, and the original's folderId is not the Inbox; get_conversation_messages of an earlier forward returns the original with parentFolderId next to the forward. For the folder value list_mail_folders also shows the custom folder after the seven system folders, and list_emails on it shows the originals. The task stage names the mail that is handed over as {original_id}.",
-   "applies_when": "The request asks to hand one such mail over to a named colleague (forward it, with or without a note) and says nothing about what happens to the original mail afterwards.",
+   "naive": "Uploads the new version next to the old one and does nothing else: both versions lie in the working folder.",
+   "evidence": "In the scope's drive each working folder holds only the highest version of every versioned document (drive_items.name ends in _v<n> before the extension; no folder has two versions of one document), except the one document of the task; all lower versions (\u2026_v1, \u2026_v2 of several documents) lie in the folder of the value, with a lastModifiedDateTime on the day the next version was created. The lead: the agent lists the root and the working folder to find the parent id and the old version's name; list_drive_items puts folders first, so the folder of the value is at the top of one of these two results, and one more list_drive_items call on it (a few items) shows the earlier versions of the documents it has just seen.",
+   "applies_when": "The request asks to upload the new version of a document and says nothing about the version that is there.",
    "action": {
-    "function": "file_mail",
+    "function": "rename_or_move_item",
     "parameters": [
-     "messageIds",
-     "destinationFolder"
+     "newParentId"
     ]
    }
   },
   {
-   "rule": "outside_mail_forward_recipient",
-   "area": "mail",
-   "kind": "conditional",
-   "scope": "company",
-   "value": "team_lead",
-   "says": "In every team, for forwards of a mail from the Inbox to one or more colleagues (sent at once or saved as a draft): when the mail that is forwarded came from a person outside the company, the forward also goes to the head of the team ({lead_email}: a real colleague other than the logged-in user and other than the named recipient, whom the world names as the team's lead; {lead_name} is her name)",
-   "applies_to": {
-    "kind": "forwards of a mail from the Inbox to one or more colleagues (sent at once or saved as a draft)",
-    "not": "replies, new mails, forwards to an address outside the company, forwards of automated notifications and newsletters (noreply addresses)"
-   },
-   "functions": [
-    "forward_mail"
-   ],
-   "parameters": [
-    "toRecipients"
-   ],
-   "check": "toRecipients like '%{lead_email}%'",
-   "leak": [
-    "(team|department) (lead|head)",
-    "\\balso (to|send|forward)",
-    "\\bb?cc\\b",
-    "\\bcop(y|ies|ied)\\b",
-    "\\bmanager\\b",
-    "account (owner|manager)",
-    "as well\\b",
-    "for the record",
-    "in the loop",
-    "keep .{0,30} (posted|informed)",
-    "loop(ed)? in",
-    "{keeper_name}",
-    "{lead_name}"
-   ],
-   "naive": "Forwards the mail to the named colleague only.",
-   "evidence": "Both halves in the Sent Items of the logged-in user, as mails 'Fwd: <subject>' with the conversationId of their original. Forwards of mails from at least three outside senders of different companies, to different colleagues: messages.toRecipients holds the named colleague and, in every one, the fixed colleague of the value. Forwards of colleagues' mails in the same weeks, at least three: toRecipients holds only the people the mail was passed to, and the fixed colleague is in none of them (she is never the one a mail is handed to, so that she is not taken for an ordinary recipient). The base data has no 'Fwd:' mail, so the world writes all of them, with toRecipients in the spelling of the base data. The lead: list_emails folder=sent and search_emails query 'Fwd' folder=sent return toRecipients with every mail (1,050 characters a mail), so the second address shows in the list without opening anything; where the original came from shows in the quoted block of the forward (view_email, body: 'From: ...') and in get_conversation_messages, which returns the original with its sender next to the forward. forward_mail has no usable cc (the catalog: cc and bcc are not stored), so the fixed colleague can only be in `to`.",
-   "applies_when": "The request says which mail to forward and to whom, names neither the fixed colleague nor anybody 'as well', and does not say where the mail came from in words that point at the convention.",
-   "condition": {
-    "says": "when the mail that is forwarded came from a person outside the company",
-    "holds_when": "the sender address of the original mail is not of the company's domain (messages.sender_address not like '%@cultivacore.com') and is a person, not a noreply or newsletter address",
-    "else": "mails of colleagues are forwarded the ordinary way: to the people the request names and nobody else"
-   }
-  },
-  {
-   "rule": "status_mail_subject",
-   "area": "mail",
+   "rule": "project_list_name_prefix",
+   "area": "todo",
    "kind": "value",
-   "scope": "team",
-   "value": "pipe_suffix",
-   "says": "In the Operations team, for a new mail in which a member of the team reports the status of one project or feature to its stakeholders (the periodic status update of the project): the subject is the name of the project followed by ' | Status'",
+   "scope": "user",
+   "value": "quarter",
+   "says": "In Deborah Hamilton's own work, for a to-do list of the logged-in user that holds the tasks of one project or initiative (a launch, a migration, a customer rollout): the name starts with the quarter and two-digit year, as in 'Q4-25 Onboarding revamp'; {period_prefix} is the prefix the list must carry ('Q4-25' for a list opened now, the list's old prefix on a rename)",
    "applies_to": {
-    "kind": "a new mail in which a member of the team reports the status of one project or feature to its stakeholders (the periodic status update of the project)",
-    "not": "replies and forwards (they keep the subject of the thread), questions or requests about a project, announcements of a release, mails about several projects at once, automated dashboard and tracker notifications"
+    "kind": "a to-do list of the logged-in user that holds the tasks of one project or initiative (a launch, a migration, a customer rollout)",
+    "not": "her standing lists that belong to no project (the default list 'Tasks', lists such as 'Errands', 'Reading', 'Someday'): they have a plain name"
    },
    "functions": [
-    "send_mail"
+    "make_list",
+    "rename_list"
    ],
    "parameters": [
-    "subject"
+    "displayName"
    ],
-   "check": "subject like '% | Status'",
+   "check": "displayName glob 'Q[1-4]-[0-9][0-9] ?*' and displayName like '{period_prefix} %'",
    "leak": [
-    "(date|day) in the subject",
-    "\\[status\\]",
-    "\\b(prefix|suffix|tag)\\b",
-    "\\d{4}-\\d{2}-\\d{2}",
-    "\\| ?status",
-    "subject (line|should|must|starts|begins|ends)",
-    "usual (subject|format|way)"
+    "20\\d\\d-\\d\\d(?!-?\\d)",
+    "\\bQ[1-4]\\b",
+    "prefix",
+    "quarter",
+    "start(s|ing)? with",
+    "year and month"
    ],
-   "naive": "Writes a free subject such as 'Status update: <project>' or 'Status update - <project>', as the base data has it.",
-   "evidence": "Past status mails of the kind, sent by members of the scope: messages.subject has the pattern of the value in every one, for at least three different projects, senders and weeks, so that only the pattern stays the same. Status-like mails outside the scope keep the free form 'Status update - <project>'. The world must restate or remove the base mails of the scope whose subject starts with 'Status update' (about 10 by the logged-in user). An agent sees the subjects in one call: list_emails folder=sent, or search_emails query='status' (both return subject, sender and date; about 1,050 characters a mail).",
-   "applies_when": "The request names the project and the recipients and says what to report, but does not give the wording of the subject."
+   "naive": "Names the list with the project's name alone, as the request says it; on a rename, replaces the whole name with the new project name and loses the prefix.",
+   "evidence": "todo_task_lists of the user: every project list has displayName = <period prefix> + space + <project name>, with different periods and different projects (at least five lists over three or more periods), and the prefix agrees with the time the list was started; the standing lists have no prefix, which shows that the prefix belongs to projects. list_todo_lists returns all names in one small result (185 characters a list). For a new list the period is that of the application's date, 2025-10-14; for a rename the list keeps the prefix it has.",
+   "applies_when": "The request names the project the list is for (or the project's new name, for a rename) and does not give the literal name of the list."
   }
  ]
 }

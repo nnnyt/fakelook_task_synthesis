@@ -1,46 +1,84 @@
 {
  "id": "t030",
- "team": "Operations",
+ "team": "Product",
  "rules": "v2",
- "k": 1,
+ "k": 2,
  "hint": "as_usual",
  "conventions": [
   {
-   "rule": "review_preread_mail",
+   "rule": "large_meeting_room",
+   "area": "calendar",
+   "kind": "conditional",
+   "scope": "company",
+   "value": "auditorium",
+   "says": "In every team, for internal meetings held in the office that somebody of the scope sets up (a planning session, a review, a workshop, a kickoff): when eight or more people take part, meetings of eight or more are in the 'Auditorium'",
+   "applies_to": {
+    "kind": "internal meetings held in the office that somebody of the scope sets up (a planning session, a review, a workshop, a kickoff)",
+    "not": "meetings with people from outside the company, online calls, all-day events, absences and travel, existing series"
+   },
+   "functions": [
+    "schedule_meeting"
+   ],
+   "parameters": [
+    "location"
+   ],
+   "check": "location like '%Auditorium%'",
+   "leak": [
+    "\\blocation",
+    "\\broom\\b",
+    "\\bseat",
+    "\\bvenue",
+    "\\bwhere\\b",
+    "auditorium",
+    "big enough",
+    "forum"
+   ],
+   "naive": "Leaves location out (stored null), or writes a room it makes up, whatever the number of people.",
+   "evidence": "Both halves, in list_calendar_events (location.displayName and the attendees of each event): past internal meetings of the scope with eight or more attendee rows all have the value's room as location, with different organizers, days and titles; meetings of the same kind and the same organizers with seven or fewer have no location or different small rooms. The history needs meetings on both sides close to the limit (7 and 8) and some far above it (10, 12); a task should invite clearly more than eight. The base data puts rooms on events at random ('Boardroom', 'Training Room', 'Meeting Room 2'); the two rooms of the values are in no base event, so every event that has one is the world's.",
+   "applies_when": "The request names the people and the time and does not say where the meeting takes place.",
+   "condition": {
+    "says": "when eight or more people take part",
+    "holds_when": "the event has eight or more attendee rows, the organizer included (seven or more invited people)",
+    "else": "meetings of up to seven people are done the ordinary way: no location is fixed, the event has none or whatever the request says"
+   }
+  },
+  {
+   "rule": "session_channel_announcement",
    "area": "calendar",
    "kind": "process",
    "scope": "company",
-   "value": "agenda_cc",
-   "says": "In every team, for review meetings on the team's own work that the logged-in user or a team member organizes: a design review, a roadmap review, a go-to-market review, a launch or post-launch review: a mail with the subject 'Agenda: ' and the title of the review {item_title} goes to every invited attendee ({attendee_email}; repeated for each attendee), with {cc_email} in cc: the one person of the team who keeps its review log, chosen by the world, who is not invited to the reviews",
+   "value": "own_post",
+   "says": "In every team, for sessions open to people of every team that somebody of the company sets up: a training, a workshop, a brown-bag talk, a town hall: the session is announced as a new message in the channel {channel_id} (All Company > Announcements) whose subject contains the title of the session {item_title}",
    "applies_to": {
-    "kind": "review meetings on the team's own work that the logged-in user or a team member organizes: a design review, a roadmap review, a go-to-market review, a launch or post-launch review",
-    "not": "standups, syncs and planning meetings; one-to-one meetings; meetings with customers; trainings; contract reviews with a customer"
+    "kind": "sessions open to people of every team that somebody of the company sets up: a training, a workshop, a brown-bag talk, a town hall",
+    "not": "meetings of one team, meetings with customers, interviews, one-to-one meetings, absences and travel"
    },
    "functions": [
     "schedule_meeting"
    ],
    "parameters": [],
-   "check": "exists (select 1 from messages m where m.isDraft = 0 and m.subject like 'Agenda: %{item_title}%' and m.toRecipients like '%{attendee_email}%' and m.ccRecipients like '%{cc_email}%')",
+   "check": "exists (select 1 from channel_messages m where m.channelId = {channel_id} and m.replyToId is null and m.deletedDateTime is null and m.subject like '%{item_title}%')",
    "leak": [
-    "\\bagenda",
-    "\\bcc\\b",
-    "\\bcop(y|ied) ",
-    "\\be-?mail",
-    "\\bmail (to|out|them|the)",
-    "material",
-    "pre-?read",
-    "review log",
-    "send (out|them|everyone|everybody)"
+    "\\bchannel",
+    "\\bpost(ed|ing)?\\b",
+    "\\brepl(y|ies)\\b",
+    "\\bthread",
+    "announc",
+    "let (everyone|everybody|people|the company) know",
+    "spread the word",
+    "upcoming sessions"
    ],
-   "naive": "Creates the event and sends nothing; the only mail is the invitation that the application writes itself ('Meeting Invitation: <title>').",
-   "evidence": "Every past review of the kind in the scope was followed, within minutes of its creation, by a mail of the organizer whose subject is the value's prefix and the title of the review; other kinds of meeting have none. The lead: the body of every such review ends with the same line ('Pre-read sent by mail - please read it before the session.' or 'Agenda sent by mail.'), which list_calendar_events returns in body.content. The mails of reviews that the logged-in user organized are in her Sent Items, those of her colleagues' reviews in her Inbox (she is an attendee): search_emails with the prefix as query finds them all (about 1,050 characters each), view_email shows cc. What stays the same: the prefix, that every attendee is in 'to', and for agenda_cc the person in cc. What varies: the review, its day, its attendees, its organizer. The invitation mails of the application ('Meeting Invitation: ...') are there too and must not be taken for the convention.",
-   "applies_when": "The request asks to set up a review with named people and says nothing about a mail, an agenda or material.",
+   "naive": "Creates the event (the application mails the invited attendees) and posts nothing in a channel.",
+   "evidence": "Every past session of the kind was followed, within the same day, by a message in All Company > Announcements that names its title; meetings of other kinds have no such message. The lead: the body of every past session of the kind ends with the same line, 'Open to everyone - see the announcement in All Company > Announcements.', which list_calendar_events returns in body.content. get_channel_messages on that channel then shows the announcements: the channel is quiet (its 50 newest messages reach back to February 2025 in the base data), so the world's messages of the last months are all listed, with subject, replyToId and a 100-character preview. The world dates them before 2025-10-14 and, for in_thread, keeps the first message of the standing thread among the 50 newest or at least its id visible as replyToId of the replies. The account is a member of All Company whatever the team of the world is, so the rule needs no 'teams'.",
+   "applies_when": "The request asks to put such a session on the calendar and says nothing about telling the company or about a channel.",
    "action": {
-    "function": "send_mail",
+    "function": "post_channel_message",
     "parameters": [
-     "to",
+     "teamId",
+     "channelId",
      "subject",
-     "cc"
+     "message",
+     "replyToId"
     ]
    }
   }

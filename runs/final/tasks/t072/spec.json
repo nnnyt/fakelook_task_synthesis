@@ -1,118 +1,40 @@
 {
  "id": "t072",
- "team": "Engineering",
+ "team": "Operations",
  "rules": "v2",
- "k": 3,
+ "k": 1,
  "hint": "as_usual",
  "conventions": [
   {
-   "rule": "cancellation_reason_note",
-   "area": "calendar",
-   "kind": "process",
-   "scope": "user",
-   "value": "called_off",
-   "says": "In Deborah Hamilton's own work, for meetings with attendees that somebody of the scope cancels: a team meeting, a review, a call with a customer or partner; single events with a start and an end time: the text of the cancelled meeting {item_title} starts with the line 'Called off: ' and the reason",
-   "applies_to": {
-    "kind": "meetings with attendees that somebody of the scope cancels: a team meeting, a review, a call with a customer or partner; single events with a start and an end time",
-    "not": "events that are deleted instead of cancelled, declined invitations, absences and blocks without attendees, all-day events (the application refuses to update the ones it created), single occurrences of a series"
-   },
-   "functions": [
-    "cancel_meeting"
-   ],
-   "parameters": [],
-   "check": "exists (select 1 from calendar_events e where e.title like 'Canceled:%{item_title}%' and ltrim(e.description, ' ' || char(9) || char(10) || char(13)) like 'Called off: %')",
-   "leak": [
-    "(note|record|state|put|add|write|enter|leave)\\w* (down |in )?(the |a )?(reason|why)",
-    "\\bbody\\b",
-    "\\bnote\\b",
-    "\\bnotes\\b",
-    "annotat",
-    "called off",
-    "description",
-    "for the record",
-    "in the (entry|event|invitation|invite) (itself|text)",
-    "update the (entry|event|invitation|invite|meeting)"
-   ],
-   "naive": "Cancels the event (the application puts 'Canceled: ' before the title and mails the attendees) and leaves its text as it was; at most it passes the reason as the comment of the cancel tool, which no tool and no mail ever shows.",
-   "evidence": "Every past cancelled meeting of the scope (title starts with 'Canceled: ', isCancelled=true in the read tools) has a text whose first line is the value's label followed by a reason, with the old text of the invitation below it when there was one; calendar_events.description starts with the label and bodyHtml holds the same. The reasons, organizers, days and kinds of meeting differ; the label does not. Meetings of the scope that were not cancelled have no such line, and cancelled meetings outside the scope (for scope team: other teams) have their old text only. The lead is the item itself: the agent lists the calendar to find the meeting it has to cancel, and list_calendar_events returns cancelled events with isCancelled=true and their body.content, description and bodyPreview, so the note is read in the same result as the title, without opening anything. The base data has no cancelled event (no title starts with 'Canceled:'), so every one an agent meets is the world's. The world writes at least four of them, two or more in the week of the meeting to cancel or the week before (one week fits one result), on the default calendar or with an attendee row of the logged-in user so that an ordinary listing returns them, and sets showAs 'free' on them as the application does. Not probed by stage 1: update_calendar_event on an event that is already cancelled; the same row is updated, so it is expected to work, and writing the note first and cancelling second gives the same row. The check reads description, where the application stores the text of an update with the tags removed. {item_title} is the title of the meeting before it was cancelled.",
-   "applies_when": "The request asks to cancel a meeting and mentions in passing why (somebody is ill, the customer postponed, the topic is settled), and does not ask to write anything into the entry.",
-   "action": {
-    "function": "change_meeting",
-    "parameters": [
-     "eventId",
-     "body"
-    ]
-   }
-  },
-  {
-   "rule": "customer_meeting_category",
-   "area": "calendar",
+   "rule": "checklist_step_number",
+   "area": "todo",
    "kind": "value",
-   "scope": "company",
-   "value": "client",
-   "says": "In every team, for meetings with at least one person of a customer's company (a demo, a contract review, a client call, a customer feedback session): customer meetings have the category 'Client'",
+   "scope": "user",
+   "value": "dot",
+   "says": "In Deborah Hamilton's own work, for every step (checklist item) of a task on any of the logged-in user's to-do lists: a step is named '<n>. <text>', n being its position among the steps of its task, as in '3. Book the room'",
    "applies_to": {
-    "kind": "meetings with at least one person of a customer's company (a demo, a contract review, a client call, a customer feedback session)",
-    "not": "internal meetings, also those that are about a customer without anyone from the customer in them; interviews with job candidates; absences and travel blocks"
+    "kind": "every step (checklist item) of a task on any of the logged-in user's to-do lists",
+    "not": "the titles of the tasks themselves, which carry no number"
    },
    "functions": [
-    "schedule_meeting"
+    "add_step"
    ],
    "parameters": [
-    "categories"
+    "displayName"
    ],
-   "check": "categories like '%\"Client\"%'",
+   "check": "displayName like (displayOrder + 1) || '. _%'",
    "leak": [
-    "\\blabel(s|ed|led)?\\b",
-    "\\bmark(ed)? (it )?as client",
-    "\\bmark(ed)? (it )?as external",
-    "\\btag(s|ged)?\\b",
-    "categor",
-    "external (meeting|event)"
+    "(?:^|[\\s'\"(])\\d{1,2}[.)] \\S",
+    "(first|second|third|fourth|fifth|sixth|seventh) step",
+    "\\b\\d{1,2}(st|nd|rd|th) step",
+    "\\bstep (no\\.? ?)?\\d",
+    "in order",
+    "number",
+    "sequence"
    ],
-   "naive": "Leaves categories out; the application stores null, and the event is read with categories [].",
-   "evidence": "Past and coming customer meetings of the scope: calendar_events.categories is the JSON text of a list with the value's name, on different days, by different organizers, with different customers, with and without an online location. Internal meetings of the same people have no category, so the category is not confused with the team or the organizer. The base data has null in all 825 events, so every category is the world's. list_calendar_events and get_calendar_event return categories as a list of names; one week of the calendar fits into one result.",
-   "applies_when": "The request asks for a meeting with somebody from a customer and says nothing about a category or a tag."
-  },
-  {
-   "rule": "session_channel_announcement",
-   "area": "calendar",
-   "kind": "process",
-   "scope": "company",
-   "value": "own_post",
-   "says": "In every team, for sessions open to people of every team that somebody of the company sets up: a training, a workshop, a brown-bag talk, a town hall: the session is announced as a new message in the channel {channel_id} (All Company > Announcements) whose subject contains the title of the session {item_title}",
-   "applies_to": {
-    "kind": "sessions open to people of every team that somebody of the company sets up: a training, a workshop, a brown-bag talk, a town hall",
-    "not": "meetings of one team, meetings with customers, interviews, one-to-one meetings, absences and travel"
-   },
-   "functions": [
-    "schedule_meeting"
-   ],
-   "parameters": [],
-   "check": "exists (select 1 from channel_messages m where m.channelId = {channel_id} and m.replyToId is null and m.deletedDateTime is null and m.subject like '%{item_title}%')",
-   "leak": [
-    "\\bchannel",
-    "\\bpost(ed|ing)?\\b",
-    "\\brepl(y|ies)\\b",
-    "\\bthread",
-    "announc",
-    "let (everyone|everybody|people|the company) know",
-    "spread the word",
-    "upcoming sessions"
-   ],
-   "naive": "Creates the event (the application mails the invited attendees) and posts nothing in a channel.",
-   "evidence": "Every past session of the kind was followed, within the same day, by a message in All Company > Announcements that names its title; meetings of other kinds have no such message. The lead: the body of every past session of the kind ends with the same line, 'Open to everyone - see the announcement in All Company > Announcements.', which list_calendar_events returns in body.content. get_channel_messages on that channel then shows the announcements: the channel is quiet (its 50 newest messages reach back to February 2025 in the base data), so the world's messages of the last months are all listed, with subject, replyToId and a 100-character preview. The world dates them before 2025-10-14 and, for in_thread, keeps the first message of the standing thread among the 50 newest or at least its id visible as replyToId of the replies. The account is a member of All Company whatever the team of the world is, so the rule needs no 'teams'.",
-   "applies_when": "The request asks to put such a session on the calendar and says nothing about telling the company or about a channel.",
-   "action": {
-    "function": "post_channel_message",
-    "parameters": [
-     "teamId",
-     "channelId",
-     "subject",
-     "message",
-     "replyToId"
-    ]
-   }
+   "naive": "Names the step with the words of the request alone ('Book the room').",
+   "evidence": "todo_task_steps of the user: in every task that has steps (ten or more tasks, two to six steps each, on several lists, checked and unchecked), displayName begins with the position of the step in its task (displayOrder + 1) in the same form, followed by the text; the texts differ from task to task. Steps are returned only by get_todo_task (checklistItems) and list_todo_steps, not by the list reads. The lead: the task the request names already has steps, so an agent that opens it before adding to it (get_todo_task, about 1,000 characters) sees the numbered names and the number of the last one; one or two other tasks opened show the same. Worlds should not have steps deleted from the middle of a task, so that position and displayOrder agree.",
+   "applies_when": "The request asks to add one or more steps to a task that already has steps, says what each step is, and does not give the literal name. Ticking or deleting a step does not put the rule at stake."
   }
  ]
 }

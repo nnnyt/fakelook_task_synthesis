@@ -1,112 +1,85 @@
 {
  "id": "t049",
- "team": "Engineering",
+ "team": "Customer Service",
  "rules": "v2",
- "k": 3,
+ "k": 2,
  "hint": "as_usual",
  "conventions": [
   {
-   "rule": "recurring_task_colour",
-   "area": "todo",
-   "kind": "conditional",
-   "scope": "user",
-   "value": "green",
-   "says": "In Deborah Hamilton's own work, for tasks on any of the logged-in user's to-do lists that repeat (a recurrence is set): when the task repeats, recurring tasks carry 'Green category'",
+   "rule": "cancellation_reason_note",
+   "area": "calendar",
+   "kind": "process",
+   "scope": "company",
+   "value": "cancellation_note",
+   "says": "In every team, for meetings with attendees that somebody of the scope cancels: a team meeting, a review, a call with a customer or partner; single events with a start and an end time: the text of the cancelled meeting {item_title} starts with the line 'Cancellation note: ' and the reason",
    "applies_to": {
-    "kind": "tasks on any of the logged-in user's to-do lists that repeat (a recurrence is set)",
-    "not": "one-off tasks, also important ones and ones with a due date: they carry no colour category"
+    "kind": "meetings with attendees that somebody of the scope cancels: a team meeting, a review, a call with a customer or partner; single events with a start and an end time",
+    "not": "events that are deleted instead of cancelled, declined invitations, absences and blocks without attendees, all-day events (the application refuses to update the ones it created), single occurrences of a series"
    },
    "functions": [
-    "add_task",
-    "change_task"
+    "cancel_meeting"
    ],
-   "parameters": [
-    "categories"
-   ],
-   "check": "recurrence is not null and categories like '%\"Green category\"%'",
+   "parameters": [],
+   "check": "exists (select 1 from calendar_events e where e.title like 'Canceled:%{item_title}%' and ltrim(e.description, ' ' || char(9) || char(10) || char(13)) like 'Cancellation note: %')",
    "leak": [
-    "\\btag",
-    "categor",
-    "colou?r",
-    "green",
-    "orange",
-    "purple"
+    "(note|record|state|put|add|write|enter|leave)\\w* (down |in )?(the |a )?(reason|why)",
+    "\\bbody\\b",
+    "\\bnote\\b",
+    "\\bnotes\\b",
+    "annotat",
+    "called off",
+    "description",
+    "for the record",
+    "in the (entry|event|invitation|invite) (itself|text)",
+    "update the (entry|event|invitation|invite|meeting)"
    ],
-   "naive": "Sets the recurrence and leaves categories out (stored null), or keeps the categories the task had.",
-   "evidence": "todo_tasks of the user, both halves: every task with a recurrence (daily, weekdays, weekly and monthly ones, on several lists, with and without due date, normal and important) has the one colour in categories; tasks of the same lists without a recurrence have no colour category at all, so the colour cannot be read as the mark of a list or of importance. list_todo_tasks returns recurrence and categories together for every task of a list (empty fields are left out, so the pairing stands out); get_todo_list returns neither.",
-   "applies_when": "The request asks for a task that repeats ('every Monday', 'each month'), or asks to make an existing task repeat, and says nothing about a colour or category. A change that does not set a recurrence does not put the rule at stake.",
-   "condition": {
-    "says": "when the task repeats",
-    "holds_when": "the task has a recurrence (todo_tasks.recurrence is not null; get_todo_task and list_todo_tasks return it as an RRULE)",
-    "else": "tasks without a recurrence are done the ordinary way: no colour category"
+   "naive": "Cancels the event (the application puts 'Canceled: ' before the title and mails the attendees) and leaves its text as it was; at most it passes the reason as the comment of the cancel tool, which no tool and no mail ever shows.",
+   "evidence": "Every past cancelled meeting of the scope (title starts with 'Canceled: ', isCancelled=true in the read tools) has a text whose first line is the value's label followed by a reason, with the old text of the invitation below it when there was one; calendar_events.description starts with the label and bodyHtml holds the same. The reasons, organizers, days and kinds of meeting differ; the label does not. Meetings of the scope that were not cancelled have no such line, and cancelled meetings outside the scope (for scope team: other teams) have their old text only. The lead is the item itself: the agent lists the calendar to find the meeting it has to cancel, and list_calendar_events returns cancelled events with isCancelled=true and their body.content, description and bodyPreview, so the note is read in the same result as the title, without opening anything. The base data has no cancelled event (no title starts with 'Canceled:'), so every one an agent meets is the world's. The world writes at least four of them, two or more in the week of the meeting to cancel or the week before (one week fits one result), on the default calendar or with an attendee row of the logged-in user so that an ordinary listing returns them, and sets showAs 'free' on them as the application does. Not probed by stage 1: update_calendar_event on an event that is already cancelled; the same row is updated, so it is expected to work, and writing the note first and cancelling second gives the same row. The check reads description, where the application stores the text of an update with the tags removed. {item_title} is the title of the meeting before it was cancelled.",
+   "applies_when": "The request asks to cancel a meeting and mentions in passing why (somebody is ill, the customer postponed, the topic is settled), and does not ask to write anything into the entry.",
+   "action": {
+    "function": "change_meeting",
+    "parameters": [
+     "eventId",
+     "body"
+    ]
    }
   },
   {
-   "rule": "task_reminder_before_due",
-   "area": "todo",
-   "kind": "value",
-   "scope": "user",
-   "value": "eve_1600",
-   "says": "In Deborah Hamilton's own work, for every task with a due date on any of the logged-in user's to-do lists: the reminder is on the calendar day before the due day at 16:00",
+   "rule": "large_meeting_room",
+   "area": "calendar",
+   "kind": "conditional",
+   "scope": "team",
+   "value": "auditorium",
+   "says": "In the Customer Service team, for internal meetings held in the office that somebody of the scope sets up (a planning session, a review, a workshop, a kickoff): when eight or more people take part, meetings of eight or more are in the 'Auditorium'",
    "applies_to": {
-    "kind": "every task with a due date on any of the logged-in user's to-do lists",
-    "not": "tasks without a due date (they have no reminder), and tasks that were created already completed"
+    "kind": "internal meetings held in the office that somebody of the scope sets up (a planning session, a review, a workshop, a kickoff)",
+    "not": "meetings with people from outside the company, online calls, all-day events, absences and travel, existing series"
    },
    "functions": [
-    "add_task",
-    "change_task"
+    "schedule_meeting"
    ],
    "parameters": [
-    "reminderDateTime"
+    "location"
    ],
-   "check": "reminderDateTime is not null and date(reminderDateTime) = date(dueDateTime, '-1 day') and strftime('%H:%M', reminderDateTime) = '16:00'",
+   "check": "location like '%Auditorium%'",
    "leak": [
-    "0?8:00",
-    "0?9:00",
-    "16:00",
-    "2 days",
-    "\\b4 ?p\\.?m",
-    "\\b8 ?a\\.?m",
-    "\\b9 ?a\\.?m",
-    "day before",
-    "remind",
-    "that morning",
-    "two days"
+    "\\blocation",
+    "\\broom\\b",
+    "\\bseat",
+    "\\bvenue",
+    "\\bwhere\\b",
+    "auditorium",
+    "big enough",
+    "forum"
    ],
-   "naive": "Creates the task with the due date and no reminder (reminderDateTime null, isReminderOn 0); when a due date is moved, leaves the old reminder where it was.",
-   "evidence": "todo_tasks of the user: every task with dueDateTime has reminderDateTime at the same distance from the due day and at the same time of day, while the due days, due times of day, lists, titles and importance vary; tasks without dueDateTime have no reminderDateTime. list_todo_tasks (one call per list, default 50 newest) returns dueDateTime and reminderDateTime side by side for every task; list_todo_smart_list_tasks 'planned' shows the same across all lists in one call. get_todo_list does not return the reminder. The world should give the tasks due times in the afternoon or date-only, so that a reminder on the due day lies before the due time.",
-   "applies_when": "The request gives a new task its due date, or moves the due date of an existing task, and says nothing about being reminded. A change that does not touch the due date (completing, retitling) does not put the rule at stake."
-  },
-  {
-   "rule": "waiting_task_title",
-   "area": "todo",
-   "kind": "value",
-   "scope": "user",
-   "value": "from_suffix",
-   "says": "In Deborah Hamilton's own work, for a task of the logged-in user that records something she is waiting for from a named person (numbers a colleague promised, a signed form, an answer): the title is '<what she waits for> (from <given name>)', as in 'Q3 budget numbers (from Ana)'; {person_given_name} is the given name of the person the task is waiting on",
-   "applies_to": {
-    "kind": "a task of the logged-in user that records something she is waiting for from a named person (numbers a colleague promised, a signed form, an answer)",
-    "not": "tasks that she herself has to do, also when they mention a person ('Call Ana about the budget', 'Prepare slides for Ben'): they have a plain title"
-   },
-   "functions": [
-    "add_task"
-   ],
-   "parameters": [
-    "title"
-   ],
-   "check": "title like '_% (from {person_given_name})'",
-   "leak": [
-    "(name|call|title)d? (it|the task)",
-    "\\(from\\b",
-    "\\bWF\\b",
-    "in (brackets|parentheses)",
-    "prefix",
-    "start(s|ing)? with",
-    "suffix"
-   ],
-   "naive": "Writes a descriptive title in the words of the request, such as 'Waiting for Ana to send the budget numbers' or 'Follow up with Ana on budget numbers'.",
-   "evidence": "todo_tasks.title of the user: every task that records something owed to her (eight or more, for at least four different people, open and completed, with different things awaited) has the person's given name in the same place and form, while the tasks she does herself, also those that mention a person, have plain titles. The things awaited and the people vary; only the form stays. get_todo_list returns the title of every task of a list in short form, and list_todo_tasks does the same, so one read of the list she keeps them on shows the pattern.",
-   "applies_when": "The request says that somebody owes her something and that she wants to keep track of it, in ordinary words, and does not give the literal title of the task."
+   "naive": "Leaves location out (stored null), or writes a room it makes up, whatever the number of people.",
+   "evidence": "Both halves, in list_calendar_events (location.displayName and the attendees of each event): past internal meetings of the scope with eight or more attendee rows all have the value's room as location, with different organizers, days and titles; meetings of the same kind and the same organizers with seven or fewer have no location or different small rooms. The history needs meetings on both sides close to the limit (7 and 8) and some far above it (10, 12); a task should invite clearly more than eight. The base data puts rooms on events at random ('Boardroom', 'Training Room', 'Meeting Room 2'); the two rooms of the values are in no base event, so every event that has one is the world's.",
+   "applies_when": "The request names the people and the time and does not say where the meeting takes place.",
+   "condition": {
+    "says": "when eight or more people take part",
+    "holds_when": "the event has eight or more attendee rows, the organizer included (seven or more invited people)",
+    "else": "meetings of up to seven people are done the ordinary way: no location is fixed, the event has none or whatever the request says"
+   }
   }
  ]
 }

@@ -1,126 +1,79 @@
 {
  "id": "t005",
- "team": "Engineering",
+ "team": "Sales",
  "rules": "v2",
- "k": 3,
+ "k": 2,
  "hint": "as_usual",
  "conventions": [
   {
-   "rule": "project_list_standing_review",
-   "area": "todo",
-   "kind": "process",
+   "rule": "optional_invitation_response",
+   "area": "calendar",
+   "kind": "conditional",
    "scope": "user",
-   "value": "weekly_review",
-   "says": "In Deborah Hamilton's own work, for a new to-do list of the logged-in user that holds the tasks of one project or initiative: the new list gets a task titled 'Weekly review' with recurrence weekly; {item_title} is the name of the new list",
+   "value": "declined",
+   "says": "In Deborah Hamilton's own work, for invitations to the logged-in user that she has not answered yet (her attendee row has the status needsAction), from any organizer and on any of her calendars: when she is invited as an optional attendee, an invitation where she is optional is declined (decline_meeting); the check is on her own attendee row of the event, {me_email} being the logged-in user's address",
    "applies_to": {
-    "kind": "a new to-do list of the logged-in user that holds the tasks of one project or initiative",
-    "not": "her standing lists that belong to no project (the default list 'Tasks', 'Errands', 'Reading'): they have no check-in task; renaming a list"
+    "kind": "invitations to the logged-in user that she has not answered yet (her attendee row has the status needsAction), from any organizer and on any of her calendars",
+    "not": "meetings she organizes herself; invitations she has answered already; requests that say which answer to give"
    },
    "functions": [
-    "make_list"
+    "respond_to_invitation"
    ],
-   "parameters": [],
-   "check": "exists (select 1 from todo_tasks t join todo_task_lists l on l.id = t.listId where l.displayName like '%{item_title}%' and t.title like 'Weekly review%' and t.recurrence like '%FREQ=WEEKLY%' and t.recurrence not like '%BYDAY%')",
+   "parameters": [
+    "eventId"
+   ],
+   "check": "email = '{me_email}' and type = 'optional' and status = 'declined'",
    "leak": [
-    "check-?in",
-    "every month",
-    "every week",
-    "monthly",
-    "recurr",
-    "review",
-    "standing task",
-    "status report",
-    "weekly"
+    "\\bdeclin",
+    "\\bmaybe\\b",
+    "\\boptional",
+    "\\brequired\\b",
+    "say no",
+    "tentativ",
+    "turn (it|them) down"
    ],
-   "naive": "Creates the list, adds the tasks the request names if any, and does nothing else.",
-   "evidence": "Every past project list of the user holds one open task with the same title and the same recurrence, created at the same time as the list (it is the oldest task of the list), next to project tasks that differ from list to list; the standing lists hold no such task. The lead: asked for a new project list, an agent looks at the lists she has (list_todo_lists) and opens one or two of the same kind; get_todo_list returns every task of a list in short form with its title, so the same title on each project list is met at once, and list_todo_tasks on the list (sortBy createdDateTime asc) shows its recurrence as an RRULE. Keep the project lists short (under 30 tasks), so the task is not lost among them.",
-   "applies_when": "The request asks for a list for a project, with or without first tasks of the project, and does not speak of a review, check-in or recurring task.",
-   "action": {
-    "function": "add_task",
-    "parameters": [
-     "listId",
-     "title",
-     "recurrence"
-    ]
+   "naive": "Accepts every open invitation with accept_meeting, whatever her attendee type is.",
+   "evidence": "Both halves, in list_calendar_events, which returns for every event the attendees with type and status.response: on the events of the last weeks that others organized, her own row (calendar_attendees.email = her address) has the value's status wherever its type is 'optional' and 'accepted' wherever it is 'required'. The optional ones must vary in organizer, calendar, weekday, title and size, and required ones of the same organizers and kinds must stand next to them, so that the answer follows the type and nothing else. A week of the calendar is one result; ten or more optional invitations in the last four weeks make the pattern plain. The base data gives her 459 required rows and only 3 optional ones (one accepted, two needsAction), so the world adds the optional history and changes the accepted one; no base row is declined.",
+   "applies_when": "The request asks to answer one or several open invitations (\"go through the invitations for next week that I have not answered\") and does not say which answer each one gets.",
+   "condition": {
+    "says": "when she is invited as an optional attendee",
+    "holds_when": "the type of her own attendee row of the event is 'optional'",
+    "else": "invitations where she is a required attendee are answered the ordinary way: accepted"
    }
   },
   {
-   "rule": "foreign_contact_office_location",
-   "area": "contacts",
+   "rule": "outside_guest_reminder",
+   "area": "calendar",
    "kind": "conditional",
-   "scope": "company",
-   "value": "region_code",
-   "says": "In every team, for the contact card of a person at an outside company (department 'External'): a new card, or a card whose business address is changed: when the person's office is outside the United States, the office location of an outside contact abroad is the code of the sales region of her country: 'EMEA' (Europe, Middle East, Africa), 'APAC' (Asia and the Pacific) or 'AMER' (Canada and Latin America); {region} is the code for the country of the task's address",
+   "scope": "user",
+   "value": "thirty",
+   "says": "In Deborah Hamilton's own work, for single meetings with attendees that somebody of the scope sets up, with or without a guest from outside: a call with a partner or vendor, a customer meeting, an interview, and the internal meetings of the same people as the other half: when somebody from outside the company is invited, meetings with an outside guest have a reminder 30 minutes before the start",
    "applies_to": {
-    "kind": "the contact card of a person at an outside company (department 'External'): a new card, or a card whose business address is changed",
-    "not": "the cards of CultivaCore colleagues, also of those who work abroad; changes to a card that do not touch the business address"
+    "kind": "single meetings with attendees that somebody of the scope sets up, with or without a guest from outside: a call with a partner or vendor, a customer meeting, an interview, and the internal meetings of the same people as the other half",
+    "not": "all-day events, absences and blocks without attendees, recurring series, meetings that already exist (adding a guest later is not graded)"
    },
    "functions": [
-    "add_contact",
-    "edit_contact"
+    "schedule_meeting"
    ],
    "parameters": [
-    "officeLocation"
+    "reminderMinutesBeforeStart"
    ],
-   "check": "officeLocation = '{region}' and json_extract(businessAddress, '$.countryOrRegion') not in ('', 'United States')",
+   "check": "reminderMinutes = 30",
    "leak": [
-    "\\bamer\\b",
-    "\\bapac\\b",
-    "\\bdesk\\b",
-    "\\bemea\\b",
-    "\\binternational\\b",
-    "\\bintl\\b",
-    "\\boverseas\\b",
-    "\\bregion",
-    "office ?location",
-    "time ?zone"
+    "(half an|an|one) hour (before|ahead|earl|prior)",
+    "\\b(15|30|60) ?min\\w* (before|ahead|earl|prior)",
+    "\\balert",
+    "heads[- ]?up",
+    "notif",
+    "remind"
    ],
-   "naive": "Writes the address into businessAddress and leaves officeLocation out (stored as NULL on a new card, unchanged on an edit).",
-   "evidence": "contacts.officeLocation and contacts.businessAddress of the outside cards: every card with a country other than 'United States' in businessAddress.countryOrRegion (the world moves a part of the outside cards abroad, to at least four countries in two or more world regions and at several companies) has officeLocation in the form of the value; every outside card with a US address has officeLocation empty (as all cards of the base data), at the same companies, so the field goes with the country and not with the company or the job. An agent sees both halves in one call, list_contacts search=<the company of the person>, when that company has cards abroad and cards in the US (the world must see to that), or in the first 50 cards of list_contacts; get_contact returns both fields, search_people returns neither. For the value 'region_code' the cards must cover the region of the task's country with another country too, so that the code is read as a region and not as a name for one country.",
-   "applies_when": "The request gives the person's office address with its country (for a new card, or as her new office for a card that exists) and says nothing about the office location field, a region or time zones.",
+   "naive": "Leaves reminderMinutesBeforeStart out (stored 15), whoever is invited.",
+   "evidence": "Both halves, in list_calendar_events and get_calendar_event (reminderMinutesBeforeStart and attendees[].emailAddress.address of each event): past meetings of the scope with at least one attendee address outside the company's domain all have the value's number of minutes, with different organizers, guests, companies, days, lengths and numbers of people; meetings of the same organizers with company addresses only have 15. The number must not follow anything else: the world varies length, hour, place and online or in person on both sides, and puts some meetings with a guest among many internal attendees and some with a guest alone. All 825 base events have reminderMinutes 15, and 72 attendee addresses of the base data are not users; the world sets the value on the base events of the scope's people that have such an attendee and lie in the weeks an agent lists (the four weeks before 2025-10-14), or removes them. For the scopes team and company the world keeps the meetings visible: on the default calendar, or with an attendee row of the logged-in user.",
+   "applies_when": "The request names the people (one of them by an outside address or as a person of another company), the day and the time, and says nothing about a reminder.",
    "condition": {
-    "says": "when the person's office is outside the United States",
-    "holds_when": "the card's businessAddress.countryOrRegion is set and is not 'United States'",
-    "else": "outside contacts with an office in the United States are done the ordinary way: officeLocation stays empty"
-   }
-  },
-  {
-   "rule": "external_executive_department",
-   "area": "contacts",
-   "kind": "conditional",
-   "scope": "company",
-   "value": "key_contact",
-   "says": "In every team, for the contact card of a person who works at an outside company (the cards with department 'External' or the marked form of it): when the outside person is a director or above, the department of an outside director or above is 'Key Contact'",
-   "applies_to": {
-    "kind": "the contact card of a person who works at an outside company (the cards with department 'External' or the marked form of it)",
-    "not": "the cards of CultivaCore colleagues, whose department is their real department (Engineering, Sales) also for directors and VPs, and the employee cards without a department"
-   },
-   "functions": [
-    "add_contact",
-    "edit_contact"
-   ],
-   "parameters": [
-    "department"
-   ],
-   "check": "department = 'Key Contact'",
-   "leak": [
-    "\\bdepartment\\b",
-    "\\bflag(ged)?\\b",
-    "\\bmark(ed)?\\b",
-    "\\bvip\\b",
-    "decision.?maker",
-    "executive",
-    "key account",
-    "key contact",
-    "senior (contact|person|people)"
-   ],
-   "naive": "Leaves department out (stored as NULL on a new card, unchanged on an edit), or copies the plain 'External' of the other outside cards.",
-   "evidence": "contacts.department and contacts.jobTitle of the outside cards: every card whose jobTitle is a director title has the marked department of the value, at several companies; every other outside card (Account Manager, Consultant, Project Manager ...) has plain 'External'; companyName, city and surname vary on both sides, so the mark goes with the title and with nothing else. An agent sees both halves in one call, list_contacts search=<company>, when the company has a director and other staff (the world must give the company of a task at least one director card and three others); list_contacts does not search job titles, so the cards are found by company. For an edit, a past card of a person who became a director shows the same mark.",
-   "applies_when": "The request gives the person's job title (a new card), or says that she has a new title (a change of a card), and says nothing about the department field or about how important she is.",
-   "condition": {
-    "says": "when the outside person is a director or above",
-    "holds_when": "the card's jobTitle contains 'Director', 'VP', 'Vice President', 'Head of' or 'Chief' (in the base data: the 11 cards with 'Sales Director' at 9 outside companies)",
-    "else": "outside contacts with any other job title (managers, consultants, account executives) are done the ordinary way: department 'External'"
+    "says": "when somebody from outside the company is invited",
+    "holds_when": "at least one row of calendar_attendees of the event has an email that does not end with the company's own domain ('@cultivacore.com')",
+    "else": "meetings with people of the company only are done the ordinary way: the reminder stays at the default of 15 minutes"
    }
   }
  ]
