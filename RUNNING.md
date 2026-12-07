@@ -47,6 +47,22 @@ A task leaves the pipeline when step 5 accepted it in your own run and step 7 sa
 single rules, teams, how many conventions a task needs (k), how often the request says
 "as usual". A user who wants only some kinds of task sets these; nothing else changes.
 
+## Which models
+
+The pipeline does not depend on a model: every agent stage is a skill file and one
+launch line. What was used while it was built:
+
+| Stage | Model |
+| --- | --- |
+| 1 Explore, 2 Propose rules, 4 Write task, 7 Review | Claude Fable 5.2 (`claude-fable-5-2`), as sub-agents of a Claude Code session |
+| 6 Try | Claude Haiku 5.5 (`claude-haiku-5-5`), one attempt per task |
+
+The solving model of stage 6 is deliberately a smaller one than the authors: its attempt
+is evidence for the review, not a filter. It ran on the same machine as the task files
+and was only told to use the tool command, so those attempts are not an isolated
+evaluation. For reported results, run the target model in a container that sees only the
+MCP address.
+
 ## What to record
 
 In `runs/<run>/report.md`: for each stage how many agents ran, how many outputs passed
