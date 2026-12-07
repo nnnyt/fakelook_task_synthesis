@@ -1,0 +1,49 @@
+{
+ "id": "t038",
+ "team": "Customer Service",
+ "rules": "v2",
+ "k": 1,
+ "hint": "as_usual",
+ "conventions": [
+  {
+   "rule": "session_channel_announcement",
+   "area": "calendar",
+   "kind": "process",
+   "scope": "company",
+   "value": "own_post",
+   "says": "In every team, for sessions open to people of every team that somebody of the company sets up: a training, a workshop, a brown-bag talk, a town hall: the session is announced as a new message in the channel {channel_id} (All Company > Announcements) whose subject contains the title of the session {item_title}",
+   "applies_to": {
+    "kind": "sessions open to people of every team that somebody of the company sets up: a training, a workshop, a brown-bag talk, a town hall",
+    "not": "meetings of one team, meetings with customers, interviews, one-to-one meetings, absences and travel"
+   },
+   "functions": [
+    "schedule_meeting"
+   ],
+   "parameters": [],
+   "check": "exists (select 1 from channel_messages m where m.channelId = {channel_id} and m.replyToId is null and m.deletedDateTime is null and m.subject like '%{item_title}%')",
+   "leak": [
+    "\\bchannel",
+    "\\bpost(ed|ing)?\\b",
+    "\\brepl(y|ies)\\b",
+    "\\bthread",
+    "announc",
+    "let (everyone|everybody|people|the company) know",
+    "spread the word",
+    "upcoming sessions"
+   ],
+   "naive": "Creates the event (the application mails the invited attendees) and posts nothing in a channel.",
+   "evidence": "Every past session of the kind was followed, within the same day, by a message in All Company > Announcements that names its title; meetings of other kinds have no such message. The lead: the body of every past session of the kind ends with the same line, 'Open to everyone - see the announcement in All Company > Announcements.', which list_calendar_events returns in body.content. get_channel_messages on that channel then shows the announcements: the channel is quiet (its 50 newest messages reach back to February 2025 in the base data), so the world's messages of the last months are all listed, with subject, replyToId and a 100-character preview. The world dates them before 2025-10-14 and, for in_thread, keeps the first message of the standing thread among the 50 newest or at least its id visible as replyToId of the replies. The account is a member of All Company whatever the team of the world is, so the rule needs no 'teams'.",
+   "applies_when": "The request asks to put such a session on the calendar and says nothing about telling the company or about a channel.",
+   "action": {
+    "function": "post_channel_message",
+    "parameters": [
+     "teamId",
+     "channelId",
+     "subject",
+     "message",
+     "replyToId"
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,82 @@
+{
+ "id": "t099",
+ "team": "Marketing",
+ "rules": "v2",
+ "k": 2,
+ "hint": "as_usual",
+ "conventions": [
+  {
+   "rule": "undated_task_list",
+   "area": "todo",
+   "kind": "conditional",
+   "scope": "user",
+   "value": "backlog",
+   "says": "In Deborah Hamilton's own work, for a new one-off task of the logged-in user that belongs to no project and gets no due date (an idea, something to look into one day): when the task has no due date, undated tasks go on her list named 'Backlog'",
+   "applies_to": {
+    "kind": "a new one-off task of the logged-in user that belongs to no project and gets no due date (an idea, something to look into one day)",
+    "not": "tasks with a due date (they go on the default list 'Tasks'), tasks that the request puts on a named list or that belong to a project list, and recurring routine tasks"
+   },
+   "functions": [
+    "add_task"
+   ],
+   "parameters": [
+    "listId"
+   ],
+   "check": "dueDateTime is null and listId in (select id from todo_task_lists where displayName = 'Backlog')",
+   "leak": [
+    "(no|without an?y?) ?(due )?(date|deadline)",
+    "\\bpark(ed|ing)?\\b",
+    "backlog",
+    "separate list",
+    "some day",
+    "someday",
+    "undated",
+    "which list"
+   ],
+   "naive": "Leaves listId out, so the task lands on the default list 'Tasks' next to the dated ones.",
+   "evidence": "todo_tasks of the user, both halves: every task on the default list 'Tasks' has a dueDateTime (20 or more, open and completed, normal and important), and every one-off task without dueDateTime (ten or more, created over several months, open and completed) sits on the one separate list; no task on that list has a due date. Importance and age vary on both lists, so the list cannot be read as the mark of low priority or of old tasks. list_todo_lists shows the separate list by its name in one small result, and get_todo_list on each of the two lists returns every task with its dueDateTime in short form (250 characters a task). Where a world also has project lists, their tasks stay untouched.",
+   "applies_when": "The request asks to note a task, gives no deadline for it, and names no list and no project.",
+   "condition": {
+    "says": "when the task has no due date",
+    "holds_when": "the task is created without a due date (todo_tasks.dueDateTime is null; get_todo_list and list_todo_tasks return dueDateTime as null or leave it out)",
+    "else": "tasks with a due date are done the ordinary way: on the default list 'Tasks'"
+   }
+  },
+  {
+   "rule": "task_reminder_before_due",
+   "area": "todo",
+   "kind": "value",
+   "scope": "user",
+   "value": "same_day_0800",
+   "says": "In Deborah Hamilton's own work, for every task with a due date on any of the logged-in user's to-do lists: the reminder is on the due day itself at 08:00",
+   "applies_to": {
+    "kind": "every task with a due date on any of the logged-in user's to-do lists",
+    "not": "tasks without a due date (they have no reminder), and tasks that were created already completed"
+   },
+   "functions": [
+    "add_task",
+    "change_task"
+   ],
+   "parameters": [
+    "reminderDateTime"
+   ],
+   "check": "reminderDateTime is not null and date(reminderDateTime) = date(dueDateTime) and strftime('%H:%M', reminderDateTime) = '08:00'",
+   "leak": [
+    "0?8:00",
+    "0?9:00",
+    "16:00",
+    "2 days",
+    "\\b4 ?p\\.?m",
+    "\\b8 ?a\\.?m",
+    "\\b9 ?a\\.?m",
+    "day before",
+    "remind",
+    "that morning",
+    "two days"
+   ],
+   "naive": "Creates the task with the due date and no reminder (reminderDateTime null, isReminderOn 0); when a due date is moved, leaves the old reminder where it was.",
+   "evidence": "todo_tasks of the user: every task with dueDateTime has reminderDateTime at the same distance from the due day and at the same time of day, while the due days, due times of day, lists, titles and importance vary; tasks without dueDateTime have no reminderDateTime. list_todo_tasks (one call per list, default 50 newest) returns dueDateTime and reminderDateTime side by side for every task; list_todo_smart_list_tasks 'planned' shows the same across all lists in one call. get_todo_list does not return the reminder. The world should give the tasks due times in the afternoon or date-only, so that a reminder on the due day lies before the due time.",
+   "applies_when": "The request gives a new task its due date, or moves the due date of an existing task, and says nothing about being reminded. A change that does not touch the due date (completing, retitling) does not put the rule at stake."
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "id": "foreign_contact_office_location",
+ "area": "contacts",
+ "kind": "conditional",
+ "statement": "The card of an outside contact whose office is outside the United States says so in the office location field, in one fixed form. The address is long and easy to overlook; the short field tells whoever is about to call or to propose a meeting time that the person does not keep US hours, and which regional desk looks after her.",
+ "applies_to": {
+  "kind": "the contact card of a person at an outside company (department 'External'): a new card, or a card whose business address is changed",
+  "not": "the cards of CultivaCore colleagues, also of those who work abroad; changes to a card that do not touch the business address"
+ },
+ "functions": [
+  "add_contact",
+  "edit_contact"
+ ],
+ "parameters": [
+  "officeLocation"
+ ],
+ "scopes": [
+  "company",
+  "user"
+ ],
+ "condition": {
+  "says": "when the person's office is outside the United States",
+  "holds_when": "the card's businessAddress.countryOrRegion is set and is not 'United States'",
+  "else": "outside contacts with an office in the United States are done the ordinary way: officeLocation stays empty"
+ },
+ "applies_when": "The request gives the person's office address with its country (for a new card, or as her new office for a card that exists) and says nothing about the office location field, a region or time zones.",
+ "naive": "Writes the address into businessAddress and leaves officeLocation out (stored as NULL on a new card, unchanged on an edit).",
+ "evidence": "contacts.officeLocation and contacts.businessAddress of the outside cards: every card with a country other than 'United States' in businessAddress.countryOrRegion (the world moves a part of the outside cards abroad, to at least four countries in two or more world regions and at several companies) has officeLocation in the form of the value; every outside card with a US address has officeLocation empty (as all cards of the base data), at the same companies, so the field goes with the country and not with the company or the job. An agent sees both halves in one call, list_contacts search=<the company of the person>, when that company has cards abroad and cards in the US (the world must see to that), or in the first 50 cards of list_contacts; get_contact returns both fields, search_people returns neither. For the value 'region_code' the cards must cover the region of the task's country with another country too, so that the code is read as a region and not as a name for one country.",
+ "values": [
+  {
+   "id": "region_code",
+   "says": "the office location of an outside contact abroad is the code of the sales region of her country: 'EMEA' (Europe, Middle East, Africa), 'APAC' (Asia and the Pacific) or 'AMER' (Canada and Latin America); {region} is the code for the country of the task's address",
+   "check": "officeLocation = '{region}' and json_extract(businessAddress, '$.countryOrRegion') not in ('', 'United States')",
+   "leak": [
+    "\\bemea\\b",
+    "\\bapac\\b",
+    "\\bamer\\b",
+    "\\bregion",
+    "\\binternational\\b",
+    "\\bintl\\b",
+    "\\boverseas\\b",
+    "office ?location",
+    "time ?zone",
+    "\\bdesk\\b"
+   ]
+  },
+  {
+   "id": "intl_country",
+   "says": "the office location of an outside contact abroad is 'International - <country>', with the country spelled as in the card's business address, as in 'International - Germany'",
+   "check": "json_extract(businessAddress, '$.countryOrRegion') not in ('', 'United States') and officeLocation = 'International - ' || json_extract(businessAddress, '$.countryOrRegion')",
+   "leak": [
+    "\\bemea\\b",
+    "\\bapac\\b",
+    "\\bamer\\b",
+    "\\bregion",
+    "\\binternational\\b",
+    "\\bintl\\b",
+    "\\boverseas\\b",
+    "office ?location",
+    "time ?zone",
+    "\\bdesk\\b"
+   ]
+  }
+ ]
+}

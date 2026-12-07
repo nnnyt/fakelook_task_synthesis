@@ -1,0 +1,116 @@
+{
+ "id": "t088",
+ "team": "Product",
+ "rules": "v2",
+ "k": 3,
+ "hint": "as_usual",
+ "conventions": [
+  {
+   "rule": "resolved_question_mark",
+   "area": "teams",
+   "kind": "process",
+   "scope": "team",
+   "value": "solved_tick",
+   "says": "In the Product team, for a reply by which the person who started a thread with a question, a request for help or a problem report tells in that thread that the matter is settled, in any channel of the scope: she edits her first post so that it begins with 'SOLVED - ', followed by the old text unchanged; {thread_id} is the id of the first post of the thread she replied in, {user_id} the logged-in user",
+   "applies_to": {
+    "kind": "a reply by which the person who started a thread with a question, a request for help or a problem report tells in that thread that the matter is settled, in any channel of the scope",
+    "not": "replies in threads that somebody else started (only the own first post can be edited), replies that do not close the matter (a thank-you for a partial answer, a follow-up question), threads that are announcements or chatter"
+   },
+   "functions": [
+    "post_channel_message"
+   ],
+   "parameters": [],
+   "check": "exists (select 1 from channel_messages r where r.id = {thread_id} and r.fromUserId = {user_id} and r.deletedDateTime is null and r.bodyContent like 'SOLVED - _%' and r.lastModifiedDateTime is not null)",
+   "leak": [
+    "(original|first|top) (post|message|question)",
+    "\\[resolved\\]",
+    "\\bedit",
+    "\\blabel",
+    "\\bmark(ed|ing)?\\b",
+    "\\bprefix",
+    "\\btag\\b",
+    "\\bupdate (the|my) (first|original|post|question)",
+    "solved -"
+   ],
+   "naive": "Posts the reply in the thread and leaves the first post as it was.",
+   "evidence": "Past threads of the kind in the scope: the first post (replyToId NULL) carries the mark of the value in channel_messages.bodyContent, with lastModifiedDateTime later than createdDateTime, and the thread holds a later reply of the same sender that closes it ('fixed, thanks', 'got it from Ana'); senders, days and topics vary. Threads that are still open, among them the user's own thread of the task, and threads closed by somebody other than the asker have no mark. The lead: to find her thread the agent lists the channel with get_channel_messages; the mark stands at the start of the text and shows in 'preview', and the closing replies of the same sender are in the same list, joined by replyToId. At least three marked first posts with their closing replies must be among the newest 50 messages of the channel of the task; get_channel_message shows lastModifiedDateTime, which confirms that the mark was added by an edit.",
+   "applies_when": "The request asks to tell in the user's own thread that the matter is solved, answered or no longer needed; it does not ask to change the first post.",
+   "action": {
+    "function": "edit_channel_message",
+    "parameters": [
+     "content"
+    ]
+   }
+  },
+  {
+   "rule": "announcement_subject_label",
+   "area": "teams",
+   "kind": "value",
+   "scope": "team",
+   "value": "team_tag",
+   "says": "In the Product team, for announcements to a whole team or to the company: first-level channel posts (not replies) by a person that tell of a decision, a date, a change or something people must do, in any channel of the scope: the subject begins with the posting team's tag in square brackets and a space, then the topic; {team_tag} is the tag the world gives the team, in capitals (for example PRODUCT)",
+   "applies_to": {
+    "kind": "announcements to a whole team or to the company: first-level channel posts (not replies) by a person that tell of a decision, a date, a change or something people must do, in any channel of the scope",
+    "not": "replies in a thread, ordinary chat and questions, the System Bot's posts in the System Announcements channels (they have plain subjects without a label), chat messages"
+   },
+   "functions": [
+    "post_channel_message"
+   ],
+   "parameters": [
+    "subject"
+   ],
+   "check": "subject like '[{team_tag}] %' and replyToId is null",
+   "leak": [
+    "ACTION \\|",
+    "\\[\\w+\\]",
+    "\\bFYI\\b",
+    "\\btag\\b",
+    "\\btitle",
+    "action required",
+    "bracket",
+    "for your information",
+    "headline",
+    "label",
+    "prefix",
+    "subject"
+   ],
+   "naive": "Posts the text without a subject (channel_messages.subject stays NULL), or with a plain subject of its own wording.",
+   "evidence": "Past announcements of the kind, in the scope: channel_messages.subject is set and begins with the label of the value; what follows the label, the sender, the day and the channel vary. Replies and chat in the same channels have subject NULL, and the System Bot's subjects have no label. get_channel_messages returns subject for each of the newest 50 messages of a channel, so the announcements must be among the newest 50 of the channel the task posts in (All Company/Announcements and wins reach back months; in the busy Product channels the precedents must be of the last days before 2025-10-14).",
+   "applies_when": "The request says what to announce and in which channel or to which team, and says nothing of a subject, a headline or a label."
+  },
+  {
+   "rule": "status_note_thread",
+   "area": "teams",
+   "kind": "value",
+   "scope": "team",
+   "value": "weekly_lead_thread",
+   "says": "In the Product team, for the short status notes that the members of a team post for the team each week (what was finished, what comes next, what blocks), in the team's own channels: each week the team's lead opens a first-level post that begins 'Status week ' and the number of the week, and every member posts her note as a reply to that post of the current week; {thread_id} is the id of the lead's post for the week of the task, which the world creates in the channel {channel_id}",
+   "applies_to": {
+    "kind": "the short status notes that the members of a team post for the team each week (what was finished, what comes next, what blocks), in the team's own channels",
+    "not": "announcements, questions, ship notes and ordinary chat, which are posted as before; status mails; posts in the company-wide team"
+   },
+   "functions": [
+    "post_channel_message"
+   ],
+   "parameters": [
+    "replyToId"
+   ],
+   "check": "replyToId = {thread_id} and channelId = {channel_id}",
+   "leak": [
+    "\\blead'?s? post",
+    "\\brepl(y|ies)\\b",
+    "as always",
+    "as usual",
+    "my (own|last|earlier|first) (post|note)",
+    "running",
+    "same place",
+    "status week",
+    "thread",
+    "under (the|her|his|my)\\b"
+   ],
+   "naive": "Posts the note as a new first-level message (replyToId NULL) in the team's General or planning channel.",
+   "evidence": "Past status notes in the scope: channel_messages.replyToId of each note is the id of the thread's first message as the value says; the senders, the days and the texts vary, and the notes begin alike enough ('Status: ...', 'This week: ...') to be recognised in the preview. Other messages of the same channel are first-level posts or replies to other threads. get_channel_messages returns replyToId and from for the newest 50 messages of the channel; at least three notes of the last two weeks before 2025-10-14, of different members and (for own_thread) at least one earlier note of the logged-in user, must be among them. The thread's first message may be older than the newest 50: the agent has its id from replyToId and reads it with get_channel_message.",
+   "applies_when": "The request asks to post the user's status note or weekly update for the team and gives its content; it does not say where in the channel it goes."
+  }
+ ]
+}

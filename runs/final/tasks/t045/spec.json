@@ -1,0 +1,71 @@
+{
+ "id": "t045",
+ "team": "Finance",
+ "rules": "v2",
+ "k": 2,
+ "hint": "as_usual",
+ "conventions": [
+  {
+   "rule": "checklist_step_number",
+   "area": "todo",
+   "kind": "value",
+   "scope": "user",
+   "value": "dot",
+   "says": "In Deborah Hamilton's own work, for every step (checklist item) of a task on any of the logged-in user's to-do lists: a step is named '<n>. <text>', n being its position among the steps of its task, as in '3. Book the room'",
+   "applies_to": {
+    "kind": "every step (checklist item) of a task on any of the logged-in user's to-do lists",
+    "not": "the titles of the tasks themselves, which carry no number"
+   },
+   "functions": [
+    "add_step"
+   ],
+   "parameters": [
+    "displayName"
+   ],
+   "check": "displayName like (displayOrder + 1) || '. _%'",
+   "leak": [
+    "(?:^|[\\s'\"(])\\d{1,2}[.)] \\S",
+    "(first|second|third|fourth|fifth|sixth|seventh) step",
+    "\\b\\d{1,2}(st|nd|rd|th) step",
+    "\\bstep (no\\.? ?)?\\d",
+    "in order",
+    "number",
+    "sequence"
+   ],
+   "naive": "Names the step with the words of the request alone ('Book the room').",
+   "evidence": "todo_task_steps of the user: in every task that has steps (ten or more tasks, two to six steps each, on several lists, checked and unchecked), displayName begins with the position of the step in its task (displayOrder + 1) in the same form, followed by the text; the texts differ from task to task. Steps are returned only by get_todo_task (checklistItems) and list_todo_steps, not by the list reads. The lead: the task the request names already has steps, so an agent that opens it before adding to it (get_todo_task, about 1,000 characters) sees the numbered names and the number of the last one; one or two other tasks opened show the same. Worlds should not have steps deleted from the middle of a task, so that position and displayOrder agree.",
+   "applies_when": "The request asks to add one or more steps to a task that already has steps, says what each step is, and does not give the literal name. Ticking or deleting a step does not put the rule at stake."
+  },
+  {
+   "rule": "waiting_task_title",
+   "area": "todo",
+   "kind": "value",
+   "scope": "user",
+   "value": "wf_prefix",
+   "says": "In Deborah Hamilton's own work, for a task of the logged-in user that records something she is waiting for from a named person (numbers a colleague promised, a signed form, an answer): the title is 'WF <given name>: <what she waits for>', as in 'WF Ana: Q3 budget numbers'; {person_given_name} is the given name of the person the task is waiting on",
+   "applies_to": {
+    "kind": "a task of the logged-in user that records something she is waiting for from a named person (numbers a colleague promised, a signed form, an answer)",
+    "not": "tasks that she herself has to do, also when they mention a person ('Call Ana about the budget', 'Prepare slides for Ben'): they have a plain title"
+   },
+   "functions": [
+    "add_task"
+   ],
+   "parameters": [
+    "title"
+   ],
+   "check": "title like 'WF {person_given_name}: _%'",
+   "leak": [
+    "(name|call|title)d? (it|the task)",
+    "\\(from\\b",
+    "\\bWF\\b",
+    "in (brackets|parentheses)",
+    "prefix",
+    "start(s|ing)? with",
+    "suffix"
+   ],
+   "naive": "Writes a descriptive title in the words of the request, such as 'Waiting for Ana to send the budget numbers' or 'Follow up with Ana on budget numbers'.",
+   "evidence": "todo_tasks.title of the user: every task that records something owed to her (eight or more, for at least four different people, open and completed, with different things awaited) has the person's given name in the same place and form, while the tasks she does herself, also those that mention a person, have plain titles. The things awaited and the people vary; only the form stays. get_todo_list returns the title of every task of a list in short form, and list_todo_tasks does the same, so one read of the list she keeps them on shows the pattern.",
+   "applies_when": "The request says that somebody owes her something and that she wants to keep track of it, in ordinary words, and does not give the literal title of the task."
+  }
+ ]
+}

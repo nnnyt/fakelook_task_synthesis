@@ -1,0 +1,121 @@
+{
+ "id": "t027",
+ "team": "Customer Service",
+ "rules": "v2",
+ "k": 3,
+ "hint": "as_usual",
+ "conventions": [
+  {
+   "rule": "series_end_date",
+   "area": "calendar",
+   "kind": "value",
+   "scope": "company",
+   "value": "eight_weeks",
+   "says": "In every team, for weekly recurring meetings that are newly set up (a weekly sync, a standup, office hours, a recurring check-in): a series runs for eight weeks: its end date is the day of the eighth meeting, 49 days after the first (any day before a ninth meeting would take place is accepted, 49 to 55 days after the first). A task must start its series on a day for which this differs from the end of the quarter",
+   "applies_to": {
+    "kind": "weekly recurring meetings that are newly set up (a weekly sync, a standup, office hours, a recurring check-in)",
+    "not": "single meetings; series that exist already; daily, monthly and yearly series; all-day absences"
+   },
+   "functions": [
+    "schedule_meeting"
+   ],
+   "parameters": [
+    "recurrenceEndDate"
+   ],
+   "check": "exists (select 1 from recurrence_rules r where r.eventId = calendar_events.id and json_extract(r.range, '$.type') = 'endDate' and json_extract(r.range, '$.endDate') between date(substr(calendar_events.startDateTime, 1, 10), '+49 days') and date(substr(calendar_events.startDateTime, 1, 10), '+55 days'))",
+   "leak": [
+    "\\b8 (weeks|times|occurrences|sessions)",
+    "\\bQ[1-4]\\b",
+    "\\b\\d+ (weeks|times|occurrences|sessions)",
+    "\\buntil\\b",
+    "eight",
+    "end date",
+    "end of (the )?(year|december)",
+    "quarter",
+    "through (the )?end",
+    "two months"
+   ],
+   "naive": "Creates the series without recurrenceEndDate; the application stores a range of type noEnd.",
+   "evidence": "The series of the scope, ended ones and running ones: recurrence_rules.range has type 'endDate' and an endDate that follows the value, for series that start on different dates and weekdays (for quarter_end: series that started early and late in a quarter, so that their lengths differ and only the end is the same; for eight_weeks: ends that are not the end of a quarter). An agent sees it in two ways: get_calendar_event on the series (the id is seriesMasterId of any occurrence in list_calendar_events) returns recurrence.range.endDate, which list_calendar_events does not; and in the list the occurrences of an ended series stop after its end. Two or three series are enough to open. The two series of the base data (events 1 and 4) are numbered with 50 occurrences and belong to the scope only if the world rewrites them.",
+   "applies_when": "The request asks for a weekly meeting and does not say until when it runs or how many times it takes place."
+  },
+  {
+   "rule": "large_meeting_room",
+   "area": "calendar",
+   "kind": "conditional",
+   "scope": "team",
+   "value": "auditorium",
+   "says": "In the Customer Service team, for internal meetings held in the office that somebody of the scope sets up (a planning session, a review, a workshop, a kickoff): when eight or more people take part, meetings of eight or more are in the 'Auditorium'",
+   "applies_to": {
+    "kind": "internal meetings held in the office that somebody of the scope sets up (a planning session, a review, a workshop, a kickoff)",
+    "not": "meetings with people from outside the company, online calls, all-day events, absences and travel, existing series"
+   },
+   "functions": [
+    "schedule_meeting"
+   ],
+   "parameters": [
+    "location"
+   ],
+   "check": "location like '%Auditorium%'",
+   "leak": [
+    "\\blocation",
+    "\\broom\\b",
+    "\\bseat",
+    "\\bvenue",
+    "\\bwhere\\b",
+    "auditorium",
+    "big enough",
+    "forum"
+   ],
+   "naive": "Leaves location out (stored null), or writes a room it makes up, whatever the number of people.",
+   "evidence": "Both halves, in list_calendar_events (location.displayName and the attendees of each event): past internal meetings of the scope with eight or more attendee rows all have the value's room as location, with different organizers, days and titles; meetings of the same kind and the same organizers with seven or fewer have no location or different small rooms. The history needs meetings on both sides close to the limit (7 and 8) and some far above it (10, 12); a task should invite clearly more than eight. The base data puts rooms on events at random ('Boardroom', 'Training Room', 'Meeting Room 2'); the two rooms of the values are in no base event, so every event that has one is the world's.",
+   "applies_when": "The request names the people and the time and does not say where the meeting takes place.",
+   "condition": {
+    "says": "when eight or more people take part",
+    "holds_when": "the event has eight or more attendee rows, the organizer included (seven or more invited people)",
+    "else": "meetings of up to seven people are done the ordinary way: no location is fixed, the event has none or whatever the request says"
+   }
+  },
+  {
+   "rule": "contact_change_crm_task",
+   "area": "contacts",
+   "kind": "process",
+   "scope": "user",
+   "value": "crm_list",
+   "says": "In Deborah Hamilton's own work, for a change to the details (mail address, phone number, company, job title, business address) on the existing contact card of a person at an outside company (department 'External'): a task titled 'CRM: <display name of the contact>' is put on her to-do list 'CRM updates' ({item_title} is the display name of the changed card)",
+   "applies_to": {
+    "kind": "a change to the details (mail address, phone number, company, job title, business address) on the existing contact card of a person at an outside company (department 'External')",
+    "not": "changes to the cards of CultivaCore colleagues (they are not in the CRM), new cards, removed cards, changes to the notes field alone"
+   },
+   "functions": [
+    "edit_contact"
+   ],
+   "parameters": [],
+   "check": "exists (select 1 from todo_tasks t join todo_task_lists l on l.id = t.listId where l.displayName = 'CRM updates' and t.title like 'CRM:%{item_title}%' and t.status = 0)",
+   "leak": [
+    "\\bcrm\\b",
+    "\\bimportan",
+    "\\blog (it|this|the change)",
+    "\\bremind",
+    "\\bsync",
+    "\\btasks?\\b",
+    "\\burgent",
+    "customer (system|database|records)",
+    "follow.?up",
+    "high priority",
+    "to-?do"
+   ],
+   "naive": "Changes the card and does nothing else.",
+   "evidence": "Each outside card that she changed in the last months (the world marks six or more, at several companies, with different kinds of change) has a matching task in her to-do lists: same place and same title pattern each time, created on the day of the change, the older ones completed and the newest one or two open; no such task exists for a colleague's card or for an outside card that was never changed. The lead: contacts.personalNotes of every changed card ends with a line 'Details changed <date> - CRM task on to-do list', and the world puts that line on the card of the task itself (from an earlier change) or on two or more cards of the same company, so the agent meets it when it reads the card it is asked to change (list_contacts search=<name or company> and get_contact return personalNotes in full; search_people does not). From there list_todo_lists (one small result) shows her lists, and get_todo_list on the named list, or on the default list, returns every task with title, importance and status in short form (250 characters a task; keep the lists under 100 tasks). The world must not leave an open task for the person of the task.",
+   "applies_when": "The request asks to change the contact's card only and says nothing of the CRM, of a task or of a reminder.",
+   "action": {
+    "function": "add_task",
+    "parameters": [
+     "listId",
+     "title",
+     "importance"
+    ]
+   }
+  }
+ ]
+}

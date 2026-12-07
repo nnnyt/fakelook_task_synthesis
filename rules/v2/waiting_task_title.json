@@ -1,0 +1,52 @@
+{
+  "id": "waiting_task_title",
+  "area": "todo",
+  "kind": "value",
+  "statement": "When she notes that she is waiting for something from another person, the task's title names that person in one fixed form, so that before a one-to-one she can pick out at a glance everything that person still owes her.",
+  "applies_to": {
+    "kind": "a task of the logged-in user that records something she is waiting for from a named person (numbers a colleague promised, a signed form, an answer)",
+    "not": "tasks that she herself has to do, also when they mention a person ('Call Ana about the budget', 'Prepare slides for Ben'): they have a plain title"
+  },
+  "functions": [
+    "add_task"
+  ],
+  "parameters": [
+    "title"
+  ],
+  "scopes": [
+    "user"
+  ],
+  "applies_when": "The request says that somebody owes her something and that she wants to keep track of it, in ordinary words, and does not give the literal title of the task.",
+  "naive": "Writes a descriptive title in the words of the request, such as 'Waiting for Ana to send the budget numbers' or 'Follow up with Ana on budget numbers'.",
+  "evidence": "todo_tasks.title of the user: every task that records something owed to her (eight or more, for at least four different people, open and completed, with different things awaited) has the person's given name in the same place and form, while the tasks she does herself, also those that mention a person, have plain titles. The things awaited and the people vary; only the form stays. get_todo_list returns the title of every task of a list in short form, and list_todo_tasks does the same, so one read of the list she keeps them on shows the pattern.",
+  "values": [
+    {
+      "id": "wf_prefix",
+      "says": "the title is 'WF <given name>: <what she waits for>', as in 'WF Ana: Q3 budget numbers'; {person_given_name} is the given name of the person the task is waiting on",
+      "check": "title like 'WF {person_given_name}: _%'",
+      "leak": [
+        "\\bWF\\b",
+        "prefix",
+        "suffix",
+        "\\(from\\b",
+        "start(s|ing)? with",
+        "(name|call|title)d? (it|the task)",
+        "in (brackets|parentheses)"
+      ]
+    },
+    {
+      "id": "from_suffix",
+      "says": "the title is '<what she waits for> (from <given name>)', as in 'Q3 budget numbers (from Ana)'; {person_given_name} is the given name of the person the task is waiting on",
+      "check": "title like '_% (from {person_given_name})'",
+      "leak": [
+        "\\bWF\\b",
+        "prefix",
+        "suffix",
+        "\\(from\\b",
+        "start(s|ing)? with",
+        "(name|call|title)d? (it|the task)",
+        "in (brackets|parentheses)"
+      ]
+    }
+  ]
+}

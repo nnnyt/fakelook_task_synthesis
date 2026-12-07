@@ -5,6 +5,7 @@
                                   [--only <rule>,<rule>] [--teams Sales,Product] [--cohesion 0.8]
                                   [--hint-rate 1.0] [--seed 0]
     python3 -m synth.sample status
+    python3 -m synth.sample pending                               # the next step of every unfinished task, as JSON
 
 Everything is drawn at random; the options only narrow what is drawn from.
 
@@ -151,6 +152,25 @@ def state_of(tid):
     return "being written" if (tdir / "patch.py").exists() else "spec only"
 
 
+def pending():
+    """Prints, as JSON, the next step of every task that is not finished: [{"task", "step"}].
+    `write`: no accepted task yet (and no reject.json); `try`: accepted, no attempt recorded;
+    `review`: an attempt, no review. A batch runner starts from this, so a run can stop anywhere."""
+    out = []
+    for s in existing():
+        tdir = config.tasks_dir() / s["id"]
+        if (tdir / "reject.json").exists() or (tdir / "review.json").exists():
+            continue
+        try:
+            accepted = json.loads((tdir / "accept.json").read_text()).get("accepted")
+        except (OSError, ValueError):
+            accepted = None
+        if accepted is False:
+            continue
+        out.append(dict(task=s["id"], step="write" if not accepted else "review" if list(tdir.glob("trials/*.json")) else "try"))
+    print(json.dumps(out))
+
+
 def status():
     specs = existing()
     m = meta()
@@ -170,9 +190,9 @@ def main():
     t = sub.add_parser("tasks"); t.add_argument("--n", type=int, default=1); t.add_argument("--k", default="1-3")
     t.add_argument("--areas"); t.add_argument("--kinds"); t.add_argument("--only"); t.add_argument("--teams")
     t.add_argument("--cohesion", type=float, default=0.8); t.add_argument("--hint-rate", type=float, default=1.0); t.add_argument("--seed", type=int, default=0)
-    sub.add_parser("status")
+    sub.add_parser("status"); sub.add_parser("pending")
     a = p.parse_args()
-    {"start": lambda: start(a.run, a.rules), "tasks": lambda: tasks(a), "status": status}[a.cmd]()
+    {"start": lambda: start(a.run, a.rules), "tasks": lambda: tasks(a), "status": status, "pending": pending}[a.cmd]()
 
 
 if __name__ == "__main__":

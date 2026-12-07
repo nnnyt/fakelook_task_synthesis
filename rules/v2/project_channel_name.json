@@ -1,0 +1,61 @@
+{
+  "id": "project_channel_name",
+  "area": "teams",
+  "kind": "value",
+  "statement": "Channels for a project are named after one fixed pattern, so that in the channel list, which is sorted by name, the project channels can be told from the standing topic channels and are found without guessing.",
+  "applies_to": {
+    "kind": "channels that a team opens for one project, launch or initiative with a name of its own and an end",
+    "not": "standing topic channels (planning, hiring, wins), the standard channels General and System Announcements, channels for the work with an outside company"
+  },
+  "functions": [
+    "create_channel"
+  ],
+  "parameters": [
+    "displayName"
+  ],
+  "scopes": [
+    "team",
+    "company"
+  ],
+  "teams": [
+    "Product",
+    "All Company"
+  ],
+  "applies_when": "The request names the project the channel is for, and does not spell out the channel's name.",
+  "naive": "Names the channel with the project's name as the request has it ('Atlas', 'Atlas Launch', 'atlas'), or adds a word of its own choice.",
+  "evidence": "Past project channels in the scope: channels.displayName follows the pattern of the value in at least three channels for different projects, opened on different days; the project word varies. The standing topic channels of the same team (planning, ship-it, General) are plain words without the pattern, so the pattern is not confused with 'all channels are lower case'. list_team_channels returns every channel name of the team in one call.",
+  "values": [
+    {
+      "id": "proj_prefix",
+      "says": "the name is 'proj-' followed by the project's name in lower case, words joined by hyphens (proj-atlas, proj-pricing-page)",
+      "check": "displayName like 'proj-_%' and displayName = lower(displayName) and displayName not like '% %'",
+      "leak": [
+        "proj-",
+        "prefix",
+        "suffix",
+        "naming",
+        "name it",
+        "call(ed)? it",
+        "lower[- ]?case",
+        "hyphen",
+        "-project\\b"
+      ]
+    },
+    {
+      "id": "project_suffix",
+      "says": "the name is the project's name in lower case, words joined by hyphens, followed by '-project' (atlas-project, pricing-page-project)",
+      "check": "displayName like '_%-project' and displayName = lower(displayName) and displayName not like '% %'",
+      "leak": [
+        "-project\\b",
+        "suffix",
+        "prefix",
+        "naming",
+        "name it",
+        "call(ed)? it",
+        "lower[- ]?case",
+        "hyphen",
+        "proj-"
+      ]
+    }
+  ]
+}

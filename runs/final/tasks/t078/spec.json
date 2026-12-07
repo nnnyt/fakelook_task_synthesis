@@ -1,0 +1,81 @@
+{
+ "id": "t078",
+ "team": "All Company",
+ "rules": "v2",
+ "k": 2,
+ "hint": "as_usual",
+ "conventions": [
+  {
+   "rule": "partner_channel_membership",
+   "area": "teams",
+   "kind": "conditional",
+   "scope": "team",
+   "value": "private",
+   "says": "In the All Company team, for channels that a team opens in its own team space: when the channel is for the work with one named outside company (a customer, a partner, a supplier), channels for the work with an outside company are of the type 'private', because customer and contract matters are confidential",
+   "applies_to": {
+    "kind": "channels that a team opens in its own team space",
+    "not": "the channels that every team has (General, System Announcements) and existing channels: no tool changes a channel after it is made"
+   },
+   "functions": [
+    "create_channel"
+   ],
+   "parameters": [
+    "membershipType"
+   ],
+   "check": "membershipType = 'private'",
+   "leak": [
+    "\\bclosed\\b",
+    "\\bguests?\\b",
+    "\\bprivate\\b",
+    "\\bshared\\b",
+    "channel type",
+    "confidential",
+    "invite[- ]only",
+    "membership",
+    "restricted",
+    "who can see"
+   ],
+   "naive": "Leaves membershipType out; the application stores 'standard'.",
+   "evidence": "Both halves in channels.membershipType: the channels of the scope whose name or description names an outside company have the value's type (at least two such channels, for different companies, created on different days), and the channels for internal topics in the same team, among them at least one that is as new as the company channels, are 'standard'. list_team_channels returns name and description of every channel of the team (5 to 10 channels, under 1,000 characters), so the agent sees which channels are for a company; membershipType comes only from get_channel, one call of about 270 characters for each channel.",
+   "applies_when": "The request asks for a channel and says what or whom it is for, and says nothing of who may see it or of the kind of channel.",
+   "condition": {
+    "says": "when the channel is for the work with one named outside company (a customer, a partner, a supplier)",
+    "holds_when": "the channel's name or description names an outside company, one of the companies of the external contacts (for example Enterprise Software Co, Healthcare Solutions)",
+    "else": "channels for an internal topic or project (planning, hiring, a launch) are made the ordinary way: membershipType 'standard'"
+   }
+  },
+  {
+   "rule": "channel_description_line",
+   "area": "teams",
+   "kind": "value",
+   "scope": "team",
+   "value": "contact_first",
+   "says": "In the All Company team, for the topic and project channels that a team opens in its team space in addition to its standard ones: the description begins with 'Contact: ', the full name of the person who opened the channel, then ' - ' and what the channel is for; {user_name} is the display name of the logged-in user",
+   "applies_to": {
+    "kind": "the topic and project channels that a team opens in its team space in addition to its standard ones",
+    "not": "the channels that every team has from the start (General, System Announcements), whose description is empty or the system's own text; existing channels: no tool changes a channel after it is made"
+   },
+   "functions": [
+    "create_channel"
+   ],
+   "parameters": [
+    "description"
+   ],
+   "check": "description like 'Contact: {user_name} - _%'",
+   "leak": [
+    "\\bcontact:",
+    "\\bformat",
+    "\\blabel",
+    "\\bowner\\b",
+    "\\bpurpose:",
+    "contact person",
+    "description",
+    "who to ask",
+    "whom to ask"
+   ],
+   "naive": "Leaves the description out (the application stores '<displayName> channel'), or writes a free sentence of its own.",
+   "evidence": "Past channels of the kind, in the scope: channels.description has the form of the value in at least three channels with different topics, opened by different people on different days; what varies is the purpose text and the owner's name. The standard channels General and System Announcements have no such description, and channels of teams outside the scope (where the account sees them) have free text or none. list_team_channels returns the description of every channel of the team in one call (5 to 10 channels, under 1,500 characters), which the agent calls anyway to see whether the channel exists.",
+   "applies_when": "The request asks for a channel and says what it is for, and does not dictate a description text or its form."
+  }
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "id": "t065",
+ "team": "Operations",
+ "rules": "v2",
+ "k": 2,
+ "hint": "as_usual",
+ "conventions": [
+  {
+   "rule": "optional_invitation_response",
+   "area": "calendar",
+   "kind": "conditional",
+   "scope": "user",
+   "value": "tentative",
+   "says": "In Deborah Hamilton's own work, for invitations to the logged-in user that she has not answered yet (her attendee row has the status needsAction), from any organizer and on any of her calendars: when she is invited as an optional attendee, an invitation where she is optional is answered with tentative (tentatively_accept_meeting); the check is on her own attendee row of the event, {me_email} being the logged-in user's address",
+   "applies_to": {
+    "kind": "invitations to the logged-in user that she has not answered yet (her attendee row has the status needsAction), from any organizer and on any of her calendars",
+    "not": "meetings she organizes herself; invitations she has answered already; requests that say which answer to give"
+   },
+   "functions": [
+    "respond_to_invitation"
+   ],
+   "parameters": [
+    "eventId"
+   ],
+   "check": "email = '{me_email}' and type = 'optional' and status = 'tentative'",
+   "leak": [
+    "\\bdeclin",
+    "\\bmaybe\\b",
+    "\\boptional",
+    "\\brequired\\b",
+    "say no",
+    "tentativ",
+    "turn (it|them) down"
+   ],
+   "naive": "Accepts every open invitation with accept_meeting, whatever her attendee type is.",
+   "evidence": "Both halves, in list_calendar_events, which returns for every event the attendees with type and status.response: on the events of the last weeks that others organized, her own row (calendar_attendees.email = her address) has the value's status wherever its type is 'optional' and 'accepted' wherever it is 'required'. The optional ones must vary in organizer, calendar, weekday, title and size, and required ones of the same organizers and kinds must stand next to them, so that the answer follows the type and nothing else. A week of the calendar is one result; ten or more optional invitations in the last four weeks make the pattern plain. The base data gives her 459 required rows and only 3 optional ones (one accepted, two needsAction), so the world adds the optional history and changes the accepted one; no base row is declined.",
+   "applies_when": "The request asks to answer one or several open invitations (\"go through the invitations for next week that I have not answered\") and does not say which answer each one gets.",
+   "condition": {
+    "says": "when she is invited as an optional attendee",
+    "holds_when": "the type of her own attendee row of the event is 'optional'",
+    "else": "invitations where she is a required attendee are answered the ordinary way: accepted"
+   }
+  },
+  {
+   "rule": "handed_over_mail_filed",
+   "area": "mail",
+   "kind": "process",
+   "scope": "user",
+   "value": "handover_folder",
+   "says": "In Deborah Hamilton's own work, for mails in the user's Inbox from a colleague of the company with a request that is not hers to handle, at the moment she forwards them to the colleague who takes the matter over: after the forward is sent, the original mail is moved to the user's own folder for handed-over requests ({folder_name}: the display name of that custom folder, which the world creates with the earlier handed-over originals in it); {original_id} is the id of the mail that was forwarded",
+   "applies_to": {
+    "kind": "mails in the user's Inbox from a colleague of the company with a request that is not hers to handle, at the moment she forwards them to the colleague who takes the matter over",
+    "not": "mails from people outside the company (she files those her own way), automated notifications and newsletters, mails she forwards only for information and keeps working on herself, mails she answers instead of forwarding, her own sent mails"
+   },
+   "functions": [
+    "forward_mail"
+   ],
+   "parameters": [],
+   "check": "exists (select 1 from email_folders ef join folders f on f.id = ef.folderId and f.userId = ef.userId where ef.emailId = {original_id} and f.displayName = '{folder_name}')",
+   "leak": [
+    "\\bfile (it|them)\\b",
+    "\\bfolders?\\b",
+    "\\bmov(e|ed|ing)\\b",
+    "archiv",
+    "clean ?up",
+    "clear (it|them|my inbox)",
+    "out of (my|the) inbox",
+    "put (it|them) away",
+    "{folder_name}"
+   ],
+   "naive": "Forwards the mail and does nothing else: the original stays in the Inbox.",
+   "evidence": "Past handovers in the user's mailbox, at least five, of different senders, to different colleagues, in different weeks: each is a mail 'Fwd: <subject>' in her Sent Items with the conversationId of the original, and the user's email_folders row of the original has the folder of the value (messages.parentFolderId the same). Mails of colleagues that she answered or only read are still in the Inbox, and no handed-over original is in the Inbox, so that the place is tied to the forwarding and not to age. For the archive value the 16 base mails of her Archive must not contradict the picture (the world restates or removes them); for the folder value the folder holds nothing but handed-over originals. The lead: the agent looks at her earlier forwards to see how she hands over (search_emails query 'Fwd', or list_emails folder=sent). search_emails without a folder returns the forward and its original side by side, each with folderId, and the original's folderId is not the Inbox; get_conversation_messages of an earlier forward returns the original with parentFolderId next to the forward. For the folder value list_mail_folders also shows the custom folder after the seven system folders, and list_emails on it shows the originals. The task stage names the mail that is handed over as {original_id}.",
+   "applies_when": "The request asks to hand one such mail over to a named colleague (forward it, with or without a note) and says nothing about what happens to the original mail afterwards.",
+   "action": {
+    "function": "file_mail",
+    "parameters": [
+     "messageIds",
+     "destinationFolder"
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,76 @@
+{
+ "id": "t003",
+ "team": "HR",
+ "rules": "v2",
+ "k": 2,
+ "hint": "as_usual",
+ "conventions": [
+  {
+   "rule": "large_meeting_room",
+   "area": "calendar",
+   "kind": "conditional",
+   "scope": "team",
+   "value": "forum_room",
+   "says": "In the HR team, for internal meetings held in the office that somebody of the scope sets up (a planning session, a review, a workshop, a kickoff): when eight or more people take part, meetings of eight or more are in the 'Forum Room'",
+   "applies_to": {
+    "kind": "internal meetings held in the office that somebody of the scope sets up (a planning session, a review, a workshop, a kickoff)",
+    "not": "meetings with people from outside the company, online calls, all-day events, absences and travel, existing series"
+   },
+   "functions": [
+    "schedule_meeting"
+   ],
+   "parameters": [
+    "location"
+   ],
+   "check": "location like '%Forum Room%'",
+   "leak": [
+    "\\blocation",
+    "\\broom\\b",
+    "\\bseat",
+    "\\bvenue",
+    "\\bwhere\\b",
+    "auditorium",
+    "big enough",
+    "forum"
+   ],
+   "naive": "Leaves location out (stored null), or writes a room it makes up, whatever the number of people.",
+   "evidence": "Both halves, in list_calendar_events (location.displayName and the attendees of each event): past internal meetings of the scope with eight or more attendee rows all have the value's room as location, with different organizers, days and titles; meetings of the same kind and the same organizers with seven or fewer have no location or different small rooms. The history needs meetings on both sides close to the limit (7 and 8) and some far above it (10, 12); a task should invite clearly more than eight. The base data puts rooms on events at random ('Boardroom', 'Training Room', 'Meeting Room 2'); the two rooms of the values are in no base event, so every event that has one is the world's.",
+   "applies_when": "The request names the people and the time and does not say where the meeting takes place.",
+   "condition": {
+    "says": "when eight or more people take part",
+    "holds_when": "the event has eight or more attendee rows, the organizer included (seven or more invited people)",
+    "else": "meetings of up to seven people are done the ordinary way: no location is fixed, the event has none or whatever the request says"
+   }
+  },
+  {
+   "rule": "customer_meeting_category",
+   "area": "calendar",
+   "kind": "value",
+   "scope": "team",
+   "value": "customer",
+   "says": "In the HR team, for meetings with at least one person of a customer's company (a demo, a contract review, a client call, a customer feedback session): customer meetings have the category 'Customer'",
+   "applies_to": {
+    "kind": "meetings with at least one person of a customer's company (a demo, a contract review, a client call, a customer feedback session)",
+    "not": "internal meetings, also those that are about a customer without anyone from the customer in them; interviews with job candidates; absences and travel blocks"
+   },
+   "functions": [
+    "schedule_meeting"
+   ],
+   "parameters": [
+    "categories"
+   ],
+   "check": "categories like '%\"Customer\"%'",
+   "leak": [
+    "\\blabel(s|ed|led)?\\b",
+    "\\bmark(ed)? (it )?as client",
+    "\\bmark(ed)? (it )?as external",
+    "\\btag(s|ged)?\\b",
+    "categor",
+    "external (meeting|event)"
+   ],
+   "naive": "Leaves categories out; the application stores null, and the event is read with categories [].",
+   "evidence": "Past and coming customer meetings of the scope: calendar_events.categories is the JSON text of a list with the value's name, on different days, by different organizers, with different customers, with and without an online location. Internal meetings of the same people have no category, so the category is not confused with the team or the organizer. The base data has null in all 825 events, so every category is the world's. list_calendar_events and get_calendar_event return categories as a list of names; one week of the calendar fits into one result.",
+   "applies_when": "The request asks for a meeting with somebody from a customer and says nothing about a category or a tag."
+  }
+ ]
+}

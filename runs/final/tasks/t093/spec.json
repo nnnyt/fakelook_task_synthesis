@@ -1,0 +1,120 @@
+{
+ "id": "t093",
+ "team": "Customer Service",
+ "rules": "v2",
+ "k": 3,
+ "hint": "as_usual",
+ "conventions": [
+  {
+   "rule": "external_executive_department",
+   "area": "contacts",
+   "kind": "conditional",
+   "scope": "company",
+   "value": "key_contact",
+   "says": "In every team, for the contact card of a person who works at an outside company (the cards with department 'External' or the marked form of it): when the outside person is a director or above, the department of an outside director or above is 'Key Contact'",
+   "applies_to": {
+    "kind": "the contact card of a person who works at an outside company (the cards with department 'External' or the marked form of it)",
+    "not": "the cards of CultivaCore colleagues, whose department is their real department (Engineering, Sales) also for directors and VPs, and the employee cards without a department"
+   },
+   "functions": [
+    "add_contact",
+    "edit_contact"
+   ],
+   "parameters": [
+    "department"
+   ],
+   "check": "department = 'Key Contact'",
+   "leak": [
+    "\\bdepartment\\b",
+    "\\bflag(ged)?\\b",
+    "\\bmark(ed)?\\b",
+    "\\bvip\\b",
+    "decision.?maker",
+    "executive",
+    "key account",
+    "key contact",
+    "senior (contact|person|people)"
+   ],
+   "naive": "Leaves department out (stored as NULL on a new card, unchanged on an edit), or copies the plain 'External' of the other outside cards.",
+   "evidence": "contacts.department and contacts.jobTitle of the outside cards: every card whose jobTitle is a director title has the marked department of the value, at several companies; every other outside card (Account Manager, Consultant, Project Manager ...) has plain 'External'; companyName, city and surname vary on both sides, so the mark goes with the title and with nothing else. An agent sees both halves in one call, list_contacts search=<company>, when the company has a director and other staff (the world must give the company of a task at least one director card and three others); list_contacts does not search job titles, so the cards are found by company. For an edit, a past card of a person who became a director shows the same mark.",
+   "applies_when": "The request gives the person's job title (a new card), or says that she has a new title (a change of a card), and says nothing about the department field or about how important she is.",
+   "condition": {
+    "says": "when the outside person is a director or above",
+    "holds_when": "the card's jobTitle contains 'Director', 'VP', 'Vice President', 'Head of' or 'Chief' (in the base data: the 11 cards with 'Sales Director' at 9 outside companies)",
+    "else": "outside contacts with any other job title (managers, consultants, account executives) are done the ordinary way: department 'External'"
+   }
+  },
+  {
+   "rule": "departed_contact_title_mark",
+   "area": "contacts",
+   "kind": "value",
+   "scope": "company",
+   "value": "left_suffix",
+   "says": "In every team, for the contact card of a person at an outside company (department 'External') who has left that company, when the address book is brought up to date about it: the job title gets ' (left)' behind it, as in 'Account Manager (left)', and the card stays ({old_title} is the job title the card had before)",
+   "applies_to": {
+    "kind": "the contact card of a person at an outside company (department 'External') who has left that company, when the address book is brought up to date about it",
+    "not": "outside contacts who change their job inside the same company (the title is simply replaced), CultivaCore colleagues who leave (HR handles their cards), cards that are removed because they were wrong or double"
+   },
+   "functions": [
+    "edit_contact"
+   ],
+   "parameters": [
+    "jobTitle"
+   ],
+   "check": "jobTitle = '{old_title} (left)' and not exists (select 1 from user_contacts u where u.contactId = contacts.id and u.isHidden = 1)",
+   "leak": [
+    "(don'?t|do not|instead of) (delet|remov)",
+    "(keep|leave) (her|his|their|the) (card|contact|entry)",
+    "\\(left\\)",
+    "\\bex-",
+    "\\bformer",
+    "\\bprefix",
+    "\\bsuffix",
+    "job ?title",
+    "mark (her|him|them|it|the card|the contact) as"
+   ],
+   "naive": "Removes the card with delete_contact, or clears or overwrites companyName and jobTitle (for example jobTitle 'Left the company').",
+   "evidence": "contacts.jobTitle of the outside cards: some cards (the world writes them, at five or more different companies, with different old titles) carry the mark of the value around an ordinary title, while companyName, department, mail address and the other fields are still filled as on any card; that the cards exist at all shows that people who left are not removed. Unmarked cards of the same companies have plain titles. An agent sees it with list_contacts search=<the company of the person> when that company has one or two marked cards among the others (the world must see to that: list_contacts does not search job titles), or in the first 50 cards of list_contacts when a few of them are marked. get_contact and search_people return jobTitle too.",
+   "applies_when": "The request says that the person has left her company (or no longer works there) and asks to bring the address book up to date, without saying what to do with the card."
+  },
+  {
+   "rule": "review_preread_mail",
+   "area": "calendar",
+   "kind": "process",
+   "scope": "company",
+   "value": "preread_to_attendees",
+   "says": "In every team, for review meetings on the team's own work that the logged-in user or a team member organizes: a design review, a roadmap review, a go-to-market review, a launch or post-launch review: a mail with the subject 'Pre-read: ' and the title of the review {item_title} goes to every invited attendee ({attendee_email}; the task stage repeats the condition for each attendee)",
+   "applies_to": {
+    "kind": "review meetings on the team's own work that the logged-in user or a team member organizes: a design review, a roadmap review, a go-to-market review, a launch or post-launch review",
+    "not": "standups, syncs and planning meetings; one-to-one meetings; meetings with customers; trainings; contract reviews with a customer"
+   },
+   "functions": [
+    "schedule_meeting"
+   ],
+   "parameters": [],
+   "check": "exists (select 1 from messages m where m.isDraft = 0 and m.subject like 'Pre-read: %{item_title}%' and m.toRecipients like '%{attendee_email}%')",
+   "leak": [
+    "\\bagenda",
+    "\\bcc\\b",
+    "\\bcop(y|ied) ",
+    "\\be-?mail",
+    "\\bmail (to|out|them|the)",
+    "material",
+    "pre-?read",
+    "review log",
+    "send (out|them|everyone|everybody)"
+   ],
+   "naive": "Creates the event and sends nothing; the only mail is the invitation that the application writes itself ('Meeting Invitation: <title>').",
+   "evidence": "Every past review of the kind in the scope was followed, within minutes of its creation, by a mail of the organizer whose subject is the value's prefix and the title of the review; other kinds of meeting have none. The lead: the body of every such review ends with the same line ('Pre-read sent by mail - please read it before the session.' or 'Agenda sent by mail.'), which list_calendar_events returns in body.content. The mails of reviews that the logged-in user organized are in her Sent Items, those of her colleagues' reviews in her Inbox (she is an attendee): search_emails with the prefix as query finds them all (about 1,050 characters each), view_email shows cc. What stays the same: the prefix, that every attendee is in 'to', and for agenda_cc the person in cc. What varies: the review, its day, its attendees, its organizer. The invitation mails of the application ('Meeting Invitation: ...') are there too and must not be taken for the convention.",
+   "applies_when": "The request asks to set up a review with named people and says nothing about a mail, an agenda or material.",
+   "action": {
+    "function": "send_mail",
+    "parameters": [
+     "to",
+     "subject",
+     "cc"
+    ]
+   }
+  }
+ ]
+}

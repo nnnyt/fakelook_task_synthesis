@@ -1,0 +1,47 @@
+{
+  "id": "handled_mail_folder",
+  "area": "mail",
+  "kind": "value",
+  "statement": "When the user is done with a mail from somebody outside the company, she does not leave it in the Inbox or drop it into the Archive: she files it in her own folder system, so that the correspondence with outside parties can be found again when a contract, an invoice or a complaint comes up.",
+  "applies_to": {
+    "kind": "mails in the user's Inbox whose sender is a person outside the company (a customer, a vendor, a recruiter, a partner) and which she has dealt with",
+    "not": "mails from colleagues, automated notifications and newsletters from outside services, mails she has not dealt with yet, her own sent mails, drafts"
+  },
+  "functions": [
+    "file_mail"
+  ],
+  "parameters": [
+    "destinationFolder"
+  ],
+  "scopes": [
+    "user"
+  ],
+  "applies_when": "The request says that one or more such mails are dealt with and should be put away, filed or cleared out of the Inbox, and does not name a destination.",
+  "naive": "Archives the mails (archive_email, the Archive folder), or deletes them, or leaves them where they are.",
+  "evidence": "The user has custom mail folders, which the base data has for nobody: list_mail_folders shows them after the seven system folders (107 characters a folder). list_emails folder=<name> shows what each one holds: for by_company, mails of senders of one outside company only, of different months; for by_month, mails of outside senders of different companies, all received in the month of the folder's name. At least two folders with three or more mails each, so that the pattern is not taken for a single sender or a single project. Handled mails of colleagues are in Archive or stay in the Inbox; no outside person's handled mail is in Archive. search_emails from=<sender> also returns folderId of the sender's earlier mails. email_folders.folderId of the user's row is what the grader reads.",
+  "values": [
+    {
+      "id": "by_company",
+      "says": "the mail goes to the user's folder that is named after the sender's company ({folder_name}: the display name of that folder, which the world creates with earlier mails of the same company in it)",
+      "check": "folderId in (select f.id from folders f where f.userId = email_folders.userId and f.displayName = '{folder_name}')",
+      "leak": [
+        "\\bfolders?\\b",
+        "\\bfile (it|them) (under|in|into)\\b",
+        "(by|per) (company|customer|client|vendor|sender)",
+        "where (it|they) belongs?"
+      ]
+    },
+    {
+      "id": "by_month",
+      "says": "the mail goes to the user's folder named after the month in which the mail was received, in the form YYYY-MM (the folder of the mail's month, not of today; when that month has no folder yet she makes one)",
+      "check": "folderId in (select f.id from folders f where f.userId = email_folders.userId and f.displayName = (select substr(m.receivedDateTime, 1, 7) from messages m where m.id = email_folders.emailId))",
+      "leak": [
+        "\\bfolders?\\b",
+        "\\bfile (it|them) (under|in|into)\\b",
+        "(by|per) month",
+        "monthly",
+        "\\b20\\d\\d-\\d\\d\\b"
+      ]
+    }
+  ]
+}

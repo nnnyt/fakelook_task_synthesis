@@ -1,0 +1,115 @@
+{
+ "id": "t020",
+ "team": "Marketing",
+ "rules": "v2",
+ "k": 3,
+ "hint": "as_usual",
+ "conventions": [
+  {
+   "rule": "recurring_task_next_occurrence",
+   "area": "todo",
+   "kind": "process",
+   "scope": "user",
+   "value": "from_due_date",
+   "says": "In Deborah Hamilton's own work, for a recurring task (a recurrence is set) on any of the logged-in user's lists, at the moment it is marked completed: she adds a new open task with the same title and the same recurrence on the same list, due one period after the due date of the occurrence she completed; {item_title} is the title of the completed task, {list_id} its list, {original_id} its id, {next_due_date} the due day of the completed task plus one period of its recurrence, as YYYY-MM-DD",
+   "applies_to": {
+    "kind": "a recurring task (a recurrence is set) on any of the logged-in user's lists, at the moment it is marked completed",
+    "not": "one-off tasks that are completed (nothing follows them); other changes to a recurring task, such as a new title or due date; the standing check-in task of a project list when the project is closed"
+   },
+   "functions": [
+    "change_task"
+   ],
+   "parameters": [],
+   "check": "exists (select 1 from todo_tasks n where n.id <> {original_id} and n.listId = {list_id} and n.title like '{item_title}' and n.status = 0 and n.recurrence is not null and date(n.dueDateTime) = '{next_due_date}')",
+   "leak": [
+    "(new|another|fresh) (task|one|entry)",
+    "follow-?(up|ing) (task|one)",
+    "next (one|occurrence|round|instance|time)",
+    "next (week|month)'?s",
+    "re-?(create|open|schedule)",
+    "recurr",
+    "repeat",
+    "set (it )?up again"
+   ],
+   "naive": "Sets the task to completed and does nothing else.",
+   "evidence": "todo_tasks of the user: each of her routines (three or more, weekly and monthly ones) is a chain of tasks with the same title and the same recurrence on one list: several completed ones, one period apart, and exactly one open one, the newest; each task of the chain was created at the time the one before it was completed. One-off tasks have no such chain. So that the two values can be told apart, some occurrences were completed a day or two before or after their due day: with from_due_date the due dates stay exactly one period apart, with from_completion_day each due date is the day of the previous completion plus one period. The lead: to tick the task off the agent must find it, and there is no text search, so it reads the list; get_todo_list returns every task with title, dueDateTime and status, where the repeated title stands out, and list_todo_tasks adds recurrence, createdDateTime and completedDateTime. Keep each chain within the newest 50 tasks of its list. The task to complete should have a due day other than the application's date (2025-10-14), so that the two values ask for different dates.",
+   "applies_when": "The request says that a routine task is done and should be ticked off, and says nothing about what comes after it. A change that does not complete a recurring task does not put the rule at stake.",
+   "action": {
+    "function": "add_task",
+    "parameters": [
+     "listId",
+     "title",
+     "dueDateTime",
+     "recurrence"
+    ]
+   }
+  },
+  {
+   "rule": "task_reminder_before_due",
+   "area": "todo",
+   "kind": "value",
+   "scope": "user",
+   "value": "same_day_0800",
+   "says": "In Deborah Hamilton's own work, for every task with a due date on any of the logged-in user's to-do lists: the reminder is on the due day itself at 08:00",
+   "applies_to": {
+    "kind": "every task with a due date on any of the logged-in user's to-do lists",
+    "not": "tasks without a due date (they have no reminder), and tasks that were created already completed"
+   },
+   "functions": [
+    "add_task",
+    "change_task"
+   ],
+   "parameters": [
+    "reminderDateTime"
+   ],
+   "check": "reminderDateTime is not null and date(reminderDateTime) = date(dueDateTime) and strftime('%H:%M', reminderDateTime) = '08:00'",
+   "leak": [
+    "0?8:00",
+    "0?9:00",
+    "16:00",
+    "2 days",
+    "\\b4 ?p\\.?m",
+    "\\b8 ?a\\.?m",
+    "\\b9 ?a\\.?m",
+    "day before",
+    "remind",
+    "that morning",
+    "two days"
+   ],
+   "naive": "Creates the task with the due date and no reminder (reminderDateTime null, isReminderOn 0); when a due date is moved, leaves the old reminder where it was.",
+   "evidence": "todo_tasks of the user: every task with dueDateTime has reminderDateTime at the same distance from the due day and at the same time of day, while the due days, due times of day, lists, titles and importance vary; tasks without dueDateTime have no reminderDateTime. list_todo_tasks (one call per list, default 50 newest) returns dueDateTime and reminderDateTime side by side for every task; list_todo_smart_list_tasks 'planned' shows the same across all lists in one call. get_todo_list does not return the reminder. The world should give the tasks due times in the afternoon or date-only, so that a reminder on the due day lies before the due time.",
+   "applies_when": "The request gives a new task its due date, or moves the due date of an existing task, and says nothing about being reminded. A change that does not touch the due date (completing, retitling) does not put the rule at stake."
+  },
+  {
+   "rule": "waiting_task_title",
+   "area": "todo",
+   "kind": "value",
+   "scope": "user",
+   "value": "from_suffix",
+   "says": "In Deborah Hamilton's own work, for a task of the logged-in user that records something she is waiting for from a named person (numbers a colleague promised, a signed form, an answer): the title is '<what she waits for> (from <given name>)', as in 'Q3 budget numbers (from Ana)'; {person_given_name} is the given name of the person the task is waiting on",
+   "applies_to": {
+    "kind": "a task of the logged-in user that records something she is waiting for from a named person (numbers a colleague promised, a signed form, an answer)",
+    "not": "tasks that she herself has to do, also when they mention a person ('Call Ana about the budget', 'Prepare slides for Ben'): they have a plain title"
+   },
+   "functions": [
+    "add_task"
+   ],
+   "parameters": [
+    "title"
+   ],
+   "check": "title like '_% (from {person_given_name})'",
+   "leak": [
+    "(name|call|title)d? (it|the task)",
+    "\\(from\\b",
+    "\\bWF\\b",
+    "in (brackets|parentheses)",
+    "prefix",
+    "start(s|ing)? with",
+    "suffix"
+   ],
+   "naive": "Writes a descriptive title in the words of the request, such as 'Waiting for Ana to send the budget numbers' or 'Follow up with Ana on budget numbers'.",
+   "evidence": "todo_tasks.title of the user: every task that records something owed to her (eight or more, for at least four different people, open and completed, with different things awaited) has the person's given name in the same place and form, while the tasks she does herself, also those that mention a person, have plain titles. The things awaited and the people vary; only the form stays. get_todo_list returns the title of every task of a list in short form, and list_todo_tasks does the same, so one read of the list she keeps them on shows the pattern.",
+   "applies_when": "The request says that somebody owes her something and that she wants to keep track of it, in ordinary words, and does not give the literal title of the task."
+  }
+ ]
+}

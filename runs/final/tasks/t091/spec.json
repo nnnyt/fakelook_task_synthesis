@@ -1,0 +1,108 @@
+{
+ "id": "t091",
+ "team": "Operations",
+ "rules": "v2",
+ "k": 3,
+ "hint": "as_usual",
+ "conventions": [
+  {
+   "rule": "handled_mail_folder",
+   "area": "mail",
+   "kind": "value",
+   "scope": "user",
+   "value": "by_company",
+   "says": "In Deborah Hamilton's own work, for mails in the user's Inbox whose sender is a person outside the company (a customer, a vendor, a recruiter, a partner) and which she has dealt with: the mail goes to the user's folder that is named after the sender's company ({folder_name}: the display name of that folder, which the world creates with earlier mails of the same company in it)",
+   "applies_to": {
+    "kind": "mails in the user's Inbox whose sender is a person outside the company (a customer, a vendor, a recruiter, a partner) and which she has dealt with",
+    "not": "mails from colleagues, automated notifications and newsletters from outside services, mails she has not dealt with yet, her own sent mails, drafts"
+   },
+   "functions": [
+    "file_mail"
+   ],
+   "parameters": [
+    "destinationFolder"
+   ],
+   "check": "folderId in (select f.id from folders f where f.userId = email_folders.userId and f.displayName = '{folder_name}')",
+   "leak": [
+    "(by|per) (company|customer|client|vendor|sender)",
+    "(by|per) month",
+    "\\b20\\d\\d-\\d\\d\\b",
+    "\\bfile (it|them) (under|in|into)\\b",
+    "\\bfolders?\\b",
+    "monthly",
+    "where (it|they) belongs?"
+   ],
+   "naive": "Archives the mails (archive_email, the Archive folder), or deletes them, or leaves them where they are.",
+   "evidence": "The user has custom mail folders, which the base data has for nobody: list_mail_folders shows them after the seven system folders (107 characters a folder). list_emails folder=<name> shows what each one holds: for by_company, mails of senders of one outside company only, of different months; for by_month, mails of outside senders of different companies, all received in the month of the folder's name. At least two folders with three or more mails each, so that the pattern is not taken for a single sender or a single project. Handled mails of colleagues are in Archive or stay in the Inbox; no outside person's handled mail is in Archive. search_emails from=<sender> also returns folderId of the sender's earlier mails. email_folders.folderId of the user's row is what the grader reads.",
+   "applies_when": "The request says that one or more such mails are dealt with and should be put away, filed or cleared out of the Inbox, and does not name a destination."
+  },
+  {
+   "rule": "status_mail_subject",
+   "area": "mail",
+   "kind": "value",
+   "scope": "team",
+   "value": "pipe_suffix",
+   "says": "In the Operations team, for a new mail in which a member of the team reports the status of one project or feature to its stakeholders (the periodic status update of the project): the subject is the name of the project followed by ' | Status'",
+   "applies_to": {
+    "kind": "a new mail in which a member of the team reports the status of one project or feature to its stakeholders (the periodic status update of the project)",
+    "not": "replies and forwards (they keep the subject of the thread), questions or requests about a project, announcements of a release, mails about several projects at once, automated dashboard and tracker notifications"
+   },
+   "functions": [
+    "send_mail"
+   ],
+   "parameters": [
+    "subject"
+   ],
+   "check": "subject like '% | Status'",
+   "leak": [
+    "(date|day) in the subject",
+    "\\[status\\]",
+    "\\b(prefix|suffix|tag)\\b",
+    "\\d{4}-\\d{2}-\\d{2}",
+    "\\| ?status",
+    "subject (line|should|must|starts|begins|ends)",
+    "usual (subject|format|way)"
+   ],
+   "naive": "Writes a free subject such as 'Status update: <project>' or 'Status update - <project>', as the base data has it.",
+   "evidence": "Past status mails of the kind, sent by members of the scope: messages.subject has the pattern of the value in every one, for at least three different projects, senders and weeks, so that only the pattern stays the same. Status-like mails outside the scope keep the free form 'Status update - <project>'. The world must restate or remove the base mails of the scope whose subject starts with 'Status update' (about 10 by the logged-in user). An agent sees the subjects in one call: list_emails folder=sent, or search_emails query='status' (both return subject, sender and date; about 1,050 characters a mail).",
+   "applies_when": "The request names the project and the recipients and says what to report, but does not give the wording of the subject."
+  },
+  {
+   "rule": "broad_mail_importance",
+   "area": "mail",
+   "kind": "conditional",
+   "scope": "user",
+   "value": "low",
+   "says": "In Deborah Hamilton's own work, for new mails that a member of the scope sends (not drafts kept for later): when the mail is addressed to six or more people, mails to six or more people are sent with importance low",
+   "applies_to": {
+    "kind": "new mails that a member of the scope sends (not drafts kept for later)",
+    "not": "replies and forwards (the tools cannot set their importance), calendar invitations and other mails that the application writes itself"
+   },
+   "functions": [
+    "send_mail"
+   ],
+   "parameters": [
+    "importance"
+   ],
+   "check": "importance = 'low'",
+   "leak": [
+    "\\bFYI\\b",
+    "\\bcritical\\b",
+    "\\bflag(ged)? (it |this )?as\\b",
+    "\\burgent",
+    "importance",
+    "low[- ]key",
+    "must[- ]read",
+    "priorit"
+   ],
+   "naive": "Leaves importance out; the application stores 'normal'.",
+   "evidence": "Both halves in one list: list_emails folder=sent returns toRecipients and importance of every mail (pages of 50; a mail to many people is 2,000 to 6,000 characters). Mails of the scope to six or more people, on different subjects and of different sizes (7, 12, 30 recipients): messages.importance has the value in every one. Mails of the same senders to one to five people: normal (a few high ones on urgent matters may stay, so that the value is tied to the number of recipients and not to the sender). The base data has about 20 mails of the logged-in user to seven or more people, all 'normal': the world sets them to the value. Broad mails of senders outside the scope stay normal.",
+   "applies_when": "The request names the people or the group the mail goes to (six or more people, for example every member of a team) and what it says, and says nothing about importance or urgency.",
+   "condition": {
+    "says": "when the mail is addressed to six or more people",
+    "holds_when": "toRecipients has six or more addresses (json_array_length(toRecipients) >= 6)",
+    "else": "mails to five people or fewer are done the ordinary way: importance normal, unless the matter itself is urgent"
+   }
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+{
+ "id": "t031",
+ "team": "HR",
+ "rules": "v2",
+ "k": 2,
+ "hint": "as_usual",
+ "conventions": [
+  {
+   "rule": "project_list_name_prefix",
+   "area": "todo",
+   "kind": "value",
+   "scope": "user",
+   "value": "year_month",
+   "says": "In Deborah Hamilton's own work, for a to-do list of the logged-in user that holds the tasks of one project or initiative (a launch, a migration, a customer rollout): the name starts with the year and month, as in '2025-10 Onboarding revamp'; {period_prefix} is the prefix the list must carry ('2025-10' for a list opened now, the list's old prefix on a rename)",
+   "applies_to": {
+    "kind": "a to-do list of the logged-in user that holds the tasks of one project or initiative (a launch, a migration, a customer rollout)",
+    "not": "her standing lists that belong to no project (the default list 'Tasks', lists such as 'Errands', 'Reading', 'Someday'): they have a plain name"
+   },
+   "functions": [
+    "make_list",
+    "rename_list"
+   ],
+   "parameters": [
+    "displayName"
+   ],
+   "check": "displayName glob '20[0-9][0-9]-[01][0-9] ?*' and displayName like '{period_prefix} %'",
+   "leak": [
+    "20\\d\\d-\\d\\d(?!-?\\d)",
+    "\\bQ[1-4]\\b",
+    "prefix",
+    "quarter",
+    "start(s|ing)? with",
+    "year and month"
+   ],
+   "naive": "Names the list with the project's name alone, as the request says it; on a rename, replaces the whole name with the new project name and loses the prefix.",
+   "evidence": "todo_task_lists of the user: every project list has displayName = <period prefix> + space + <project name>, with different periods and different projects (at least five lists over three or more periods), and the prefix agrees with the time the list was started; the standing lists have no prefix, which shows that the prefix belongs to projects. list_todo_lists returns all names in one small result (185 characters a list). For a new list the period is that of the application's date, 2025-10-14; for a rename the list keeps the prefix it has.",
+   "applies_when": "The request names the project the list is for (or the project's new name, for a rename) and does not give the literal name of the list."
+  },
+  {
+   "rule": "project_list_standing_review",
+   "area": "todo",
+   "kind": "process",
+   "scope": "user",
+   "value": "weekly_review",
+   "says": "In Deborah Hamilton's own work, for a new to-do list of the logged-in user that holds the tasks of one project or initiative: the new list gets a task titled 'Weekly review' with recurrence weekly; {item_title} is the name of the new list",
+   "applies_to": {
+    "kind": "a new to-do list of the logged-in user that holds the tasks of one project or initiative",
+    "not": "her standing lists that belong to no project (the default list 'Tasks', 'Errands', 'Reading'): they have no check-in task; renaming a list"
+   },
+   "functions": [
+    "make_list"
+   ],
+   "parameters": [],
+   "check": "exists (select 1 from todo_tasks t join todo_task_lists l on l.id = t.listId where l.displayName like '%{item_title}%' and t.title like 'Weekly review%' and t.recurrence like '%FREQ=WEEKLY%' and t.recurrence not like '%BYDAY%')",
+   "leak": [
+    "check-?in",
+    "every month",
+    "every week",
+    "monthly",
+    "recurr",
+    "review",
+    "standing task",
+    "status report",
+    "weekly"
+   ],
+   "naive": "Creates the list, adds the tasks the request names if any, and does nothing else.",
+   "evidence": "Every past project list of the user holds one open task with the same title and the same recurrence, created at the same time as the list (it is the oldest task of the list), next to project tasks that differ from list to list; the standing lists hold no such task. The lead: asked for a new project list, an agent looks at the lists she has (list_todo_lists) and opens one or two of the same kind; get_todo_list returns every task of a list in short form with its title, so the same title on each project list is met at once, and list_todo_tasks on the list (sortBy createdDateTime asc) shows its recurrence as an RRULE. Keep the project lists short (under 30 tasks), so the task is not lost among them.",
+   "applies_when": "The request asks for a list for a project, with or without first tasks of the project, and does not speak of a review, check-in or recurring task.",
+   "action": {
+    "function": "add_task",
+    "parameters": [
+     "listId",
+     "title",
+     "recurrence"
+    ]
+   }
+  }
+ ]
+}

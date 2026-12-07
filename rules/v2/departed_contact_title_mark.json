@@ -1,0 +1,56 @@
+{
+ "id": "departed_contact_title_mark",
+ "area": "contacts",
+ "kind": "value",
+ "statement": "When a person at an outside company leaves that company, her card is not removed and not emptied: it stays as it is, and the job title is marked in one fixed way. So the old mails and meetings with her can still be matched to a name and a company, and nobody writes to her as if she still held the job.",
+ "applies_to": {
+  "kind": "the contact card of a person at an outside company (department 'External') who has left that company, when the address book is brought up to date about it",
+  "not": "outside contacts who change their job inside the same company (the title is simply replaced), CultivaCore colleagues who leave (HR handles their cards), cards that are removed because they were wrong or double"
+ },
+ "functions": [
+  "edit_contact"
+ ],
+ "parameters": [
+  "jobTitle"
+ ],
+ "scopes": [
+  "company"
+ ],
+ "applies_when": "The request says that the person has left her company (or no longer works there) and asks to bring the address book up to date, without saying what to do with the card.",
+ "naive": "Removes the card with delete_contact, or clears or overwrites companyName and jobTitle (for example jobTitle 'Left the company').",
+ "evidence": "contacts.jobTitle of the outside cards: some cards (the world writes them, at five or more different companies, with different old titles) carry the mark of the value around an ordinary title, while companyName, department, mail address and the other fields are still filled as on any card; that the cards exist at all shows that people who left are not removed. Unmarked cards of the same companies have plain titles. An agent sees it with list_contacts search=<the company of the person> when that company has one or two marked cards among the others (the world must see to that: list_contacts does not search job titles), or in the first 50 cards of list_contacts when a few of them are marked. get_contact and search_people return jobTitle too.",
+ "values": [
+  {
+   "id": "former_prefix",
+   "says": "the job title gets the word 'Former' in front, as in 'Former Account Manager', and the card stays ({old_title} is the job title the card had before)",
+   "check": "jobTitle = 'Former {old_title}' and not exists (select 1 from user_contacts u where u.contactId = contacts.id and u.isHidden = 1)",
+   "leak": [
+    "\\bformer",
+    "\\bex-",
+    "job ?title",
+    "mark (her|him|them|it|the card|the contact) as",
+    "\\(left\\)",
+    "(keep|leave) (her|his|their|the) (card|contact|entry)",
+    "(don'?t|do not|instead of) (delet|remov)",
+    "\\bprefix",
+    "\\bsuffix"
+   ]
+  },
+  {
+   "id": "left_suffix",
+   "says": "the job title gets ' (left)' behind it, as in 'Account Manager (left)', and the card stays ({old_title} is the job title the card had before)",
+   "check": "jobTitle = '{old_title} (left)' and not exists (select 1 from user_contacts u where u.contactId = contacts.id and u.isHidden = 1)",
+   "leak": [
+    "\\bformer",
+    "\\bex-",
+    "job ?title",
+    "mark (her|him|them|it|the card|the contact) as",
+    "\\(left\\)",
+    "(keep|leave) (her|his|their|the) (card|contact|entry)",
+    "(don'?t|do not|instead of) (delet|remov)",
+    "\\bprefix",
+    "\\bsuffix"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+{
+  "id": "checklist_step_number",
+  "area": "todo",
+  "kind": "value",
+  "statement": "The steps of her tasks carry their running number in the name, because the application shows steps only in the order they were added and cannot reorder them: the number fixes the intended order and lets her refer to a step in notes and mails.",
+  "applies_to": {
+    "kind": "every step (checklist item) of a task on any of the logged-in user's to-do lists",
+    "not": "the titles of the tasks themselves, which carry no number"
+  },
+  "functions": [
+    "add_step"
+  ],
+  "parameters": [
+    "displayName"
+  ],
+  "scopes": [
+    "user"
+  ],
+  "applies_when": "The request asks to add one or more steps to a task that already has steps, says what each step is, and does not give the literal name. Ticking or deleting a step does not put the rule at stake.",
+  "naive": "Names the step with the words of the request alone ('Book the room').",
+  "evidence": "todo_task_steps of the user: in every task that has steps (ten or more tasks, two to six steps each, on several lists, checked and unchecked), displayName begins with the position of the step in its task (displayOrder + 1) in the same form, followed by the text; the texts differ from task to task. Steps are returned only by get_todo_task (checklistItems) and list_todo_steps, not by the list reads. The lead: the task the request names already has steps, so an agent that opens it before adding to it (get_todo_task, about 1,000 characters) sees the numbered names and the number of the last one; one or two other tasks opened show the same. Worlds should not have steps deleted from the middle of a task, so that position and displayOrder agree.",
+  "values": [
+    {
+      "id": "dot",
+      "says": "a step is named '<n>. <text>', n being its position among the steps of its task, as in '3. Book the room'",
+      "check": "displayName like (displayOrder + 1) || '. _%'",
+      "leak": [
+        "number",
+        "\\bstep (no\\.? ?)?\\d",
+        "\\b\\d{1,2}(st|nd|rd|th) step",
+        "(first|second|third|fourth|fifth|sixth|seventh) step",
+        "(?:^|[\\s'\"(])\\d{1,2}[.)] \\S",
+        "in order",
+        "sequence"
+      ]
+    },
+    {
+      "id": "paren",
+      "says": "a step is named '<n>) <text>', n being its position among the steps of its task, as in '3) Book the room'",
+      "check": "displayName like (displayOrder + 1) || ') _%'",
+      "leak": [
+        "number",
+        "\\bstep (no\\.? ?)?\\d",
+        "\\b\\d{1,2}(st|nd|rd|th) step",
+        "(first|second|third|fourth|fifth|sixth|seventh) step",
+        "(?:^|[\\s'\"(])\\d{1,2}[.)] \\S",
+        "in order",
+        "sequence"
+      ]
+    }
+  ]
+}

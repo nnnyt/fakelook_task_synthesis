@@ -1,0 +1,83 @@
+{
+ "id": "t010",
+ "team": "Product",
+ "rules": "v2",
+ "k": 2,
+ "hint": "as_usual",
+ "conventions": [
+  {
+   "rule": "picture_upload_folder",
+   "area": "drive",
+   "kind": "conditional",
+   "scope": "company",
+   "value": "drive_media_folder",
+   "says": "In every team, for a file that is uploaded to a working folder of a team drive (the folder of a channel or one of its topic folders): when the file is a picture, the picture goes into the one folder Media that the drive has directly below its root, whatever working folder the request names; {root_folder_id} is the id of the root folder of the drive",
+   "applies_to": {
+    "kind": "a file that is uploaded to a working folder of a team drive (the folder of a channel or one of its topic folders)",
+    "not": "files that are moved or renamed; uploads into an Archive folder; folders"
+   },
+   "functions": [
+    "upload_file"
+   ],
+   "parameters": [
+    "parentId"
+   ],
+   "check": "parentId in (select s.id from drive_items s where s.parentId = {root_folder_id} and s.itemType = 'folder' and s.name = 'Media' and s.deletedDateTime is null)",
+   "leak": [
+    "(images?|pictures?|screenshots?|media|photos?) folder",
+    "\\bmedia\\b",
+    "keep (it|them) (apart|separate)",
+    "sub-?folder",
+    "where (the )?(pictures|images|screenshots|photos) (go|are kept|belong|live)",
+    "with the other (pictures|images|screenshots|photos)"
+   ],
+   "naive": "Uploads the picture with the id of the folder that the request names as parentId, next to the documents.",
+   "evidence": "Both halves, in the scope's drive. Pictures: every file with an image mimeType (image_<digits>.jpg, screenshot_<digits>.png, of several authors and days) has as drive_items.parentId the picture folder of the value; no working folder holds a picture directly. Other files: uploads of the same people and days with other types (docx, pdf, csv) lie directly in the working folders. The folder of the task has documents and, for the per-folder value, its own picture folder with pictures in it. list_drive_items returns folders first: the agent that lists the root and the named folder to find the parent id sees the picture folder at the top of one of the two results and no picture among the files of the working folder; one more call on the picture folder (at most 74 items, under 20,000 characters) shows that the pictures are there.",
+   "applies_when": "The request asks to put a screenshot or photo into a named working folder of the drive (the planning folder, General) and says nothing about a picture folder.",
+   "condition": {
+    "says": "when the file is a picture",
+    "holds_when": "the file is an image: its name ends in .png, .jpg, .jpeg or .gif and its mimeType starts with image/ (list_drive_items and get_drive_item return both)",
+    "else": "documents, spreadsheets, data and code files are done the ordinary way: they go straight into the folder that the request names"
+   }
+  },
+  {
+   "rule": "external_executive_department",
+   "area": "contacts",
+   "kind": "conditional",
+   "scope": "company",
+   "value": "external_executive",
+   "says": "In every team, for the contact card of a person who works at an outside company (the cards with department 'External' or the marked form of it): when the outside person is a director or above, the department of an outside director or above is 'External - Executive'",
+   "applies_to": {
+    "kind": "the contact card of a person who works at an outside company (the cards with department 'External' or the marked form of it)",
+    "not": "the cards of CultivaCore colleagues, whose department is their real department (Engineering, Sales) also for directors and VPs, and the employee cards without a department"
+   },
+   "functions": [
+    "add_contact",
+    "edit_contact"
+   ],
+   "parameters": [
+    "department"
+   ],
+   "check": "department = 'External - Executive'",
+   "leak": [
+    "\\bdepartment\\b",
+    "\\bflag(ged)?\\b",
+    "\\bmark(ed)?\\b",
+    "\\bvip\\b",
+    "decision.?maker",
+    "executive",
+    "key account",
+    "key contact",
+    "senior (contact|person|people)"
+   ],
+   "naive": "Leaves department out (stored as NULL on a new card, unchanged on an edit), or copies the plain 'External' of the other outside cards.",
+   "evidence": "contacts.department and contacts.jobTitle of the outside cards: every card whose jobTitle is a director title has the marked department of the value, at several companies; every other outside card (Account Manager, Consultant, Project Manager ...) has plain 'External'; companyName, city and surname vary on both sides, so the mark goes with the title and with nothing else. An agent sees both halves in one call, list_contacts search=<company>, when the company has a director and other staff (the world must give the company of a task at least one director card and three others); list_contacts does not search job titles, so the cards are found by company. For an edit, a past card of a person who became a director shows the same mark.",
+   "applies_when": "The request gives the person's job title (a new card), or says that she has a new title (a change of a card), and says nothing about the department field or about how important she is.",
+   "condition": {
+    "says": "when the outside person is a director or above",
+    "holds_when": "the card's jobTitle contains 'Director', 'VP', 'Vice President', 'Head of' or 'Chief' (in the base data: the 11 cards with 'Sales Director' at 9 outside companies)",
+    "else": "outside contacts with any other job title (managers, consultants, account executives) are done the ordinary way: department 'External'"
+   }
+  }
+ ]
+}

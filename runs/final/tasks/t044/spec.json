@@ -1,0 +1,83 @@
+{
+ "id": "t044",
+ "team": "Customer Service",
+ "rules": "v2",
+ "k": 2,
+ "hint": "as_usual",
+ "conventions": [
+  {
+   "rule": "external_reply_copy",
+   "area": "mail",
+   "kind": "conditional",
+   "scope": "company",
+   "value": "keeper_bcc",
+   "says": "In every team, for replies that a member of the team writes to a mail in her Inbox (sent at once or saved as a draft): when the mail that is answered came from a person outside the company, the reply has in bcc, not in cc, the colleague who keeps the team's record of outside contacts ({keeper_email}: a real member of the team other than the logged-in user, whom the world names); the outside person does not see the copy",
+   "applies_to": {
+    "kind": "replies that a member of the team writes to a mail in her Inbox (sent at once or saved as a draft)",
+    "not": "new mails that start a thread, forwards, replies to automated notifications and newsletters (noreply addresses)"
+   },
+   "functions": [
+    "reply_to_mail"
+   ],
+   "parameters": [
+    "cc",
+    "bcc"
+   ],
+   "check": "bccRecipients like '%{keeper_email}%' and (ccRecipients is null or ccRecipients not like '%{keeper_email}%')",
+   "leak": [
+    "\\bb?cc\\b",
+    "\\bcop(y|ies|ied)\\b",
+    "blind",
+    "in the loop",
+    "keep .{0,30} (posted|informed)",
+    "loop(ed)? in",
+    "{keeper_name}"
+   ],
+   "naive": "Replies to the sender with cc and bcc left out (stored NULL).",
+   "evidence": "Both halves in the Sent Items of the logged-in user. Replies ('Re: ...') to at least three different outside senders of different companies: messages.ccRecipients (or bccRecipients, by the value) holds the record keeper's address in every one. Replies of the same weeks to colleagues: both columns empty. The record keeper must not be a recipient of the original mails, so that the copy is not taken for a reply to all. The base data has about 24 mails of the logged-in user to outside addresses without cc: the world restates or removes those that are replies. The lead: cc and bcc are returned only by view_email (1,700 characters a mail), so an agent sees the convention when it opens one or two of her earlier replies in the same thread or to the same sender; for the cc value search_emails folder=sent cc=<address> also lists them. The original mails are found with search_emails from=<sender>.",
+   "applies_when": "The request says which mail to answer and what to say, and says nothing about who else should get the reply.",
+   "condition": {
+    "says": "when the mail that is answered came from a person outside the company",
+    "holds_when": "the sender address of the original mail is not of the company's domain (messages.sender_address not like '%@cultivacore.com') and is a person, not a noreply or newsletter address",
+    "else": "replies to colleagues are done the ordinary way: nobody is added in cc or bcc"
+   }
+  },
+  {
+   "rule": "answered_request_flag",
+   "area": "mail",
+   "kind": "process",
+   "scope": "user",
+   "value": "done",
+   "says": "In Deborah Hamilton's own work, for mails in the user's Inbox in which a colleague asks her to review or approve something (a document, a plan, a budget, a position), at the moment she answers them: after the reply is sent, the flag of the request mail is set to complete",
+   "applies_to": {
+    "kind": "mails in the user's Inbox in which a colleague asks her to review or approve something (a document, a plan, a budget, a position), at the moment she answers them",
+    "not": "mails that only inform her, automated notifications, requests she has not answered, replies inside a thread that she started herself, mails from outside the company"
+   },
+   "functions": [
+    "reply_to_mail"
+   ],
+   "parameters": [],
+   "check": "exists (select 1 from messages where id = {original_id} and flagStatus = 'complete')",
+   "leak": [
+    "\\bflag",
+    "close (it|the request) out",
+    "follow[- ]?up list",
+    "keep an eye",
+    "mark\\w* .{0,30}(done|complete|closed)",
+    "mark\\w* .{0,30}(follow|watch|pending)",
+    "remind me",
+    "tick\\w* .{0,15}off"
+   ],
+   "naive": "Sends the reply and does nothing else: the flag of the request mail stays as it was.",
+   "evidence": "Past request mails of the kind in the user's Inbox, from at least four different colleagues, each with her reply ('Re: ...') in the same conversation: messages.flagStatus of the request mail has the value in every one. Request mails that she has not answered yet have the other state (for done: 'flagged' or 'notFlagged'; for watch: 'notFlagged'), and answered mails that are not review or approval requests are 'notFlagged'. The base data has no mail with 'complete' and 11 flagged mails in her mailbox; the world must take care that none of these 11 contradicts the picture. The lead: the flag is on the mails the agent meets anyway. list_emails folder=inbox and search_emails (query 'review', 'approval', or from=<requester>) return flag.flagStatus with every mail, and get_conversation_messages of an earlier request shows the request with its flag next to her reply. The task stage names the request mail of the task as {original_id}.",
+   "applies_when": "The request asks to answer one such request mail (with the decision or the comments) and says nothing about what happens to the request mail afterwards.",
+   "action": {
+    "function": "flag_mail",
+    "parameters": [
+     "messageIds",
+     "flagStatus"
+    ]
+   }
+  }
+ ]
+}

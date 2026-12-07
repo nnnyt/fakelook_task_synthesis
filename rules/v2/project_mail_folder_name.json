@@ -1,0 +1,54 @@
+{
+  "id": "project_mail_folder_name",
+  "area": "mail",
+  "kind": "value",
+  "statement": "The user keeps one mail folder for each project she works on, and she names them in one fixed form, so that the project folders stand together in the folder list and she can tell a project folder from every other folder without opening it.",
+  "applies_to": {
+    "kind": "the mail folders the user makes for a project or an initiative of her own work (a launch, a migration, a study), one folder a project",
+    "not": "the seven system folders; folders for an outside company's correspondence or for a month; folders for handed-over or waiting mails; to-do lists and drive folders of the same project"
+  },
+  "functions": [
+    "make_folder"
+  ],
+  "parameters": [
+    "displayName"
+  ],
+  "scopes": [
+    "user"
+  ],
+  "applies_when": "The request asks for a mail folder for a named project and gives the name of the project, not the name of the folder.",
+  "naive": "Names the folder with the bare name of the project ('Atlas').",
+  "evidence": "The user has custom mail folders for earlier projects, which the base data has for nobody: list_mail_folders returns them after the seven system folders, in the order they were made (107 characters a folder, the whole list in one call). At least four project folders, of projects whose names appear in her mails, each with a few mails of that project in it (list_emails folder=<name>), all with the form of the value in folders.displayName; one or two custom folders that are not for a project (a company, 'Receipts') have plain names, so that the form is tied to projects and not to every folder. For numbered, the numbers run without a gap in the order of creation (01, 02, 03, 04, ...), so that the next one is plain. The agent meets the list anyway: no tool renames or deletes a mail folder and a second folder of the same name is made without an error, so it has every reason to call list_mail_folders before it makes one.",
+  "values": [
+    {
+      "id": "numbered",
+      "says": "the folder name is the next free two-digit running number, a space and the project's name ('05 Atlas' after '04 Harbor'); {next_number} is that number with two digits, which the world fixes by the folders it creates, {project_name} the name of the project in the request",
+      "check": "displayName = '{next_number} {project_name}'",
+      "leak": [
+        "\\b0\\d\\b",
+        "number(ed|ing)?\\b",
+        "prefix",
+        "in (order|sequence)",
+        "\\bnext (free|number)",
+        "like the (other|rest)",
+        "usual (name|naming|way)",
+        "{next_number}"
+      ]
+    },
+    {
+      "id": "proj_prefix",
+      "says": "the folder name is 'Proj - ' followed by the project's name ('Proj - Atlas'); {project_name} is the name of the project in the request",
+      "check": "displayName = 'Proj - {project_name}'",
+      "leak": [
+        "\\bproj\\b",
+        "proj -",
+        "prefix",
+        "number(ed|ing)?\\b",
+        "like the (other|rest)",
+        "usual (name|naming|way)",
+        "call(ed)? it",
+        "name(d)? it"
+      ]
+    }
+  ]
+}

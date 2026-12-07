@@ -1,0 +1,48 @@
+{
+ "id": "t004",
+ "team": "All Company",
+ "rules": "v2",
+ "k": 1,
+ "hint": "as_usual",
+ "conventions": [
+  {
+   "rule": "cancellation_reason_note",
+   "area": "calendar",
+   "kind": "process",
+   "scope": "user",
+   "value": "called_off",
+   "says": "In Deborah Hamilton's own work, for meetings with attendees that somebody of the scope cancels: a team meeting, a review, a call with a customer or partner; single events with a start and an end time: the text of the cancelled meeting {item_title} starts with the line 'Called off: ' and the reason",
+   "applies_to": {
+    "kind": "meetings with attendees that somebody of the scope cancels: a team meeting, a review, a call with a customer or partner; single events with a start and an end time",
+    "not": "events that are deleted instead of cancelled, declined invitations, absences and blocks without attendees, all-day events (the application refuses to update the ones it created), single occurrences of a series"
+   },
+   "functions": [
+    "cancel_meeting"
+   ],
+   "parameters": [],
+   "check": "exists (select 1 from calendar_events e where e.title like 'Canceled:%{item_title}%' and ltrim(e.description, ' ' || char(9) || char(10) || char(13)) like 'Called off: %')",
+   "leak": [
+    "(note|record|state|put|add|write|enter|leave)\\w* (down |in )?(the |a )?(reason|why)",
+    "\\bbody\\b",
+    "\\bnote\\b",
+    "\\bnotes\\b",
+    "annotat",
+    "called off",
+    "description",
+    "for the record",
+    "in the (entry|event|invitation|invite) (itself|text)",
+    "update the (entry|event|invitation|invite|meeting)"
+   ],
+   "naive": "Cancels the event (the application puts 'Canceled: ' before the title and mails the attendees) and leaves its text as it was; at most it passes the reason as the comment of the cancel tool, which no tool and no mail ever shows.",
+   "evidence": "Every past cancelled meeting of the scope (title starts with 'Canceled: ', isCancelled=true in the read tools) has a text whose first line is the value's label followed by a reason, with the old text of the invitation below it when there was one; calendar_events.description starts with the label and bodyHtml holds the same. The reasons, organizers, days and kinds of meeting differ; the label does not. Meetings of the scope that were not cancelled have no such line, and cancelled meetings outside the scope (for scope team: other teams) have their old text only. The lead is the item itself: the agent lists the calendar to find the meeting it has to cancel, and list_calendar_events returns cancelled events with isCancelled=true and their body.content, description and bodyPreview, so the note is read in the same result as the title, without opening anything. The base data has no cancelled event (no title starts with 'Canceled:'), so every one an agent meets is the world's. The world writes at least four of them, two or more in the week of the meeting to cancel or the week before (one week fits one result), on the default calendar or with an attendee row of the logged-in user so that an ordinary listing returns them, and sets showAs 'free' on them as the application does. Not probed by stage 1: update_calendar_event on an event that is already cancelled; the same row is updated, so it is expected to work, and writing the note first and cancelling second gives the same row. The check reads description, where the application stores the text of an update with the tags removed. {item_title} is the title of the meeting before it was cancelled.",
+   "applies_when": "The request asks to cancel a meeting and mentions in passing why (somebody is ill, the customer postponed, the topic is settled), and does not ask to write anything into the entry.",
+   "action": {
+    "function": "change_meeting",
+    "parameters": [
+     "eventId",
+     "body"
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "id": "t089",
+ "team": "Product",
+ "rules": "v2",
+ "k": 1,
+ "hint": "as_usual",
+ "conventions": [
+  {
+   "rule": "edited_message_marker",
+   "area": "teams",
+   "kind": "value",
+   "scope": "company",
+   "value": "edit_prefix",
+   "says": "In every team, for channel messages whose content is corrected after posting (a wrong date, figure, name or link is replaced), in any channel of the scope: the corrected text begins with 'EDIT: ' and then the whole new text",
+   "applies_to": {
+    "kind": "channel messages whose content is corrected after posting (a wrong date, figure, name or link is replaced), in any channel of the scope",
+    "not": "new messages and replies, which carry no marker; messages that are deleted instead of corrected; chat messages"
+   },
+   "functions": [
+    "edit_channel_message"
+   ],
+   "parameters": [
+    "content"
+   ],
+   "check": "bodyContent like 'EDIT: %' and lastModifiedDateTime is not null",
+   "leak": [
+    "\\[corrected\\]",
+    "\\bEDIT:",
+    "\\bflag",
+    "\\bmark",
+    "\\bnote that",
+    "label",
+    "prefix"
+   ],
+   "naive": "Replaces the text with the corrected text and nothing else, so the message looks as if it had always said that.",
+   "evidence": "Past corrected messages in the scope: channel_messages.bodyContent begins with the marker of the value and lastModifiedDateTime is later than createdDateTime; sender, channel and the text after the marker vary. Messages that were never edited (lastModifiedDateTime NULL) have no marker. The marker stands at the start, so get_channel_messages shows it in 'preview' (the first 100 characters) of the newest 50 messages of the channel; get_channel_message confirms the edit by lastModifiedDateTime. The corrected precedents must be among the newest 50 of a channel the agent reads while it looks for the message to correct, best the same channel.",
+   "applies_when": "The request names the message and what is wrong in it or what it should say, and says nothing of marking the change."
+  }
+ ]
+}

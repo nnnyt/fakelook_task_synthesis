@@ -1,0 +1,82 @@
+{
+ "id": "t095",
+ "team": "Product",
+ "rules": "v2",
+ "k": 2,
+ "hint": "as_usual",
+ "conventions": [
+  {
+   "rule": "company_post_team_mark",
+   "area": "teams",
+   "kind": "conditional",
+   "scope": "company",
+   "value": "signoff",
+   "says": "In every team, for first-level channel posts written by a person: a question, a piece of news, a request: when the post goes into a channel of the company-wide team (All Company) instead of the team's own channels, the text ends with a sign-off of the form ' -- <first name>, <team>' ('... -- Deborah, Product'); {user_first_name} is the first name of the logged-in user and {team_name} the name of her own team",
+   "applies_to": {
+    "kind": "first-level channel posts written by a person: a question, a piece of news, a request",
+    "not": "replies in a thread, the System Bot's posts, chat messages, mails"
+   },
+   "functions": [
+    "post_channel_message"
+   ],
+   "parameters": [
+    "message"
+   ],
+   "check": "bodyContent like '_% -- {user_first_name}, {team_name}'",
+   "leak": [
+    "\\bsign (it|the)\\b",
+    "end (it|the message) with",
+    "on behalf of",
+    "prefix",
+    "say (who|which team)",
+    "sign(ed)?[- ]?off",
+    "signature",
+    "speaking for",
+    "start (it|the message) with",
+    "which team (is|it)"
+   ],
+   "naive": "Posts the text as the request gives it, without naming the team.",
+   "evidence": "Both halves in channel_messages.bodyContent. First-level posts of the scope's people in All Company channels (General, Announcements, wins, random) carry the mark of the value with the writer's own team: at least four posts of different writers on different days, at least two of them by members of the logged-in user's team; in the scope 'company' also posts of other teams' members with their team's name. Posts of the same people in their own team's channels (Product: General, planning) in the same days have no mark, and replies in All Company threads have none. For team_prefix the mark is at the start and shows in 'preview' of get_channel_messages; for signoff the precedents are shorter than 100 characters so that the end shows in the preview too (get_channel_message returns the whole text otherwise). The precedents must be among the newest 50 of the channel the task posts in (All Company General reaches back to 2025-09-19, Announcements and wins for months). The agent learns the writers' team from list_team_members of its own team.",
+   "applies_when": "The request says what to tell or ask and whom (the whole company, everybody, or a company-wide channel by name), and does not dictate the wording of the message's beginning or end.",
+   "condition": {
+    "says": "when the post goes into a channel of the company-wide team (All Company) instead of the team's own channels",
+    "holds_when": "the message's teamId is the id of the team All Company ({company_team_id}) and replyToId is NULL",
+    "else": "posts in the channels of the writer's own team are written the ordinary way: the text as it is, with no team mark"
+   }
+  },
+  {
+   "rule": "status_note_thread",
+   "area": "teams",
+   "kind": "value",
+   "scope": "team",
+   "value": "own_thread",
+   "says": "In the Product team, for the short status notes that the members of a team post for the team each week (what was finished, what comes next, what blocks), in the team's own channels: every member keeps one running thread of her own: her first note is a first-level post that begins 'Status - ' and her name, and each later note is a reply to that first post; {thread_id} is the id of the logged-in user's own first post in the channel {channel_id}",
+   "applies_to": {
+    "kind": "the short status notes that the members of a team post for the team each week (what was finished, what comes next, what blocks), in the team's own channels",
+    "not": "announcements, questions, ship notes and ordinary chat, which are posted as before; status mails; posts in the company-wide team"
+   },
+   "functions": [
+    "post_channel_message"
+   ],
+   "parameters": [
+    "replyToId"
+   ],
+   "check": "replyToId = {thread_id} and channelId = {channel_id}",
+   "leak": [
+    "\\blead'?s? post",
+    "\\brepl(y|ies)\\b",
+    "as always",
+    "as usual",
+    "my (own|last|earlier|first) (post|note)",
+    "running",
+    "same place",
+    "status week",
+    "thread",
+    "under (the|her|his|my)\\b"
+   ],
+   "naive": "Posts the note as a new first-level message (replyToId NULL) in the team's General or planning channel.",
+   "evidence": "Past status notes in the scope: channel_messages.replyToId of each note is the id of the thread's first message as the value says; the senders, the days and the texts vary, and the notes begin alike enough ('Status: ...', 'This week: ...') to be recognised in the preview. Other messages of the same channel are first-level posts or replies to other threads. get_channel_messages returns replyToId and from for the newest 50 messages of the channel; at least three notes of the last two weeks before 2025-10-14, of different members and (for own_thread) at least one earlier note of the logged-in user, must be among them. The thread's first message may be older than the newest 50: the agent has its id from replyToId and reads it with get_channel_message.",
+   "applies_when": "The request asks to post the user's status note or weekly update for the team and gives its content; it does not say where in the channel it goes."
+  }
+ ]
+}

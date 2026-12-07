@@ -1,0 +1,75 @@
+{
+ "id": "t040",
+ "team": "All Company",
+ "rules": "v2",
+ "k": 2,
+ "hint": "as_usual",
+ "conventions": [
+  {
+   "rule": "project_channel_name",
+   "area": "teams",
+   "kind": "value",
+   "scope": "company",
+   "value": "project_suffix",
+   "says": "In every team, for channels that a team opens for one project, launch or initiative with a name of its own and an end: the name is the project's name in lower case, words joined by hyphens, followed by '-project' (atlas-project, pricing-page-project)",
+   "applies_to": {
+    "kind": "channels that a team opens for one project, launch or initiative with a name of its own and an end",
+    "not": "standing topic channels (planning, hiring, wins), the standard channels General and System Announcements, channels for the work with an outside company"
+   },
+   "functions": [
+    "create_channel"
+   ],
+   "parameters": [
+    "displayName"
+   ],
+   "check": "displayName like '_%-project' and displayName = lower(displayName) and displayName not like '% %'",
+   "leak": [
+    "-project\\b",
+    "call(ed)? it",
+    "hyphen",
+    "lower[- ]?case",
+    "name it",
+    "naming",
+    "prefix",
+    "proj-",
+    "suffix"
+   ],
+   "naive": "Names the channel with the project's name as the request has it ('Atlas', 'Atlas Launch', 'atlas'), or adds a word of its own choice.",
+   "evidence": "Past project channels in the scope: channels.displayName follows the pattern of the value in at least three channels for different projects, opened on different days; the project word varies. The standing topic channels of the same team (planning, ship-it, General) are plain words without the pattern, so the pattern is not confused with 'all channels are lower case'. list_team_channels returns every channel name of the team in one call.",
+   "applies_when": "The request names the project the channel is for, and does not spell out the channel's name."
+  },
+  {
+   "rule": "channel_description_line",
+   "area": "teams",
+   "kind": "value",
+   "scope": "company",
+   "value": "contact_first",
+   "says": "In every team, for the topic and project channels that a team opens in its team space in addition to its standard ones: the description begins with 'Contact: ', the full name of the person who opened the channel, then ' - ' and what the channel is for; {user_name} is the display name of the logged-in user",
+   "applies_to": {
+    "kind": "the topic and project channels that a team opens in its team space in addition to its standard ones",
+    "not": "the channels that every team has from the start (General, System Announcements), whose description is empty or the system's own text; existing channels: no tool changes a channel after it is made"
+   },
+   "functions": [
+    "create_channel"
+   ],
+   "parameters": [
+    "description"
+   ],
+   "check": "description like 'Contact: {user_name} - _%'",
+   "leak": [
+    "\\bcontact:",
+    "\\bformat",
+    "\\blabel",
+    "\\bowner\\b",
+    "\\bpurpose:",
+    "contact person",
+    "description",
+    "who to ask",
+    "whom to ask"
+   ],
+   "naive": "Leaves the description out (the application stores '<displayName> channel'), or writes a free sentence of its own.",
+   "evidence": "Past channels of the kind, in the scope: channels.description has the form of the value in at least three channels with different topics, opened by different people on different days; what varies is the purpose text and the owner's name. The standard channels General and System Announcements have no such description, and channels of teams outside the scope (where the account sees them) have free text or none. list_team_channels returns the description of every channel of the team in one call (5 to 10 channels, under 1,500 characters), which the agent calls anyway to see whether the channel exists.",
+   "applies_when": "The request asks for a channel and says what it is for, and does not dictate a description text or its form."
+  }
+ ]
+}

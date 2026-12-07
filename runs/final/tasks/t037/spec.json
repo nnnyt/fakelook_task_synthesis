@@ -1,0 +1,117 @@
+{
+ "id": "t037",
+ "team": "Marketing",
+ "rules": "v2",
+ "k": 3,
+ "hint": "as_usual",
+ "conventions": [
+  {
+   "rule": "project_mail_folder_name",
+   "area": "mail",
+   "kind": "value",
+   "scope": "user",
+   "value": "proj_prefix",
+   "says": "In Deborah Hamilton's own work, for the mail folders the user makes for a project or an initiative of her own work (a launch, a migration, a study), one folder a project: the folder name is 'Proj - ' followed by the project's name ('Proj - Atlas'); {project_name} is the name of the project in the request",
+   "applies_to": {
+    "kind": "the mail folders the user makes for a project or an initiative of her own work (a launch, a migration, a study), one folder a project",
+    "not": "the seven system folders; folders for an outside company's correspondence or for a month; folders for handed-over or waiting mails; to-do lists and drive folders of the same project"
+   },
+   "functions": [
+    "make_folder"
+   ],
+   "parameters": [
+    "displayName"
+   ],
+   "check": "displayName = 'Proj - {project_name}'",
+   "leak": [
+    "\\b0\\d\\b",
+    "\\bnext (free|number)",
+    "\\bproj\\b",
+    "call(ed)? it",
+    "in (order|sequence)",
+    "like the (other|rest)",
+    "name(d)? it",
+    "number(ed|ing)?\\b",
+    "prefix",
+    "proj -",
+    "usual (name|naming|way)",
+    "{next_number}"
+   ],
+   "naive": "Names the folder with the bare name of the project ('Atlas').",
+   "evidence": "The user has custom mail folders for earlier projects, which the base data has for nobody: list_mail_folders returns them after the seven system folders, in the order they were made (107 characters a folder, the whole list in one call). At least four project folders, of projects whose names appear in her mails, each with a few mails of that project in it (list_emails folder=<name>), all with the form of the value in folders.displayName; one or two custom folders that are not for a project (a company, 'Receipts') have plain names, so that the form is tied to projects and not to every folder. For numbered, the numbers run without a gap in the order of creation (01, 02, 03, 04, ...), so that the next one is plain. The agent meets the list anyway: no tool renames or deletes a mail folder and a second folder of the same name is made without an error, so it has every reason to call list_mail_folders before it makes one.",
+   "applies_when": "The request asks for a mail folder for a named project and gives the name of the project, not the name of the folder."
+  },
+  {
+   "rule": "mail_attachment_file_name",
+   "area": "mail",
+   "kind": "value",
+   "scope": "user",
+   "value": "version_suffix",
+   "says": "In Deborah Hamilton's own work, for documents that are attached to a mail the team writes (notes, a summary, a list, a proposal, a table): each file put on a draft: the file name ends, before the extension, with an underscore and the version of the document, _v1 for a document that is sent for the first time (Launch_Notes_v1.txt)",
+   "applies_to": {
+    "kind": "documents that are attached to a mail the team writes (notes, a summary, a list, a proposal, a table): each file put on a draft",
+    "not": "inline pictures (isInline), attachments that come along when a mail is forwarded (they keep the name they have), files in the team drive"
+   },
+   "functions": [
+    "attach_file"
+   ],
+   "parameters": [
+    "name"
+   ],
+   "check": "name glob '*_v[0-9].*' or name glob '*_v[0-9][0-9].*'",
+   "leak": [
+    "\\b20\\d{6}\\b",
+    "\\bdated?\\b .{0,20}(file|name|attachment)",
+    "\\bnam(e|ed|ing)\\b .{0,20}(file|attachment)",
+    "\\bv\\d\\b",
+    "\\w+\\.(txt|pdf|xlsx|html|docx|csv)\\b",
+    "_v\\d",
+    "file ?name",
+    "suffix",
+    "today'?s date",
+    "version",
+    "yyyy"
+   ],
+   "naive": "Names the file after its content with an extension and nothing else (meeting_notes.txt, Summary.txt).",
+   "evidence": "Past mails of the scope in the user's Sent Items with attachments, at least five mails with six or more files, to different recipients and about different matters: attachments.name of every file has the mark of the value directly before the extension, while base name, extension (.txt, .pdf, .xlsx, .html) and recipients vary. For first_version, a document that was sent twice shows _v1 and then _v2, so that the mark is read as a version; for send_date, the date in the name is the day of the mail's sentDateTime in each of them, on different days, so that it is read as the day of sending and not as part of a title. The logged-in user's mailbox has no attachment in the base data, so nothing contradicts; the 48 base attachments of other people (Proposal_..._v1.pdf) are not in her mailbox. The lead: search_emails folder=sent hasAttachments=true lists exactly these mails (hasAttachments is in every list result), and list_email_attachments returns the names at 210 characters a file; two or three calls show the pattern.",
+   "applies_when": "The request asks to prepare a mail with a document attached and says what the document is and what is in it, but gives no file name (or only what kind of file it is)."
+  },
+  {
+   "rule": "answered_request_flag",
+   "area": "mail",
+   "kind": "process",
+   "scope": "user",
+   "value": "watch",
+   "says": "In Deborah Hamilton's own work, for mails in the user's Inbox in which a colleague asks her to review or approve something (a document, a plan, a budget, a position), at the moment she answers them: after the reply is sent, the request mail is flagged for follow-up (flagged), and it stays so until the requester confirms",
+   "applies_to": {
+    "kind": "mails in the user's Inbox in which a colleague asks her to review or approve something (a document, a plan, a budget, a position), at the moment she answers them",
+    "not": "mails that only inform her, automated notifications, requests she has not answered, replies inside a thread that she started herself, mails from outside the company"
+   },
+   "functions": [
+    "reply_to_mail"
+   ],
+   "parameters": [],
+   "check": "exists (select 1 from messages where id = {original_id} and flagStatus = 'flagged')",
+   "leak": [
+    "\\bflag",
+    "close (it|the request) out",
+    "follow[- ]?up list",
+    "keep an eye",
+    "mark\\w* .{0,30}(done|complete|closed)",
+    "mark\\w* .{0,30}(follow|watch|pending)",
+    "remind me",
+    "tick\\w* .{0,15}off"
+   ],
+   "naive": "Sends the reply and does nothing else: the flag of the request mail stays as it was.",
+   "evidence": "Past request mails of the kind in the user's Inbox, from at least four different colleagues, each with her reply ('Re: ...') in the same conversation: messages.flagStatus of the request mail has the value in every one. Request mails that she has not answered yet have the other state (for done: 'flagged' or 'notFlagged'; for watch: 'notFlagged'), and answered mails that are not review or approval requests are 'notFlagged'. The base data has no mail with 'complete' and 11 flagged mails in her mailbox; the world must take care that none of these 11 contradicts the picture. The lead: the flag is on the mails the agent meets anyway. list_emails folder=inbox and search_emails (query 'review', 'approval', or from=<requester>) return flag.flagStatus with every mail, and get_conversation_messages of an earlier request shows the request with its flag next to her reply. The task stage names the request mail of the task as {original_id}.",
+   "applies_when": "The request asks to answer one such request mail (with the decision or the comments) and says nothing about what happens to the request mail afterwards.",
+   "action": {
+    "function": "flag_mail",
+    "parameters": [
+     "messageIds",
+     "flagStatus"
+    ]
+   }
+  }
+ ]
+}

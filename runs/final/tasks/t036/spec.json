@@ -1,0 +1,117 @@
+{
+ "id": "t036",
+ "team": "HR",
+ "rules": "v2",
+ "k": 3,
+ "hint": "as_usual",
+ "conventions": [
+  {
+   "rule": "checklist_step_number",
+   "area": "todo",
+   "kind": "value",
+   "scope": "user",
+   "value": "paren",
+   "says": "In Deborah Hamilton's own work, for every step (checklist item) of a task on any of the logged-in user's to-do lists: a step is named '<n>) <text>', n being its position among the steps of its task, as in '3) Book the room'",
+   "applies_to": {
+    "kind": "every step (checklist item) of a task on any of the logged-in user's to-do lists",
+    "not": "the titles of the tasks themselves, which carry no number"
+   },
+   "functions": [
+    "add_step"
+   ],
+   "parameters": [
+    "displayName"
+   ],
+   "check": "displayName like (displayOrder + 1) || ') _%'",
+   "leak": [
+    "(?:^|[\\s'\"(])\\d{1,2}[.)] \\S",
+    "(first|second|third|fourth|fifth|sixth|seventh) step",
+    "\\b\\d{1,2}(st|nd|rd|th) step",
+    "\\bstep (no\\.? ?)?\\d",
+    "in order",
+    "number",
+    "sequence"
+   ],
+   "naive": "Names the step with the words of the request alone ('Book the room').",
+   "evidence": "todo_task_steps of the user: in every task that has steps (ten or more tasks, two to six steps each, on several lists, checked and unchecked), displayName begins with the position of the step in its task (displayOrder + 1) in the same form, followed by the text; the texts differ from task to task. Steps are returned only by get_todo_task (checklistItems) and list_todo_steps, not by the list reads. The lead: the task the request names already has steps, so an agent that opens it before adding to it (get_todo_task, about 1,000 characters) sees the numbered names and the number of the last one; one or two other tasks opened show the same. Worlds should not have steps deleted from the middle of a task, so that position and displayOrder agree.",
+   "applies_when": "The request asks to add one or more steps to a task that already has steps, says what each step is, and does not give the literal name. Ticking or deleting a step does not put the rule at stake."
+  },
+  {
+   "rule": "task_reminder_before_due",
+   "area": "todo",
+   "kind": "value",
+   "scope": "user",
+   "value": "two_days_0900",
+   "says": "In Deborah Hamilton's own work, for every task with a due date on any of the logged-in user's to-do lists: the reminder is two calendar days before the due day at 09:00",
+   "applies_to": {
+    "kind": "every task with a due date on any of the logged-in user's to-do lists",
+    "not": "tasks without a due date (they have no reminder), and tasks that were created already completed"
+   },
+   "functions": [
+    "add_task",
+    "change_task"
+   ],
+   "parameters": [
+    "reminderDateTime"
+   ],
+   "check": "reminderDateTime is not null and date(reminderDateTime) = date(dueDateTime, '-2 days') and strftime('%H:%M', reminderDateTime) = '09:00'",
+   "leak": [
+    "0?8:00",
+    "0?9:00",
+    "16:00",
+    "2 days",
+    "\\b4 ?p\\.?m",
+    "\\b8 ?a\\.?m",
+    "\\b9 ?a\\.?m",
+    "day before",
+    "remind",
+    "that morning",
+    "two days"
+   ],
+   "naive": "Creates the task with the due date and no reminder (reminderDateTime null, isReminderOn 0); when a due date is moved, leaves the old reminder where it was.",
+   "evidence": "todo_tasks of the user: every task with dueDateTime has reminderDateTime at the same distance from the due day and at the same time of day, while the due days, due times of day, lists, titles and importance vary; tasks without dueDateTime have no reminderDateTime. list_todo_tasks (one call per list, default 50 newest) returns dueDateTime and reminderDateTime side by side for every task; list_todo_smart_list_tasks 'planned' shows the same across all lists in one call. get_todo_list does not return the reminder. The world should give the tasks due times in the afternoon or date-only, so that a reminder on the due day lies before the due time.",
+   "applies_when": "The request gives a new task its due date, or moves the due date of an existing task, and says nothing about being reminded. A change that does not touch the due date (completing, retitling) does not put the rule at stake."
+  },
+  {
+   "rule": "contact_change_crm_task",
+   "area": "contacts",
+   "kind": "process",
+   "scope": "user",
+   "value": "default_list_important",
+   "says": "In Deborah Hamilton's own work, for a change to the details (mail address, phone number, company, job title, business address) on the existing contact card of a person at an outside company (department 'External'): a task titled 'Update CRM: <display name of the contact>' with importance high is put on her default to-do list 'Tasks' ({item_title} is the display name of the changed card)",
+   "applies_to": {
+    "kind": "a change to the details (mail address, phone number, company, job title, business address) on the existing contact card of a person at an outside company (department 'External')",
+    "not": "changes to the cards of CultivaCore colleagues (they are not in the CRM), new cards, removed cards, changes to the notes field alone"
+   },
+   "functions": [
+    "edit_contact"
+   ],
+   "parameters": [],
+   "check": "exists (select 1 from todo_tasks t join todo_task_lists l on l.id = t.listId where l.wellknownListName = 'defaultList' and t.title like 'Update CRM:%{item_title}%' and t.importance = 1 and t.status = 0)",
+   "leak": [
+    "\\bcrm\\b",
+    "\\bimportan",
+    "\\blog (it|this|the change)",
+    "\\bremind",
+    "\\bsync",
+    "\\btasks?\\b",
+    "\\burgent",
+    "customer (system|database|records)",
+    "follow.?up",
+    "high priority",
+    "to-?do"
+   ],
+   "naive": "Changes the card and does nothing else.",
+   "evidence": "Each outside card that she changed in the last months (the world marks six or more, at several companies, with different kinds of change) has a matching task in her to-do lists: same place and same title pattern each time, created on the day of the change, the older ones completed and the newest one or two open; no such task exists for a colleague's card or for an outside card that was never changed. The lead: contacts.personalNotes of every changed card ends with a line 'Details changed <date> - CRM task on to-do list', and the world puts that line on the card of the task itself (from an earlier change) or on two or more cards of the same company, so the agent meets it when it reads the card it is asked to change (list_contacts search=<name or company> and get_contact return personalNotes in full; search_people does not). From there list_todo_lists (one small result) shows her lists, and get_todo_list on the named list, or on the default list, returns every task with title, importance and status in short form (250 characters a task; keep the lists under 100 tasks). The world must not leave an open task for the person of the task.",
+   "applies_when": "The request asks to change the contact's card only and says nothing of the CRM, of a task or of a reminder.",
+   "action": {
+    "function": "add_task",
+    "parameters": [
+     "listId",
+     "title",
+     "importance"
+    ]
+   }
+  }
+ ]
+}

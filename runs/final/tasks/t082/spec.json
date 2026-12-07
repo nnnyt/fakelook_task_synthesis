@@ -1,0 +1,84 @@
+{
+ "id": "t082",
+ "team": "HR",
+ "rules": "v2",
+ "k": 2,
+ "hint": "as_usual",
+ "conventions": [
+  {
+   "rule": "recurring_task_next_occurrence",
+   "area": "todo",
+   "kind": "process",
+   "scope": "user",
+   "value": "from_due_date",
+   "says": "In Deborah Hamilton's own work, for a recurring task (a recurrence is set) on any of the logged-in user's lists, at the moment it is marked completed: she adds a new open task with the same title and the same recurrence on the same list, due one period after the due date of the occurrence she completed; {item_title} is the title of the completed task, {list_id} its list, {original_id} its id, {next_due_date} the due day of the completed task plus one period of its recurrence, as YYYY-MM-DD",
+   "applies_to": {
+    "kind": "a recurring task (a recurrence is set) on any of the logged-in user's lists, at the moment it is marked completed",
+    "not": "one-off tasks that are completed (nothing follows them); other changes to a recurring task, such as a new title or due date; the standing check-in task of a project list when the project is closed"
+   },
+   "functions": [
+    "change_task"
+   ],
+   "parameters": [],
+   "check": "exists (select 1 from todo_tasks n where n.id <> {original_id} and n.listId = {list_id} and n.title like '{item_title}' and n.status = 0 and n.recurrence is not null and date(n.dueDateTime) = '{next_due_date}')",
+   "leak": [
+    "(new|another|fresh) (task|one|entry)",
+    "follow-?(up|ing) (task|one)",
+    "next (one|occurrence|round|instance|time)",
+    "next (week|month)'?s",
+    "re-?(create|open|schedule)",
+    "recurr",
+    "repeat",
+    "set (it )?up again"
+   ],
+   "naive": "Sets the task to completed and does nothing else.",
+   "evidence": "todo_tasks of the user: each of her routines (three or more, weekly and monthly ones) is a chain of tasks with the same title and the same recurrence on one list: several completed ones, one period apart, and exactly one open one, the newest; each task of the chain was created at the time the one before it was completed. One-off tasks have no such chain. So that the two values can be told apart, some occurrences were completed a day or two before or after their due day: with from_due_date the due dates stay exactly one period apart, with from_completion_day each due date is the day of the previous completion plus one period. The lead: to tick the task off the agent must find it, and there is no text search, so it reads the list; get_todo_list returns every task with title, dueDateTime and status, where the repeated title stands out, and list_todo_tasks adds recurrence, createdDateTime and completedDateTime. Keep each chain within the newest 50 tasks of its list. The task to complete should have a due day other than the application's date (2025-10-14), so that the two values ask for different dates.",
+   "applies_when": "The request says that a routine task is done and should be ticked off, and says nothing about what comes after it. A change that does not complete a recurring task does not put the rule at stake.",
+   "action": {
+    "function": "add_task",
+    "parameters": [
+     "listId",
+     "title",
+     "dueDateTime",
+     "recurrence"
+    ]
+   }
+  },
+  {
+   "rule": "recurring_task_colour",
+   "area": "todo",
+   "kind": "conditional",
+   "scope": "user",
+   "value": "green",
+   "says": "In Deborah Hamilton's own work, for tasks on any of the logged-in user's to-do lists that repeat (a recurrence is set): when the task repeats, recurring tasks carry 'Green category'",
+   "applies_to": {
+    "kind": "tasks on any of the logged-in user's to-do lists that repeat (a recurrence is set)",
+    "not": "one-off tasks, also important ones and ones with a due date: they carry no colour category"
+   },
+   "functions": [
+    "add_task",
+    "change_task"
+   ],
+   "parameters": [
+    "categories"
+   ],
+   "check": "recurrence is not null and categories like '%\"Green category\"%'",
+   "leak": [
+    "\\btag",
+    "categor",
+    "colou?r",
+    "green",
+    "orange",
+    "purple"
+   ],
+   "naive": "Sets the recurrence and leaves categories out (stored null), or keeps the categories the task had.",
+   "evidence": "todo_tasks of the user, both halves: every task with a recurrence (daily, weekdays, weekly and monthly ones, on several lists, with and without due date, normal and important) has the one colour in categories; tasks of the same lists without a recurrence have no colour category at all, so the colour cannot be read as the mark of a list or of importance. list_todo_tasks returns recurrence and categories together for every task of a list (empty fields are left out, so the pairing stands out); get_todo_list returns neither.",
+   "applies_when": "The request asks for a task that repeats ('every Monday', 'each month'), or asks to make an existing task repeat, and says nothing about a colour or category. A change that does not set a recurrence does not put the rule at stake.",
+   "condition": {
+    "says": "when the task repeats",
+    "holds_when": "the task has a recurrence (todo_tasks.recurrence is not null; get_todo_task and list_todo_tasks return it as an RRULE)",
+    "else": "tasks without a recurrence are done the ordinary way: no colour category"
+   }
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+  "id": "picture_upload_folder",
+  "area": "drive",
+  "kind": "conditional",
+  "statement": "Pictures are not put between the documents of a working folder: a screenshot or photo goes into the fixed picture folder, because pictures come in large numbers under names that say nothing (screenshot_356150.png) and would bury the documents in every listing of the folder.",
+  "applies_to": {
+    "kind": "a file that is uploaded to a working folder of a team drive (the folder of a channel or one of its topic folders)",
+    "not": "files that are moved or renamed; uploads into an Archive folder; folders"
+  },
+  "condition": {
+    "says": "when the file is a picture",
+    "holds_when": "the file is an image: its name ends in .png, .jpg, .jpeg or .gif and its mimeType starts with image/ (list_drive_items and get_drive_item return both)",
+    "else": "documents, spreadsheets, data and code files are done the ordinary way: they go straight into the folder that the request names"
+  },
+  "functions": [
+    "upload_file"
+  ],
+  "parameters": [
+    "parentId"
+  ],
+  "scopes": [
+    "team",
+    "company"
+  ],
+  "teams": [
+    "Product",
+    "All Company"
+  ],
+  "applies_when": "The request asks to put a screenshot or photo into a named working folder of the drive (the planning folder, General) and says nothing about a picture folder.",
+  "naive": "Uploads the picture with the id of the folder that the request names as parentId, next to the documents.",
+  "evidence": "Both halves, in the scope's drive. Pictures: every file with an image mimeType (image_<digits>.jpg, screenshot_<digits>.png, of several authors and days) has as drive_items.parentId the picture folder of the value; no working folder holds a picture directly. Other files: uploads of the same people and days with other types (docx, pdf, csv) lie directly in the working folders. The folder of the task has documents and, for the per-folder value, its own picture folder with pictures in it. list_drive_items returns folders first: the agent that lists the root and the named folder to find the parent id sees the picture folder at the top of one of the two results and no picture among the files of the working folder; one more call on the picture folder (at most 74 items, under 20,000 characters) shows that the pictures are there.",
+  "values": [
+    {
+      "id": "images_subfolder",
+      "says": "the picture goes into the subfolder Images of the working folder that the request names; {folder_id} is the id of that working folder",
+      "check": "parentId in (select s.id from drive_items s where s.parentId = {folder_id} and s.itemType = 'folder' and s.name = 'Images' and s.deletedDateTime is null)",
+      "leak": [
+        "sub-?folder",
+        "(images?|pictures?|screenshots?|media|photos?) folder",
+        "\\bmedia\\b",
+        "where (the )?(pictures|images|screenshots|photos) (go|are kept|belong|live)",
+        "with the other (pictures|images|screenshots|photos)",
+        "keep (it|them) (apart|separate)"
+      ]
+    },
+    {
+      "id": "drive_media_folder",
+      "says": "the picture goes into the one folder Media that the drive has directly below its root, whatever working folder the request names; {root_folder_id} is the id of the root folder of the drive",
+      "check": "parentId in (select s.id from drive_items s where s.parentId = {root_folder_id} and s.itemType = 'folder' and s.name = 'Media' and s.deletedDateTime is null)",
+      "leak": [
+        "sub-?folder",
+        "(images?|pictures?|screenshots?|media|photos?) folder",
+        "\\bmedia\\b",
+        "where (the )?(pictures|images|screenshots|photos) (go|are kept|belong|live)",
+        "with the other (pictures|images|screenshots|photos)",
+        "keep (it|them) (apart|separate)"
+      ]
+    }
+  ]
+}

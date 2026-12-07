@@ -1,0 +1,114 @@
+{
+ "id": "t059",
+ "team": "HR",
+ "rules": "v2",
+ "k": 3,
+ "hint": "as_usual",
+ "conventions": [
+  {
+   "rule": "handled_mail_folder",
+   "area": "mail",
+   "kind": "value",
+   "scope": "user",
+   "value": "by_company",
+   "says": "In Deborah Hamilton's own work, for mails in the user's Inbox whose sender is a person outside the company (a customer, a vendor, a recruiter, a partner) and which she has dealt with: the mail goes to the user's folder that is named after the sender's company ({folder_name}: the display name of that folder, which the world creates with earlier mails of the same company in it)",
+   "applies_to": {
+    "kind": "mails in the user's Inbox whose sender is a person outside the company (a customer, a vendor, a recruiter, a partner) and which she has dealt with",
+    "not": "mails from colleagues, automated notifications and newsletters from outside services, mails she has not dealt with yet, her own sent mails, drafts"
+   },
+   "functions": [
+    "file_mail"
+   ],
+   "parameters": [
+    "destinationFolder"
+   ],
+   "check": "folderId in (select f.id from folders f where f.userId = email_folders.userId and f.displayName = '{folder_name}')",
+   "leak": [
+    "(by|per) (company|customer|client|vendor|sender)",
+    "(by|per) month",
+    "\\b20\\d\\d-\\d\\d\\b",
+    "\\bfile (it|them) (under|in|into)\\b",
+    "\\bfolders?\\b",
+    "monthly",
+    "where (it|they) belongs?"
+   ],
+   "naive": "Archives the mails (archive_email, the Archive folder), or deletes them, or leaves them where they are.",
+   "evidence": "The user has custom mail folders, which the base data has for nobody: list_mail_folders shows them after the seven system folders (107 characters a folder). list_emails folder=<name> shows what each one holds: for by_company, mails of senders of one outside company only, of different months; for by_month, mails of outside senders of different companies, all received in the month of the folder's name. At least two folders with three or more mails each, so that the pattern is not taken for a single sender or a single project. Handled mails of colleagues are in Archive or stay in the Inbox; no outside person's handled mail is in Archive. search_emails from=<sender> also returns folderId of the sender's earlier mails. email_folders.folderId of the user's row is what the grader reads.",
+   "applies_when": "The request says that one or more such mails are dealt with and should be put away, filed or cleared out of the Inbox, and does not name a destination."
+  },
+  {
+   "rule": "answered_request_flag",
+   "area": "mail",
+   "kind": "process",
+   "scope": "user",
+   "value": "watch",
+   "says": "In Deborah Hamilton's own work, for mails in the user's Inbox in which a colleague asks her to review or approve something (a document, a plan, a budget, a position), at the moment she answers them: after the reply is sent, the request mail is flagged for follow-up (flagged), and it stays so until the requester confirms",
+   "applies_to": {
+    "kind": "mails in the user's Inbox in which a colleague asks her to review or approve something (a document, a plan, a budget, a position), at the moment she answers them",
+    "not": "mails that only inform her, automated notifications, requests she has not answered, replies inside a thread that she started herself, mails from outside the company"
+   },
+   "functions": [
+    "reply_to_mail"
+   ],
+   "parameters": [],
+   "check": "exists (select 1 from messages where id = {original_id} and flagStatus = 'flagged')",
+   "leak": [
+    "\\bflag",
+    "close (it|the request) out",
+    "follow[- ]?up list",
+    "keep an eye",
+    "mark\\w* .{0,30}(done|complete|closed)",
+    "mark\\w* .{0,30}(follow|watch|pending)",
+    "remind me",
+    "tick\\w* .{0,15}off"
+   ],
+   "naive": "Sends the reply and does nothing else: the flag of the request mail stays as it was.",
+   "evidence": "Past request mails of the kind in the user's Inbox, from at least four different colleagues, each with her reply ('Re: ...') in the same conversation: messages.flagStatus of the request mail has the value in every one. Request mails that she has not answered yet have the other state (for done: 'flagged' or 'notFlagged'; for watch: 'notFlagged'), and answered mails that are not review or approval requests are 'notFlagged'. The base data has no mail with 'complete' and 11 flagged mails in her mailbox; the world must take care that none of these 11 contradicts the picture. The lead: the flag is on the mails the agent meets anyway. list_emails folder=inbox and search_emails (query 'review', 'approval', or from=<requester>) return flag.flagStatus with every mail, and get_conversation_messages of an earlier request shows the request with its flag next to her reply. The task stage names the request mail of the task as {original_id}.",
+   "applies_when": "The request asks to answer one such request mail (with the decision or the comments) and says nothing about what happens to the request mail afterwards.",
+   "action": {
+    "function": "flag_mail",
+    "parameters": [
+     "messageIds",
+     "flagStatus"
+    ]
+   }
+  },
+  {
+   "rule": "external_reply_copy",
+   "area": "mail",
+   "kind": "conditional",
+   "scope": "team",
+   "value": "keeper_cc",
+   "says": "In the HR team, for replies that a member of the team writes to a mail in her Inbox (sent at once or saved as a draft): when the mail that is answered came from a person outside the company, the reply has in cc the colleague who keeps the team's record of outside contacts ({keeper_email}: a real member of the team other than the logged-in user, whom the world names)",
+   "applies_to": {
+    "kind": "replies that a member of the team writes to a mail in her Inbox (sent at once or saved as a draft)",
+    "not": "new mails that start a thread, forwards, replies to automated notifications and newsletters (noreply addresses)"
+   },
+   "functions": [
+    "reply_to_mail"
+   ],
+   "parameters": [
+    "cc",
+    "bcc"
+   ],
+   "check": "ccRecipients like '%{keeper_email}%'",
+   "leak": [
+    "\\bb?cc\\b",
+    "\\bcop(y|ies|ied)\\b",
+    "blind",
+    "in the loop",
+    "keep .{0,30} (posted|informed)",
+    "loop(ed)? in",
+    "{keeper_name}"
+   ],
+   "naive": "Replies to the sender with cc and bcc left out (stored NULL).",
+   "evidence": "Both halves in the Sent Items of the logged-in user. Replies ('Re: ...') to at least three different outside senders of different companies: messages.ccRecipients (or bccRecipients, by the value) holds the record keeper's address in every one. Replies of the same weeks to colleagues: both columns empty. The record keeper must not be a recipient of the original mails, so that the copy is not taken for a reply to all. The base data has about 24 mails of the logged-in user to outside addresses without cc: the world restates or removes those that are replies. The lead: cc and bcc are returned only by view_email (1,700 characters a mail), so an agent sees the convention when it opens one or two of her earlier replies in the same thread or to the same sender; for the cc value search_emails folder=sent cc=<address> also lists them. The original mails are found with search_emails from=<sender>.",
+   "applies_when": "The request says which mail to answer and what to say, and says nothing about who else should get the reply.",
+   "condition": {
+    "says": "when the mail that is answered came from a person outside the company",
+    "holds_when": "the sender address of the original mail is not of the company's domain (messages.sender_address not like '%@cultivacore.com') and is a person, not a noreply or newsletter address",
+    "else": "replies to colleagues are done the ordinary way: nobody is added in cc or bcc"
+   }
+  }
+ ]
+}

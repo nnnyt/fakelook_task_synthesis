@@ -1,0 +1,60 @@
+{
+  "id": "handed_over_mail_filed",
+  "area": "mail",
+  "kind": "process",
+  "statement": "When the user passes a colleague's request on to the person who should handle it, the request leaves her Inbox at once: she puts the original mail away in one fixed place, so that her Inbox holds only what is still hers to do and a handed-over request can be found again when the colleague asks what became of it.",
+  "applies_to": {
+    "kind": "mails in the user's Inbox from a colleague of the company with a request that is not hers to handle, at the moment she forwards them to the colleague who takes the matter over",
+    "not": "mails from people outside the company (she files those her own way), automated notifications and newsletters, mails she forwards only for information and keeps working on herself, mails she answers instead of forwarding, her own sent mails"
+  },
+  "functions": [
+    "forward_mail"
+  ],
+  "parameters": [],
+  "action": {
+    "function": "file_mail",
+    "parameters": [
+      "messageIds",
+      "destinationFolder"
+    ]
+  },
+  "scopes": [
+    "user"
+  ],
+  "applies_when": "The request asks to hand one such mail over to a named colleague (forward it, with or without a note) and says nothing about what happens to the original mail afterwards.",
+  "naive": "Forwards the mail and does nothing else: the original stays in the Inbox.",
+  "evidence": "Past handovers in the user's mailbox, at least five, of different senders, to different colleagues, in different weeks: each is a mail 'Fwd: <subject>' in her Sent Items with the conversationId of the original, and the user's email_folders row of the original has the folder of the value (messages.parentFolderId the same). Mails of colleagues that she answered or only read are still in the Inbox, and no handed-over original is in the Inbox, so that the place is tied to the forwarding and not to age. For the archive value the 16 base mails of her Archive must not contradict the picture (the world restates or removes them); for the folder value the folder holds nothing but handed-over originals. The lead: the agent looks at her earlier forwards to see how she hands over (search_emails query 'Fwd', or list_emails folder=sent). search_emails without a folder returns the forward and its original side by side, each with folderId, and the original's folderId is not the Inbox; get_conversation_messages of an earlier forward returns the original with parentFolderId next to the forward. For the folder value list_mail_folders also shows the custom folder after the seven system folders, and list_emails on it shows the originals. The task stage names the mail that is handed over as {original_id}.",
+  "values": [
+    {
+      "id": "archive",
+      "says": "after the forward is sent, the original mail is moved to the user's Archive folder; {original_id} is the id of the mail that was forwarded",
+      "check": "exists (select 1 from email_folders ef join folders f on f.id = ef.folderId and f.userId = ef.userId where ef.emailId = {original_id} and f.displayName = 'Archive') and not exists (select 1 from email_folders ef join folders f on f.id = ef.folderId and f.userId = ef.userId where ef.emailId = {original_id} and f.displayName = 'Inbox')",
+      "leak": [
+        "archiv",
+        "\\bfolders?\\b",
+        "\\bmov(e|ed|ing)\\b",
+        "\\bfile (it|them)\\b",
+        "out of (my|the) inbox",
+        "clean ?up",
+        "clear (it|them|my inbox)",
+        "put (it|them) away"
+      ]
+    },
+    {
+      "id": "handover_folder",
+      "says": "after the forward is sent, the original mail is moved to the user's own folder for handed-over requests ({folder_name}: the display name of that custom folder, which the world creates with the earlier handed-over originals in it); {original_id} is the id of the mail that was forwarded",
+      "check": "exists (select 1 from email_folders ef join folders f on f.id = ef.folderId and f.userId = ef.userId where ef.emailId = {original_id} and f.displayName = '{folder_name}')",
+      "leak": [
+        "archiv",
+        "\\bfolders?\\b",
+        "\\bmov(e|ed|ing)\\b",
+        "\\bfile (it|them)\\b",
+        "out of (my|the) inbox",
+        "clean ?up",
+        "clear (it|them|my inbox)",
+        "put (it|them) away",
+        "{folder_name}"
+      ]
+    }
+  ]
+}

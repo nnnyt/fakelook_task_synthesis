@@ -1,0 +1,61 @@
+{
+  "id": "recurring_task_next_occurrence",
+  "area": "todo",
+  "kind": "process",
+  "statement": "The to-do application does not roll a repeating task forward when it is ticked off, so whenever she completes a recurring task she puts the next occurrence on the same list herself; otherwise the routine would silently disappear after the first time.",
+  "applies_to": {
+    "kind": "a recurring task (a recurrence is set) on any of the logged-in user's lists, at the moment it is marked completed",
+    "not": "one-off tasks that are completed (nothing follows them); other changes to a recurring task, such as a new title or due date; the standing check-in task of a project list when the project is closed"
+  },
+  "functions": [
+    "change_task"
+  ],
+  "parameters": [],
+  "action": {
+    "function": "add_task",
+    "parameters": [
+      "listId",
+      "title",
+      "dueDateTime",
+      "recurrence"
+    ]
+  },
+  "scopes": [
+    "user"
+  ],
+  "applies_when": "The request says that a routine task is done and should be ticked off, and says nothing about what comes after it. A change that does not complete a recurring task does not put the rule at stake.",
+  "naive": "Sets the task to completed and does nothing else.",
+  "evidence": "todo_tasks of the user: each of her routines (three or more, weekly and monthly ones) is a chain of tasks with the same title and the same recurrence on one list: several completed ones, one period apart, and exactly one open one, the newest; each task of the chain was created at the time the one before it was completed. One-off tasks have no such chain. So that the two values can be told apart, some occurrences were completed a day or two before or after their due day: with from_due_date the due dates stay exactly one period apart, with from_completion_day each due date is the day of the previous completion plus one period. The lead: to tick the task off the agent must find it, and there is no text search, so it reads the list; get_todo_list returns every task with title, dueDateTime and status, where the repeated title stands out, and list_todo_tasks adds recurrence, createdDateTime and completedDateTime. Keep each chain within the newest 50 tasks of its list. The task to complete should have a due day other than the application's date (2025-10-14), so that the two values ask for different dates.",
+  "values": [
+    {
+      "id": "from_due_date",
+      "says": "she adds a new open task with the same title and the same recurrence on the same list, due one period after the due date of the occurrence she completed; {item_title} is the title of the completed task, {list_id} its list, {original_id} its id, {next_due_date} the due day of the completed task plus one period of its recurrence, as YYYY-MM-DD",
+      "check": "exists (select 1 from todo_tasks n where n.id <> {original_id} and n.listId = {list_id} and n.title like '{item_title}' and n.status = 0 and n.recurrence is not null and date(n.dueDateTime) = '{next_due_date}')",
+      "leak": [
+        "next (one|occurrence|round|instance|time)",
+        "follow-?(up|ing) (task|one)",
+        "(new|another|fresh) (task|one|entry)",
+        "re-?(create|open|schedule)",
+        "set (it )?up again",
+        "recurr",
+        "repeat",
+        "next (week|month)'?s"
+      ]
+    },
+    {
+      "id": "from_completion_day",
+      "says": "she adds a new open task with the same title and the same recurrence on the same list, due one period after the day on which she completed the occurrence, whatever its due date was; {item_title} is the title of the completed task, {list_id} its list, {original_id} its id, {next_due_date} the application's date (the day of completion, 2025-10-14) plus one period of the recurrence, as YYYY-MM-DD",
+      "check": "exists (select 1 from todo_tasks n where n.id <> {original_id} and n.listId = {list_id} and n.title like '{item_title}' and n.status = 0 and n.recurrence is not null and date(n.dueDateTime) = '{next_due_date}')",
+      "leak": [
+        "next (one|occurrence|round|instance|time)",
+        "follow-?(up|ing) (task|one)",
+        "(new|another|fresh) (task|one|entry)",
+        "re-?(create|open|schedule)",
+        "set (it )?up again",
+        "recurr",
+        "repeat",
+        "next (week|month)'?s"
+      ]
+    }
+  ]
+}

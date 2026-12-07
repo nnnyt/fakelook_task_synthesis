@@ -1,0 +1,44 @@
+{
+ "id": "t069",
+ "team": "Customer Service",
+ "rules": "v2",
+ "k": 1,
+ "hint": "as_usual",
+ "conventions": [
+  {
+   "rule": "outside_guest_reminder",
+   "area": "calendar",
+   "kind": "conditional",
+   "scope": "user",
+   "value": "sixty",
+   "says": "In Deborah Hamilton's own work, for single meetings with attendees that somebody of the scope sets up, with or without a guest from outside: a call with a partner or vendor, a customer meeting, an interview, and the internal meetings of the same people as the other half: when somebody from outside the company is invited, meetings with an outside guest have a reminder 60 minutes before the start",
+   "applies_to": {
+    "kind": "single meetings with attendees that somebody of the scope sets up, with or without a guest from outside: a call with a partner or vendor, a customer meeting, an interview, and the internal meetings of the same people as the other half",
+    "not": "all-day events, absences and blocks without attendees, recurring series, meetings that already exist (adding a guest later is not graded)"
+   },
+   "functions": [
+    "schedule_meeting"
+   ],
+   "parameters": [
+    "reminderMinutesBeforeStart"
+   ],
+   "check": "reminderMinutes = 60",
+   "leak": [
+    "(half an|an|one) hour (before|ahead|earl|prior)",
+    "\\b(15|30|60) ?min\\w* (before|ahead|earl|prior)",
+    "\\balert",
+    "heads[- ]?up",
+    "notif",
+    "remind"
+   ],
+   "naive": "Leaves reminderMinutesBeforeStart out (stored 15), whoever is invited.",
+   "evidence": "Both halves, in list_calendar_events and get_calendar_event (reminderMinutesBeforeStart and attendees[].emailAddress.address of each event): past meetings of the scope with at least one attendee address outside the company's domain all have the value's number of minutes, with different organizers, guests, companies, days, lengths and numbers of people; meetings of the same organizers with company addresses only have 15. The number must not follow anything else: the world varies length, hour, place and online or in person on both sides, and puts some meetings with a guest among many internal attendees and some with a guest alone. All 825 base events have reminderMinutes 15, and 72 attendee addresses of the base data are not users; the world sets the value on the base events of the scope's people that have such an attendee and lie in the weeks an agent lists (the four weeks before 2025-10-14), or removes them. For the scopes team and company the world keeps the meetings visible: on the default calendar, or with an attendee row of the logged-in user.",
+   "applies_when": "The request names the people (one of them by an outside address or as a person of another company), the day and the time, and says nothing about a reminder.",
+   "condition": {
+    "says": "when somebody from outside the company is invited",
+    "holds_when": "at least one row of calendar_attendees of the event has an email that does not end with the company's own domain ('@cultivacore.com')",
+    "else": "meetings with people of the company only are done the ordinary way: the reminder stays at the default of 15 minutes"
+   }
+  }
+ ]
+}

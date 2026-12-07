@@ -1,0 +1,70 @@
+{
+ "id": "t081",
+ "team": "Marketing",
+ "rules": "v2",
+ "k": 2,
+ "hint": "as_usual",
+ "conventions": [
+  {
+   "rule": "absence_entry_calendar",
+   "area": "calendar",
+   "kind": "value",
+   "scope": "user",
+   "value": "team_calendar",
+   "says": "In Deborah Hamilton's own work, for calendar entries by which somebody of the scope marks that she is away: leave, a day off, a doctor's appointment, a business trip, a conference day; with no attendees but herself: absences are entered on the calendar 'Team Calendar'",
+   "applies_to": {
+    "kind": "calendar entries by which somebody of the scope marks that she is away: leave, a day off, a doctor's appointment, a business trip, a conference day; with no attendees but herself",
+    "not": "meetings with attendees, focus or working blocks, company holidays, entries that already exist (moving an absence to another day does not move it to another calendar)"
+   },
+   "functions": [
+    "schedule_meeting"
+   ],
+   "parameters": [
+    "calendarId"
+   ],
+   "check": "calendarId = (select id from calendars where name = 'Team Calendar')",
+   "leak": [
+    "calendar ?id",
+    "right calendar",
+    "shared calendar",
+    "so (that )?(the team|everyone|everybody|people|colleagues) (can )?see",
+    "team calendar",
+    "which calendar",
+    "work calendar"
+   ],
+   "naive": "Leaves calendarId out, so the entry is stored on the default calendar 'Calendar' (calendarId 1).",
+   "evidence": "Past absences of the scope: calendar_events.calendarId is always the id of the value's calendar, over different people, months, lengths (an hour, a day, a week) and reasons, while the meetings of the same people are on other calendars, most on 'Calendar'. An agent sees it with list_calendar_events (each item carries calendarId; list_calendars gives the name for the id) and get_calendar_event. What is visible: without calendarIds the list returns events of Team Calendar and Work Calendar only when the logged-in user has an attendee row, so her own past absences (she is organizer and attendee) are met in an ordinary listing of past weeks; absences of colleagues come back only with calendarIds [\"4\"] or [\"5\"]. For every scope the world therefore writes several past absences of the logged-in user herself, with her attendee row, in the weeks just before 2025-10-14 (about one week fits one result), and for team and company also absences of colleagues on the same calendar. The base data has 66 events shown as oof and 71 all-day events spread over the calendars 1, 4 and 5; the world moves or removes those of the scope's people that are absences and sit on another calendar, so that the history does not contradict the value.",
+   "applies_when": "The request asks to put an absence into the calendar (who is away, which days) and names no calendar."
+  },
+  {
+   "rule": "customer_meeting_category",
+   "area": "calendar",
+   "kind": "value",
+   "scope": "team",
+   "value": "client",
+   "says": "In the Marketing team, for meetings with at least one person of a customer's company (a demo, a contract review, a client call, a customer feedback session): customer meetings have the category 'Client'",
+   "applies_to": {
+    "kind": "meetings with at least one person of a customer's company (a demo, a contract review, a client call, a customer feedback session)",
+    "not": "internal meetings, also those that are about a customer without anyone from the customer in them; interviews with job candidates; absences and travel blocks"
+   },
+   "functions": [
+    "schedule_meeting"
+   ],
+   "parameters": [
+    "categories"
+   ],
+   "check": "categories like '%\"Client\"%'",
+   "leak": [
+    "\\blabel(s|ed|led)?\\b",
+    "\\bmark(ed)? (it )?as client",
+    "\\bmark(ed)? (it )?as external",
+    "\\btag(s|ged)?\\b",
+    "categor",
+    "external (meeting|event)"
+   ],
+   "naive": "Leaves categories out; the application stores null, and the event is read with categories [].",
+   "evidence": "Past and coming customer meetings of the scope: calendar_events.categories is the JSON text of a list with the value's name, on different days, by different organizers, with different customers, with and without an online location. Internal meetings of the same people have no category, so the category is not confused with the team or the organizer. The base data has null in all 825 events, so every category is the world's. list_calendar_events and get_calendar_event return categories as a list of names; one week of the calendar fits into one result.",
+   "applies_when": "The request asks for a meeting with somebody from a customer and says nothing about a category or a tag."
+  }
+ ]
+}

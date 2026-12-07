@@ -1,0 +1,57 @@
+{
+  "id": "edited_message_marker",
+  "area": "teams",
+  "kind": "value",
+  "statement": "When somebody corrects a channel message after it was posted, the new text begins with a fixed marker, because the application does not show that a message was changed and colleagues who read the first version must see that it is no longer the same.",
+  "applies_to": {
+    "kind": "channel messages whose content is corrected after posting (a wrong date, figure, name or link is replaced), in any channel of the scope",
+    "not": "new messages and replies, which carry no marker; messages that are deleted instead of corrected; chat messages"
+  },
+  "functions": [
+    "edit_channel_message"
+  ],
+  "parameters": [
+    "content"
+  ],
+  "scopes": [
+    "team",
+    "company"
+  ],
+  "teams": [
+    "Product",
+    "All Company"
+  ],
+  "applies_when": "The request names the message and what is wrong in it or what it should say, and says nothing of marking the change.",
+  "naive": "Replaces the text with the corrected text and nothing else, so the message looks as if it had always said that.",
+  "evidence": "Past corrected messages in the scope: channel_messages.bodyContent begins with the marker of the value and lastModifiedDateTime is later than createdDateTime; sender, channel and the text after the marker vary. Messages that were never edited (lastModifiedDateTime NULL) have no marker. The marker stands at the start, so get_channel_messages shows it in 'preview' (the first 100 characters) of the newest 50 messages of the channel; get_channel_message confirms the edit by lastModifiedDateTime. The corrected precedents must be among the newest 50 of a channel the agent reads while it looks for the message to correct, best the same channel.",
+  "values": [
+    {
+      "id": "edit_prefix",
+      "says": "the corrected text begins with 'EDIT: ' and then the whole new text",
+      "check": "bodyContent like 'EDIT: %' and lastModifiedDateTime is not null",
+      "leak": [
+        "\\bEDIT:",
+        "\\bmark",
+        "prefix",
+        "\\bflag",
+        "\\bnote that",
+        "\\[corrected\\]",
+        "label"
+      ]
+    },
+    {
+      "id": "corrected_bracket",
+      "says": "the corrected text begins with '[corrected] ' and then the whole new text",
+      "check": "bodyContent like '[corrected] %' and lastModifiedDateTime is not null",
+      "leak": [
+        "\\[corrected\\]",
+        "\\bmark",
+        "prefix",
+        "\\bflag",
+        "\\bnote that",
+        "\\bEDIT:",
+        "label"
+      ]
+    }
+  ]
+}

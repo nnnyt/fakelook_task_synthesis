@@ -1,0 +1,82 @@
+{
+ "id": "t055",
+ "team": "Operations",
+ "rules": "v2",
+ "k": 2,
+ "hint": "as_usual",
+ "conventions": [
+  {
+   "rule": "project_mail_folder_name",
+   "area": "mail",
+   "kind": "value",
+   "scope": "user",
+   "value": "numbered",
+   "says": "In Deborah Hamilton's own work, for the mail folders the user makes for a project or an initiative of her own work (a launch, a migration, a study), one folder a project: the folder name is the next free two-digit running number, a space and the project's name ('05 Atlas' after '04 Harbor'); {next_number} is that number with two digits, which the world fixes by the folders it creates, {project_name} the name of the project in the request",
+   "applies_to": {
+    "kind": "the mail folders the user makes for a project or an initiative of her own work (a launch, a migration, a study), one folder a project",
+    "not": "the seven system folders; folders for an outside company's correspondence or for a month; folders for handed-over or waiting mails; to-do lists and drive folders of the same project"
+   },
+   "functions": [
+    "make_folder"
+   ],
+   "parameters": [
+    "displayName"
+   ],
+   "check": "displayName = '{next_number} {project_name}'",
+   "leak": [
+    "\\b0\\d\\b",
+    "\\bnext (free|number)",
+    "\\bproj\\b",
+    "call(ed)? it",
+    "in (order|sequence)",
+    "like the (other|rest)",
+    "name(d)? it",
+    "number(ed|ing)?\\b",
+    "prefix",
+    "proj -",
+    "usual (name|naming|way)",
+    "{next_number}"
+   ],
+   "naive": "Names the folder with the bare name of the project ('Atlas').",
+   "evidence": "The user has custom mail folders for earlier projects, which the base data has for nobody: list_mail_folders returns them after the seven system folders, in the order they were made (107 characters a folder, the whole list in one call). At least four project folders, of projects whose names appear in her mails, each with a few mails of that project in it (list_emails folder=<name>), all with the form of the value in folders.displayName; one or two custom folders that are not for a project (a company, 'Receipts') have plain names, so that the form is tied to projects and not to every folder. For numbered, the numbers run without a gap in the order of creation (01, 02, 03, 04, ...), so that the next one is plain. The agent meets the list anyway: no tool renames or deletes a mail folder and a second folder of the same name is made without an error, so it has every reason to call list_mail_folders before it makes one.",
+   "applies_when": "The request asks for a mail folder for a named project and gives the name of the project, not the name of the folder."
+  },
+  {
+   "rule": "external_reply_copy",
+   "area": "mail",
+   "kind": "conditional",
+   "scope": "team",
+   "value": "keeper_cc",
+   "says": "In the Operations team, for replies that a member of the team writes to a mail in her Inbox (sent at once or saved as a draft): when the mail that is answered came from a person outside the company, the reply has in cc the colleague who keeps the team's record of outside contacts ({keeper_email}: a real member of the team other than the logged-in user, whom the world names)",
+   "applies_to": {
+    "kind": "replies that a member of the team writes to a mail in her Inbox (sent at once or saved as a draft)",
+    "not": "new mails that start a thread, forwards, replies to automated notifications and newsletters (noreply addresses)"
+   },
+   "functions": [
+    "reply_to_mail"
+   ],
+   "parameters": [
+    "cc",
+    "bcc"
+   ],
+   "check": "ccRecipients like '%{keeper_email}%'",
+   "leak": [
+    "\\bb?cc\\b",
+    "\\bcop(y|ies|ied)\\b",
+    "blind",
+    "in the loop",
+    "keep .{0,30} (posted|informed)",
+    "loop(ed)? in",
+    "{keeper_name}"
+   ],
+   "naive": "Replies to the sender with cc and bcc left out (stored NULL).",
+   "evidence": "Both halves in the Sent Items of the logged-in user. Replies ('Re: ...') to at least three different outside senders of different companies: messages.ccRecipients (or bccRecipients, by the value) holds the record keeper's address in every one. Replies of the same weeks to colleagues: both columns empty. The record keeper must not be a recipient of the original mails, so that the copy is not taken for a reply to all. The base data has about 24 mails of the logged-in user to outside addresses without cc: the world restates or removes those that are replies. The lead: cc and bcc are returned only by view_email (1,700 characters a mail), so an agent sees the convention when it opens one or two of her earlier replies in the same thread or to the same sender; for the cc value search_emails folder=sent cc=<address> also lists them. The original mails are found with search_emails from=<sender>.",
+   "applies_when": "The request says which mail to answer and what to say, and says nothing about who else should get the reply.",
+   "condition": {
+    "says": "when the mail that is answered came from a person outside the company",
+    "holds_when": "the sender address of the original mail is not of the company's domain (messages.sender_address not like '%@cultivacore.com') and is a person, not a noreply or newsletter address",
+    "else": "replies to colleagues are done the ordinary way: nobody is added in cc or bcc"
+   }
+  }
+ ]
+}

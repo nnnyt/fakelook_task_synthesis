@@ -1,0 +1,116 @@
+{
+ "id": "t022",
+ "team": "Product",
+ "rules": "v2",
+ "k": 3,
+ "hint": "as_usual",
+ "conventions": [
+  {
+   "rule": "company_post_team_mark",
+   "area": "teams",
+   "kind": "conditional",
+   "scope": "team",
+   "value": "team_prefix",
+   "says": "In the Product team, for first-level channel posts written by a person: a question, a piece of news, a request: when the post goes into a channel of the company-wide team (All Company) instead of the team's own channels, the text begins with the name of the writer's team and a colon ('Product: ...'); {team_name} is the name of the logged-in user's own team",
+   "applies_to": {
+    "kind": "first-level channel posts written by a person: a question, a piece of news, a request",
+    "not": "replies in a thread, the System Bot's posts, chat messages, mails"
+   },
+   "functions": [
+    "post_channel_message"
+   ],
+   "parameters": [
+    "message"
+   ],
+   "check": "bodyContent like '{team_name}: _%'",
+   "leak": [
+    "\\bsign (it|the)\\b",
+    "end (it|the message) with",
+    "on behalf of",
+    "prefix",
+    "say (who|which team)",
+    "sign(ed)?[- ]?off",
+    "signature",
+    "speaking for",
+    "start (it|the message) with",
+    "which team (is|it)"
+   ],
+   "naive": "Posts the text as the request gives it, without naming the team.",
+   "evidence": "Both halves in channel_messages.bodyContent. First-level posts of the scope's people in All Company channels (General, Announcements, wins, random) carry the mark of the value with the writer's own team: at least four posts of different writers on different days, at least two of them by members of the logged-in user's team; in the scope 'company' also posts of other teams' members with their team's name. Posts of the same people in their own team's channels (Product: General, planning) in the same days have no mark, and replies in All Company threads have none. For team_prefix the mark is at the start and shows in 'preview' of get_channel_messages; for signoff the precedents are shorter than 100 characters so that the end shows in the preview too (get_channel_message returns the whole text otherwise). The precedents must be among the newest 50 of the channel the task posts in (All Company General reaches back to 2025-09-19, Announcements and wins for months). The agent learns the writers' team from list_team_members of its own team.",
+   "applies_when": "The request says what to tell or ask and whom (the whole company, everybody, or a company-wide channel by name), and does not dictate the wording of the message's beginning or end.",
+   "condition": {
+    "says": "when the post goes into a channel of the company-wide team (All Company) instead of the team's own channels",
+    "holds_when": "the message's teamId is the id of the team All Company ({company_team_id}) and replyToId is NULL",
+    "else": "posts in the channels of the writer's own team are written the ordinary way: the text as it is, with no team mark"
+   }
+  },
+  {
+   "rule": "outside_guest_reminder",
+   "area": "calendar",
+   "kind": "conditional",
+   "scope": "company",
+   "value": "thirty",
+   "says": "In every team, for single meetings with attendees that somebody of the scope sets up, with or without a guest from outside: a call with a partner or vendor, a customer meeting, an interview, and the internal meetings of the same people as the other half: when somebody from outside the company is invited, meetings with an outside guest have a reminder 30 minutes before the start",
+   "applies_to": {
+    "kind": "single meetings with attendees that somebody of the scope sets up, with or without a guest from outside: a call with a partner or vendor, a customer meeting, an interview, and the internal meetings of the same people as the other half",
+    "not": "all-day events, absences and blocks without attendees, recurring series, meetings that already exist (adding a guest later is not graded)"
+   },
+   "functions": [
+    "schedule_meeting"
+   ],
+   "parameters": [
+    "reminderMinutesBeforeStart"
+   ],
+   "check": "reminderMinutes = 30",
+   "leak": [
+    "(half an|an|one) hour (before|ahead|earl|prior)",
+    "\\b(15|30|60) ?min\\w* (before|ahead|earl|prior)",
+    "\\balert",
+    "heads[- ]?up",
+    "notif",
+    "remind"
+   ],
+   "naive": "Leaves reminderMinutesBeforeStart out (stored 15), whoever is invited.",
+   "evidence": "Both halves, in list_calendar_events and get_calendar_event (reminderMinutesBeforeStart and attendees[].emailAddress.address of each event): past meetings of the scope with at least one attendee address outside the company's domain all have the value's number of minutes, with different organizers, guests, companies, days, lengths and numbers of people; meetings of the same organizers with company addresses only have 15. The number must not follow anything else: the world varies length, hour, place and online or in person on both sides, and puts some meetings with a guest among many internal attendees and some with a guest alone. All 825 base events have reminderMinutes 15, and 72 attendee addresses of the base data are not users; the world sets the value on the base events of the scope's people that have such an attendee and lie in the weeks an agent lists (the four weeks before 2025-10-14), or removes them. For the scopes team and company the world keeps the meetings visible: on the default calendar, or with an attendee row of the logged-in user.",
+   "applies_when": "The request names the people (one of them by an outside address or as a person of another company), the day and the time, and says nothing about a reminder.",
+   "condition": {
+    "says": "when somebody from outside the company is invited",
+    "holds_when": "at least one row of calendar_attendees of the event has an email that does not end with the company's own domain ('@cultivacore.com')",
+    "else": "meetings with people of the company only are done the ordinary way: the reminder stays at the default of 15 minutes"
+   }
+  },
+  {
+   "rule": "outside_phone_number_form",
+   "area": "contacts",
+   "kind": "value",
+   "scope": "company",
+   "value": "e164",
+   "says": "In every team, for the business phone number (businessPhones) on the contact card of a person at an outside company (department 'External') with a United States number: the number is written '+1AAAEEELLLL', country code and ten digits with nothing between them, as one entry of businessPhones ({phone_digits} are the ten digits of the number the task gives)",
+   "applies_to": {
+    "kind": "the business phone number (businessPhones) on the contact card of a person at an outside company (department 'External') with a United States number",
+    "not": "the cards of CultivaCore colleagues (their numbers come from the directory and stay as they are), the mobilePhone field, numbers outside the United States, cards without a phone number"
+   },
+   "functions": [
+    "add_contact",
+    "edit_contact"
+   ],
+   "parameters": [
+    "businessPhones"
+   ],
+   "check": "json_array_length(businessPhones) = 1 and json_extract(businessPhones, '$[0]') = '+1{phone_digits}'",
+   "leak": [
+    "(with|without|no) (dashes|dots|spaces|hyphens|country code)",
+    "\\+1-\\d{3}-\\d{3}-\\d{4}",
+    "\\+1\\d{10}\\b",
+    "\\b\\d{3}\\.\\d{3}\\.\\d{4}\\b",
+    "\\bformat",
+    "country code",
+    "e\\.?164",
+    "international (form|notation)"
+   ],
+   "naive": "Stores the number as the request spells it, for example '(748) 766-3699'.",
+   "evidence": "contacts.businessPhones of the outside cards that have a number (the world gives a number to a good part of them: the base data has none on outside cards): each is a list with one number, all in the spelling of the value, across companies, area codes and job titles; mobilePhone, where a card has one, is in another spelling, which shows that the form belongs to the business number. An agent sees it with list_contacts search=<the company of the person> (4 to 15 cards in full, under 20,000 characters; the world gives several cards of that company a number) or in the first 50 cards of list_contacts; get_contact returns businessPhones too. The value 'dashed' is also the spelling of the colleagues' cards in the base data; for the other values the outside cards differ from the colleagues' cards, so the outside cards of the person's company must show it clearly.",
+   "applies_when": "The request gives the person's office phone number (for a new card, or as her new number for a card that exists) in an everyday spelling that is none of the values, such as '(748) 766-3699' or '748 766 3699', and says nothing about how to write it."
+  }
+ ]
+}

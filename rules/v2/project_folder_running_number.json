@@ -1,0 +1,65 @@
+{
+  "id": "project_folder_running_number",
+  "area": "drive",
+  "kind": "value",
+  "statement": "Every project folder of a team drive carries a running number in front of the project's name, the next one after the highest that exists, so that the folders sort in the order in which the projects started and a project can be cited by its number in mails and meetings.",
+  "applies_to": {
+    "kind": "the folder of one project or initiative, made in the folder of the team drive where the team keeps its project folders",
+    "not": "general folders by topic (Documents, Archive, Meetings, Resources); folders of releases, quarters or customers; subfolders inside a project folder; files"
+  },
+  "functions": [
+    "create_folder"
+  ],
+  "parameters": [
+    "name"
+  ],
+  "scopes": [
+    "team",
+    "company"
+  ],
+  "teams": [
+    "Product",
+    "All Company"
+  ],
+  "applies_when": "The request says which project the folder is for and where project folders are kept (or leaves that to the drive), and gives no folder name and no number.",
+  "naive": "Names the folder after the project in the style of the drive, without a number (Checkout_Redesign).",
+  "evidence": "In the scope's drive the folder that holds the project folders has several of them (at least five) whose drive_items.name carries the number in the form of the value, with different project names; the numbers have no gap and rise with createdDateTime, so that they read as a running number and not as a code of a category. The topic folders beside them (Archive, Documents) have no number. One list_drive_items call on that folder returns folders first, by name, with createdDateTime: all project folders stand together at the top (a few thousand characters).",
+  "values": [
+    {
+      "id": "two_digit_prefix",
+      "says": "the name starts with the running number in two digits and an underscore, then the project (07_Checkout_Redesign); {next_no} is the number after the highest that the project folders of the place have, in two digits",
+      "check": "name glob '{next_no}_?*'",
+      "leak": [
+        "number(ed|ing|s)?\\b",
+        "\\bno\\.",
+        "\\b\\d{2}_",
+        "\\b20\\d{2}-\\d{2}\\b",
+        "prefix",
+        "suffix",
+        "sequen",
+        "running",
+        "folder ?name",
+        "\\b(call|name)\\s+(it|the folder)",
+        "sort"
+      ]
+    },
+    {
+      "id": "year_number_prefix",
+      "says": "the name starts with the year in which the project starts, a hyphen, the running number of that year in two digits and an underscore, then the project (2025-07_Checkout_Redesign); {start_year} is that year in four digits and {next_no} the number after the highest that the project folders of that year have, in two digits",
+      "check": "name glob '{start_year}-{next_no}_?*'",
+      "leak": [
+        "number(ed|ing|s)?\\b",
+        "\\bno\\.",
+        "\\b\\d{2}_",
+        "\\b20\\d{2}-\\d{2}\\b",
+        "prefix",
+        "suffix",
+        "sequen",
+        "running",
+        "folder ?name",
+        "\\b(call|name)\\s+(it|the folder)",
+        "sort"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "id": "channel_description_line",
+  "area": "teams",
+  "kind": "value",
+  "statement": "Every channel that a team opens gets a description in one fixed form, so that somebody who scans the channel list of the team sees at once what a channel is for and whom to ask about it, without opening it.",
+  "applies_to": {
+    "kind": "the topic and project channels that a team opens in its team space in addition to its standard ones",
+    "not": "the channels that every team has from the start (General, System Announcements), whose description is empty or the system's own text; existing channels: no tool changes a channel after it is made"
+  },
+  "functions": [
+    "create_channel"
+  ],
+  "parameters": [
+    "description"
+  ],
+  "scopes": [
+    "team",
+    "company"
+  ],
+  "teams": [
+    "Product",
+    "All Company"
+  ],
+  "applies_when": "The request asks for a channel and says what it is for, and does not dictate a description text or its form.",
+  "naive": "Leaves the description out (the application stores '<displayName> channel'), or writes a free sentence of its own.",
+  "evidence": "Past channels of the kind, in the scope: channels.description has the form of the value in at least three channels with different topics, opened by different people on different days; what varies is the purpose text and the owner's name. The standard channels General and System Announcements have no such description, and channels of teams outside the scope (where the account sees them) have free text or none. list_team_channels returns the description of every channel of the team in one call (5 to 10 channels, under 1,500 characters), which the agent calls anyway to see whether the channel exists.",
+  "values": [
+    {
+      "id": "purpose_owner",
+      "says": "the description begins with 'Purpose: ', says in a few words what the channel is for, and ends with ' | Owner: ' and the full name of the person who opened it; {user_name} is the display name of the logged-in user",
+      "check": "description like 'Purpose: _% | Owner: {user_name}'",
+      "leak": [
+        "description",
+        "\\bpurpose:",
+        "\\bowner\\b",
+        "\\bcontact:",
+        "who to ask",
+        "whom to ask",
+        "\\blabel",
+        "\\bformat"
+      ]
+    },
+    {
+      "id": "contact_first",
+      "says": "the description begins with 'Contact: ', the full name of the person who opened the channel, then ' - ' and what the channel is for; {user_name} is the display name of the logged-in user",
+      "check": "description like 'Contact: {user_name} - _%'",
+      "leak": [
+        "description",
+        "\\bcontact:",
+        "contact person",
+        "\\bowner\\b",
+        "\\bpurpose:",
+        "who to ask",
+        "whom to ask",
+        "\\bformat"
+      ]
+    }
+  ]
+}

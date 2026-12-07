@@ -1,0 +1,57 @@
+{
+  "id": "status_note_thread",
+  "area": "teams",
+  "kind": "value",
+  "statement": "A member's weekly status note does not start a new conversation in the channel: it goes as a reply into a standing thread, so that the notes can be read in one place and do not get lost in the chatter of a busy channel.",
+  "applies_to": {
+    "kind": "the short status notes that the members of a team post for the team each week (what was finished, what comes next, what blocks), in the team's own channels",
+    "not": "announcements, questions, ship notes and ordinary chat, which are posted as before; status mails; posts in the company-wide team"
+  },
+  "functions": [
+    "post_channel_message"
+  ],
+  "parameters": [
+    "replyToId"
+  ],
+  "scopes": [
+    "team"
+  ],
+  "teams": [
+    "Product"
+  ],
+  "applies_when": "The request asks to post the user's status note or weekly update for the team and gives its content; it does not say where in the channel it goes.",
+  "naive": "Posts the note as a new first-level message (replyToId NULL) in the team's General or planning channel.",
+  "evidence": "Past status notes in the scope: channel_messages.replyToId of each note is the id of the thread's first message as the value says; the senders, the days and the texts vary, and the notes begin alike enough ('Status: ...', 'This week: ...') to be recognised in the preview. Other messages of the same channel are first-level posts or replies to other threads. get_channel_messages returns replyToId and from for the newest 50 messages of the channel; at least three notes of the last two weeks before 2025-10-14, of different members and (for own_thread) at least one earlier note of the logged-in user, must be among them. The thread's first message may be older than the newest 50: the agent has its id from replyToId and reads it with get_channel_message.",
+  "values": [
+    {
+      "id": "weekly_lead_thread",
+      "says": "each week the team's lead opens a first-level post that begins 'Status week ' and the number of the week, and every member posts her note as a reply to that post of the current week; {thread_id} is the id of the lead's post for the week of the task, which the world creates in the channel {channel_id}",
+      "check": "replyToId = {thread_id} and channelId = {channel_id}",
+      "leak": [
+        "thread",
+        "\\brepl(y|ies)\\b",
+        "status week",
+        "under (the|her|his|my)\\b",
+        "\\blead'?s? post",
+        "same place",
+        "as usual",
+        "as always"
+      ]
+    },
+    {
+      "id": "own_thread",
+      "says": "every member keeps one running thread of her own: her first note is a first-level post that begins 'Status - ' and her name, and each later note is a reply to that first post; {thread_id} is the id of the logged-in user's own first post in the channel {channel_id}",
+      "check": "replyToId = {thread_id} and channelId = {channel_id}",
+      "leak": [
+        "thread",
+        "\\brepl(y|ies)\\b",
+        "my (own|last|earlier|first) (post|note)",
+        "under (the|her|his|my)\\b",
+        "running",
+        "same place",
+        "as usual",
+        "as always"
+      ]
+    }
+  ]
+}

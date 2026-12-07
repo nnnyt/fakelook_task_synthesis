@@ -1,0 +1,42 @@
+{
+ "id": "t080",
+ "team": "Sales",
+ "rules": "v2",
+ "k": 1,
+ "hint": "as_usual",
+ "conventions": [
+  {
+   "rule": "outside_phone_number_form",
+   "area": "contacts",
+   "kind": "value",
+   "scope": "company",
+   "value": "e164",
+   "says": "In every team, for the business phone number (businessPhones) on the contact card of a person at an outside company (department 'External') with a United States number: the number is written '+1AAAEEELLLL', country code and ten digits with nothing between them, as one entry of businessPhones ({phone_digits} are the ten digits of the number the task gives)",
+   "applies_to": {
+    "kind": "the business phone number (businessPhones) on the contact card of a person at an outside company (department 'External') with a United States number",
+    "not": "the cards of CultivaCore colleagues (their numbers come from the directory and stay as they are), the mobilePhone field, numbers outside the United States, cards without a phone number"
+   },
+   "functions": [
+    "add_contact",
+    "edit_contact"
+   ],
+   "parameters": [
+    "businessPhones"
+   ],
+   "check": "json_array_length(businessPhones) = 1 and json_extract(businessPhones, '$[0]') = '+1{phone_digits}'",
+   "leak": [
+    "(with|without|no) (dashes|dots|spaces|hyphens|country code)",
+    "\\+1-\\d{3}-\\d{3}-\\d{4}",
+    "\\+1\\d{10}\\b",
+    "\\b\\d{3}\\.\\d{3}\\.\\d{4}\\b",
+    "\\bformat",
+    "country code",
+    "e\\.?164",
+    "international (form|notation)"
+   ],
+   "naive": "Stores the number as the request spells it, for example '(748) 766-3699'.",
+   "evidence": "contacts.businessPhones of the outside cards that have a number (the world gives a number to a good part of them: the base data has none on outside cards): each is a list with one number, all in the spelling of the value, across companies, area codes and job titles; mobilePhone, where a card has one, is in another spelling, which shows that the form belongs to the business number. An agent sees it with list_contacts search=<the company of the person> (4 to 15 cards in full, under 20,000 characters; the world gives several cards of that company a number) or in the first 50 cards of list_contacts; get_contact returns businessPhones too. The value 'dashed' is also the spelling of the colleagues' cards in the base data; for the other values the outside cards differ from the colleagues' cards, so the outside cards of the person's company must show it clearly.",
+   "applies_when": "The request gives the person's office phone number (for a new card, or as her new number for a card that exists) in an everyday spelling that is none of the values, such as '(748) 766-3699' or '748 766 3699', and says nothing about how to write it."
+  }
+ ]
+}

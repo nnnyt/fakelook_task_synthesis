@@ -1,0 +1,45 @@
+{
+ "id": "t077",
+ "team": "Sales",
+ "rules": "v2",
+ "k": 1,
+ "hint": "as_usual",
+ "conventions": [
+  {
+   "rule": "project_mail_folder_name",
+   "area": "mail",
+   "kind": "value",
+   "scope": "user",
+   "value": "numbered",
+   "says": "In Deborah Hamilton's own work, for the mail folders the user makes for a project or an initiative of her own work (a launch, a migration, a study), one folder a project: the folder name is the next free two-digit running number, a space and the project's name ('05 Atlas' after '04 Harbor'); {next_number} is that number with two digits, which the world fixes by the folders it creates, {project_name} the name of the project in the request",
+   "applies_to": {
+    "kind": "the mail folders the user makes for a project or an initiative of her own work (a launch, a migration, a study), one folder a project",
+    "not": "the seven system folders; folders for an outside company's correspondence or for a month; folders for handed-over or waiting mails; to-do lists and drive folders of the same project"
+   },
+   "functions": [
+    "make_folder"
+   ],
+   "parameters": [
+    "displayName"
+   ],
+   "check": "displayName = '{next_number} {project_name}'",
+   "leak": [
+    "\\b0\\d\\b",
+    "\\bnext (free|number)",
+    "\\bproj\\b",
+    "call(ed)? it",
+    "in (order|sequence)",
+    "like the (other|rest)",
+    "name(d)? it",
+    "number(ed|ing)?\\b",
+    "prefix",
+    "proj -",
+    "usual (name|naming|way)",
+    "{next_number}"
+   ],
+   "naive": "Names the folder with the bare name of the project ('Atlas').",
+   "evidence": "The user has custom mail folders for earlier projects, which the base data has for nobody: list_mail_folders returns them after the seven system folders, in the order they were made (107 characters a folder, the whole list in one call). At least four project folders, of projects whose names appear in her mails, each with a few mails of that project in it (list_emails folder=<name>), all with the form of the value in folders.displayName; one or two custom folders that are not for a project (a company, 'Receipts') have plain names, so that the form is tied to projects and not to every folder. For numbered, the numbers run without a gap in the order of creation (01, 02, 03, 04, ...), so that the next one is plain. The agent meets the list anyway: no tool renames or deletes a mail folder and a second folder of the same name is made without an error, so it has every reason to call list_mail_folders before it makes one.",
+   "applies_when": "The request asks for a mail folder for a named project and gives the name of the project, not the name of the folder."
+  }
+ ]
+}

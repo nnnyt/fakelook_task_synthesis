@@ -1,0 +1,64 @@
+{
+  "id": "outside_mail_forward_recipient",
+  "area": "mail",
+  "kind": "conditional",
+  "statement": "What a customer, a vendor or a partner writes to one member of the team must not travel inside the company from one person to one other person only: when such a mail is passed on, one fixed colleague is among the recipients of the forward as well, so that somebody with the whole picture of the outside relations always knows what was said and who has it now.",
+  "applies_to": {
+    "kind": "forwards of a mail from the Inbox to one or more colleagues (sent at once or saved as a draft)",
+    "not": "replies, new mails, forwards to an address outside the company, forwards of automated notifications and newsletters (noreply addresses)"
+  },
+  "condition": {
+    "says": "when the mail that is forwarded came from a person outside the company",
+    "holds_when": "the sender address of the original mail is not of the company's domain (messages.sender_address not like '%@cultivacore.com') and is a person, not a noreply or newsletter address",
+    "else": "mails of colleagues are forwarded the ordinary way: to the people the request names and nobody else"
+  },
+  "functions": [
+    "forward_mail"
+  ],
+  "parameters": [
+    "toRecipients"
+  ],
+  "scopes": [
+    "team",
+    "company"
+  ],
+  "applies_when": "The request says which mail to forward and to whom, names neither the fixed colleague nor anybody 'as well', and does not say where the mail came from in words that point at the convention.",
+  "naive": "Forwards the mail to the named colleague only.",
+  "evidence": "Both halves in the Sent Items of the logged-in user, as mails 'Fwd: <subject>' with the conversationId of their original. Forwards of mails from at least three outside senders of different companies, to different colleagues: messages.toRecipients holds the named colleague and, in every one, the fixed colleague of the value. Forwards of colleagues' mails in the same weeks, at least three: toRecipients holds only the people the mail was passed to, and the fixed colleague is in none of them (she is never the one a mail is handed to, so that she is not taken for an ordinary recipient). The base data has no 'Fwd:' mail, so the world writes all of them, with toRecipients in the spelling of the base data. The lead: list_emails folder=sent and search_emails query 'Fwd' folder=sent return toRecipients with every mail (1,050 characters a mail), so the second address shows in the list without opening anything; where the original came from shows in the quoted block of the forward (view_email, body: 'From: ...') and in get_conversation_messages, which returns the original with its sender next to the forward. forward_mail has no usable cc (the catalog: cc and bcc are not stored), so the fixed colleague can only be in `to`.",
+  "values": [
+    {
+      "id": "team_lead",
+      "says": "the forward also goes to the head of the team ({lead_email}: a real colleague other than the logged-in user and other than the named recipient, whom the world names as the team's lead; {lead_name} is her name)",
+      "check": "toRecipients like '%{lead_email}%'",
+      "leak": [
+        "\\bb?cc\\b",
+        "\\bcop(y|ies|ied)\\b",
+        "loop(ed)? in",
+        "in the loop",
+        "keep .{0,30} (posted|informed)",
+        "as well\\b",
+        "\\balso (to|send|forward)",
+        "{lead_name}",
+        "(team|department) (lead|head)",
+        "\\bmanager\\b"
+      ]
+    },
+    {
+      "id": "relations_keeper",
+      "says": "the forward also goes to the colleague who keeps the team's record of outside contacts ({keeper_email}: a real member of the team other than the logged-in user, not its lead and not the named recipient, whom the world names; {keeper_name} is her name)",
+      "check": "toRecipients like '%{keeper_email}%'",
+      "leak": [
+        "\\bb?cc\\b",
+        "\\bcop(y|ies|ied)\\b",
+        "loop(ed)? in",
+        "in the loop",
+        "keep .{0,30} (posted|informed)",
+        "as well\\b",
+        "\\balso (to|send|forward)",
+        "{keeper_name}",
+        "for the record",
+        "account (owner|manager)"
+      ]
+    }
+  ]
+}

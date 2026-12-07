@@ -1,0 +1,63 @@
+{
+ "id": "contact_change_crm_task",
+ "area": "contacts",
+ "kind": "process",
+ "statement": "The address book and the customer system (CRM) are two systems, and she can change the CRM only in her weekly admin hour. So whenever she changes the details of an outside contact in the address book, she at once notes a to-do task for the same change in the CRM, in one fixed place and wording; otherwise the two drift apart and quotes go to dead addresses.",
+ "applies_to": {
+  "kind": "a change to the details (mail address, phone number, company, job title, business address) on the existing contact card of a person at an outside company (department 'External')",
+  "not": "changes to the cards of CultivaCore colleagues (they are not in the CRM), new cards, removed cards, changes to the notes field alone"
+ },
+ "functions": [
+  "edit_contact"
+ ],
+ "parameters": [],
+ "action": {
+  "function": "add_task",
+  "parameters": [
+   "listId",
+   "title",
+   "importance"
+  ]
+ },
+ "scopes": [
+  "user"
+ ],
+ "applies_when": "The request asks to change the contact's card only and says nothing of the CRM, of a task or of a reminder.",
+ "naive": "Changes the card and does nothing else.",
+ "evidence": "Each outside card that she changed in the last months (the world marks six or more, at several companies, with different kinds of change) has a matching task in her to-do lists: same place and same title pattern each time, created on the day of the change, the older ones completed and the newest one or two open; no such task exists for a colleague's card or for an outside card that was never changed. The lead: contacts.personalNotes of every changed card ends with a line 'Details changed <date> - CRM task on to-do list', and the world puts that line on the card of the task itself (from an earlier change) or on two or more cards of the same company, so the agent meets it when it reads the card it is asked to change (list_contacts search=<name or company> and get_contact return personalNotes in full; search_people does not). From there list_todo_lists (one small result) shows her lists, and get_todo_list on the named list, or on the default list, returns every task with title, importance and status in short form (250 characters a task; keep the lists under 100 tasks). The world must not leave an open task for the person of the task.",
+ "values": [
+  {
+   "id": "crm_list",
+   "says": "a task titled 'CRM: <display name of the contact>' is put on her to-do list 'CRM updates' ({item_title} is the display name of the changed card)",
+   "check": "exists (select 1 from todo_tasks t join todo_task_lists l on l.id = t.listId where l.displayName = 'CRM updates' and t.title like 'CRM:%{item_title}%' and t.status = 0)",
+   "leak": [
+    "\\bcrm\\b",
+    "to-?do",
+    "\\btasks?\\b",
+    "\\bremind",
+    "follow.?up",
+    "\\bsync",
+    "customer (system|database|records)",
+    "\\blog (it|this|the change)"
+   ]
+  },
+  {
+   "id": "default_list_important",
+   "says": "a task titled 'Update CRM: <display name of the contact>' with importance high is put on her default to-do list 'Tasks' ({item_title} is the display name of the changed card)",
+   "check": "exists (select 1 from todo_tasks t join todo_task_lists l on l.id = t.listId where l.wellknownListName = 'defaultList' and t.title like 'Update CRM:%{item_title}%' and t.importance = 1 and t.status = 0)",
+   "leak": [
+    "\\bcrm\\b",
+    "to-?do",
+    "\\btasks?\\b",
+    "\\bremind",
+    "follow.?up",
+    "\\bsync",
+    "customer (system|database|records)",
+    "\\blog (it|this|the change)",
+    "\\bimportan",
+    "\\burgent",
+    "high priority"
+   ]
+  }
+ ]
+}

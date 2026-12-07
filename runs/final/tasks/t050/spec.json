@@ -1,0 +1,42 @@
+{
+ "id": "t050",
+ "team": "Finance",
+ "rules": "v2",
+ "k": 1,
+ "hint": "as_usual",
+ "conventions": [
+  {
+   "rule": "external_contact_display_name",
+   "area": "contacts",
+   "kind": "value",
+   "scope": "company",
+   "value": "surname_first",
+   "says": "In every team, for the contact card of a person who works at an outside company (a customer, vendor or partner): the cards with department 'External': the display name of an outside contact is 'Surname, Given' ({surname} and {given_name} are the surname and the given name of the person the task adds)",
+   "applies_to": {
+    "kind": "the contact card of a person who works at an outside company (a customer, vendor or partner): the cards with department 'External'",
+    "not": "the cards of CultivaCore colleagues, and the employee cards without a department that carry another company's name; their display name stays 'Given Surname'"
+   },
+   "functions": [
+    "add_contact"
+   ],
+   "parameters": [
+    "displayName"
+   ],
+   "check": "displayName = '{surname}, {given_name}'",
+   "leak": [
+    "(listed|shown|filed|titled) (as|under)",
+    "\\w+ \\w+ \\([^)]*(inc|llc|ltd|co|corp|group|studio|firm|agency|solutions|partners)\\b[^)]*\\)",
+    "company (name )?(behind|after|in) the name",
+    "display(ed)? name",
+    "family name first",
+    "in (brackets|parentheses)",
+    "last name first",
+    "sort(ed|s)? by (sur|last )name",
+    "surname first"
+   ],
+   "naive": "Writes displayName as the plain name of the request, 'Given Surname', as create_contact suggests.",
+   "evidence": "contacts.displayName of every card with department 'External' has the form of the value, across all outside companies, job titles and surnames, while givenName and surname hold the plain parts; the cards of CultivaCore colleagues keep 'Given Surname'. An agent sees it with list_contacts search=<the company of the new person> (4 to 11 cards in full, under 20,000 characters) or with list_contacts without arguments (the first 50 cards mix colleagues and outside people); get_contact and search_people return displayName too. The cards must differ in company and surname so that the form is not taken for a property of one company.",
+   "applies_when": "The request names the person, the company and how to reach her, in running text, and does not say how the card is to be titled."
+  }
+ ]
+}

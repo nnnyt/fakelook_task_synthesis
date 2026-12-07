@@ -1,0 +1,59 @@
+{
+  "id": "undated_task_list",
+  "area": "todo",
+  "kind": "conditional",
+  "statement": "A task of hers that has no due date does not go on her working list: she keeps the undated ones on one separate list, so that the default list 'Tasks' holds only things with a deadline and can be worked through by date, and the open-ended ideas are looked through together when she has time.",
+  "applies_to": {
+    "kind": "a new one-off task of the logged-in user that belongs to no project and gets no due date (an idea, something to look into one day)",
+    "not": "tasks with a due date (they go on the default list 'Tasks'), tasks that the request puts on a named list or that belong to a project list, and recurring routine tasks"
+  },
+  "condition": {
+    "says": "when the task has no due date",
+    "holds_when": "the task is created without a due date (todo_tasks.dueDateTime is null; get_todo_list and list_todo_tasks return dueDateTime as null or leave it out)",
+    "else": "tasks with a due date are done the ordinary way: on the default list 'Tasks'"
+  },
+  "functions": [
+    "add_task"
+  ],
+  "parameters": [
+    "listId"
+  ],
+  "scopes": [
+    "user"
+  ],
+  "applies_when": "The request asks to note a task, gives no deadline for it, and names no list and no project.",
+  "naive": "Leaves listId out, so the task lands on the default list 'Tasks' next to the dated ones.",
+  "evidence": "todo_tasks of the user, both halves: every task on the default list 'Tasks' has a dueDateTime (20 or more, open and completed, normal and important), and every one-off task without dueDateTime (ten or more, created over several months, open and completed) sits on the one separate list; no task on that list has a due date. Importance and age vary on both lists, so the list cannot be read as the mark of low priority or of old tasks. list_todo_lists shows the separate list by its name in one small result, and get_todo_list on each of the two lists returns every task with its dueDateTime in short form (250 characters a task). Where a world also has project lists, their tasks stay untouched.",
+  "values": [
+    {
+      "id": "someday",
+      "says": "undated tasks go on her list named 'Someday'",
+      "check": "dueDateTime is null and listId in (select id from todo_task_lists where displayName = 'Someday')",
+      "leak": [
+        "someday",
+        "some day",
+        "backlog",
+        "undated",
+        "(no|without an?y?) ?(due )?(date|deadline)",
+        "\\bpark(ed|ing)?\\b",
+        "which list",
+        "separate list"
+      ]
+    },
+    {
+      "id": "backlog",
+      "says": "undated tasks go on her list named 'Backlog'",
+      "check": "dueDateTime is null and listId in (select id from todo_task_lists where displayName = 'Backlog')",
+      "leak": [
+        "someday",
+        "some day",
+        "backlog",
+        "undated",
+        "(no|without an?y?) ?(due )?(date|deadline)",
+        "\\bpark(ed|ing)?\\b",
+        "which list",
+        "separate list"
+      ]
+    }
+  ]
+}

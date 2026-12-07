@@ -1,0 +1,120 @@
+{
+ "id": "t034",
+ "team": "Operations",
+ "rules": "v2",
+ "k": 3,
+ "hint": "as_usual",
+ "conventions": [
+  {
+   "rule": "handed_over_mail_filed",
+   "area": "mail",
+   "kind": "process",
+   "scope": "user",
+   "value": "handover_folder",
+   "says": "In Deborah Hamilton's own work, for mails in the user's Inbox from a colleague of the company with a request that is not hers to handle, at the moment she forwards them to the colleague who takes the matter over: after the forward is sent, the original mail is moved to the user's own folder for handed-over requests ({folder_name}: the display name of that custom folder, which the world creates with the earlier handed-over originals in it); {original_id} is the id of the mail that was forwarded",
+   "applies_to": {
+    "kind": "mails in the user's Inbox from a colleague of the company with a request that is not hers to handle, at the moment she forwards them to the colleague who takes the matter over",
+    "not": "mails from people outside the company (she files those her own way), automated notifications and newsletters, mails she forwards only for information and keeps working on herself, mails she answers instead of forwarding, her own sent mails"
+   },
+   "functions": [
+    "forward_mail"
+   ],
+   "parameters": [],
+   "check": "exists (select 1 from email_folders ef join folders f on f.id = ef.folderId and f.userId = ef.userId where ef.emailId = {original_id} and f.displayName = '{folder_name}')",
+   "leak": [
+    "\\bfile (it|them)\\b",
+    "\\bfolders?\\b",
+    "\\bmov(e|ed|ing)\\b",
+    "archiv",
+    "clean ?up",
+    "clear (it|them|my inbox)",
+    "out of (my|the) inbox",
+    "put (it|them) away",
+    "{folder_name}"
+   ],
+   "naive": "Forwards the mail and does nothing else: the original stays in the Inbox.",
+   "evidence": "Past handovers in the user's mailbox, at least five, of different senders, to different colleagues, in different weeks: each is a mail 'Fwd: <subject>' in her Sent Items with the conversationId of the original, and the user's email_folders row of the original has the folder of the value (messages.parentFolderId the same). Mails of colleagues that she answered or only read are still in the Inbox, and no handed-over original is in the Inbox, so that the place is tied to the forwarding and not to age. For the archive value the 16 base mails of her Archive must not contradict the picture (the world restates or removes them); for the folder value the folder holds nothing but handed-over originals. The lead: the agent looks at her earlier forwards to see how she hands over (search_emails query 'Fwd', or list_emails folder=sent). search_emails without a folder returns the forward and its original side by side, each with folderId, and the original's folderId is not the Inbox; get_conversation_messages of an earlier forward returns the original with parentFolderId next to the forward. For the folder value list_mail_folders also shows the custom folder after the seven system folders, and list_emails on it shows the originals. The task stage names the mail that is handed over as {original_id}.",
+   "applies_when": "The request asks to hand one such mail over to a named colleague (forward it, with or without a note) and says nothing about what happens to the original mail afterwards.",
+   "action": {
+    "function": "file_mail",
+    "parameters": [
+     "messageIds",
+     "destinationFolder"
+    ]
+   }
+  },
+  {
+   "rule": "outside_mail_forward_recipient",
+   "area": "mail",
+   "kind": "conditional",
+   "scope": "company",
+   "value": "team_lead",
+   "says": "In every team, for forwards of a mail from the Inbox to one or more colleagues (sent at once or saved as a draft): when the mail that is forwarded came from a person outside the company, the forward also goes to the head of the team ({lead_email}: a real colleague other than the logged-in user and other than the named recipient, whom the world names as the team's lead; {lead_name} is her name)",
+   "applies_to": {
+    "kind": "forwards of a mail from the Inbox to one or more colleagues (sent at once or saved as a draft)",
+    "not": "replies, new mails, forwards to an address outside the company, forwards of automated notifications and newsletters (noreply addresses)"
+   },
+   "functions": [
+    "forward_mail"
+   ],
+   "parameters": [
+    "toRecipients"
+   ],
+   "check": "toRecipients like '%{lead_email}%'",
+   "leak": [
+    "(team|department) (lead|head)",
+    "\\balso (to|send|forward)",
+    "\\bb?cc\\b",
+    "\\bcop(y|ies|ied)\\b",
+    "\\bmanager\\b",
+    "account (owner|manager)",
+    "as well\\b",
+    "for the record",
+    "in the loop",
+    "keep .{0,30} (posted|informed)",
+    "loop(ed)? in",
+    "{keeper_name}",
+    "{lead_name}"
+   ],
+   "naive": "Forwards the mail to the named colleague only.",
+   "evidence": "Both halves in the Sent Items of the logged-in user, as mails 'Fwd: <subject>' with the conversationId of their original. Forwards of mails from at least three outside senders of different companies, to different colleagues: messages.toRecipients holds the named colleague and, in every one, the fixed colleague of the value. Forwards of colleagues' mails in the same weeks, at least three: toRecipients holds only the people the mail was passed to, and the fixed colleague is in none of them (she is never the one a mail is handed to, so that she is not taken for an ordinary recipient). The base data has no 'Fwd:' mail, so the world writes all of them, with toRecipients in the spelling of the base data. The lead: list_emails folder=sent and search_emails query 'Fwd' folder=sent return toRecipients with every mail (1,050 characters a mail), so the second address shows in the list without opening anything; where the original came from shows in the quoted block of the forward (view_email, body: 'From: ...') and in get_conversation_messages, which returns the original with its sender next to the forward. forward_mail has no usable cc (the catalog: cc and bcc are not stored), so the fixed colleague can only be in `to`.",
+   "applies_when": "The request says which mail to forward and to whom, names neither the fixed colleague nor anybody 'as well', and does not say where the mail came from in words that point at the convention.",
+   "condition": {
+    "says": "when the mail that is forwarded came from a person outside the company",
+    "holds_when": "the sender address of the original mail is not of the company's domain (messages.sender_address not like '%@cultivacore.com') and is a person, not a noreply or newsletter address",
+    "else": "mails of colleagues are forwarded the ordinary way: to the people the request names and nobody else"
+   }
+  },
+  {
+   "rule": "status_mail_subject",
+   "area": "mail",
+   "kind": "value",
+   "scope": "team",
+   "value": "pipe_suffix",
+   "says": "In the Operations team, for a new mail in which a member of the team reports the status of one project or feature to its stakeholders (the periodic status update of the project): the subject is the name of the project followed by ' | Status'",
+   "applies_to": {
+    "kind": "a new mail in which a member of the team reports the status of one project or feature to its stakeholders (the periodic status update of the project)",
+    "not": "replies and forwards (they keep the subject of the thread), questions or requests about a project, announcements of a release, mails about several projects at once, automated dashboard and tracker notifications"
+   },
+   "functions": [
+    "send_mail"
+   ],
+   "parameters": [
+    "subject"
+   ],
+   "check": "subject like '% | Status'",
+   "leak": [
+    "(date|day) in the subject",
+    "\\[status\\]",
+    "\\b(prefix|suffix|tag)\\b",
+    "\\d{4}-\\d{2}-\\d{2}",
+    "\\| ?status",
+    "subject (line|should|must|starts|begins|ends)",
+    "usual (subject|format|way)"
+   ],
+   "naive": "Writes a free subject such as 'Status update: <project>' or 'Status update - <project>', as the base data has it.",
+   "evidence": "Past status mails of the kind, sent by members of the scope: messages.subject has the pattern of the value in every one, for at least three different projects, senders and weeks, so that only the pattern stays the same. Status-like mails outside the scope keep the free form 'Status update - <project>'. The world must restate or remove the base mails of the scope whose subject starts with 'Status update' (about 10 by the logged-in user). An agent sees the subjects in one call: list_emails folder=sent, or search_emails query='status' (both return subject, sender and date; about 1,050 characters a mail).",
+   "applies_when": "The request names the project and the recipients and says what to report, but does not give the wording of the subject."
+  }
+ ]
+}

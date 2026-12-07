@@ -1,0 +1,77 @@
+{
+ "id": "t067",
+ "team": "Operations",
+ "rules": "v2",
+ "k": 2,
+ "hint": "as_usual",
+ "conventions": [
+  {
+   "rule": "undated_task_list",
+   "area": "todo",
+   "kind": "conditional",
+   "scope": "user",
+   "value": "someday",
+   "says": "In Deborah Hamilton's own work, for a new one-off task of the logged-in user that belongs to no project and gets no due date (an idea, something to look into one day): when the task has no due date, undated tasks go on her list named 'Someday'",
+   "applies_to": {
+    "kind": "a new one-off task of the logged-in user that belongs to no project and gets no due date (an idea, something to look into one day)",
+    "not": "tasks with a due date (they go on the default list 'Tasks'), tasks that the request puts on a named list or that belong to a project list, and recurring routine tasks"
+   },
+   "functions": [
+    "add_task"
+   ],
+   "parameters": [
+    "listId"
+   ],
+   "check": "dueDateTime is null and listId in (select id from todo_task_lists where displayName = 'Someday')",
+   "leak": [
+    "(no|without an?y?) ?(due )?(date|deadline)",
+    "\\bpark(ed|ing)?\\b",
+    "backlog",
+    "separate list",
+    "some day",
+    "someday",
+    "undated",
+    "which list"
+   ],
+   "naive": "Leaves listId out, so the task lands on the default list 'Tasks' next to the dated ones.",
+   "evidence": "todo_tasks of the user, both halves: every task on the default list 'Tasks' has a dueDateTime (20 or more, open and completed, normal and important), and every one-off task without dueDateTime (ten or more, created over several months, open and completed) sits on the one separate list; no task on that list has a due date. Importance and age vary on both lists, so the list cannot be read as the mark of low priority or of old tasks. list_todo_lists shows the separate list by its name in one small result, and get_todo_list on each of the two lists returns every task with its dueDateTime in short form (250 characters a task). Where a world also has project lists, their tasks stay untouched.",
+   "applies_when": "The request asks to note a task, gives no deadline for it, and names no list and no project.",
+   "condition": {
+    "says": "when the task has no due date",
+    "holds_when": "the task is created without a due date (todo_tasks.dueDateTime is null; get_todo_list and list_todo_tasks return dueDateTime as null or leave it out)",
+    "else": "tasks with a due date are done the ordinary way: on the default list 'Tasks'"
+   }
+  },
+  {
+   "rule": "waiting_task_title",
+   "area": "todo",
+   "kind": "value",
+   "scope": "user",
+   "value": "from_suffix",
+   "says": "In Deborah Hamilton's own work, for a task of the logged-in user that records something she is waiting for from a named person (numbers a colleague promised, a signed form, an answer): the title is '<what she waits for> (from <given name>)', as in 'Q3 budget numbers (from Ana)'; {person_given_name} is the given name of the person the task is waiting on",
+   "applies_to": {
+    "kind": "a task of the logged-in user that records something she is waiting for from a named person (numbers a colleague promised, a signed form, an answer)",
+    "not": "tasks that she herself has to do, also when they mention a person ('Call Ana about the budget', 'Prepare slides for Ben'): they have a plain title"
+   },
+   "functions": [
+    "add_task"
+   ],
+   "parameters": [
+    "title"
+   ],
+   "check": "title like '_% (from {person_given_name})'",
+   "leak": [
+    "(name|call|title)d? (it|the task)",
+    "\\(from\\b",
+    "\\bWF\\b",
+    "in (brackets|parentheses)",
+    "prefix",
+    "start(s|ing)? with",
+    "suffix"
+   ],
+   "naive": "Writes a descriptive title in the words of the request, such as 'Waiting for Ana to send the budget numbers' or 'Follow up with Ana on budget numbers'.",
+   "evidence": "todo_tasks.title of the user: every task that records something owed to her (eight or more, for at least four different people, open and completed, with different things awaited) has the person's given name in the same place and form, while the tasks she does herself, also those that mention a person, have plain titles. The things awaited and the people vary; only the form stays. get_todo_list returns the title of every task of a list in short form, and list_todo_tasks does the same, so one read of the list she keeps them on shows the pattern.",
+   "applies_when": "The request says that somebody owes her something and that she wants to keep track of it, in ordinary words, and does not give the literal title of the task."
+  }
+ ]
+}

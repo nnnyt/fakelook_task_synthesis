@@ -2,7 +2,7 @@
 
     python3 -m synth.trial start  --task <task> --name <instance>    # prints the prompt for the solving agent
     python3 -m synth.trial tool <instance> list|show|call ...        # the solving agent's only command
-    python3 -m synth.trial finish --task <task> --name <instance> --label <who solved> [--report "<its last message>"]
+    python3 -m synth.trial finish --task <task> --name <instance> --label <who solved> [--report "<its last message>" | --report-file <file>]
 
 `start` builds the task's world and starts an instance. The printed prompt gives the solving
 agent only the request and the `tool` command; one tool result is cut off at the same length
@@ -98,7 +98,7 @@ def main():
     for c in ("start", "finish"):
         s = sub.add_parser(c); s.add_argument("--task", required=True); s.add_argument("--name", required=True)
         if c == "finish":
-            s.add_argument("--label", required=True); s.add_argument("--report", default="")
+            s.add_argument("--label", required=True); s.add_argument("--report", default=""); s.add_argument("--report-file")
     a = p.parse_args()
     tdir = config.tasks_dir() / a.task
     spec = json.loads((tdir / "spec.json").read_text())
@@ -121,7 +121,8 @@ def main():
                   conventions=attribute(spec, result, calls))
     (tdir / "trials").mkdir(exist_ok=True)
     n = len(list((tdir / "trials").glob("*.json"))) + 1
-    record = dict(result, report=a.report,
+    report = open(a.report_file).read().strip() if a.report_file else a.report
+    record = dict(result, report=report,
                   changes=grade.Snapshots(home / "before.sqlite", home / "after.sqlite").changes,      # every row the attempt changed
                   # what came back from each call, as the agent got it; a long result is shortened here (its length is in `characters`)
                   calls=[dict(tool=c["tool"], arguments=c["arguments"], ok=c["ok"], characters=c.get("characters"), result=c["result"][:6000]) for c in calls])

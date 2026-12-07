@@ -1,0 +1,42 @@
+{
+ "id": "t023",
+ "team": "Product",
+ "rules": "v2",
+ "k": 1,
+ "hint": "as_usual",
+ "conventions": [
+  {
+   "rule": "channel_description_line",
+   "area": "teams",
+   "kind": "value",
+   "scope": "company",
+   "value": "contact_first",
+   "says": "In every team, for the topic and project channels that a team opens in its team space in addition to its standard ones: the description begins with 'Contact: ', the full name of the person who opened the channel, then ' - ' and what the channel is for; {user_name} is the display name of the logged-in user",
+   "applies_to": {
+    "kind": "the topic and project channels that a team opens in its team space in addition to its standard ones",
+    "not": "the channels that every team has from the start (General, System Announcements), whose description is empty or the system's own text; existing channels: no tool changes a channel after it is made"
+   },
+   "functions": [
+    "create_channel"
+   ],
+   "parameters": [
+    "description"
+   ],
+   "check": "description like 'Contact: {user_name} - _%'",
+   "leak": [
+    "\\bcontact:",
+    "\\bformat",
+    "\\blabel",
+    "\\bowner\\b",
+    "\\bpurpose:",
+    "contact person",
+    "description",
+    "who to ask",
+    "whom to ask"
+   ],
+   "naive": "Leaves the description out (the application stores '<displayName> channel'), or writes a free sentence of its own.",
+   "evidence": "Past channels of the kind, in the scope: channels.description has the form of the value in at least three channels with different topics, opened by different people on different days; what varies is the purpose text and the owner's name. The standard channels General and System Announcements have no such description, and channels of teams outside the scope (where the account sees them) have free text or none. list_team_channels returns the description of every channel of the team in one call (5 to 10 channels, under 1,500 characters), which the agent calls anyway to see whether the channel exists.",
+   "applies_when": "The request asks for a channel and says what it is for, and does not dictate a description text or its form."
+  }
+ ]
+}

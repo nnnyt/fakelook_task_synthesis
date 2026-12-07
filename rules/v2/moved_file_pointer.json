@@ -1,0 +1,70 @@
+{
+  "id": "moved_file_pointer",
+  "area": "drive",
+  "kind": "process",
+  "statement": "Whoever moves a file from one working folder of the team drive to another leaves a small pointer file under the old place, because colleagues look for the file where it was, links to the old folder go nowhere, and the drive has no search and keeps no trace of a move.",
+  "applies_to": {
+    "kind": "a file of a team drive that is moved from one working folder to another working folder of the same drive (a document that belongs to another channel's folder or topic folder)",
+    "not": "files that are moved into an Archive folder or another folder for files out of use; files that are only renamed; folders that are moved; pictures"
+  },
+  "functions": [
+    "rename_or_move_item"
+  ],
+  "parameters": [],
+  "action": {
+    "function": "upload_file",
+    "parameters": [
+      "parentId",
+      "fileName"
+    ]
+  },
+  "scopes": [
+    "team",
+    "company"
+  ],
+  "teams": [
+    "Product",
+    "All Company"
+  ],
+  "applies_when": "The request asks only to move a named file to another working folder and does not ask to leave anything behind or to tell anybody.",
+  "naive": "Moves the file with newParentId and does nothing else: the old folder shows no sign of it.",
+  "evidence": "Past moves in the scope's drive: working folders hold small text files (mimeType text/plain, a few dozen bytes) whose drive_items.name has the form of the value and names a document; the document of that name lies in another working folder of the drive, with a lastModifiedDateTime equal to the pointer's createdDateTime (the day of the move), and is not in the pointer's folder. At least three pointers, for documents with different names and extensions and in more than one folder; at least two of them in the folder the task's file lies in. The lead: to find the id of the file it must move, the agent lists that folder with list_drive_items, and the pointers are files of the same result, with name, size and mimeType; for the second value the name itself says which folder the document went to, for the first one list_drive_items call on a neighbouring folder finds it. The content of a pointer cannot be read by the agent, so the convention is in the name and the place only. Drives outside the scope have no pointers.",
+  "values": [
+    {
+      "id": "moved_suffix",
+      "says": "a text file whose name is the full name of the moved file followed by .moved.txt (Q3_Feature_Plan.docx.moved.txt) is uploaded to the folder the file was in; {item_title} is the name of the moved file with its extension, {old_parent_id} the id of the folder it was in before the move",
+      "check": "exists (select 1 from drive_items s where s.itemType = 'file' and s.deletedDateTime is null and s.parentId = {old_parent_id} and s.name = '{item_title}' || '.moved.txt')",
+      "leak": [
+        "pointer",
+        "\\bstub\\b",
+        "placeholder",
+        "\\.moved\\b",
+        "MOVED_TO",
+        "moved[- ]to (note|file)",
+        "leave\\b.{0,30}\\b(behind|note|file|trace|pointer)",
+        "redirect",
+        "forwarding",
+        "so (that )?(people|everyone|others|the team) can (still )?find",
+        "where it went"
+      ]
+    },
+    {
+      "id": "moved_to_folder",
+      "says": "a text file whose name is the name of the moved file without its extension, then _MOVED_TO_ and the name of the folder it went to (Q3_Feature_Plan_MOVED_TO_planning.txt) is uploaded to the folder the file was in; {item_stem} is the name of the moved file without its extension, {new_folder_name} the name of the folder it is moved into, {old_parent_id} the id of the folder it was in before the move, {item_title} the name of the moved file with its extension",
+      "check": "exists (select 1 from drive_items s where s.itemType = 'file' and s.deletedDateTime is null and s.parentId = {old_parent_id} and s.name = '{item_stem}' || '_MOVED_TO_' || '{new_folder_name}' || '.txt' and exists (select 1 from drive_items m where m.driveId = s.driveId and m.itemType = 'file' and m.name = '{item_title}' and m.deletedDateTime is null))",
+      "leak": [
+        "pointer",
+        "\\bstub\\b",
+        "placeholder",
+        "\\.moved\\b",
+        "MOVED_TO",
+        "moved[- ]to (note|file)",
+        "leave\\b.{0,30}\\b(behind|note|file|trace|pointer)",
+        "redirect",
+        "forwarding",
+        "so (that )?(people|everyone|others|the team) can (still )?find",
+        "where it went"
+      ]
+    }
+  ]
+}

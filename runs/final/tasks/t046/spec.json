@@ -1,0 +1,118 @@
+{
+ "id": "t046",
+ "team": "Product",
+ "rules": "v2",
+ "k": 3,
+ "hint": "as_usual",
+ "conventions": [
+  {
+   "rule": "project_folder_running_number",
+   "area": "drive",
+   "kind": "value",
+   "scope": "company",
+   "value": "two_digit_prefix",
+   "says": "In every team, for the folder of one project or initiative, made in the folder of the team drive where the team keeps its project folders: the name starts with the running number in two digits and an underscore, then the project (07_Checkout_Redesign); {next_no} is the number after the highest that the project folders of the place have, in two digits",
+   "applies_to": {
+    "kind": "the folder of one project or initiative, made in the folder of the team drive where the team keeps its project folders",
+    "not": "general folders by topic (Documents, Archive, Meetings, Resources); folders of releases, quarters or customers; subfolders inside a project folder; files"
+   },
+   "functions": [
+    "create_folder"
+   ],
+   "parameters": [
+    "name"
+   ],
+   "check": "name glob '{next_no}_?*'",
+   "leak": [
+    "\\b(call|name)\\s+(it|the folder)",
+    "\\b20\\d{2}-\\d{2}\\b",
+    "\\b\\d{2}_",
+    "\\bno\\.",
+    "folder ?name",
+    "number(ed|ing|s)?\\b",
+    "prefix",
+    "running",
+    "sequen",
+    "sort",
+    "suffix"
+   ],
+   "naive": "Names the folder after the project in the style of the drive, without a number (Checkout_Redesign).",
+   "evidence": "In the scope's drive the folder that holds the project folders has several of them (at least five) whose drive_items.name carries the number in the form of the value, with different project names; the numbers have no gap and rise with createdDateTime, so that they read as a running number and not as a code of a category. The topic folders beside them (Archive, Documents) have no number. One list_drive_items call on that folder returns folders first, by name, with createdDateTime: all project folders stand together at the top (a few thousand characters).",
+   "applies_when": "The request says which project the folder is for and where project folders are kept (or leaves that to the drive), and gives no folder name and no number."
+  },
+  {
+   "rule": "release_folder_starter_file",
+   "area": "drive",
+   "kind": "process",
+   "scope": "team",
+   "value": "readme",
+   "says": "In the Product team, for the folder of one release (a launch, a version that ships), made in the folder of the team drive where the team keeps its release folders: a file named README.txt is uploaded into the new release folder; {item_title} is the name of the new release folder",
+   "applies_to": {
+    "kind": "the folder of one release (a launch, a version that ships), made in the folder of the team drive where the team keeps its release folders",
+    "not": "project folders; general folders by topic (Documents, Archive, Meetings); subfolders made inside an existing release folder; files"
+   },
+   "functions": [
+    "create_folder"
+   ],
+   "parameters": [],
+   "check": "exists (select 1 from drive_items f where f.itemType = 'file' and f.deletedDateTime is null and f.name = 'README.txt' and f.parentId in (select p.id from drive_items p where p.itemType = 'folder' and p.name = '{item_title}' and p.deletedDateTime is null))",
+   "leak": [
+    "(usual|standard|same) (files?|set-?up|way)",
+    "\\b(put|add|upload|place)\\b.{0,40}\\b(in|into|inside) (it|the (new )?folder)",
+    "\\bindex\\b",
+    "check-?list",
+    "first file",
+    "like the (other|last|previous)",
+    "not (leave|stay) empty",
+    "read-?me",
+    "starter",
+    "template"
+   ],
+   "naive": "Creates the folder and does nothing else: it stays empty.",
+   "evidence": "In the scope's drive the folder where release folders are kept holds at least four release folders of different releases and months; each has directly in it one file with the name of the value (drive_items.name, the same in every release folder), with a createdDateTime within a minute of the folder's and the same author, beside the release's other files, which differ from release to release. Folders of other kinds in the same place (Archive, Documents) have no such file. The lead is weaker than a field of the item: the agent lists the place with list_drive_items to find the parent id and how release folders are named, and the earlier release folders are the first items of that result; list_drive_items on any one of them (one call, a few items, about 1,000 characters) shows the file, and a second one shows that it repeats with the same name and the folder's creation time. Nothing in the listing of the place itself names the file, so an agent that does not open a past release folder does not see the convention. The content of the file cannot be read by the agent: the convention is the name and the place only.",
+   "applies_when": "The request asks to open or set up the folder for a named release and says nothing about what goes into it.",
+   "action": {
+    "function": "upload_file",
+    "parameters": [
+     "parentId",
+     "fileName"
+    ]
+   }
+  },
+  {
+   "rule": "previous_version_put_away",
+   "area": "drive",
+   "kind": "process",
+   "scope": "company",
+   "value": "drive_wide_folder",
+   "says": "In every team, for a document whose file name carries a version number (Pricing_Proposal_v3.docx), uploaded to a working folder of a team drive where the version before it (\u2026_v2) lies: the version before is moved into the one folder for superseded versions that the drive has directly below its root; {superseded_folder_id} is the id of that folder, {previous_version_id} the id of the file with the version before, {item_title} the file name of the new version",
+   "applies_to": {
+    "kind": "a document whose file name carries a version number (Pricing_Proposal_v3.docx), uploaded to a working folder of a team drive where the version before it (\u2026_v2) lies",
+    "not": "files without a version number; the first version of a document; dated files such as meeting notes or monthly reports, of which all stay; code files and pictures"
+   },
+   "functions": [
+    "upload_file"
+   ],
+   "parameters": [],
+   "check": "exists (select 1 from drive_items o where o.id = {previous_version_id} and o.deletedDateTime is null and o.parentId = {superseded_folder_id} and exists (select 1 from drive_items n where n.driveId = o.driveId and n.itemType = 'file' and n.name = '{item_title}' and n.deletedDateTime is null))",
+   "leak": [
+    "(old|older|previous|earlier|prior|last|current) version",
+    "\\bmov(e|ed|ing)\\b",
+    "archiv",
+    "clean ?up",
+    "only one version",
+    "put away",
+    "supersed"
+   ],
+   "naive": "Uploads the new version next to the old one and does nothing else: both versions lie in the working folder.",
+   "evidence": "In the scope's drive each working folder holds only the highest version of every versioned document (drive_items.name ends in _v<n> before the extension; no folder has two versions of one document), except the one document of the task; all lower versions (\u2026_v1, \u2026_v2 of several documents) lie in the folder of the value, with a lastModifiedDateTime on the day the next version was created. The lead: the agent lists the root and the working folder to find the parent id and the old version's name; list_drive_items puts folders first, so the folder of the value is at the top of one of these two results, and one more list_drive_items call on it (a few items) shows the earlier versions of the documents it has just seen.",
+   "applies_when": "The request asks to upload the new version of a document and says nothing about the version that is there.",
+   "action": {
+    "function": "rename_or_move_item",
+    "parameters": [
+     "newParentId"
+    ]
+   }
+  }
+ ]
+}

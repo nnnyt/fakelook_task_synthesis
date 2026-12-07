@@ -1,0 +1,61 @@
+{
+  "id": "previous_version_put_away",
+  "area": "drive",
+  "kind": "process",
+  "statement": "When a new version of a document is put into the team drive, the version before it is moved out of the working folder at once, so that the folder holds exactly one version of each document and nobody works from an outdated one.",
+  "applies_to": {
+    "kind": "a document whose file name carries a version number (Pricing_Proposal_v3.docx), uploaded to a working folder of a team drive where the version before it (…_v2) lies",
+    "not": "files without a version number; the first version of a document; dated files such as meeting notes or monthly reports, of which all stay; code files and pictures"
+  },
+  "functions": [
+    "upload_file"
+  ],
+  "parameters": [],
+  "action": {
+    "function": "rename_or_move_item",
+    "parameters": [
+      "newParentId"
+    ]
+  },
+  "scopes": [
+    "team",
+    "company"
+  ],
+  "teams": [
+    "Product",
+    "All Company"
+  ],
+  "applies_when": "The request asks to upload the new version of a document and says nothing about the version that is there.",
+  "naive": "Uploads the new version next to the old one and does nothing else: both versions lie in the working folder.",
+  "evidence": "In the scope's drive each working folder holds only the highest version of every versioned document (drive_items.name ends in _v<n> before the extension; no folder has two versions of one document), except the one document of the task; all lower versions (…_v1, …_v2 of several documents) lie in the folder of the value, with a lastModifiedDateTime on the day the next version was created. The lead: the agent lists the root and the working folder to find the parent id and the old version's name; list_drive_items puts folders first, so the folder of the value is at the top of one of these two results, and one more list_drive_items call on it (a few items) shows the earlier versions of the documents it has just seen.",
+  "values": [
+    {
+      "id": "archive_subfolder",
+      "says": "the version before is moved into the Archive subfolder of the working folder where the document lies; {previous_version_id} is the id of the file with the version before, {item_title} the file name of the new version",
+      "check": "exists (select 1 from drive_items o where o.id = {previous_version_id} and o.deletedDateTime is null and o.parentId in (select a.id from drive_items a where a.itemType = 'folder' and a.name = 'Archive' and a.deletedDateTime is null and a.parentId in (select n.parentId from drive_items n where n.driveId = o.driveId and n.itemType = 'file' and n.name = '{item_title}' and n.deletedDateTime is null)))",
+      "leak": [
+        "archiv",
+        "(old|older|previous|earlier|prior|last|current) version",
+        "supersed",
+        "\\bmov(e|ed|ing)\\b",
+        "put away",
+        "clean ?up",
+        "only one version"
+      ]
+    },
+    {
+      "id": "drive_wide_folder",
+      "says": "the version before is moved into the one folder for superseded versions that the drive has directly below its root; {superseded_folder_id} is the id of that folder, {previous_version_id} the id of the file with the version before, {item_title} the file name of the new version",
+      "check": "exists (select 1 from drive_items o where o.id = {previous_version_id} and o.deletedDateTime is null and o.parentId = {superseded_folder_id} and exists (select 1 from drive_items n where n.driveId = o.driveId and n.itemType = 'file' and n.name = '{item_title}' and n.deletedDateTime is null))",
+      "leak": [
+        "archiv",
+        "(old|older|previous|earlier|prior|last|current) version",
+        "supersed",
+        "\\bmov(e|ed|ing)\\b",
+        "put away",
+        "clean ?up",
+        "only one version"
+      ]
+    }
+  ]
+}

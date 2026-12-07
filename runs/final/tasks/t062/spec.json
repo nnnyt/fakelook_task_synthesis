@@ -1,0 +1,40 @@
+{
+ "id": "t062",
+ "team": "Operations",
+ "rules": "v2",
+ "k": 1,
+ "hint": "as_usual",
+ "conventions": [
+  {
+   "rule": "project_list_name_prefix",
+   "area": "todo",
+   "kind": "value",
+   "scope": "user",
+   "value": "quarter",
+   "says": "In Deborah Hamilton's own work, for a to-do list of the logged-in user that holds the tasks of one project or initiative (a launch, a migration, a customer rollout): the name starts with the quarter and two-digit year, as in 'Q4-25 Onboarding revamp'; {period_prefix} is the prefix the list must carry ('Q4-25' for a list opened now, the list's old prefix on a rename)",
+   "applies_to": {
+    "kind": "a to-do list of the logged-in user that holds the tasks of one project or initiative (a launch, a migration, a customer rollout)",
+    "not": "her standing lists that belong to no project (the default list 'Tasks', lists such as 'Errands', 'Reading', 'Someday'): they have a plain name"
+   },
+   "functions": [
+    "make_list",
+    "rename_list"
+   ],
+   "parameters": [
+    "displayName"
+   ],
+   "check": "displayName glob 'Q[1-4]-[0-9][0-9] ?*' and displayName like '{period_prefix} %'",
+   "leak": [
+    "20\\d\\d-\\d\\d(?!-?\\d)",
+    "\\bQ[1-4]\\b",
+    "prefix",
+    "quarter",
+    "start(s|ing)? with",
+    "year and month"
+   ],
+   "naive": "Names the list with the project's name alone, as the request says it; on a rename, replaces the whole name with the new project name and loses the prefix.",
+   "evidence": "todo_task_lists of the user: every project list has displayName = <period prefix> + space + <project name>, with different periods and different projects (at least five lists over three or more periods), and the prefix agrees with the time the list was started; the standing lists have no prefix, which shows that the prefix belongs to projects. list_todo_lists returns all names in one small result (185 characters a list). For a new list the period is that of the application's date, 2025-10-14; for a rename the list keeps the prefix it has.",
+   "applies_when": "The request names the project the list is for (or the project's new name, for a rename) and does not give the literal name of the list."
+  }
+ ]
+}
