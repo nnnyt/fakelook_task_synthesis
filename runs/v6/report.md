@@ -125,7 +125,7 @@ t004 是第一道团队频道的任务。至此六个功能区里五个出过题
 **任务已导出成 Harbor 格式。** 新增程序 `python3 -m synth.harbor --kept`，两轮保留的 14 道任务在 `harbor/` 下各有一个 Harbor 任务目录（说明见 `harbor/README.md`）。
 
 - 已验证：对 v6-t004，用 podman 实际构建并运行了服务镜像，在容器外跑了它的参考解和评分：什么都不做 0 分，参考解 1.0，naive 解 0.5，不带令牌取数据库快照被拒绝（403）。
-- **未验证：没有任何一道任务用 Harbor 本身跑过。** 本机没有 Harbor，也没有 Docker Compose。第一次在 Harbor 下跑可能需要小的调整（Compose 的健康检查写法、解题容器如何解析 `fakelook` 这个主机名）。
+- 用 Harbor 0.28.0 实际跑了一次（`harbor run -p harbor/v6-t004 -a oracle -e podman`）：Harbor 读懂了任务，并通过 Compose 构建出了两个镜像（解题容器，以及带着这道题世界的服务）；**但在本机起不了容器**，因为本机无 root 的 podman 没有会话总线，Compose 网络的 DNS 起不来，服务之间无法按名字互访。这是这台机器的限制，不是任务的问题。所以**还没有任何一道任务在 Harbor 下跑完**：构建之后的步骤（解题模型连 MCP、`solve.sh`、`test.sh`、写得分文件）只在 Harbor 之外验证过。这次运行暴露并已修掉一个问题：Harbor 会把任务的 Compose 文件传两次，健康检查写成列表时会被 podman-compose 拼成两份，现在改成字符串写法。
 - 其余 13 道只做了导出和 `task.toml` 可解析的检查，没有逐个构建镜像。
 
 ## 成本

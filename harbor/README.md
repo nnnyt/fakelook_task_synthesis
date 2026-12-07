@@ -36,10 +36,21 @@ service's own image.
 (1 + conventions followed) / (1 + k); minus 0.1 when the attempt made a change that a
 correct solution does not make. `grade.json` has every check.
 
-**What was verified, and what was not.** For `v6-t004` the service image was built and
-run with podman, and the files of `solution/` and `tests/` were run against it from
-outside: doing nothing scored 0, the reference solution 1.0, the `naive` variant 0.5,
-and a snapshot request without the token was refused. **No task has been run through
-Harbor itself yet**: Harbor and Docker Compose are not installed on the machine these
-were made on. The first run under Harbor may need small changes (the Compose
-healthcheck, how the agent's container resolves `fakelook`).
+**What was verified, and what was not.**
+
+- Outside Harbor, with podman: for `v6-t004` the service image was built and run, and the
+  files of `solution/` and `tests/` were run against it. Doing nothing scored 0, the
+  reference solution 1.0, the `naive` variant 0.5, and a snapshot request without the
+  token was refused.
+- With Harbor 0.28.0 (`harbor run -p harbor/v6-t004 -a oracle -e podman`): Harbor read
+  the task, and built both images through Compose (the agent's, and the service with
+  the task's world). **It could not start the containers on the machine these were made
+  on**: rootless podman there has no session bus, so the DNS of the Compose network does
+  not start and no service can be reached by name. This is a limit of that machine, not
+  of the task. **So no task has finished a run under Harbor yet**: the steps after the
+  build (the agent's MCP connection to `http://fakelook:3003/mcp`, `solve.sh`,
+  `test.sh`, the reward file) are verified only outside Harbor. Run
+  `harbor run -p harbor/v6-t004 -a oracle` on a machine with Docker to close this.
+- One fault that the Harbor run showed is fixed: Harbor passes the task's Compose file
+  twice, and podman-compose then doubled the list form of the healthcheck; the
+  healthcheck is now written as one string.

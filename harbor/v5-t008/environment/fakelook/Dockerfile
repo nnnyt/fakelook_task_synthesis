@@ -7,7 +7,7 @@ ENV LOGGED_IN_USER="deborah.hamilton@cultivacore.com"
 ENV LOGGED_IN_EMAIL="deborah.hamilton@cultivacore.com"
 ENV LOGGED_IN_USER_ID="24"
 ENV SNAPSHOT_INTERVAL_MINUTES="0"
-ENV SNAPSHOT_TOKEN=9f9c080261bb4cee29b35226e2a92120
+ENV SNAPSHOT_TOKEN=a28319e51e5756c33d118ebfcbd5e546
 COPY world /task/world
 # The task's world: its history and the items of its request, written into the base database.
 RUN python3 /task/world/build.py

@@ -177,7 +177,7 @@ python3 -m synth.sample tasks --n 10 --k 1-3 [--areas ..] [--kinds ..] [--only .
 
 隔离：解题模型的容器里没有任务的任何文件，也碰不到数据库，只能通过 MCP 地址访问应用；快照接口需要令牌，令牌只在 `tests/`（解题结束后才拷入）和服务自己的镜像里。
 
-**已验证与未验证**：用 podman 实际构建并运行了一道任务的服务镜像，在容器外跑了它的 `solution/` 和 `tests/`：什么都不做 0 分、参考解 1.0、naive 解 0.5、不带令牌取快照被拒绝。**还没有用 Harbor 本身跑过**（本机没有 Harbor 和 Docker Compose）。
+**已验证与未验证**：用 podman 实际构建并运行了一道任务的服务镜像，在容器外跑了它的 `solution/` 和 `tests/`：什么都不做 0 分、参考解 1.0、naive 解 0.5、不带令牌取快照被拒绝。用 Harbor 0.28.0 实际跑了一次（`harbor run -p harbor/v6-t004 -a oracle -e podman`）：Harbor 读懂了任务，并通过 Compose 构建出了两个镜像（解题容器，以及带着这道题世界的服务）；**但在本机起不了容器**，因为本机无 root 的 podman 没有会话总线，Compose 网络的 DNS 起不来，服务之间无法按名字互访。这是这台机器的限制，不是任务的问题。所以**还没有任何一道任务在 Harbor 下跑完**：构建之后的步骤（解题模型连 MCP、`solve.sh`、`test.sh`、写得分文件）只在 Harbor 之外验证过。这次运行暴露并已修掉一个问题：Harbor 会把任务的 Compose 文件传两次，健康检查写成列表时会被 podman-compose 拼成两份，现在改成字符串写法。
 
 ## 9. 需要你复核和决定的地方
 

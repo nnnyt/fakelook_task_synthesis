@@ -66,7 +66,7 @@ ol{padding-left:1.4em;display:flex;flex-direction:column;gap:6px}
 <header class="top"><p class="eyebrow">Task synthesis · Fakelook 原型</p>
 <h1>隐式惯例任务合成管线：逐阶段说明</h1>
 <p class="lede">这条管线把一个办公环境（Fakelook：邮件、日历、联系人、待办、团队频道、文件，93 个 MCP 工具）变成一批训练任务。任务里用户只说业务目标，公司的做法只留在历史数据里，Agent 要自己用工具查出来并照做。本页按运行顺序列出每个阶段的输入、输出、由谁执行，以及它用到的全部 skill、prompt 和程序原文。</p>
-<p class="prov">内容由 <code>docs/build_page.py</code> 从仓库文件生成，对应提交 <code>c009eb3</code>；示例和结果来自批次 <code>v6</code>、规则集 <code>v1</code>。skill 和程序都是原文，没有删节。</p>
+<p class="prov">内容由 <code>docs/build_page.py</code> 从仓库文件生成，对应提交 <code>ab7f0cb</code>；示例和结果来自批次 <code>v6</code>、规则集 <code>v1</code>。skill 和程序都是原文，没有删节。</p>
 <div class="ctl"><button id="openall" type="button">全部展开</button><button id="closeall" type="button">全部收起</button><span>灰底的块点一下展开，再点一下收起。</span></div></header>
 <nav class="toc" aria-label="目录"><a href="#s1">1. 总览</a><a href="#s2">2. 术语</a><a href="#s3">3. 文件位置</a><a href="#s4">4. 环境说明页与程序</a><a href="#s5">5. 怎么运行</a><a href="#s6">6. 阶段 1：探索环境</a><a href="#s7">7. 阶段 2：提出惯例</a><a href="#s8">8. 阶段 3：采样（程序）</a><a href="#s9">9. 阶段 4：写任务</a><a href="#s10">10. 阶段 5：验收（程序）</a><a href="#s11">11. 阶段 6：试做</a><a href="#s12">12. 阶段 7：评审</a><a href="#s12b">阶段 8：导出 Harbor 任务</a><a href="#s13">13. 本轮结果</a><a href="#s14">14. 设计文档与待你决定的事项</a><a href="#s15">15. 从头跑一遍</a><a href="#s16">16. 关键规则</a></nav>
 <section id="s1"><h2>1. 总览：这条管线做什么</h2>
@@ -7077,8 +7077,8 @@ Return: the verdict, the findings that matter, and what you would tell the autho
 <p><strong>目的</strong>：把通过验收并被评审保留的任务写成 <a href="https://harborframework.com">Harbor</a> 的任务目录，拿到 Harbor 和 Fakelook 镜像的人可以直接运行。</p>
 <div class="tw"><table class=""><thead><tr><th>文件</th><th>内容</th></tr></thead><tbody><tr><td><code>instruction.md</code></td><td>角色、日期和请求。解题模型只看到这个</td></tr><tr><td><code>task.toml</code></td><td>时限、资源、解题模型拿到的 MCP 服务地址；元数据里有 k、惯例、功能区、规则集</td></tr><tr><td><code>environment/</code></td><td>解题模型的容器是空工作区；<code>docker-compose.yaml</code> 另起 <code>fakelook</code> 服务，镜像在构建时把这道题的 <code>patch.py</code> 写进数据库</td></tr><tr><td><code>solution/</code></td><td><code>solve.sh</code>：参考解（一串 MCP 工具调用）；<code>variant-*.json</code>：各个错误解</td></tr><tr><td><code>tests/</code></td><td><code>test.sh</code>：从服务取前后两份数据库快照，运行 <code>verify.py</code>，得分写到 <code>/logs/verifier/reward.txt</code>，逐项结果写到 <code>grade.json</code></td></tr></tbody></table></div>
 <p><strong>隔离</strong>：解题模型的容器里没有任务的任何文件，也碰不到数据库，只能通过 MCP 地址访问应用。快照接口需要令牌，令牌只在 <code>tests/</code>（解题结束后才拷入）和服务自己的镜像里。</p>
-<p><strong>已验证与未验证</strong>：用 podman 实际构建并运行了一道任务的服务镜像，在容器外跑了它的 <code>solution/</code> 和 <code>tests/</code>：什么都不做 0 分、参考解 1.0、naive 解 0.5、不带令牌取快照被拒绝。<strong>还没有用 Harbor 本身跑过</strong>。</p>
-<details class="src"><summary><span class="st">Harbor 任务说明</span><span class="sm">完整 · 46 行 · 2,590 字符 · <code>harbor/README.md</code></span></summary><pre><code># Harbor tasks
+<p><strong>已验证与未验证</strong>：用 podman 实际构建并运行了一道任务的服务镜像，在容器外跑了它的 <code>solution/</code> 和 <code>tests/</code>：什么都不做 0 分、参考解 1.0、naive 解 0.5、不带令牌取快照被拒绝。用 Harbor 0.28.0 实际跑了一次（harbor run -p harbor/v6-t004 -a oracle -e podman）：Harbor 读懂了任务，并通过 Compose 构建出了两个镜像（解题容器，以及带着这道题世界的服务）；但在本机起不了容器，因为本机无 root 的 podman 没有会话总线，Compose 网络的 DNS 起不来，服务之间无法按名字互访。这是这台机器的限制，不是任务的问题。所以还没有任何一道任务在 Harbor 下跑完：构建之后的步骤（解题模型连 MCP、solve.sh、test.sh、写得分文件）只在 Harbor 之外验证过。这次运行暴露并已修掉一个问题：Harbor 会把任务的 Compose 文件传两次，健康检查写成列表时会被 podman-compose 拼成两份，现在改成字符串写法。</p>
+<details class="src"><summary><span class="st">Harbor 任务说明</span><span class="sm">完整 · 57 行 · 3,312 字符 · <code>harbor/README.md</code></span></summary><pre><code># Harbor tasks
 
 Each folder is one task in the format of [Harbor](https://harborframework.com): the
 tasks of runs `v5` and `v6` that passed acceptance and were kept in review, written by
@@ -7116,15 +7116,26 @@ service&#x27;s own image.
 (1 + conventions followed) / (1 + k); minus 0.1 when the attempt made a change that a
 correct solution does not make. `grade.json` has every check.
 
-**What was verified, and what was not.** For `v6-t004` the service image was built and
-run with podman, and the files of `solution/` and `tests/` were run against it from
-outside: doing nothing scored 0, the reference solution 1.0, the `naive` variant 0.5,
-and a snapshot request without the token was refused. **No task has been run through
-Harbor itself yet**: Harbor and Docker Compose are not installed on the machine these
-were made on. The first run under Harbor may need small changes (the Compose
-healthcheck, how the agent&#x27;s container resolves `fakelook`).
+**What was verified, and what was not.**
+
+- Outside Harbor, with podman: for `v6-t004` the service image was built and run, and the
+  files of `solution/` and `tests/` were run against it. Doing nothing scored 0, the
+  reference solution 1.0, the `naive` variant 0.5, and a snapshot request without the
+  token was refused.
+- With Harbor 0.28.0 (`harbor run -p harbor/v6-t004 -a oracle -e podman`): Harbor read
+  the task, and built both images through Compose (the agent&#x27;s, and the service with
+  the task&#x27;s world). **It could not start the containers on the machine these were made
+  on**: rootless podman there has no session bus, so the DNS of the Compose network does
+  not start and no service can be reached by name. This is a limit of that machine, not
+  of the task. **So no task has finished a run under Harbor yet**: the steps after the
+  build (the agent&#x27;s MCP connection to `http://fakelook:3003/mcp`, `solve.sh`,
+  `test.sh`, the reward file) are verified only outside Harbor. Run
+  `harbor run -p harbor/v6-t004 -a oracle` on a machine with Docker to close this.
+- One fault that the Harbor run showed is fixed: Harbor passes the task&#x27;s Compose file
+  twice, and podman-compose then doubled the list form of the healthcheck; the
+  healthcheck is now written as one string.
 </code></pre></details>
-<details class="src"><summary><span class="st">程序原文：导出</span><span class="sm">完整 · 343 行 · 15,406 字符 · <code>synth/harbor.py</code></span></summary><pre><code>&quot;&quot;&quot;Write accepted tasks as Harbor tasks (https://harborframework.com).
+<details class="src"><summary><span class="st">程序原文：导出</span><span class="sm">完整 · 343 行 · 15,389 字符 · <code>synth/harbor.py</code></span></summary><pre><code>&quot;&quot;&quot;Write accepted tasks as Harbor tasks (https://harborframework.com).
 
     python3 -m synth.harbor --task &lt;task&gt; [--out &lt;folder&gt;]     # one task
     python3 -m synth.harbor --kept [--out &lt;folder&gt;]            # every task of the run that was accepted and kept in review
@@ -7174,7 +7185,7 @@ COMPOSE = &quot;&quot;&quot;services:
       - &quot;3003&quot;
       - &quot;8099&quot;
     healthcheck:
-      test: [&quot;CMD&quot;, &quot;test&quot;, &quot;-f&quot;, &quot;/alloc/data/ready&quot;]
+      test: test -f /alloc/data/ready
       interval: 5s
       timeout: 5s
       retries: 60
@@ -7523,7 +7534,7 @@ Lucas mailed me yesterday about some numbers he wants from me regularly from now
       - &quot;3003&quot;
       - &quot;8099&quot;
     healthcheck:
-      test: [&quot;CMD&quot;, &quot;test&quot;, &quot;-f&quot;, &quot;/alloc/data/ready&quot;]
+      test: test -f /alloc/data/ready
       interval: 5s
       timeout: 5s
       retries: 60
@@ -7578,7 +7589,7 @@ except Exception as e:                      # a grader that cannot run never pas
 <section id="s13"><h2>13. 本轮结果（批次 v6）</h2>
 <p>任务状态：通过验收，评审保留 4 道。</p>
 <div class="tw"><table class="wide"><thead><tr><th>任务</th><th>团队</th><th>k</th><th>提示</th><th>惯例 = 取值</th><th>状态</th><th>试做得分</th><th>题面</th><th>评审或拒收理由</th></tr></thead><tbody><tr><td><code>t001</code></td><td>Product</td><td>2</td><td>有</td><td>task_reminder_before_due = <b>two_days_0900</b> <span class='dim'>(todo, value, user)</span><br>recurring_task_colour = <b>green</b> <span class='dim'>(todo, conditional, user)</span></td><td><span class="pill ok">通过验收，评审保留</span></td><td>haiku: 0.75 <span class='dim'>丢 recurring_task_colour</span></td><td>Lucas mailed me yesterday about some numbers he wants from me regularly from now on. Put that on my to-do list the usual way, please.</td><td>The one lost leaf (recurring_task_colour) is the agent&#x27;s own miss with five precedents and no differing item in front of it; the grader, the evidence and the request show no fault that changes a score.</td></tr><tr><td><code>t002</code></td><td>Engineering</td><td>2</td><td>有</td><td>status_mail_subject = <b>tag_prefix</b> <span class='dim'>(mail, value, company)</span><br>review_preread_mail = <b>preread_to_attendees</b> <span class='dim'>(calendar, process, team)</span></td><td><span class="pill ok">通过验收，评审保留</span></td><td>haiku: 0.75 <span class='dim'>丢 review_preread_mail</span></td><td>Donna Ford wrote yesterday about the Edge Cache Rollout: she needs the first status update for the stakeholders sent, and the design review of the purge fan-out set up. Please do both for me, as we always do.</td><td>The one failed leaf is the agent&#x27;s doing (it never read a past review), both conventions are reachable by the plain looks the request suggests, and nothing in the record or the world shows an unfair grader, a leak or an ambiguous request.</td></tr><tr><td><code>t003</code></td><td>HR</td><td>1</td><td>有</td><td>external_reply_copy = <b>keeper_bcc</b> <span class='dim'>(mail, conditional, team)</span></td><td><span class="pill ok">通过验收，评审保留</span></td><td>haiku: 0.667 <span class='dim'>丢 external_reply_copy</span></td><td>Olivia Anderson mailed me yesterday about moving Tara Okafor&#x27;s interview. Please reply to Tara for me the usual way; Olivia&#x27;s mail says what we can offer her.</td><td>The attempt lost the convention leaf because it never opened one earlier reply; the history is reachable with one search, reads one way, and neither the request nor the mails it points to give the bcc away.</td></tr><tr><td><code>t004</code></td><td>Product</td><td>1</td><td>有</td><td>withdrawal_note_after_delete = <b>withdrawn_note</b> <span class='dim'>(teams, process, team)</span></td><td><span class="pill ok">通过验收，评审保留</span></td><td>haiku: 0.667 <span class='dim'>丢 withdrawal_note_after_delete</span></td><td>Emily is right about the pilot start date I posted in General, see her mail from yesterday. Please take that message down, the usual way.</td><td>The attempt deleted the right message and skipped the withdrawal line although all three precedents were in the list it read; nothing in the record or the world shows a fault of the grader, the evidence or the request.</td></tr></tbody></table></div>
-<details class="src" open><summary><span class="st">本轮运行报告（各阶段发生了什么、改了哪些 skill、重跑了哪些阶段、未解决的问题）</span><span class="sm">完整 · 140 行 · 5,510 字符 · <code>runs/v6/report.md</code></span></summary><pre><code># 批次 v6 运行报告：定稿前的检验
+<details class="src" open><summary><span class="st">本轮运行报告（各阶段发生了什么、改了哪些 skill、重跑了哪些阶段、未解决的问题）</span><span class="sm">完整 · 140 行 · 5,774 字符 · <code>runs/v6/report.md</code></span></summary><pre><code># 批次 v6 运行报告：定稿前的检验
 
 2026-12-07。这一轮的目的是回答一个问题：**把现在的管线当作定稿，还有没有问题或必须改的地方。** 结论写在最前面，后面是依据。
 
@@ -7705,7 +7716,7 @@ t004 是第一道团队频道的任务。至此六个功能区里五个出过题
 **任务已导出成 Harbor 格式。** 新增程序 `python3 -m synth.harbor --kept`，两轮保留的 14 道任务在 `harbor/` 下各有一个 Harbor 任务目录（说明见 `harbor/README.md`）。
 
 - 已验证：对 v6-t004，用 podman 实际构建并运行了服务镜像，在容器外跑了它的参考解和评分：什么都不做 0 分，参考解 1.0，naive 解 0.5，不带令牌取数据库快照被拒绝（403）。
-- **未验证：没有任何一道任务用 Harbor 本身跑过。** 本机没有 Harbor，也没有 Docker Compose。第一次在 Harbor 下跑可能需要小的调整（Compose 的健康检查写法、解题容器如何解析 `fakelook` 这个主机名）。
+- 用 Harbor 0.28.0 实际跑了一次（`harbor run -p harbor/v6-t004 -a oracle -e podman`）：Harbor 读懂了任务，并通过 Compose 构建出了两个镜像（解题容器，以及带着这道题世界的服务）；**但在本机起不了容器**，因为本机无 root 的 podman 没有会话总线，Compose 网络的 DNS 起不来，服务之间无法按名字互访。这是这台机器的限制，不是任务的问题。所以**还没有任何一道任务在 Harbor 下跑完**：构建之后的步骤（解题模型连 MCP、`solve.sh`、`test.sh`、写得分文件）只在 Harbor 之外验证过。这次运行暴露并已修掉一个问题：Harbor 会把任务的 Compose 文件传两次，健康检查写成列表时会被 podman-compose 拼成两份，现在改成字符串写法。
 - 其余 13 道只做了导出和 `task.toml` 可解析的检查，没有逐个构建镜像。
 
 ## 成本
@@ -7800,7 +7811,7 @@ t004 是第一道团队频道的任务。至此六个功能区里五个出过题
 </section>
 <section id="s14"><h2>14. 设计文档与待你决定的事项</h2>
 <p>设计的理由（包括为什么是"一道任务一个世界"、它放弃了什么）和需要你复核、决定的事项在设计文档第 9 节。</p>
-<details class="src" open><summary><span class="st">设计文档原文</span><span class="sm">完整 · 215 行 · 10,214 字符 · <code>docs/DESIGN.md</code></span></summary><pre><code># 隐式惯例任务的合成管线（Fakelook 原型）
+<details class="src" open><summary><span class="st">设计文档原文</span><span class="sm">完整 · 215 行 · 10,555 字符 · <code>docs/DESIGN.md</code></span></summary><pre><code># 隐式惯例任务的合成管线（Fakelook 原型）
 
 设计文档 v1.0 · 2026-12-07 · 本文只描述当前设计。历次构建的过程在 [BUILD_LOG.md](BUILD_LOG.md)，更早管线的产出在 `archive/`。
 
@@ -7979,7 +7990,7 @@ python3 -m synth.sample tasks --n 10 --k 1-3 [--areas ..] [--kinds ..] [--only .
 
 隔离：解题模型的容器里没有任务的任何文件，也碰不到数据库，只能通过 MCP 地址访问应用；快照接口需要令牌，令牌只在 `tests/`（解题结束后才拷入）和服务自己的镜像里。
 
-**已验证与未验证**：用 podman 实际构建并运行了一道任务的服务镜像，在容器外跑了它的 `solution/` 和 `tests/`：什么都不做 0 分、参考解 1.0、naive 解 0.5、不带令牌取快照被拒绝。**还没有用 Harbor 本身跑过**（本机没有 Harbor 和 Docker Compose）。
+**已验证与未验证**：用 podman 实际构建并运行了一道任务的服务镜像，在容器外跑了它的 `solution/` 和 `tests/`：什么都不做 0 分、参考解 1.0、naive 解 0.5、不带令牌取快照被拒绝。用 Harbor 0.28.0 实际跑了一次（`harbor run -p harbor/v6-t004 -a oracle -e podman`）：Harbor 读懂了任务，并通过 Compose 构建出了两个镜像（解题容器，以及带着这道题世界的服务）；**但在本机起不了容器**，因为本机无 root 的 podman 没有会话总线，Compose 网络的 DNS 起不来，服务之间无法按名字互访。这是这台机器的限制，不是任务的问题。所以**还没有任何一道任务在 Harbor 下跑完**：构建之后的步骤（解题模型连 MCP、`solve.sh`、`test.sh`、写得分文件）只在 Harbor 之外验证过。这次运行暴露并已修掉一个问题：Harbor 会把任务的 Compose 文件传两次，健康检查写成列表时会被 podman-compose 拼成两份，现在改成字符串写法。
 
 ## 9. 需要你复核和决定的地方
 

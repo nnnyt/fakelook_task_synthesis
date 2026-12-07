@@ -48,7 +48,7 @@ COMPOSE = """services:
       - "3003"
       - "8099"
     healthcheck:
-      test: ["CMD", "test", "-f", "/alloc/data/ready"]
+      test: test -f /alloc/data/ready
       interval: 5s
       timeout: 5s
       retries: 60
