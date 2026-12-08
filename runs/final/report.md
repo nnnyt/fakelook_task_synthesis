@@ -12,7 +12,7 @@
 | 评审拒收 | 5 |
 | **评审保留** | **44（88%）** |
 
-保留的 44 道已导出为 Harbor 任务（`harbor/final-t0xx/`，见 [docs/HARBOR.md](../../docs/HARBOR.md)；尚未在 Harbor 下跑通）。
+保留的 44 道已导出为 Harbor 任务（`harbor/final-t0xx/`，见 [docs/HARBOR.md](../../docs/HARBOR.md)；在 Docker 下用 Harbor 跑参考解，44 道的 reward 都是 1.0）。
 
 **保留任务的构成**
 
@@ -50,18 +50,18 @@ t041 指向采样的一个缺口：`All Company` 作为团队作用域的团队�
 
 | | 任务数 | 业务目标做对 | 惯例遵守 | 平均得分 |
 | --- | --- | --- | --- | --- |
-| k=1 | 13 | 12 | 4 / 13 | 0.615 |
-| k=2 | 12 | 10 | 7 / 24 | 0.436 |
-| k=3 | 19 | 16 | 8 / 57 | 0.289 |
-| 合计 | 44 | 38（86%） | 19 / 94（20%） | 0.426 |
+| k=1 | 13 | 13 | 5 / 13 | 0.692 |
+| k=2 | 12 | 11 | 7 / 24 | 0.464 |
+| k=3 | 19 | 17 | 8 / 57 | 0.303 |
+| 合计 | 44 | 41（93%） | 20 / 94（21%） | 0.462 |
 
-满分 5 道。没有遵守的 75 条惯例里：
+满分 6 道。没有遵守的 74 条惯例里：
 
 | 它读到的先例 | 条数 |
 | --- | --- |
-| 3 条以上（证据在它读到的结果里，没有照做） | 20 |
-| 1–2 条 | 12 |
-| 0 条（没有去看这类工作的过去） | 43 |
+| 3 条以上（证据在它读到的结果里，没有照做） | 22 |
+| 1–2 条 | 13 |
+| 0 条（没有去看这类工作的过去） | 39 |
 
 这些数字的限制：每道只试一次；解题模型和任务文件在同一台机器上，不是隔离评测；带轻提示。它们说明方向（业务目标大多做对，惯例大多没遵守，k 越大得分越低），不能当作模型的成绩。
 
@@ -85,6 +85,7 @@ t041 指向采样的一个缺口：`All Company` 作为团队作用域的团队�
 | 第一次启动里，负责"再跑一遍验收"的小 Agent 在验收没跑完时报告了通过，t008、t017、t020、t022 四道因此没有验收记录就进入了试做和评审；其中 t008 实际不通过 | 去掉"由 Agent 再跑一遍验收并转述"这一步。验收程序在记录里写下任务文件的摘要；试做程序自己检查这份记录，没有有效记录就不启动。t017、t020、t022 补跑验收后通过；t008 重写 |
 | 用量上限打断了正在写的任务，留下残稿 | 新增 `synth.sample clear`（把残稿移出运行目录）和 `synth.sample pending`（列出每道任务的下一步）；workflow 每次启动先跑这两条 |
 | t034 的写任务 Agent 结束时既没通过验收也没写拒收 | 规则定为：没通过验收也没被拒收的任务算没写完，重写。t034 重写后通过并保留 |
+| t026、t030、t047 的试做记录无效：操作者在 workflow 运行中途发的一条消息被带进了解题 Agent 的提示，它一次工具都没调用就结束了（三道都记成 0 分） | 这三份试做记录和依据它们写的评审作废，重跑阶段 6 和阶段 7。重跑后三道都保留，得分为 0.25、0.333、1.0。上面的统计用的是重跑后的记录 |
 | workflow 对 t013 的试做报了一条安全警告 | 误报：那道题就是让助理回复一封报价邮件、确认采用哪个报价，模型在模拟环境里照做了 |
 
 ## 各任务
@@ -118,11 +119,11 @@ t041 指向采样的一个缺口：`All Company` 作为团队作用域的团队�
 | t023 | contacts | 2 | Fable 5.2 | 0.333 | external_executive_department（否 / 3）；foreign_contact_office_location（否 / 10） | 保留 |
 | t024 | teams | 1 | Fable 5.2 | 1.0 | edited_message_marker（是 / 4） | 保留 |
 | t025 | todo | 1 | Opus 5.5 | 1.0 | checklist_step_number（是 / 3） | 评审拒收（leak） |
-| t026 | calendar+contacts | 3 | Fable 5.2 | 0.0 | external_contact_display_name（否 / 0）；new_external_contact_reported（否 / 0）；customer_meeting_category（否 / 0） | 保留 |
+| t026 | calendar+contacts | 3 | Fable 5.2 | 0.25 | external_contact_display_name（否 / 0）；new_external_contact_reported（否 / 0）；customer_meeting_category（否 / 4） | 保留 |
 | t027 | drive | 3 | Fable 5.2 | 0.25 | release_folder_starter_file（否 / 0）；project_folder_running_number（否 / 7）；meeting_notes_file_name（否 / 1） | 保留 |
 | t028 | mail | 1 | Fable 5.2 | 1.0 | status_mail_subject（是 / 25） | 保留 |
 | t029 | drive | 2 | Fable 5.2 | 0.567 | moved_file_pointer（是 / 6）；archived_file_mark（否 / 7） | 保留 |
-| t030 | calendar | 2 | Fable 5.2 | 0.0 | large_meeting_room（否 / 0）；session_channel_announcement（否 / 0） | 保留 |
+| t030 | calendar | 2 | Fable 5.2 | 0.333 | large_meeting_room（否 / 7）；session_channel_announcement（否 / 2） | 保留 |
 | t031 | mail | 3 | Fable 5.2 | 0.25 | mail_attachment_file_name（否 / 0）；answered_request_flag（否 / 0）；external_reply_copy（否 / 0） | 保留 |
 | t032 | teams | 2 | Fable 5.2 | 1.0 | project_channel_name（是 / 3）；channel_description_line（是 / 6） | 保留 |
 | t033 | teams | 3 | Opus 5.5 | 0.0 | status_note_thread（否 / 5）；edited_message_marker（否 / 3）；announcement_subject_label（是 / 4） | 保留 |
@@ -139,7 +140,7 @@ t041 指向采样的一个缺口：`All Company` 作为团队作用域的团队�
 | t044 | mail | 3 | Opus 5.5 | 0.25 | outside_mail_forward_recipient（否 / 2）；handed_over_mail_filed（否 / 0）；handled_mail_folder（否 / 0） | 保留 |
 | t045 | contacts+teams | 2 | Opus 5.5 | 0.0 | external_executive_department（否 / 0）；announcement_subject_label（是 / 2） | 保留 |
 | t046 | contacts+todo | 2 | Opus 5.5 | 0.667 | task_reminder_before_due（是 / 20）；external_executive_department（否 / 0） | 保留 |
-| t047 | teams | 1 | Opus 5.5 | 0.0 | resolved_question_mark（否 / 0） | 保留 |
+| t047 | teams | 1 | Opus 5.5 | 1.0 | resolved_question_mark（是 / 0） | 保留 |
 | t048 | mail | 1 | Opus 5.5 | 0.5 | mail_attachment_file_name（否 / 0） | 保留 |
 | t049 | calendar | 2 | Opus 5.5 | 0.333 | cancellation_reason_note（否 / 3）；large_meeting_room（否 / 1） | 保留 |
 | t050 | teams | 1 | Opus 5.5 | 0.5 | company_post_team_mark（否 / 5） | 保留 |

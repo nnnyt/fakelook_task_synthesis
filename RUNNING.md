@@ -40,7 +40,6 @@ with what is sampled later. A generation run starts at step 3.
 | 5 Accept | a program, run by the agent of step 4 as its last step | `python3 -m synth.accept --task <task>` | `accept.json` says accepted, and `python3 -m synth.sample status` shows the task as `ACCEPTED` (it does not when a file changed after the run) |
 | 6 Try | a program and a solving model | `python3 -m synth.trial start --task <task> --name try-<task>` prints the prompt; give it to a fresh agent of the representative model (the attempt is evidence, not a filter); then `python3 -m synth.trial finish --task <task> --name try-<task> --label <model> --report "<its last message>"` | the task has a record in `trials/` |
 | 7 Review | one agent per task, in parallel | `Read stages/7-review-task.md and follow it with task=<task>.` | the task has `review.json` |
-
 | 8 Export | a program | `python3 -m synth.harbor --kept` | every kept task is a Harbor task in `harbor/` |
 
 A task leaves the pipeline when step 5 accepted it and step 7 says

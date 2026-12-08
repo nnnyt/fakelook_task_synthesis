@@ -5,8 +5,9 @@ team channels, drive) into RL training tasks about **implicit conventions**: the
 states a business goal, and the way the company does such things is visible only in the
 environment's history.
 
-The design is in [docs/DESIGN.md](docs/DESIGN.md) (Chinese). How to run the stages is in
-[RUNNING.md](RUNNING.md).
+The report of the whole project (design, what was run, results, analysis) is
+[docs/REPORT.md](docs/REPORT.md) (Chinese). The design in full is in
+[docs/DESIGN.md](docs/DESIGN.md) (Chinese). How to run the stages is in [RUNNING.md](RUNNING.md).
 
 ## How the pipeline runs
 
@@ -55,7 +56,7 @@ Read stages/4-write-task.md and follow it with task=t003.
 | `rules/<set>/` | rule sets, by version |
 | `runs/<run>/` | one generation run: `tasks/<task>/`, `run.json`, `report.md`; `runs/CURRENT` names the run the programs work on |
 | `workflows/run_batch.js` | a Claude Code workflow that runs steps 4 to 7 for a whole run, ten tasks at a time |
-| `harbor/` | the kept tasks in the Harbor format, written by stage 8; [docs/HARBOR.md](docs/HARBOR.md) says how to run them and **what is not verified yet** |
+| `harbor/` | the kept tasks in the Harbor format, written by stage 8; [docs/HARBOR.md](docs/HARBOR.md) says how to run them and what was verified under Docker |
 
 ## Programs
 
