@@ -73,8 +73,30 @@ Read stages/4-write-task.md and follow it with task=t003.
 | `python3 -m synth.harbor --task <t> / --kept` | write accepted tasks as Harbor tasks |
 | `python3 -m synth.trial start/tool/finish` | let a model try a task through the tools and keep the record of what it did |
 
+## What is not in this repository
+
+**The Fakelook environment itself is not included**: neither its container images nor
+its base database. They belong to the package handed out with the first round of this
+interview (`笔试题目及说明_hh`); ask the interviewer of that round for it.
+
+| File of the package | Needed for |
+| --- | --- |
+| `images/runtime.tar.gz`, `images/fakelook.tar.gz` (the image `docker.io/fleet-interview/fakelook:20261119`; it is on no registry) | starting an instance (stages 1, 4, 5, 6) and building a Harbor task |
+| `candidate_hh/environments/fakelook/interview-world/seed.db` and `schema.sql` (the base database) | sampling (stage 3) and building a task's world (stages 4 to 6) |
+
+Set `FAKELOOK_PACKAGE` to the folder of the package (`synth/config.py`; the default is
+`../../笔试题目及说明_hh` next to this repository).
+
+What works without the package: reading everything in the repository — the design and
+the report, the rule set, every task of run `final` with its acceptance record, trial
+record and review, and the exported Harbor tasks. Running a Harbor task needs only the
+image (the base database is inside it), not the rest of the package.
+
 ## Requirements
 
-Python 3 (standard library only), rootless podman, and the delivered Fakelook package
-(images and source). The package is not in this repository; set `FAKELOOK_PACKAGE` to
-its folder (see `synth/config.py`).
+- Python 3, standard library only.
+- Rootless podman, for the instances that the programs in `synth/` start.
+- The Fakelook package (above).
+- For the agent stages: something that gives a skill file to a fresh agent. The batch
+  workflow `workflows/run_batch.js` is written for Claude Code.
+- For the Harbor tasks: Harbor and Docker with Compose ([docs/HARBOR.md](docs/HARBOR.md)).

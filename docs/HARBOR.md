@@ -21,7 +21,7 @@ harbor/<run>-<task>/
 
 You need Harbor, Docker with Compose, and the image
 `docker.io/fleet-interview/fakelook:20261119` loaded locally (it is not on a registry;
-load it from the delivered package).
+load it from the Fakelook package, which is not in this repository: see the README).
 
 ```bash
 docker load -i <package>/images/runtime.tar.gz
