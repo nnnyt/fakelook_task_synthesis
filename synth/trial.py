@@ -103,6 +103,10 @@ def main():
     tdir = config.tasks_dir() / a.task
     spec = json.loads((tdir / "spec.json").read_text())
     if a.cmd == "start":
+        from . import accept
+        ok, why = accept.standing(a.task)
+        if not ok:
+            raise SystemExit(f"NOT ACCEPTED: {a.task}: {why}")
         seed = world.build(a.task, quiet=True)
         env.down(a.name, quiet=True)
         env.up(a.name, seed, quiet=True)

@@ -1,1 +1,0 @@
-Caleb's mail from yesterday about the portal relaunch has the revised plan and a screenshot for the drives, plus who does what until go-live. Please file the two attachments where he says, and set up a to-do list for the project with my items and their due dates, the way we usually do these.

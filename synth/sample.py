@@ -5,7 +5,8 @@
                                   [--only <rule>,<rule>] [--teams Sales,Product] [--cohesion 0.8]
                                   [--hint-rate 1.0] [--seed 0]
     python3 -m synth.sample status
-    python3 -m synth.sample pending                               # the next step of every unfinished task, as JSON
+    python3 -m synth.sample pending [--tasks t001-t050]           # the next step of every unfinished task, as JSON
+    python3 -m synth.sample clear   [--tasks t001-t050]           # take the files of interrupted writers out of the run folder
 
 Everything is drawn at random; the options only narrow what is drawn from.
 
@@ -29,7 +30,7 @@ it never says what the usual way is.
 
 Nothing existing is overwritten.
 """
-import argparse, collections, hashlib, json, random, sqlite3, subprocess, sys
+import argparse, collections, hashlib, json, random, shutil, sqlite3, subprocess, sys
 from . import config, rules as rules_mod
 
 
@@ -145,7 +146,12 @@ def state_of(tid):
             return None
     if read("reject.json"):
         return "rejected by its writer: " + read("reject.json").get("reason", "")[:90]
-    accepted = (read("accept.json") or {}).get("accepted")
+    from . import accept as accept_mod
+    recorded = (read("accept.json") or {}).get("accepted")
+    accepted, why = accept_mod.standing(tid)
+    if recorded and not accepted:
+        return "written, not accepted: " + why[:60]
+    accepted = accepted if accepted else recorded
     if accepted and read("review.json"):
         v = read("review.json").get("verdict")
         return "ACCEPTED and reviewed: keep" if v == "keep" else "rejected in review: " + str(read("review.json").get("reason", ""))[:90]
@@ -158,23 +164,51 @@ def state_of(tid):
     return "being written" if (tdir / "patch.py").exists() else "spec only"
 
 
-def pending():
-    """Prints, as JSON, the next step of every task that is not finished: [{"task", "step"}].
-    `write`: no accepted task yet (and no reject.json); `try`: accepted, no attempt recorded;
-    `review`: an attempt, no review. A batch runner starts from this, so a run can stop anywhere."""
+def unfinished():
+    """[(task, step, leftovers)] for every task that is not finished. A task is finished when its
+    writer rejected the spec (reject.json) or it has a review. Otherwise its next step is
+      write    it is not accepted (no acceptance run, a failed one, or a file changed since);
+      try      it is accepted and no attempt is recorded;
+      review   an attempt is recorded.
+    `leftovers`: a task whose step is `write` has files of an earlier writer that was interrupted."""
+    from . import accept as accept_mod
     out = []
     for s in existing():
         tdir = config.tasks_dir() / s["id"]
         if (tdir / "reject.json").exists() or (tdir / "review.json").exists():
             continue
-        try:
-            accepted = json.loads((tdir / "accept.json").read_text()).get("accepted")
-        except (OSError, ValueError):
-            accepted = None
-        if accepted is False:
-            continue
-        out.append(dict(task=s["id"], step="write" if not accepted else "review" if list(tdir.glob("trials/*.json")) else "try"))
-    print(json.dumps(out))
+        if not accept_mod.standing(s["id"])[0]:
+            out.append((s["id"], "write", [p for p in tdir.iterdir() if p.name != "spec.json"]))
+        else:
+            out.append((s["id"], "review" if list(tdir.glob("trials/*.json")) else "try", []))
+    return out
+
+
+def within(task, span_text):
+    lo, _, hi = (span_text or "").partition("-")
+    return not span_text or lo <= task <= (hi or lo)
+
+
+def pending(a):
+    """Prints the next step of every unfinished task as JSON: [{"task", "step"}]. A batch runner
+    starts from this, so a run can stop anywhere and go on."""
+    print(json.dumps([dict(task=t, step=step) for t, step, _ in unfinished() if within(t, a.tasks)]))
+
+
+def clear(a):
+    """Takes the files of interrupted writers out of the run folder, so that the task is written
+    again from its spec by a fresh agent and not repaired."""
+    for t, step, left in unfinished():
+        if left and within(t, a.tasks):
+            dst = config.WORK / "_unfinished" / config.run_name() / t
+            n = 1
+            while (dst.parent / f"{t}-{n}").exists():
+                n += 1
+            dst = dst.parent / f"{t}-{n}"
+            dst.mkdir(parents=True)
+            for p in left:
+                shutil.move(str(p), str(dst / p.name))
+            print(f"{t}: {len(left)} files of an unfinished attempt moved to {dst}")
 
 
 def status():
@@ -196,9 +230,11 @@ def main():
     t = sub.add_parser("tasks"); t.add_argument("--n", type=int, default=1); t.add_argument("--k", default="1-3")
     t.add_argument("--areas"); t.add_argument("--kinds"); t.add_argument("--only"); t.add_argument("--teams")
     t.add_argument("--cohesion", type=float, default=0.8); t.add_argument("--hint-rate", type=float, default=1.0); t.add_argument("--seed", type=int, default=0)
-    sub.add_parser("status"); sub.add_parser("pending")
+    sub.add_parser("status")
+    for name in ("pending", "clear"):
+        x = sub.add_parser(name); x.add_argument("--tasks", help="only these, for example t001-t050")
     a = p.parse_args()
-    {"start": lambda: start(a.run, a.rules), "tasks": lambda: tasks(a), "status": status, "pending": pending}[a.cmd]()
+    {"start": lambda: start(a.run, a.rules), "tasks": lambda: tasks(a), "status": status, "pending": lambda: pending(a), "clear": lambda: clear(a)}[a.cmd]()
 
 
 if __name__ == "__main__":

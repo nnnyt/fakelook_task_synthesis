@@ -54,6 +54,7 @@ Read stages/4-write-task.md and follow it with task=t003.
 | `envs/fakelook/` | what stage 1 found: `catalog/`, `catalog.md`, `recipes/` |
 | `rules/<set>/` | rule sets, by version |
 | `runs/<run>/` | one generation run: `tasks/<task>/`, `run.json`, `report.md`; `runs/CURRENT` names the run the programs work on |
+| `workflows/run_batch.js` | a Claude Code workflow that runs steps 4 to 7 for a whole run, ten tasks at a time |
 | `harbor/` | the kept tasks in the Harbor format, written by stage 8; [docs/HARBOR.md](docs/HARBOR.md) says how to run them and **what is not verified yet** |
 
 ## Programs

@@ -16,11 +16,43 @@ Checks, in order:
   7. for each convention, some variant fails exactly that leaf.
 
 Checks 3 to 7 run through the tools the solving agent has, each solution on a fresh instance.
-The result is written to tasks/<task>/accept.json. `--only reference --keep` runs one solution
+The result is written to tasks/<task>/accept.json, with a hash of the task's files: later stages
+take a task only when that file says accepted and the files did not change since. `--only reference --keep` runs one solution
 and leaves its instance (named try-<task>) running, to look at what it did.
 """
-import argparse, copy, json, re, sys, time
+import argparse, copy, hashlib, json, re, sys, time
 from . import config, env, grade, mcp, world
+
+
+FILES = ("spec.json", "patch.py", "evidence.json", "instruction.md", "verify.py", "solutions.json")
+
+
+def digest(task):
+    """A hash of the files that make up the task."""
+    h = hashlib.sha256()
+    for name in FILES:
+        path = config.tasks_dir() / task / name
+        h.update(name.encode() + b"\0" + (path.read_bytes() if path.exists() else b"") + b"\0")
+    return h.hexdigest()[:16]
+
+
+def standing(task):
+    """(accepted, reason). A task is accepted when the last whole run of this program accepted it and
+    its files did not change since. accept.json is written by this program only; the digest in it
+    ties the verdict to the files, so nobody has to run the acceptance a second time."""
+    tdir = config.tasks_dir() / task
+    try:
+        a = json.loads((tdir / "accept.json").read_text())
+    except (OSError, ValueError):
+        return False, "no acceptance run yet"
+    if not a.get("accepted"):
+        return False, "the last acceptance run did not accept it"
+    if a.get("digest"):
+        same = a["digest"] == digest(task)
+    else:                                   # a record from before the digest: compare times
+        when = (tdir / "accept.json").stat().st_mtime
+        same = all((tdir / n).stat().st_mtime <= when for n in FILES if (tdir / n).exists())
+    return (True, "") if same else (False, "a file of the task changed after the acceptance run; run `python3 -m synth.accept --task " + task + "` again")
 
 
 def load_task(task):
@@ -264,6 +296,7 @@ def main():
     a = p.parse_args()
     out = accept(a.task, a.only, a.keep)
     if not a.only:
+        out["digest"] = digest(a.task)
         (config.tasks_dir() / a.task / "accept.json").write_text(json.dumps(out, indent=1, ensure_ascii=False))
     for sol, r in out.get("runs", {}).items():
         if r["score"] is None:
