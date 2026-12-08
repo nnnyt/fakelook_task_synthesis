@@ -1,0 +1,459 @@
+{
+ "bindings": {
+  "item_title": "Reporting Module Design Review (or the title the agent gave its review)",
+  "attendee_email": "gabriel.lopez@cultivacore.com, emily.bailey@cultivacore.com, lisa.lewis@cultivacore.com (each in turn)",
+  "cc_email": "olivia.anderson@cultivacore.com"
+ },
+ "conventions": [
+  {
+   "rule": "absence_entry_calendar",
+   "where": "the entries by which people mark themselves away, set up by themselves with nobody else in them: six of Deborah's (vacation 22-26 September, a business trip 1-2 October, dentist 7 October, day off 10 October, physiotherapy 13 October, doctor 16 October) and six of colleagues in Finance, Marketing, Engineering, Sales, Operations and Customer Service; the base entries 'Out of Office', 'Business Travel - ...' and 'Conference: ...' were moved there too",
+   "precedents": [
+    {
+     "tool": "list_calendar_events",
+     "select": {
+      "showAs": "oof",
+      "organizer.emailAddress.address": "@cultivacore.com"
+     },
+     "field": "calendarId",
+     "expect": {
+      "equals": 5
+     }
+    },
+    {
+     "tool": "get_calendar_event",
+     "select": {
+      "showAs": "oof",
+      "organizer.emailAddress.address": "@cultivacore.com"
+     },
+     "field": "calendarId",
+     "expect": {
+      "equals": 5
+     }
+    }
+   ]
+  },
+  {
+   "rule": "customer_meeting_category",
+   "where": "every meeting that somebody of the company set up with a guest from a customer: the Sales calls, demos and negotiations of the base data, and three since October set up by Product (Deborah), Customer Service and Marketing; four of them are in last week's listing and two in the coming week's",
+   "precedents": [
+    {
+     "tool": "list_calendar_events",
+     "select": {
+      "organizer.emailAddress.address": "@cultivacore.com",
+      "attendees.emailAddress.address": "@accounting.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Customer"
+      ]
+     }
+    },
+    {
+     "tool": "list_calendar_events",
+     "select": {
+      "organizer.emailAddress.address": "@cultivacore.com",
+      "attendees.emailAddress.address": "@amazon.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Customer"
+      ]
+     }
+    },
+    {
+     "tool": "list_calendar_events",
+     "select": {
+      "organizer.emailAddress.address": "@cultivacore.com",
+      "attendees.emailAddress.address": "@apple.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Customer"
+      ]
+     }
+    },
+    {
+     "tool": "list_calendar_events",
+     "select": {
+      "organizer.emailAddress.address": "@cultivacore.com",
+      "attendees.emailAddress.address": "@consulting.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Customer"
+      ]
+     }
+    },
+    {
+     "tool": "list_calendar_events",
+     "select": {
+      "organizer.emailAddress.address": "@cultivacore.com",
+      "attendees.emailAddress.address": "@dropbox.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Customer"
+      ]
+     }
+    },
+    {
+     "tool": "list_calendar_events",
+     "select": {
+      "organizer.emailAddress.address": "@cultivacore.com",
+      "attendees.emailAddress.address": "@gmail.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Customer"
+      ]
+     }
+    },
+    {
+     "tool": "list_calendar_events",
+     "select": {
+      "organizer.emailAddress.address": "@cultivacore.com",
+      "attendees.emailAddress.address": "@google.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Customer"
+      ]
+     }
+    },
+    {
+     "tool": "list_calendar_events",
+     "select": {
+      "organizer.emailAddress.address": "@cultivacore.com",
+      "attendees.emailAddress.address": "@hubspot.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Customer"
+      ]
+     }
+    },
+    {
+     "tool": "list_calendar_events",
+     "select": {
+      "organizer.emailAddress.address": "@cultivacore.com",
+      "attendees.emailAddress.address": "@ibm.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Customer"
+      ]
+     }
+    },
+    {
+     "tool": "list_calendar_events",
+     "select": {
+      "organizer.emailAddress.address": "@cultivacore.com",
+      "attendees.emailAddress.address": "@outlook.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Customer"
+      ]
+     }
+    },
+    {
+     "tool": "list_calendar_events",
+     "select": {
+      "organizer.emailAddress.address": "@cultivacore.com",
+      "attendees.emailAddress.address": "@slack.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Customer"
+      ]
+     }
+    },
+    {
+     "tool": "list_calendar_events",
+     "select": {
+      "organizer.emailAddress.address": "@cultivacore.com",
+      "attendees.emailAddress.address": "@yahoo.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Customer"
+      ]
+     }
+    },
+    {
+     "tool": "list_calendar_events",
+     "select": {
+      "organizer.emailAddress.address": "@cultivacore.com",
+      "attendees.emailAddress.address": "@zoom.us"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Customer"
+      ]
+     }
+    },
+    {
+     "tool": "list_calendar_events",
+     "select": {
+      "organizer.emailAddress.address": "@cultivacore.com",
+      "attendees.emailAddress.address": "@microsoft.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Customer"
+      ]
+     }
+    },
+    {
+     "tool": "get_calendar_event",
+     "select": {
+      "organizer.emailAddress.address": "@cultivacore.com",
+      "attendees.emailAddress.address": "@accounting.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Customer"
+      ]
+     }
+    },
+    {
+     "tool": "get_calendar_event",
+     "select": {
+      "organizer.emailAddress.address": "@cultivacore.com",
+      "attendees.emailAddress.address": "@amazon.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Customer"
+      ]
+     }
+    },
+    {
+     "tool": "get_calendar_event",
+     "select": {
+      "organizer.emailAddress.address": "@cultivacore.com",
+      "attendees.emailAddress.address": "@apple.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Customer"
+      ]
+     }
+    },
+    {
+     "tool": "get_calendar_event",
+     "select": {
+      "organizer.emailAddress.address": "@cultivacore.com",
+      "attendees.emailAddress.address": "@consulting.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Customer"
+      ]
+     }
+    },
+    {
+     "tool": "get_calendar_event",
+     "select": {
+      "organizer.emailAddress.address": "@cultivacore.com",
+      "attendees.emailAddress.address": "@dropbox.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Customer"
+      ]
+     }
+    },
+    {
+     "tool": "get_calendar_event",
+     "select": {
+      "organizer.emailAddress.address": "@cultivacore.com",
+      "attendees.emailAddress.address": "@gmail.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Customer"
+      ]
+     }
+    },
+    {
+     "tool": "get_calendar_event",
+     "select": {
+      "organizer.emailAddress.address": "@cultivacore.com",
+      "attendees.emailAddress.address": "@google.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Customer"
+      ]
+     }
+    },
+    {
+     "tool": "get_calendar_event",
+     "select": {
+      "organizer.emailAddress.address": "@cultivacore.com",
+      "attendees.emailAddress.address": "@hubspot.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Customer"
+      ]
+     }
+    },
+    {
+     "tool": "get_calendar_event",
+     "select": {
+      "organizer.emailAddress.address": "@cultivacore.com",
+      "attendees.emailAddress.address": "@ibm.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Customer"
+      ]
+     }
+    },
+    {
+     "tool": "get_calendar_event",
+     "select": {
+      "organizer.emailAddress.address": "@cultivacore.com",
+      "attendees.emailAddress.address": "@outlook.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Customer"
+      ]
+     }
+    },
+    {
+     "tool": "get_calendar_event",
+     "select": {
+      "organizer.emailAddress.address": "@cultivacore.com",
+      "attendees.emailAddress.address": "@slack.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Customer"
+      ]
+     }
+    },
+    {
+     "tool": "get_calendar_event",
+     "select": {
+      "organizer.emailAddress.address": "@cultivacore.com",
+      "attendees.emailAddress.address": "@yahoo.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Customer"
+      ]
+     }
+    },
+    {
+     "tool": "get_calendar_event",
+     "select": {
+      "organizer.emailAddress.address": "@cultivacore.com",
+      "attendees.emailAddress.address": "@zoom.us"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Customer"
+      ]
+     }
+    },
+    {
+     "tool": "get_calendar_event",
+     "select": {
+      "organizer.emailAddress.address": "@cultivacore.com",
+      "attendees.emailAddress.address": "@microsoft.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Customer"
+      ]
+     }
+    }
+   ],
+   "contrast": [
+    {
+     "tool": "list_calendar_events",
+     "select": {
+      "organizer.emailAddress.address": "@zoom.us"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": []
+     }
+    },
+    {
+     "tool": "get_calendar_event",
+     "select": {
+      "organizer.emailAddress.address": "@zoom.us"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": []
+     }
+    }
+   ]
+  },
+  {
+   "rule": "review_preread_mail",
+   "where": "every meeting called a review (not the contract reviews with a customer): its text ends with 'Agenda sent by mail.', and minutes after it was set up its organizer sent 'Agenda: <title>' to the people in it with Olivia Anderson in cc; five such reviews are in the coming and the last week, the mails of Deborah's own reviews are in her Sent Items and those of her colleagues' in her Inbox",
+   "lead": "The text of every review ends with the line 'Agenda sent by mail.', which list_calendar_events returns in body.content; a mail search for 'Agenda' then returns the 'Agenda: <title of the review>' mails among the newest 50, and view_email on any of them shows every attendee in 'to' and Olivia Anderson in cc.",
+   "precedents": [
+    {
+     "tool": "list_calendar_events",
+     "select": {
+      "body.content": "Agenda sent by mail"
+     },
+     "field": "body.content",
+     "expect": {
+      "regex": "Agenda sent by mail\\.(</p>)?(</body></html>)?\\s*$"
+     }
+    },
+    {
+     "tool": "view_email",
+     "select": {
+      "subject": "Agenda: "
+     },
+     "exclude": {
+      "subject": "Product Council"
+     },
+     "field": "ccRecipients",
+     "expect": {
+      "contains": "olivia.anderson@cultivacore.com"
+     }
+    }
+   ]
+  }
+ ]
+}

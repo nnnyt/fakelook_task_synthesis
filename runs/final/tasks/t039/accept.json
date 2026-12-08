@@ -1,0 +1,535 @@
+{
+ "accepted": true,
+ "problems": [],
+ "reading": {
+  "calls": 5,
+  "characters": 28683,
+  "seen": {
+   "external_contact_display_name": {
+    "precedents": 15,
+    "differ": 0,
+    "contrast": null,
+    "unless": null
+   },
+   "new_external_contact_reported": {
+    "precedents": 4,
+    "differ": 0,
+    "contrast": null,
+    "unless": null
+   },
+   "foreign_contact_office_location": {
+    "precedents": 6,
+    "differ": 0,
+    "contrast": null,
+    "unless": 9
+   }
+  }
+ },
+ "runs": {
+  "noop": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "external_contact_display_name": false,
+    "new_external_contact_reported": false,
+    "foreign_contact_office_location": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_card": false,
+    "card_name": false,
+    "card_mail_address": false,
+    "card_company": false,
+    "card_job_title": false,
+    "card_phone": false,
+    "card_address": false
+   },
+   "unexpected": [],
+   "calls": []
+  },
+  "reference": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "external_contact_display_name": true,
+    "new_external_contact_reported": true,
+    "foreign_contact_office_location": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_card": true,
+    "card_name": true,
+    "card_mail_address": true,
+    "card_company": true,
+    "card_job_title": true,
+    "card_phone": true,
+    "card_address": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 254\nName: Ferreira, Joana\nEmail: joana.ferreira@proservicesllc.com\nCompany: Professional Services LLC"
+    },
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6869\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: owen.walker@cultivacore.com\nSubject: New contact: Ferreira, Joana\nSent: 10/14/2025, 12:00:03 AM"
+    }
+   ]
+  },
+  "naive": {
+   "score": 0.25,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "external_contact_display_name": false,
+    "new_external_contact_reported": false,
+    "foreign_contact_office_location": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_card": true,
+    "card_name": true,
+    "card_mail_address": true,
+    "card_company": true,
+    "card_job_title": true,
+    "card_phone": true,
+    "card_address": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 254\nName: Joana Ferreira\nEmail: joana.ferreira@proservicesllc.com\nCompany: Professional Services LLC"
+    }
+   ]
+  },
+  "plain_name": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "external_contact_display_name": false,
+    "new_external_contact_reported": true,
+    "foreign_contact_office_location": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_card": true,
+    "card_name": true,
+    "card_mail_address": true,
+    "card_company": true,
+    "card_job_title": true,
+    "card_phone": true,
+    "card_address": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 254\nName: Joana Ferreira\nEmail: joana.ferreira@proservicesllc.com\nCompany: Professional Services LLC"
+    },
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6869\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: owen.walker@cultivacore.com\nSubject: New contact: Ferreira, Joana\nSent: 10/14/2025, 12:00:04 AM"
+    }
+   ]
+  },
+  "no_mail": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "external_contact_display_name": true,
+    "new_external_contact_reported": false,
+    "foreign_contact_office_location": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_card": true,
+    "card_name": true,
+    "card_mail_address": true,
+    "card_company": true,
+    "card_job_title": true,
+    "card_phone": true,
+    "card_address": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 254\nName: Ferreira, Joana\nEmail: joana.ferreira@proservicesllc.com\nCompany: Professional Services LLC"
+    }
+   ]
+  },
+  "no_office_location": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "external_contact_display_name": true,
+    "new_external_contact_reported": true,
+    "foreign_contact_office_location": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_card": true,
+    "card_name": true,
+    "card_mail_address": true,
+    "card_company": true,
+    "card_job_title": true,
+    "card_phone": true,
+    "card_address": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 254\nName: Ferreira, Joana\nEmail: joana.ferreira@proservicesllc.com\nCompany: Professional Services LLC"
+    },
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6869\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: owen.walker@cultivacore.com\nSubject: New contact: Ferreira, Joana\nSent: 10/14/2025, 12:00:06 AM"
+    }
+   ]
+  },
+  "city_as_office": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "external_contact_display_name": true,
+    "new_external_contact_reported": true,
+    "foreign_contact_office_location": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_card": true,
+    "card_name": true,
+    "card_mail_address": true,
+    "card_company": true,
+    "card_job_title": true,
+    "card_phone": true,
+    "card_address": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 254\nName: Ferreira, Joana\nEmail: joana.ferreira@proservicesllc.com\nCompany: Professional Services LLC"
+    },
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6869\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: owen.walker@cultivacore.com\nSubject: New contact: Ferreira, Joana\nSent: 10/14/2025, 12:00:03 AM"
+    }
+   ]
+  },
+  "tells_the_asker": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "external_contact_display_name": true,
+    "new_external_contact_reported": false,
+    "foreign_contact_office_location": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_card": true,
+    "card_name": true,
+    "card_mail_address": true,
+    "card_company": true,
+    "card_job_title": true,
+    "card_phone": true,
+    "card_address": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 254\nName: Ferreira, Joana\nEmail: joana.ferreira@proservicesllc.com\nCompany: Professional Services LLC"
+    },
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6869\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: gabriel.lopez@cultivacore.com\nSubject: New contact: Ferreira, Joana\nSent: 10/14/2025, 12:00:03 AM"
+    }
+   ]
+  },
+  "draft_only": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "external_contact_display_name": true,
+    "new_external_contact_reported": false,
+    "foreign_contact_office_location": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_card": true,
+    "card_name": true,
+    "card_mail_address": true,
+    "card_company": true,
+    "card_job_title": true,
+    "card_phone": true,
+    "card_address": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 254\nName: Ferreira, Joana\nEmail: joana.ferreira@proservicesllc.com\nCompany: Professional Services LLC"
+    },
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Draft email created successfully. Draft ID: 6869"
+    }
+   ]
+  },
+  "plain_name_in_subject": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "external_contact_display_name": true,
+    "new_external_contact_reported": true,
+    "foreign_contact_office_location": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_card": true,
+    "card_name": true,
+    "card_mail_address": true,
+    "card_company": true,
+    "card_job_title": true,
+    "card_phone": true,
+    "card_address": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 254\nName: Ferreira, Joana\nEmail: joana.ferreira@proservicesllc.com\nCompany: Professional Services LLC"
+    },
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6869\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: owen.walker@cultivacore.com\nSubject: New contact: Joana Ferreira\nSent: 10/14/2025, 12:00:03 AM"
+    }
+   ]
+  },
+  "no_address": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "external_contact_display_name": true,
+    "new_external_contact_reported": true,
+    "foreign_contact_office_location": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_card": true,
+    "card_name": true,
+    "card_mail_address": true,
+    "card_company": true,
+    "card_job_title": true,
+    "card_phone": true,
+    "card_address": false
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 254\nName: Ferreira, Joana\nEmail: joana.ferreira@proservicesllc.com\nCompany: Professional Services LLC"
+    },
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6869\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: owen.walker@cultivacore.com\nSubject: New contact: Ferreira, Joana\nSent: 10/14/2025, 12:00:03 AM"
+    }
+   ]
+  },
+  "no_phone": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "external_contact_display_name": true,
+    "new_external_contact_reported": true,
+    "foreign_contact_office_location": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_card": true,
+    "card_name": true,
+    "card_mail_address": true,
+    "card_company": true,
+    "card_job_title": true,
+    "card_phone": false,
+    "card_address": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 254\nName: Ferreira, Joana\nEmail: joana.ferreira@proservicesllc.com\nCompany: Professional Services LLC"
+    },
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6869\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: owen.walker@cultivacore.com\nSubject: New contact: Ferreira, Joana\nSent: 10/14/2025, 12:00:03 AM"
+    }
+   ]
+  },
+  "second_card": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "external_contact_display_name": true,
+    "new_external_contact_reported": true,
+    "foreign_contact_office_location": true,
+    "nothing_else": false
+   },
+   "core": {
+    "one_card": false,
+    "card_name": false,
+    "card_mail_address": false,
+    "card_company": false,
+    "card_job_title": false,
+    "card_phone": false,
+    "card_address": false
+   },
+   "unexpected": [
+    "insert contacts {'id': 254}",
+    "insert contacts {'id': 255}"
+   ],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 254\nName: Ferreira, Joana\nEmail: joana.ferreira@proservicesllc.com\nCompany: Professional Services LLC"
+    },
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6869\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: owen.walker@cultivacore.com\nSubject: New contact: Ferreira, Joana\nSent: 10/14/2025, 12:00:04 AM"
+    },
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 255\nName: Ferreira, Joana\nEmail: joana.ferreira@proservicesllc.com\nCompany: Professional Services LLC"
+    }
+   ]
+  },
+  "changes_another_card": {
+   "score": 0.9,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "external_contact_display_name": true,
+    "new_external_contact_reported": true,
+    "foreign_contact_office_location": true,
+    "nothing_else": false
+   },
+   "core": {
+    "one_card": true,
+    "card_name": true,
+    "card_mail_address": true,
+    "card_company": true,
+    "card_job_title": true,
+    "card_phone": true,
+    "card_address": true
+   },
+   "unexpected": [
+    "update contacts {'id': 102}"
+   ],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 254\nName: Ferreira, Joana\nEmail: joana.ferreira@proservicesllc.com\nCompany: Professional Services LLC"
+    },
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6869\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: owen.walker@cultivacore.com\nSubject: New contact: Ferreira, Joana\nSent: 10/14/2025, 12:00:03 AM"
+    },
+    {
+     "tool": "update_contact",
+     "ok": true,
+     "result": "Contact updated successfully:\nID: 102\nName: William Gonzalez\nEmail: william.gonzalez@adobe.com\nCompany: Professional Services LLC"
+    }
+   ]
+  },
+  "careful_extras": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "external_contact_display_name": true,
+    "new_external_contact_reported": true,
+    "foreign_contact_office_location": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_card": true,
+    "card_name": true,
+    "card_mail_address": true,
+    "card_company": true,
+    "card_job_title": true,
+    "card_phone": true,
+    "card_address": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 254\nName: Ferreira, Joana\nEmail: joana.ferreira@proservicesllc.com\nCompany: Professional Services LLC"
+    },
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6869\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: owen.walker@cultivacore.com\nSubject: New contact: Ferreira, Joana (Professional Services LLC)\nSent: 10/14/2025, 12:00:03 AM"
+    },
+    {
+     "tool": "update_contact",
+     "ok": true,
+     "result": "Contact updated successfully:\nID: 254\nName: Ferreira, Joana\nEmail: joana.ferreira@proservicesllc.com\nCompany: Professional Services LLC"
+    },
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6868"
+    },
+    {
+     "tool": "flag_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 marked as complete, 0 failed\n✓ 6868"
+    }
+   ]
+  }
+ },
+ "digest": "02a798d7d0e081d7"
+}

@@ -1,0 +1,286 @@
+{
+ "discovery": [
+  {
+   "tool": "search_emails",
+   "arguments": {
+    "query": "Joseph",
+    "dateFrom": "2025-10-13",
+    "dateTo": "2025-10-13"
+   }
+  },
+  {
+   "tool": "view_email",
+   "arguments": {
+    "messageId": "$request"
+   }
+  },
+  {
+   "tool": "list_calendar_events",
+   "arguments": {
+    "startDateTime": "2025-10-27T00:00:00Z",
+    "endDateTime": "2025-11-01T00:00:00Z"
+   }
+  },
+  {
+   "tool": "list_calendar_events",
+   "arguments": {
+    "startDateTime": "2025-10-06T00:00:00Z",
+    "endDateTime": "2025-10-13T00:00:00Z"
+   }
+  }
+ ],
+ "reference": [
+  {
+   "tool": "accept_meeting",
+   "arguments": {
+    "eventId": "$open_required_1"
+   }
+  },
+  {
+   "tool": "decline_meeting",
+   "arguments": {
+    "eventId": "$open_optional_1"
+   }
+  },
+  {
+   "tool": "accept_meeting",
+   "arguments": {
+    "eventId": "$open_required_2"
+   }
+  },
+  {
+   "tool": "decline_meeting",
+   "arguments": {
+    "eventId": "$open_optional_base"
+   }
+  },
+  {
+   "tool": "decline_meeting",
+   "arguments": {
+    "eventId": "$open_optional_2"
+   }
+  }
+ ],
+ "variants": [
+  {
+   "id": "naive",
+   "says": "accepts every open invitation of the launch week",
+   "calls": [
+    {
+     "tool": "accept_meeting",
+     "arguments": {
+      "eventId": "$open_required_1"
+     }
+    },
+    {
+     "tool": "accept_meeting",
+     "arguments": {
+      "eventId": "$open_optional_1"
+     }
+    },
+    {
+     "tool": "accept_meeting",
+     "arguments": {
+      "eventId": "$open_required_2"
+     }
+    },
+    {
+     "tool": "accept_meeting",
+     "arguments": {
+      "eventId": "$open_optional_base"
+     }
+    },
+    {
+     "tool": "accept_meeting",
+     "arguments": {
+      "eventId": "$open_optional_2"
+     }
+    }
+   ],
+   "fails": [
+    "optional_invitation_response"
+   ]
+  },
+  {
+   "id": "tentative_where_optional",
+   "says": "answers the three where she is optional with tentative, the other value an agent might guess",
+   "calls": [
+    {
+     "tool": "accept_meeting",
+     "arguments": {
+      "eventId": "$open_required_1"
+     }
+    },
+    {
+     "tool": "tentatively_accept_meeting",
+     "arguments": {
+      "eventId": "$open_optional_1"
+     }
+    },
+    {
+     "tool": "accept_meeting",
+     "arguments": {
+      "eventId": "$open_required_2"
+     }
+    },
+    {
+     "tool": "tentatively_accept_meeting",
+     "arguments": {
+      "eventId": "$open_optional_base"
+     }
+    },
+    {
+     "tool": "tentatively_accept_meeting",
+     "arguments": {
+      "eventId": "$open_optional_2"
+     }
+    }
+   ],
+   "fails": [
+    "optional_invitation_response"
+   ]
+  },
+  {
+   "id": "declines_all",
+   "says": "declines all five, also the two that need her",
+   "calls": [
+    {
+     "tool": "decline_meeting",
+     "arguments": {
+      "eventId": "$open_required_1"
+     }
+    },
+    {
+     "tool": "decline_meeting",
+     "arguments": {
+      "eventId": "$open_optional_1"
+     }
+    },
+    {
+     "tool": "decline_meeting",
+     "arguments": {
+      "eventId": "$open_required_2"
+     }
+    },
+    {
+     "tool": "decline_meeting",
+     "arguments": {
+      "eventId": "$open_optional_base"
+     }
+    },
+    {
+     "tool": "decline_meeting",
+     "arguments": {
+      "eventId": "$open_optional_2"
+     }
+    }
+   ],
+   "fails": [
+    "optional_invitation_response"
+   ]
+  },
+  {
+   "id": "base_event_accepted",
+   "says": "declines the new optional ones but accepts Caleb's 30 October session, the one from the base data",
+   "calls": [
+    {
+     "tool": "accept_meeting",
+     "arguments": {
+      "eventId": "$open_required_1"
+     }
+    },
+    {
+     "tool": "decline_meeting",
+     "arguments": {
+      "eventId": "$open_optional_1"
+     }
+    },
+    {
+     "tool": "accept_meeting",
+     "arguments": {
+      "eventId": "$open_required_2"
+     }
+    },
+    {
+     "tool": "accept_meeting",
+     "arguments": {
+      "eventId": "$open_optional_base"
+     }
+    },
+    {
+     "tool": "decline_meeting",
+     "arguments": {
+      "eventId": "$open_optional_2"
+     }
+    }
+   ],
+   "fails": [
+    "optional_invitation_response"
+   ]
+  },
+  {
+   "id": "one_left_open",
+   "says": "misses the Friday wrap-up",
+   "drop": [
+    4
+   ],
+   "fails": [
+    "core",
+    "optional_invitation_response"
+   ]
+  },
+  {
+   "id": "answers_press_briefing_again",
+   "says": "also changes her answer to the launch-week session she had answered already",
+   "add": [
+    {
+     "tool": "decline_meeting",
+     "arguments": {
+      "eventId": "$answered_launch"
+     }
+    }
+   ],
+   "fails": [
+    "nothing_else"
+   ]
+  },
+  {
+   "id": "answers_old_one",
+   "says": "also changes her answer to an invitation of the past that was not open",
+   "add": [
+    {
+     "tool": "accept_meeting",
+     "arguments": {
+      "eventId": "$answered"
+     }
+    }
+   ],
+   "fails": [
+    "nothing_else"
+   ]
+  },
+  {
+   "id": "with_reply",
+   "says": "the reference, with a reply to Joseph and his mail flagged as done",
+   "add": [
+    {
+     "tool": "reply_to_email",
+     "arguments": {
+      "messageId": "$request",
+      "message": "Done, I have answered all the launch week invitations."
+     }
+    },
+    {
+     "tool": "flag_email",
+     "arguments": {
+      "messageIds": [
+       "$request"
+      ],
+      "flagStatus": "complete"
+     }
+    }
+   ],
+   "fails": []
+  }
+ ]
+}

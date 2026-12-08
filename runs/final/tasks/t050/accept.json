@@ -1,0 +1,283 @@
+{
+ "accepted": true,
+ "problems": [],
+ "reading": {
+  "calls": 10,
+  "characters": 46636,
+  "seen": {
+   "company_post_team_mark": {
+    "precedents": 12,
+    "differ": 0,
+    "contrast": null,
+    "unless": 7
+   }
+  }
+ },
+ "runs": {
+  "noop": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "company_post_team_mark": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_post_in_general": false,
+    "about_the_bug": false,
+    "the_trigger": false,
+    "whom_to_tell": false
+   },
+   "unexpected": [],
+   "calls": []
+  },
+  "reference": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "company_post_team_mark": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_post_in_general": true,
+    "about_the_bug": true,
+    "the_trigger": true,
+    "whom_to_tell": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21643"
+    }
+   ]
+  },
+  "naive": {
+   "score": 0.5,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "company_post_team_mark": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_post_in_general": true,
+    "about_the_bug": true,
+    "the_trigger": true,
+    "whom_to_tell": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21643"
+    }
+   ]
+  },
+  "team_at_end": {
+   "score": 0.5,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "company_post_team_mark": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_post_in_general": true,
+    "about_the_bug": true,
+    "the_trigger": true,
+    "whom_to_tell": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21643"
+    }
+   ]
+  },
+  "askers_team": {
+   "score": 0.5,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "company_post_team_mark": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_post_in_general": true,
+    "about_the_bug": true,
+    "the_trigger": true,
+    "whom_to_tell": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21643"
+    }
+   ]
+  },
+  "subject_instead": {
+   "score": 0.5,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "company_post_team_mark": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_post_in_general": true,
+    "about_the_bug": true,
+    "the_trigger": true,
+    "whom_to_tell": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21643"
+    }
+   ]
+  },
+  "own_team_channel": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "company_post_team_mark": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_post_in_general": false,
+    "about_the_bug": false,
+    "the_trigger": false,
+    "whom_to_tell": false
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 6. Message ID: 21643"
+    }
+   ]
+  },
+  "no_owner": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "company_post_team_mark": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_post_in_general": true,
+    "about_the_bug": true,
+    "the_trigger": true,
+    "whom_to_tell": false
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21643"
+    }
+   ]
+  },
+  "no_trigger": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "company_post_team_mark": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_post_in_general": true,
+    "about_the_bug": true,
+    "the_trigger": false,
+    "whom_to_tell": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21643"
+    }
+   ]
+  },
+  "posted_twice": {
+   "score": 0.9,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "company_post_team_mark": true,
+    "nothing_else": false
+   },
+   "core": {
+    "one_post_in_general": true,
+    "about_the_bug": true,
+    "the_trigger": true,
+    "whom_to_tell": true
+   },
+   "unexpected": [
+    "insert channel_messages {'id': 21644}"
+   ],
+   "calls": [
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21643"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 33. Message ID: 21644"
+    }
+   ]
+  },
+  "with_reply_and_flag": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "company_post_team_mark": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_post_in_general": true,
+    "about_the_bug": true,
+    "the_trigger": true,
+    "whom_to_tell": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21643"
+    },
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6861"
+    },
+    {
+     "tool": "flag_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 marked as complete, 0 failed\n✓ 6861"
+    }
+   ]
+  }
+ },
+ "digest": "e3d50e6b69be6048"
+}

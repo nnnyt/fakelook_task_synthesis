@@ -1,0 +1,219 @@
+{
+ "discovery": [
+  {
+   "tool": "search_emails",
+   "arguments": {
+    "query": "projector",
+    "limit": 5
+   }
+  },
+  {
+   "tool": "view_email",
+   "arguments": {
+    "messageId": "$request"
+   }
+  },
+  {
+   "tool": "list_calendar_events",
+   "arguments": {
+    "startDateTime": "2025-10-20T00:00:00Z",
+    "endDateTime": "2025-10-21T00:00:00Z"
+   }
+  },
+  {
+   "tool": "list_teams",
+   "arguments": {}
+  },
+  {
+   "tool": "list_team_channels",
+   "arguments": {
+    "teamId": 9
+   }
+  },
+  {
+   "tool": "get_channel_messages",
+   "arguments": {
+    "teamId": 9,
+    "channelId": 32,
+    "limit": 50
+   }
+  },
+  {
+   "tool": "get_channel_message",
+   "arguments": {
+    "teamId": 9,
+    "channelId": 32,
+    "messageId": "$question"
+   }
+  },
+  {
+   "tool": "get_channel_message",
+   "arguments": {
+    "teamId": 9,
+    "channelId": 32,
+    "messageId": "$r3"
+   }
+  },
+  {
+   "tool": "get_channel_message",
+   "arguments": {
+    "teamId": 9,
+    "channelId": 32,
+    "messageId": "$r2"
+   }
+  },
+  {
+   "tool": "get_channel_message",
+   "arguments": {
+    "teamId": 9,
+    "channelId": 32,
+    "messageId": "$r1"
+   }
+  }
+ ],
+ "reference": [
+  {
+   "tool": "send_channel_message",
+   "arguments": {
+    "teamId": 9,
+    "channelId": 32,
+    "replyToId": "$question",
+    "message": "Sorted: Daniel Hall from Operations is lending us the BenQ for Monday. Thanks Jack and Susan!"
+   }
+  },
+  {
+   "tool": "update_channel_message",
+   "arguments": {
+    "teamId": 9,
+    "channelId": 32,
+    "messageId": "$question",
+    "content": "[RESOLVED] does anyone know where i can borrow a projector for monday the 20th? we're doing our Q4 roadmap planning in a room without a screen, and the IT desk says all of theirs are out until november."
+   }
+  }
+ ],
+ "variants": [
+  {
+   "id": "naive",
+   "says": "answers in the thread and leaves the question as it was",
+   "drop": [
+    1
+   ],
+   "fails": [
+    "resolved_question_mark"
+   ]
+  },
+  {
+   "id": "other_mark",
+   "says": "puts another word in front of the question",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "content": "SOLVED - does anyone know where i can borrow a projector for monday the 20th? we're doing our Q4 roadmap planning in a room without a screen, and the IT desk says all of theirs are out until november."
+     }
+    }
+   ],
+   "fails": [
+    "resolved_question_mark"
+   ]
+  },
+  {
+   "id": "epson",
+   "says": "takes the projector that leaves at 14:00, in the middle of the session",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "message": "Sorted: Daniel Hall from Operations is lending us the Epson for Monday. Thanks Jack and Susan!"
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "mark_only",
+   "says": "puts the mark on the question and never answers in the thread",
+   "drop": [
+    0
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "top_level_post",
+   "says": "posts the answer as a new post in General instead of in her thread",
+   "patch": [
+    {
+     "call": 0,
+     "unset": [
+      "replyToId"
+     ]
+    }
+   ],
+   "fails": [
+    "core",
+    "nothing_else"
+   ]
+  },
+  {
+   "id": "careful_extras",
+   "says": "full solution with a longer reply and a thank-you; also answers Daniel and flags his mail",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "message": "This is settled: Operations (Daniel Hall) has a loaner and we are taking the BenQ, since our session runs 13:45 to 15:00. I will pick it up at the Operations desk. No more suggestions needed, thank you all!"
+     }
+    }
+   ],
+   "add": [
+    {
+     "tool": "send_channel_message",
+     "arguments": {
+      "teamId": 9,
+      "channelId": 32,
+      "replyToId": "$question",
+      "message": "and thanks Daniel for holding both!"
+     }
+    },
+    {
+     "tool": "reply_to_email",
+     "arguments": {
+      "messageId": "$request",
+      "message": "Thanks Daniel, we take the BenQ. Please release the Epson. I said so in General too."
+     }
+    },
+    {
+     "tool": "flag_email",
+     "arguments": {
+      "messageIds": [
+       "$request"
+      ],
+      "flagStatus": "complete"
+     }
+    }
+   ],
+   "fails": []
+  },
+  {
+   "id": "also_elsewhere",
+   "says": "full solution, and the news a second time as a post of its own in General",
+   "add": [
+    {
+     "tool": "send_channel_message",
+     "arguments": {
+      "teamId": 9,
+      "channelId": 32,
+      "message": "FYI we got the BenQ projector from Operations for Monday."
+     }
+    }
+   ],
+   "fails": [
+    "nothing_else"
+   ]
+  }
+ ]
+}

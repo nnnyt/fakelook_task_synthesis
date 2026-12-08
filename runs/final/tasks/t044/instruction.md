@@ -1,0 +1,1 @@
+Global Solutions has three things waiting in my inbox. Rahul's mail about their failing exports is for Stephanie in support, and Mason's request for their ticket summary is Jacob's - please pass both on the usual way. Linda's workshop mails are done, so put those away as usual.

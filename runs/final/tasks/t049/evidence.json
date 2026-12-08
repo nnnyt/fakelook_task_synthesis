@@ -1,0 +1,65 @@
+{
+ "bindings": {
+  "item_title": "Escalation Queue Review"
+ },
+ "conventions": [
+  {
+   "rule": "cancellation_reason_note",
+   "where": "the cancelled meetings on the calendar (isCancelled true, title 'Canceled: ...'): two in the week of 14 to 21 October, one on 22 October, one in the week before, one on 26 September; set up by people of Marketing, Engineering, HR, Finance and Customer Service",
+   "lead": "The agent lists the coming week to find Thursday's Escalation Queue Review that it has to cancel; the same result returns the two meetings of that week that were cancelled already (15 and 17 October), with isCancelled true and their text in description, bodyPreview and body.content. The listing of 22 October, the day of the workshop, and of last week show one more each.",
+   "precedents": {
+    "tool": "list_calendar_events",
+    "select": {"isCancelled": "true"},
+    "field": "description",
+    "expect": {"regex": "^\\s*Cancellation note: \\S"}
+   }
+  },
+  {
+   "rule": "large_meeting_room",
+   "where": "the office meetings that the Customer Service people (Matthew Kelly, Jacob Levy, Stephanie Wilson of support) set up: those with 8 to 12 people (18 September, 30 September, 7, 17 and 20 October) are in the Auditorium, and so is Matthew's Q3 review that Deborah sent out for him on 9 October; those with 4 to 7 people (23 September, 2 and 15 October, and the Escalation Queue Review of 16 October) have no place. Office meetings of eight and more that other teams set up (Engineering 642, Marketing 628, Product 624) and Deborah's own (633 and many more of the base data) have no place.",
+   "note": "A mark cannot count, so eight people are found by the path 'attendees.n': one null for each attendee row, and eight nulls in a row mean eight or more rows.",
+   "precedents": [
+    {"tool": "list_calendar_events",
+     "select": {"organizer.emailAddress.address": "matthew.kelly@cultivacore.com", "attendees.n": "null, null, null, null, null, null, null, null"},
+     "exclude": {"isOnlineMeeting": "true", "isAllDay": "true"},
+     "field": "location.displayName", "expect": {"contains": "Auditorium"}},
+    {"tool": "list_calendar_events",
+     "select": {"organizer.emailAddress.address": "jacob.levy@cultivacore.com", "attendees.n": "null, null, null, null, null, null, null, null"},
+     "exclude": {"isOnlineMeeting": "true", "isAllDay": "true"},
+     "field": "location.displayName", "expect": {"contains": "Auditorium"}},
+    {"tool": "list_calendar_events",
+     "select": {"organizer.emailAddress.address": "s.wilson@cultivacore.com", "attendees.n": "null, null, null, null, null, null, null, null"},
+     "exclude": {"isOnlineMeeting": "true", "isAllDay": "true"},
+     "field": "location.displayName", "expect": {"contains": "Auditorium"}}
+   ],
+   "unless": [
+    {"tool": "list_calendar_events",
+     "select": {"organizer.emailAddress.address": "matthew.kelly@cultivacore.com"},
+     "exclude": {"attendees.n": "null, null, null, null, null, null, null, null", "isOnlineMeeting": "true", "isAllDay": "true"},
+     "field": "location", "expect": {"equals": null}},
+    {"tool": "list_calendar_events",
+     "select": {"organizer.emailAddress.address": "jacob.levy@cultivacore.com"},
+     "exclude": {"attendees.n": "null, null, null, null, null, null, null, null", "isOnlineMeeting": "true", "isAllDay": "true"},
+     "field": "location", "expect": {"equals": null}},
+    {"tool": "list_calendar_events",
+     "select": {"organizer.emailAddress.address": "s.wilson@cultivacore.com"},
+     "exclude": {"attendees.n": "null, null, null, null, null, null, null, null", "isOnlineMeeting": "true", "isAllDay": "true"},
+     "field": "location", "expect": {"equals": null}}
+   ],
+   "contrast": [
+    {"tool": "list_calendar_events",
+     "select": {"organizer.emailAddress.address": "amelia.brown@cultivacore.com", "attendees.n": "null, null, null, null, null, null, null, null"},
+     "exclude": {"isOnlineMeeting": "true", "isAllDay": "true"},
+     "field": "location", "expect": {"equals": null}},
+    {"tool": "list_calendar_events",
+     "select": {"organizer.emailAddress.address": "lisa.white@cultivacore.com", "attendees.n": "null, null, null, null, null, null, null, null"},
+     "exclude": {"isOnlineMeeting": "true", "isAllDay": "true"},
+     "field": "location", "expect": {"equals": null}},
+    {"tool": "list_calendar_events",
+     "select": {"organizer.emailAddress.address": "richard.wilson@cultivacore.com", "attendees.n": "null, null, null, null, null, null, null, null"},
+     "exclude": {"isOnlineMeeting": "true", "isAllDay": "true"},
+     "field": "location", "expect": {"equals": null}}
+   ]
+  }
+ ]
+}

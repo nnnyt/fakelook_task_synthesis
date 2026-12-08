@@ -1,0 +1,135 @@
+{
+ "bindings": {
+  "team_tag": "PRODUCT"
+ },
+ "conventions": [
+  {
+   "rule": "external_executive_department",
+   "where": "the contact cards of outside people (categories start with External): the 16 cards whose job title is at director level or above (11 'Sales Director', and a VP, a Head of, a Director, a Chief and a Vice President who were promoted), at 12 companies; three of them at Healthcare Solutions, the company of the request (Ivan Robertson, Akiko Müller, Zoe Gray), and five in the first 50 cards of list_contacts. Every other outside card has 'External'.",
+   "precedents": [
+    {
+     "tool": "list_contacts",
+     "select": {
+      "categories": "External",
+      "jobTitle": "Director"
+     },
+     "field": "department",
+     "expect": {
+      "equals": "Key Contact"
+     }
+    },
+    {
+     "tool": "list_contacts",
+     "select": {
+      "categories": "External",
+      "jobTitle": "VP"
+     },
+     "field": "department",
+     "expect": {
+      "equals": "Key Contact"
+     }
+    },
+    {
+     "tool": "list_contacts",
+     "select": {
+      "categories": "External",
+      "jobTitle": "Vice President"
+     },
+     "field": "department",
+     "expect": {
+      "equals": "Key Contact"
+     }
+    },
+    {
+     "tool": "list_contacts",
+     "select": {
+      "categories": "External",
+      "jobTitle": "Head of"
+     },
+     "field": "department",
+     "expect": {
+      "equals": "Key Contact"
+     }
+    },
+    {
+     "tool": "list_contacts",
+     "select": {
+      "categories": "External",
+      "jobTitle": "Chief"
+     },
+     "field": "department",
+     "expect": {
+      "equals": "Key Contact"
+     }
+    }
+   ],
+   "unless": [
+    {
+     "tool": "list_contacts",
+     "select": {
+      "categories": "External",
+      "jobTitle": "Manager"
+     },
+     "field": "department",
+     "expect": {
+      "equals": "External"
+     }
+    },
+    {
+     "tool": "list_contacts",
+     "select": {
+      "categories": "External",
+      "jobTitle": "Consultant"
+     },
+     "field": "department",
+     "expect": {
+      "equals": "External"
+     }
+    },
+    {
+     "tool": "list_contacts",
+     "select": {
+      "categories": "External",
+      "jobTitle": "Account Executive"
+     },
+     "field": "department",
+     "expect": {
+      "equals": "External"
+     }
+    }
+   ]
+  },
+  {
+   "rule": "announcement_subject_label",
+   "where": "first-level announcements by people carry a subject that begins with the posting team's name in capitals in brackets: in Product/General five of 10 to 13 October (Gabriel Lopez, Oliver Baker, Michelle Garcia, Richard Bennett, Lucas Wilson), three of them among the newest 20; in All Company/General and Announcements the announcements of Marketing, Engineering, Customer Service, Sales, HR, Finance, Operations and Product",
+   "precedents": [
+    {
+     "tool": "get_channel_messages",
+     "select": {
+      "subject": ""
+     },
+     "exclude": {
+      "from": "System Bot"
+     },
+     "field": "subject",
+     "expect": {
+      "regex": "^\\[[A-Z][A-Z ]*[A-Z]\\] \\S"
+     }
+    },
+    {
+     "tool": "get_channel_message",
+     "select": {
+      "subject": ""
+     },
+     "exclude": {
+      "from": "System Bot"
+     },
+     "field": "subject",
+     "expect": {
+      "regex": "^\\[[A-Z][A-Z ]*[A-Z]\\] \\S"
+     }
+    }
+   ]
+  }
+ ]
+}

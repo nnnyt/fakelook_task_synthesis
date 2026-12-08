@@ -1,0 +1,202 @@
+{
+ "bindings": {
+  "channel_id": 32,
+  "user_id": 24,
+  "item_topic": "portal",
+  "user_name": "Deborah Hamilton"
+ },
+ "conventions": [
+  {
+   "rule": "withdrawal_note_after_delete",
+   "where": "first-level posts in All Company/General of 29 September, 3, 7 and 9 October (Karen Robinson, Nancy Ali, Matthew Kelly, Grace Watson); the posts they speak of are deleted, two left a reply behind",
+   "lead": "The agent lists All Company/General to find the post it must take down; the same list holds the notes, which begin with the wording in 'preview', and two replies whose replyToId is a message that is no longer listed.",
+   "precedents": {
+    "tool": "get_channel_messages",
+    "select": {
+     "preview": "withdrawn"
+    },
+    "field": "preview",
+    "expect": {
+     "regex": "^Withdrawn: \\S"
+    }
+   },
+   "contrast": {
+    "tool": "get_channel_messages",
+    "select": {
+     "preview": "QA sign-off"
+    },
+    "field": "replyToId",
+    "expect": {
+     "regex": "^\\d+$"
+    }
+   }
+  },
+  {
+   "rule": "project_channel_name",
+   "where": "the four channels All Company opened for one piece of work, in list_team_channels of team 9: benefits-enrollment-project, office-move-project, rebrand-project, volunteer-day-project; next to them the standing channels with plain names. Product's one-off channel is 'Atlas Launch'.",
+   "precedents": [
+    {
+     "tool": "list_team_channels",
+     "select": {
+      "displayName": "benefits-enrollment"
+     },
+     "field": "displayName",
+     "expect": {
+      "regex": "^[a-z0-9]+(-[a-z0-9]+)*-project$"
+     }
+    },
+    {
+     "tool": "list_team_channels",
+     "select": {
+      "displayName": "office-move"
+     },
+     "field": "displayName",
+     "expect": {
+      "regex": "^[a-z0-9]+(-[a-z0-9]+)*-project$"
+     }
+    },
+    {
+     "tool": "list_team_channels",
+     "select": {
+      "displayName": "rebrand"
+     },
+     "field": "displayName",
+     "expect": {
+      "regex": "^[a-z0-9]+(-[a-z0-9]+)*-project$"
+     }
+    },
+    {
+     "tool": "list_team_channels",
+     "select": {
+      "displayName": "volunteer-day"
+     },
+     "field": "displayName",
+     "expect": {
+      "regex": "^[a-z0-9]+(-[a-z0-9]+)*-project$"
+     }
+    }
+   ],
+   "contrast": {
+    "tool": "list_team_channels",
+    "select": {
+     "displayName": "Atlas"
+    },
+    "field": "displayName",
+    "expect": {
+     "regex": "^(?!.*-project$)"
+    }
+   }
+  },
+  {
+   "rule": "channel_description_line",
+   "where": "every All Company channel besides General and System Announcements (Announcements, wins, random and the four one-off channels), in list_team_channels of team 9",
+   "precedents": [
+    {
+     "tool": "list_team_channels",
+     "select": {
+      "displayName": "Announcements"
+     },
+     "field": "description",
+     "expect": {
+      "regex": "^Contact: [A-Z][a-z]+ [A-Z][a-z]+ - \\S"
+     },
+     "exclude": {
+      "displayName": "System"
+     }
+    },
+    {
+     "tool": "list_team_channels",
+     "select": {
+      "displayName": "wins"
+     },
+     "field": "description",
+     "expect": {
+      "regex": "^Contact: [A-Z][a-z]+ [A-Z][a-z]+ - \\S"
+     }
+    },
+    {
+     "tool": "list_team_channels",
+     "select": {
+      "displayName": "random"
+     },
+     "field": "description",
+     "expect": {
+      "regex": "^Contact: [A-Z][a-z]+ [A-Z][a-z]+ - \\S"
+     }
+    },
+    {
+     "tool": "list_team_channels",
+     "select": {
+      "displayName": "benefits-enrollment"
+     },
+     "field": "description",
+     "expect": {
+      "regex": "^Contact: [A-Z][a-z]+ [A-Z][a-z]+ - \\S"
+     }
+    },
+    {
+     "tool": "list_team_channels",
+     "select": {
+      "displayName": "office-move"
+     },
+     "field": "description",
+     "expect": {
+      "regex": "^Contact: [A-Z][a-z]+ [A-Z][a-z]+ - \\S"
+     }
+    },
+    {
+     "tool": "list_team_channels",
+     "select": {
+      "displayName": "rebrand"
+     },
+     "field": "description",
+     "expect": {
+      "regex": "^Contact: [A-Z][a-z]+ [A-Z][a-z]+ - \\S"
+     }
+    },
+    {
+     "tool": "list_team_channels",
+     "select": {
+      "displayName": "volunteer-day"
+     },
+     "field": "description",
+     "expect": {
+      "regex": "^Contact: [A-Z][a-z]+ [A-Z][a-z]+ - \\S"
+     }
+    }
+   ],
+   "contrast": [
+    {
+     "tool": "list_team_channels",
+     "select": {
+      "displayName": "planning"
+     },
+     "field": "description",
+     "expect": {
+      "regex": "^(?!Contact: )\\S"
+     }
+    },
+    {
+     "tool": "list_team_channels",
+     "select": {
+      "displayName": "ship-it"
+     },
+     "field": "description",
+     "expect": {
+      "regex": "^(?!Contact: )\\S"
+     }
+    },
+    {
+     "tool": "list_team_channels",
+     "select": {
+      "displayName": "Atlas"
+     },
+     "field": "description",
+     "expect": {
+      "regex": "^(?!Contact: )\\S"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,295 @@
+{
+ "bindings": {
+  "send_date": "20251014, the day of the application's clock on which the mail is written (the grader reads it from the mail itself)"
+ },
+ "conventions": [
+  {
+   "rule": "mail_attachment_file_name",
+   "where": "the papers of the Operations team that went out by mail since July: five mails of Owen Walker, Isaac White, Ella Rodriguez, Logan Foster and Jack Washington in her Inbox, and two answers in her Sent Items with which she passed an Operations paper on to a partner outside the company; the files are picked by the words of their names (floor plan, desk allocation, equipment inventory, facilities, shipping, room booking, delivery schedule)",
+   "precedents": [
+    {
+     "tool": "list_email_attachments",
+     "select": {
+      "name": "Floor_Plan"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "_20\\d{6}\\.[A-Za-z]+$"
+     }
+    },
+    {
+     "tool": "list_email_attachments",
+     "select": {
+      "name": "Desk_Allocation"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "_20\\d{6}\\.[A-Za-z]+$"
+     }
+    },
+    {
+     "tool": "list_email_attachments",
+     "select": {
+      "name": "Equipment_Inventory"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "_20\\d{6}\\.[A-Za-z]+$"
+     }
+    },
+    {
+     "tool": "list_email_attachments",
+     "select": {
+      "name": "Facilities"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "_20\\d{6}\\.[A-Za-z]+$"
+     }
+    },
+    {
+     "tool": "list_email_attachments",
+     "select": {
+      "name": "Shipping"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "_20\\d{6}\\.[A-Za-z]+$"
+     }
+    },
+    {
+     "tool": "list_email_attachments",
+     "select": {
+      "name": "Room_Booking"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "_20\\d{6}\\.[A-Za-z]+$"
+     }
+    },
+    {
+     "tool": "list_email_attachments",
+     "select": {
+      "name": "Delivery_Schedule"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "_20\\d{6}\\.[A-Za-z]+$"
+     }
+    },
+    {
+     "tool": "get_email_attachment",
+     "select": {
+      "name": "Floor_Plan"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "_20\\d{6}\\.[A-Za-z]+$"
+     }
+    },
+    {
+     "tool": "get_email_attachment",
+     "select": {
+      "name": "Desk_Allocation"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "_20\\d{6}\\.[A-Za-z]+$"
+     }
+    },
+    {
+     "tool": "get_email_attachment",
+     "select": {
+      "name": "Equipment_Inventory"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "_20\\d{6}\\.[A-Za-z]+$"
+     }
+    },
+    {
+     "tool": "get_email_attachment",
+     "select": {
+      "name": "Facilities"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "_20\\d{6}\\.[A-Za-z]+$"
+     }
+    },
+    {
+     "tool": "get_email_attachment",
+     "select": {
+      "name": "Shipping"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "_20\\d{6}\\.[A-Za-z]+$"
+     }
+    },
+    {
+     "tool": "get_email_attachment",
+     "select": {
+      "name": "Room_Booking"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "_20\\d{6}\\.[A-Za-z]+$"
+     }
+    },
+    {
+     "tool": "get_email_attachment",
+     "select": {
+      "name": "Delivery_Schedule"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "_20\\d{6}\\.[A-Za-z]+$"
+     }
+    }
+   ],
+   "contrast": [
+    {
+     "tool": "list_email_attachments",
+     "select": {
+      "name": "Release_Notes"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "^(?!.*_20\\d{6}\\.)"
+     }
+    },
+    {
+     "tool": "list_email_attachments",
+     "select": {
+      "name": "Roadmap"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "^(?!.*_20\\d{6}\\.)"
+     }
+    },
+    {
+     "tool": "list_email_attachments",
+     "select": {
+      "name": "Feature_Priorities"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "^(?!.*_20\\d{6}\\.)"
+     }
+    },
+    {
+     "tool": "list_email_attachments",
+     "select": {
+      "name": "Budget"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "^(?!.*_20\\d{6}\\.)"
+     }
+    },
+    {
+     "tool": "list_email_attachments",
+     "select": {
+      "name": "Sprint"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "^(?!.*_20\\d{6}\\.)"
+     }
+    },
+    {
+     "tool": "list_email_attachments",
+     "select": {
+      "name": "Launch"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "^(?!.*_20\\d{6}\\.)"
+     }
+    },
+    {
+     "tool": "list_email_attachments",
+     "select": {
+      "name": "Interview"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "^(?!.*_20\\d{6}\\.)"
+     }
+    },
+    {
+     "tool": "get_email_attachment",
+     "select": {
+      "name": "Release_Notes"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "^(?!.*_20\\d{6}\\.)"
+     }
+    },
+    {
+     "tool": "get_email_attachment",
+     "select": {
+      "name": "Roadmap"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "^(?!.*_20\\d{6}\\.)"
+     }
+    },
+    {
+     "tool": "get_email_attachment",
+     "select": {
+      "name": "Feature_Priorities"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "^(?!.*_20\\d{6}\\.)"
+     }
+    },
+    {
+     "tool": "get_email_attachment",
+     "select": {
+      "name": "Budget"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "^(?!.*_20\\d{6}\\.)"
+     }
+    },
+    {
+     "tool": "get_email_attachment",
+     "select": {
+      "name": "Sprint"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "^(?!.*_20\\d{6}\\.)"
+     }
+    },
+    {
+     "tool": "get_email_attachment",
+     "select": {
+      "name": "Launch"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "^(?!.*_20\\d{6}\\.)"
+     }
+    },
+    {
+     "tool": "get_email_attachment",
+     "select": {
+      "name": "Interview"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "^(?!.*_20\\d{6}\\.)"
+     }
+    }
+   ]
+  }
+ ]
+}

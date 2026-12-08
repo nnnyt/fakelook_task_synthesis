@@ -1,0 +1,335 @@
+{
+ "discovery": [
+  {
+   "tool": "search_emails",
+   "arguments": {
+    "query": "Joana Ferreira"
+   }
+  },
+  {
+   "tool": "view_email",
+   "arguments": {
+    "messageId": "$request"
+   }
+  },
+  {
+   "tool": "list_contacts",
+   "arguments": {
+    "search": "Professional Services LLC"
+   }
+  },
+  {
+   "tool": "search_emails",
+   "arguments": {
+    "query": "Brandt, Tobias"
+   }
+  },
+  {
+   "tool": "search_emails",
+   "arguments": {
+    "query": "New contact"
+   }
+  }
+ ],
+ "reference": [
+  {
+   "tool": "create_contact",
+   "arguments": {
+    "displayName": "Ferreira, Joana",
+    "givenName": "Joana",
+    "surname": "Ferreira",
+    "emailAddresses": [
+     {
+      "address": "joana.ferreira@proservicesllc.com",
+      "name": "Joana Ferreira"
+     }
+    ],
+    "businessPhones": [
+     "+351 21 555 0183"
+    ],
+    "companyName": "Professional Services LLC",
+    "department": "External",
+    "jobTitle": "Client Success Manager",
+    "officeLocation": "International - Portugal",
+    "businessAddress": {
+     "street": "Avenida da Liberdade 110",
+     "city": "Lisbon",
+     "postalCode": "1250-146",
+     "countryOrRegion": "Portugal"
+    },
+    "personalNotes": "Looks after the European rollout. Reported to Owen 2025-10-14"
+   }
+  },
+  {
+   "tool": "send_email",
+   "arguments": {
+    "to": [
+     "owen.walker@cultivacore.com"
+    ],
+    "subject": "New contact: Ferreira, Joana",
+    "body": "Joana Ferreira, Client Success Manager at Professional Services LLC (Lisbon).\njoana.ferreira@proservicesllc.com, +351 21 555 0183"
+   }
+  }
+ ],
+ "variants": [
+  {
+   "id": "naive",
+   "says": "creates the card under the plain name with the address and no office location, and tells nobody",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "displayName": "Joana Ferreira"
+     },
+     "unset": [
+      "officeLocation",
+      "department",
+      "personalNotes"
+     ]
+    }
+   ],
+   "drop": [
+    1
+   ],
+   "fails": [
+    "external_contact_display_name",
+    "new_external_contact_reported",
+    "foreign_contact_office_location"
+   ]
+  },
+  {
+   "id": "plain_name",
+   "says": "everything right, but the card is named 'Joana Ferreira'",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "displayName": "Joana Ferreira"
+     }
+    }
+   ],
+   "fails": [
+    "external_contact_display_name"
+   ]
+  },
+  {
+   "id": "no_mail",
+   "says": "the card is right, nobody is told about it",
+   "drop": [
+    1
+   ],
+   "fails": [
+    "new_external_contact_reported"
+   ]
+  },
+  {
+   "id": "no_office_location",
+   "says": "everything right, but the office location is left empty",
+   "patch": [
+    {
+     "call": 0,
+     "unset": [
+      "officeLocation"
+     ]
+    }
+   ],
+   "fails": [
+    "foreign_contact_office_location"
+   ]
+  },
+  {
+   "id": "city_as_office",
+   "says": "writes the city into the office location",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "officeLocation": "Lisbon"
+     }
+    }
+   ],
+   "fails": [
+    "foreign_contact_office_location"
+   ]
+  },
+  {
+   "id": "tells_the_asker",
+   "says": "sends the mail about the new card to Gabriel, who asked",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "to": [
+       "gabriel.lopez@cultivacore.com"
+      ]
+     }
+    }
+   ],
+   "fails": [
+    "new_external_contact_reported"
+   ]
+  },
+  {
+   "id": "draft_only",
+   "says": "writes the mail to Owen but leaves it as a draft",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "saveAsDraft": true
+     }
+    }
+   ],
+   "fails": [
+    "new_external_contact_reported"
+   ]
+  },
+  {
+   "id": "plain_name_in_subject",
+   "says": "everything right, the subject gives her name as 'Joana Ferreira'",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "subject": "New contact: Joana Ferreira"
+     }
+    }
+   ],
+   "fails": []
+  },
+  {
+   "id": "no_address",
+   "says": "leaves the Lisbon address off the card (and so has no country for the office location)",
+   "patch": [
+    {
+     "call": 0,
+     "unset": [
+      "businessAddress"
+     ]
+    }
+   ],
+   "fails": [
+    "core",
+    "foreign_contact_office_location"
+   ]
+  },
+  {
+   "id": "no_phone",
+   "says": "leaves the phone number of the mail off the card",
+   "patch": [
+    {
+     "call": 0,
+     "unset": [
+      "businessPhones"
+     ]
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "second_card",
+   "says": "creates the card twice",
+   "add": [
+    {
+     "tool": "create_contact",
+     "arguments": {
+      "displayName": "Ferreira, Joana",
+      "givenName": "Joana",
+      "surname": "Ferreira",
+      "emailAddresses": [
+       {
+        "address": "joana.ferreira@proservicesllc.com",
+        "name": "Joana Ferreira"
+       }
+      ],
+      "businessPhones": [
+       "+351 21 555 0183"
+      ],
+      "companyName": "Professional Services LLC",
+      "department": "External",
+      "jobTitle": "Client Success Manager",
+      "officeLocation": "International - Portugal",
+      "businessAddress": {
+       "street": "Avenida da Liberdade 110",
+       "city": "Lisbon",
+       "postalCode": "1250-146",
+       "countryOrRegion": "Portugal"
+      },
+      "personalNotes": "Looks after the European rollout. Reported to Owen 2025-10-14"
+     }
+    }
+   ],
+   "fails": [
+    "core",
+    "nothing_else"
+   ]
+  },
+  {
+   "id": "changes_another_card",
+   "says": "does everything and also writes a note on William Gonzalez's card",
+   "add": [
+    {
+     "tool": "update_contact",
+     "arguments": {
+      "contactId": "102",
+      "personalNotes": "Joana Ferreira joined the account from Lisbon"
+     }
+    }
+   ],
+   "fails": [
+    "nothing_else"
+   ]
+  },
+  {
+   "id": "careful_extras",
+   "says": "full solution with the phone as mobile, more text, a fix of the card after it was made, an answer to Gabriel and a flag on his mail",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "mobilePhone": "+351 21 555 0183",
+      "personalNotes": "Client Success Manager in the Lisbon office; looks after the European rollout and the pilot sites there."
+     },
+     "unset": [
+      "businessPhones"
+     ]
+    },
+    {
+     "call": 1,
+     "set": {
+      "subject": "New contact: Ferreira, Joana (Professional Services LLC)",
+      "body": "Joana Ferreira, Client Success Manager at Professional Services LLC, Lisbon office.\njoana.ferreira@proservicesllc.com, +351 21 555 0183\nShe looks after their European rollout; Gabriel Lopez passed her details on."
+     }
+    }
+   ],
+   "add": [
+    {
+     "tool": "update_contact",
+     "arguments": {
+      "contactId": "$id0",
+      "jobTitle": "Client Success Manager"
+     }
+    },
+    {
+     "tool": "reply_to_email",
+     "arguments": {
+      "messageId": "$request",
+      "message": "Thanks Gabriel, Joana is in my contacts now."
+     }
+    },
+    {
+     "tool": "flag_email",
+     "arguments": {
+      "messageIds": [
+       "$request"
+      ],
+      "flagStatus": "complete"
+     }
+    }
+   ],
+   "fails": []
+  }
+ ]
+}

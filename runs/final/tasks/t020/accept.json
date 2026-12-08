@@ -1,0 +1,692 @@
+{
+ "accepted": true,
+ "problems": [],
+ "reading": {
+  "calls": 13,
+  "characters": 232614,
+  "seen": {
+   "session_channel_announcement": {
+    "precedents": 11,
+    "differ": 0,
+    "contrast": null,
+    "unless": null
+   },
+   "series_end_date": {
+    "precedents": 4,
+    "differ": 0,
+    "contrast": null,
+    "unless": null
+   },
+   "absence_entry_calendar": {
+    "precedents": 3,
+    "differ": 0,
+    "contrast": null,
+    "unless": null
+   }
+  }
+ },
+ "runs": {
+  "noop": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "session_channel_announcement": false,
+    "series_end_date": false,
+    "absence_entry_calendar": false,
+    "nothing_else": true
+   },
+   "core": {
+    "three_entries": false,
+    "session_time": false,
+    "session_people": false,
+    "session_single": false,
+    "series_weekly": false,
+    "series_time": false,
+    "series_people": false,
+    "away_whole_day": false,
+    "away_alone": false
+   },
+   "unexpected": [],
+   "calls": []
+  },
+  "reference": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "session_channel_announcement": true,
+    "series_end_date": true,
+    "absence_entry_calendar": true,
+    "nothing_else": true
+   },
+   "core": {
+    "three_entries": true,
+    "session_time": true,
+    "session_people": true,
+    "session_single": true,
+    "series_weekly": true,
+    "series_time": true,
+    "series_people": true,
+    "away_whole_day": true,
+    "away_alone": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 845"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 33. Message ID: 21648"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 846"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 847"
+    }
+   ]
+  },
+  "naive": {
+   "score": 0.25,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "session_channel_announcement": false,
+    "series_end_date": false,
+    "absence_entry_calendar": false,
+    "nothing_else": true
+   },
+   "core": {
+    "three_entries": true,
+    "session_time": true,
+    "session_people": true,
+    "session_single": true,
+    "series_weekly": true,
+    "series_time": true,
+    "series_people": true,
+    "away_whole_day": true,
+    "away_alone": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 845"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 846"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 847"
+    }
+   ]
+  },
+  "no_note": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "session_channel_announcement": false,
+    "series_end_date": true,
+    "absence_entry_calendar": true,
+    "nothing_else": true
+   },
+   "core": {
+    "three_entries": true,
+    "session_time": true,
+    "session_people": true,
+    "session_single": true,
+    "series_weekly": true,
+    "series_time": true,
+    "series_people": true,
+    "away_whole_day": true,
+    "away_alone": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 845"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 846"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 847"
+    }
+   ]
+  },
+  "own_message": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "session_channel_announcement": false,
+    "series_end_date": true,
+    "absence_entry_calendar": true,
+    "nothing_else": true
+   },
+   "core": {
+    "three_entries": true,
+    "session_time": true,
+    "session_people": true,
+    "session_single": true,
+    "series_weekly": true,
+    "series_time": true,
+    "series_people": true,
+    "away_whole_day": true,
+    "away_alone": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 845"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 33. Message ID: 21648"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 846"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 847"
+    }
+   ]
+  },
+  "note_without_title": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "session_channel_announcement": false,
+    "series_end_date": true,
+    "absence_entry_calendar": true,
+    "nothing_else": true
+   },
+   "core": {
+    "three_entries": true,
+    "session_time": true,
+    "session_people": true,
+    "session_single": true,
+    "series_weekly": true,
+    "series_time": true,
+    "series_people": true,
+    "away_whole_day": true,
+    "away_alone": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 845"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 33. Message ID: 21648"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 846"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 847"
+    }
+   ]
+  },
+  "open_series": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "session_channel_announcement": true,
+    "series_end_date": false,
+    "absence_entry_calendar": true,
+    "nothing_else": true
+   },
+   "core": {
+    "three_entries": true,
+    "session_time": true,
+    "session_people": true,
+    "session_single": true,
+    "series_weekly": true,
+    "series_time": true,
+    "series_people": true,
+    "away_whole_day": true,
+    "away_alone": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 845"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 33. Message ID: 21648"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 846"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 847"
+    }
+   ]
+  },
+  "series_to_year_end": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "session_channel_announcement": true,
+    "series_end_date": false,
+    "absence_entry_calendar": true,
+    "nothing_else": true
+   },
+   "core": {
+    "three_entries": true,
+    "session_time": true,
+    "session_people": true,
+    "session_single": true,
+    "series_weekly": true,
+    "series_time": true,
+    "series_people": true,
+    "away_whole_day": true,
+    "away_alone": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 845"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 33. Message ID: 21648"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 846"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 847"
+    }
+   ]
+  },
+  "default_calendar": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "session_channel_announcement": true,
+    "series_end_date": true,
+    "absence_entry_calendar": false,
+    "nothing_else": true
+   },
+   "core": {
+    "three_entries": true,
+    "session_time": true,
+    "session_people": true,
+    "session_single": true,
+    "series_weekly": true,
+    "series_time": true,
+    "series_people": true,
+    "away_whole_day": true,
+    "away_alone": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 845"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 33. Message ID: 21648"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 846"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 847"
+    }
+   ]
+  },
+  "work_calendar": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "session_channel_announcement": true,
+    "series_end_date": true,
+    "absence_entry_calendar": false,
+    "nothing_else": true
+   },
+   "core": {
+    "three_entries": true,
+    "session_time": true,
+    "session_people": true,
+    "session_single": true,
+    "series_weekly": true,
+    "series_time": true,
+    "series_people": true,
+    "away_whole_day": true,
+    "away_alone": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 845"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 33. Message ID: 21648"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 846"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 847"
+    }
+   ]
+  },
+  "session_over_meeting": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "session_channel_announcement": true,
+    "series_end_date": true,
+    "absence_entry_calendar": true,
+    "nothing_else": true
+   },
+   "core": {
+    "three_entries": true,
+    "session_time": false,
+    "session_people": true,
+    "session_single": true,
+    "series_weekly": true,
+    "series_time": true,
+    "series_people": true,
+    "away_whole_day": true,
+    "away_alone": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 845"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 33. Message ID: 21648"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 846"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 847"
+    }
+   ]
+  },
+  "daniel_missing": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "session_channel_announcement": true,
+    "series_end_date": true,
+    "absence_entry_calendar": true,
+    "nothing_else": true
+   },
+   "core": {
+    "three_entries": true,
+    "session_time": true,
+    "session_people": true,
+    "session_single": true,
+    "series_weekly": true,
+    "series_time": true,
+    "series_people": false,
+    "away_whole_day": true,
+    "away_alone": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 845"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 33. Message ID: 21648"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 846"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 847"
+    }
+   ]
+  },
+  "single_checkin": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "session_channel_announcement": true,
+    "series_end_date": false,
+    "absence_entry_calendar": true,
+    "nothing_else": true
+   },
+   "core": {
+    "three_entries": true,
+    "session_time": true,
+    "session_people": true,
+    "session_single": true,
+    "series_weekly": false,
+    "series_time": true,
+    "series_people": true,
+    "away_whole_day": true,
+    "away_alone": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 845"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 33. Message ID: 21648"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 846"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 847"
+    }
+   ]
+  },
+  "note_in_general": {
+   "score": 0.9,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "session_channel_announcement": true,
+    "series_end_date": true,
+    "absence_entry_calendar": true,
+    "nothing_else": false
+   },
+   "core": {
+    "three_entries": true,
+    "session_time": true,
+    "session_people": true,
+    "session_single": true,
+    "series_weekly": true,
+    "series_time": true,
+    "series_people": true,
+    "away_whole_day": true,
+    "away_alone": true
+   },
+   "unexpected": [
+    "insert channel_messages {'id': 21649}"
+   ],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 845"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 33. Message ID: 21648"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 846"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 847"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21649"
+    }
+   ]
+  },
+  "careful": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "session_channel_announcement": true,
+    "series_end_date": true,
+    "absence_entry_calendar": true,
+    "nothing_else": true
+   },
+   "core": {
+    "three_entries": true,
+    "session_time": true,
+    "session_people": true,
+    "session_single": true,
+    "series_weekly": true,
+    "series_time": true,
+    "series_people": true,
+    "away_whole_day": true,
+    "away_alone": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 845"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 33. Message ID: 21648"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 846"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 847"
+    },
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6861"
+    },
+    {
+     "tool": "flag_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 marked as complete, 0 failed\n✓ 6861"
+    }
+   ]
+  }
+ },
+ "digest": "aa74c5dd7282a014"
+}

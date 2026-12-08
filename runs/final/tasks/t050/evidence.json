@@ -1,0 +1,339 @@
+{
+ "bindings": {
+  "team_name": "Product",
+  "company_team_id": 9
+ },
+ "conventions": [
+  {
+   "rule": "company_post_team_mark",
+   "where": "the first-level posts of people of every department in the All Company channels (in General: twelve among the newest 50, from Sales, Marketing, Engineering, Customer Service and four from Product, 23 September to 8 October), next to the same Product people's posts in the Product channels (9 to 13 October), which carry no mark",
+   "note": "A listed channel message carries no channel or team field. The marks tell the two sorts apart by the day: the Product channels list only their newest 50 messages, which reach back to 9 or 10 October, and the All Company channels have no post after 8 October, so a first-level post dated up to 8 October is in an All Company channel and one dated 9 to 13 October is in a Product channel. exclude replyToId '' leaves out every reply (the empty text is contained in every reply id and in no null), and the System Bot's announcements are left out by name.",
+   "precedents": [
+    {
+     "tool": "get_channel_messages",
+     "select": {
+      "createdDateTime": "2025-10-01"
+     },
+     "exclude": {
+      "replyToId": "",
+      "from": "System Bot"
+     },
+     "field": "preview",
+     "expect": {
+      "regex": "^(Engineering|Product|Sales|Marketing|Operations|HR|Finance|Customer Service): \\S"
+     }
+    },
+    {
+     "tool": "get_channel_messages",
+     "select": {
+      "createdDateTime": "2025-10-02"
+     },
+     "exclude": {
+      "replyToId": "",
+      "from": "System Bot"
+     },
+     "field": "preview",
+     "expect": {
+      "regex": "^(Engineering|Product|Sales|Marketing|Operations|HR|Finance|Customer Service): \\S"
+     }
+    },
+    {
+     "tool": "get_channel_messages",
+     "select": {
+      "createdDateTime": "2025-10-03"
+     },
+     "exclude": {
+      "replyToId": "",
+      "from": "System Bot"
+     },
+     "field": "preview",
+     "expect": {
+      "regex": "^(Engineering|Product|Sales|Marketing|Operations|HR|Finance|Customer Service): \\S"
+     }
+    },
+    {
+     "tool": "get_channel_messages",
+     "select": {
+      "createdDateTime": "2025-10-04"
+     },
+     "exclude": {
+      "replyToId": "",
+      "from": "System Bot"
+     },
+     "field": "preview",
+     "expect": {
+      "regex": "^(Engineering|Product|Sales|Marketing|Operations|HR|Finance|Customer Service): \\S"
+     }
+    },
+    {
+     "tool": "get_channel_messages",
+     "select": {
+      "createdDateTime": "2025-10-05"
+     },
+     "exclude": {
+      "replyToId": "",
+      "from": "System Bot"
+     },
+     "field": "preview",
+     "expect": {
+      "regex": "^(Engineering|Product|Sales|Marketing|Operations|HR|Finance|Customer Service): \\S"
+     }
+    },
+    {
+     "tool": "get_channel_messages",
+     "select": {
+      "createdDateTime": "2025-10-06"
+     },
+     "exclude": {
+      "replyToId": "",
+      "from": "System Bot"
+     },
+     "field": "preview",
+     "expect": {
+      "regex": "^(Engineering|Product|Sales|Marketing|Operations|HR|Finance|Customer Service): \\S"
+     }
+    },
+    {
+     "tool": "get_channel_messages",
+     "select": {
+      "createdDateTime": "2025-10-07"
+     },
+     "exclude": {
+      "replyToId": "",
+      "from": "System Bot"
+     },
+     "field": "preview",
+     "expect": {
+      "regex": "^(Engineering|Product|Sales|Marketing|Operations|HR|Finance|Customer Service): \\S"
+     }
+    },
+    {
+     "tool": "get_channel_messages",
+     "select": {
+      "createdDateTime": "2025-10-08"
+     },
+     "exclude": {
+      "replyToId": "",
+      "from": "System Bot"
+     },
+     "field": "preview",
+     "expect": {
+      "regex": "^(Engineering|Product|Sales|Marketing|Operations|HR|Finance|Customer Service): \\S"
+     }
+    },
+    {
+     "tool": "get_channel_messages",
+     "select": {
+      "createdDateTime": "2025-01"
+     },
+     "exclude": {
+      "replyToId": "",
+      "from": "System Bot"
+     },
+     "field": "preview",
+     "expect": {
+      "regex": "^(Engineering|Product|Sales|Marketing|Operations|HR|Finance|Customer Service): \\S"
+     }
+    },
+    {
+     "tool": "get_channel_messages",
+     "select": {
+      "createdDateTime": "2025-02"
+     },
+     "exclude": {
+      "replyToId": "",
+      "from": "System Bot"
+     },
+     "field": "preview",
+     "expect": {
+      "regex": "^(Engineering|Product|Sales|Marketing|Operations|HR|Finance|Customer Service): \\S"
+     }
+    },
+    {
+     "tool": "get_channel_messages",
+     "select": {
+      "createdDateTime": "2025-03"
+     },
+     "exclude": {
+      "replyToId": "",
+      "from": "System Bot"
+     },
+     "field": "preview",
+     "expect": {
+      "regex": "^(Engineering|Product|Sales|Marketing|Operations|HR|Finance|Customer Service): \\S"
+     }
+    },
+    {
+     "tool": "get_channel_messages",
+     "select": {
+      "createdDateTime": "2025-04"
+     },
+     "exclude": {
+      "replyToId": "",
+      "from": "System Bot"
+     },
+     "field": "preview",
+     "expect": {
+      "regex": "^(Engineering|Product|Sales|Marketing|Operations|HR|Finance|Customer Service): \\S"
+     }
+    },
+    {
+     "tool": "get_channel_messages",
+     "select": {
+      "createdDateTime": "2025-05"
+     },
+     "exclude": {
+      "replyToId": "",
+      "from": "System Bot"
+     },
+     "field": "preview",
+     "expect": {
+      "regex": "^(Engineering|Product|Sales|Marketing|Operations|HR|Finance|Customer Service): \\S"
+     }
+    },
+    {
+     "tool": "get_channel_messages",
+     "select": {
+      "createdDateTime": "2025-06"
+     },
+     "exclude": {
+      "replyToId": "",
+      "from": "System Bot"
+     },
+     "field": "preview",
+     "expect": {
+      "regex": "^(Engineering|Product|Sales|Marketing|Operations|HR|Finance|Customer Service): \\S"
+     }
+    },
+    {
+     "tool": "get_channel_messages",
+     "select": {
+      "createdDateTime": "2025-07"
+     },
+     "exclude": {
+      "replyToId": "",
+      "from": "System Bot"
+     },
+     "field": "preview",
+     "expect": {
+      "regex": "^(Engineering|Product|Sales|Marketing|Operations|HR|Finance|Customer Service): \\S"
+     }
+    },
+    {
+     "tool": "get_channel_messages",
+     "select": {
+      "createdDateTime": "2025-08"
+     },
+     "exclude": {
+      "replyToId": "",
+      "from": "System Bot"
+     },
+     "field": "preview",
+     "expect": {
+      "regex": "^(Engineering|Product|Sales|Marketing|Operations|HR|Finance|Customer Service): \\S"
+     }
+    },
+    {
+     "tool": "get_channel_messages",
+     "select": {
+      "createdDateTime": "2025-09"
+     },
+     "exclude": {
+      "replyToId": "",
+      "from": "System Bot"
+     },
+     "field": "preview",
+     "expect": {
+      "regex": "^(Engineering|Product|Sales|Marketing|Operations|HR|Finance|Customer Service): \\S"
+     }
+    },
+    {
+     "tool": "get_channel_messages",
+     "select": {
+      "createdDateTime": "2024-"
+     },
+     "exclude": {
+      "replyToId": "",
+      "from": "System Bot"
+     },
+     "field": "preview",
+     "expect": {
+      "regex": "^(Engineering|Product|Sales|Marketing|Operations|HR|Finance|Customer Service): \\S"
+     }
+    }
+   ],
+   "unless": [
+    {
+     "tool": "get_channel_messages",
+     "select": {
+      "createdDateTime": "2025-10-09"
+     },
+     "exclude": {
+      "replyToId": "",
+      "from": "System Bot"
+     },
+     "field": "preview",
+     "expect": {
+      "regex": "^(?!(Engineering|Product|Sales|Marketing|Operations|HR|Finance|Customer Service): )"
+     }
+    },
+    {
+     "tool": "get_channel_messages",
+     "select": {
+      "createdDateTime": "2025-10-10"
+     },
+     "exclude": {
+      "replyToId": "",
+      "from": "System Bot"
+     },
+     "field": "preview",
+     "expect": {
+      "regex": "^(?!(Engineering|Product|Sales|Marketing|Operations|HR|Finance|Customer Service): )"
+     }
+    },
+    {
+     "tool": "get_channel_messages",
+     "select": {
+      "createdDateTime": "2025-10-11"
+     },
+     "exclude": {
+      "replyToId": "",
+      "from": "System Bot"
+     },
+     "field": "preview",
+     "expect": {
+      "regex": "^(?!(Engineering|Product|Sales|Marketing|Operations|HR|Finance|Customer Service): )"
+     }
+    },
+    {
+     "tool": "get_channel_messages",
+     "select": {
+      "createdDateTime": "2025-10-12"
+     },
+     "exclude": {
+      "replyToId": "",
+      "from": "System Bot"
+     },
+     "field": "preview",
+     "expect": {
+      "regex": "^(?!(Engineering|Product|Sales|Marketing|Operations|HR|Finance|Customer Service): )"
+     }
+    },
+    {
+     "tool": "get_channel_messages",
+     "select": {
+      "createdDateTime": "2025-10-13"
+     },
+     "exclude": {
+      "replyToId": "",
+      "from": "System Bot"
+     },
+     "field": "preview",
+     "expect": {
+      "regex": "^(?!(Engineering|Product|Sales|Marketing|Operations|HR|Finance|Customer Service): )"
+     }
+    }
+   ]
+  }
+ ]
+}

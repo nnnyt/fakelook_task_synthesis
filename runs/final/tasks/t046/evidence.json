@@ -1,0 +1,239 @@
+{
+ "bindings": {},
+ "conventions": [
+  {
+   "rule": "task_reminder_before_due",
+   "where": "her to-do lists: the 17 dated tasks of the default list 'Tasks' and the 3 of the project list 'Admin Portal 2.5' (July to November, open and completed, due times from 12:00 to 18:00 on every weekday) each have the reminder two calendar days before the due day at 09:00; the 4 undated tasks on 'Tasks' have none. list_todo_tasks shows dueDateTime and reminderDateTime side by side. One mark per due day, so that the distance and the time are both checked.",
+   "precedents": [
+    {
+     "tool": "list_todo_tasks",
+     "select": {
+      "dueDateTime.dateTime": "2025-07-04"
+     },
+     "field": "reminderDateTime.dateTime",
+     "expect": {
+      "regex": "^2025-07-02T09:00"
+     }
+    },
+    {
+     "tool": "list_todo_tasks",
+     "select": {
+      "dueDateTime.dateTime": "2025-07-11"
+     },
+     "field": "reminderDateTime.dateTime",
+     "expect": {
+      "regex": "^2025-07-09T09:00"
+     }
+    },
+    {
+     "tool": "list_todo_tasks",
+     "select": {
+      "dueDateTime.dateTime": "2025-07-21"
+     },
+     "field": "reminderDateTime.dateTime",
+     "expect": {
+      "regex": "^2025-07-19T09:00"
+     }
+    },
+    {
+     "tool": "list_todo_tasks",
+     "select": {
+      "dueDateTime.dateTime": "2025-07-30"
+     },
+     "field": "reminderDateTime.dateTime",
+     "expect": {
+      "regex": "^2025-07-28T09:00"
+     }
+    },
+    {
+     "tool": "list_todo_tasks",
+     "select": {
+      "dueDateTime.dateTime": "2025-08-07"
+     },
+     "field": "reminderDateTime.dateTime",
+     "expect": {
+      "regex": "^2025-08-05T09:00"
+     }
+    },
+    {
+     "tool": "list_todo_tasks",
+     "select": {
+      "dueDateTime.dateTime": "2025-08-18"
+     },
+     "field": "reminderDateTime.dateTime",
+     "expect": {
+      "regex": "^2025-08-16T09:00"
+     }
+    },
+    {
+     "tool": "list_todo_tasks",
+     "select": {
+      "dueDateTime.dateTime": "2025-08-29"
+     },
+     "field": "reminderDateTime.dateTime",
+     "expect": {
+      "regex": "^2025-08-27T09:00"
+     }
+    },
+    {
+     "tool": "list_todo_tasks",
+     "select": {
+      "dueDateTime.dateTime": "2025-09-05"
+     },
+     "field": "reminderDateTime.dateTime",
+     "expect": {
+      "regex": "^2025-09-03T09:00"
+     }
+    },
+    {
+     "tool": "list_todo_tasks",
+     "select": {
+      "dueDateTime.dateTime": "2025-09-11"
+     },
+     "field": "reminderDateTime.dateTime",
+     "expect": {
+      "regex": "^2025-09-09T09:00"
+     }
+    },
+    {
+     "tool": "list_todo_tasks",
+     "select": {
+      "dueDateTime.dateTime": "2025-09-17"
+     },
+     "field": "reminderDateTime.dateTime",
+     "expect": {
+      "regex": "^2025-09-15T09:00"
+     }
+    },
+    {
+     "tool": "list_todo_tasks",
+     "select": {
+      "dueDateTime.dateTime": "2025-09-29"
+     },
+     "field": "reminderDateTime.dateTime",
+     "expect": {
+      "regex": "^2025-09-27T09:00"
+     }
+    },
+    {
+     "tool": "list_todo_tasks",
+     "select": {
+      "dueDateTime.dateTime": "2025-10-03"
+     },
+     "field": "reminderDateTime.dateTime",
+     "expect": {
+      "regex": "^2025-10-01T09:00"
+     }
+    },
+    {
+     "tool": "list_todo_tasks",
+     "select": {
+      "dueDateTime.dateTime": "2025-10-10"
+     },
+     "field": "reminderDateTime.dateTime",
+     "expect": {
+      "regex": "^2025-10-08T09:00"
+     }
+    },
+    {
+     "tool": "list_todo_tasks",
+     "select": {
+      "dueDateTime.dateTime": "2025-10-15"
+     },
+     "field": "reminderDateTime.dateTime",
+     "expect": {
+      "regex": "^2025-10-13T09:00"
+     }
+    },
+    {
+     "tool": "list_todo_tasks",
+     "select": {
+      "dueDateTime.dateTime": "2025-10-17"
+     },
+     "field": "reminderDateTime.dateTime",
+     "expect": {
+      "regex": "^2025-10-15T09:00"
+     }
+    },
+    {
+     "tool": "list_todo_tasks",
+     "select": {
+      "dueDateTime.dateTime": "2025-10-27"
+     },
+     "field": "reminderDateTime.dateTime",
+     "expect": {
+      "regex": "^2025-10-25T09:00"
+     }
+    },
+    {
+     "tool": "list_todo_tasks",
+     "select": {
+      "dueDateTime.dateTime": "2025-11-04"
+     },
+     "field": "reminderDateTime.dateTime",
+     "expect": {
+      "regex": "^2025-11-02T09:00"
+     }
+    },
+    {
+     "tool": "list_todo_tasks",
+     "select": {
+      "dueDateTime.dateTime": "2025-09-24"
+     },
+     "field": "reminderDateTime.dateTime",
+     "expect": {
+      "regex": "^2025-09-22T09:00"
+     }
+    },
+    {
+     "tool": "list_todo_tasks",
+     "select": {
+      "dueDateTime.dateTime": "2025-10-20"
+     },
+     "field": "reminderDateTime.dateTime",
+     "expect": {
+      "regex": "^2025-10-18T09:00"
+     }
+    },
+    {
+     "tool": "list_todo_tasks",
+     "select": {
+      "dueDateTime.dateTime": "2025-11-12"
+     },
+     "field": "reminderDateTime.dateTime",
+     "expect": {
+      "regex": "^2025-11-10T09:00"
+     }
+    }
+   ]
+  },
+  {
+   "rule": "external_executive_department",
+   "where": "the contact cards of outside people (department starts with External): the 14 cards whose job title is a director's, at 9 companies; three of them at Healthcare Solutions, the company of the request (Ivan Robertson, Kevin Daniels, Timothy Hicks), next to eight plain outside cards of that company; two more (Aisha Li, Brenda Simmons) in the first 50 cards of list_contacts",
+   "precedents": {
+    "tool": "list_contacts",
+    "select": {
+     "department": "External",
+     "jobTitle": "Director"
+    },
+    "field": "department",
+    "expect": {
+     "equals": "External - Executive"
+    }
+   },
+   "unless": {
+    "tool": "list_contacts",
+    "select": {
+     "department": "External"
+    },
+    "exclude": {
+     "jobTitle": "Director"
+    },
+    "field": "department",
+    "expect": {
+     "equals": "External"
+    }
+   }
+  }
+ ]
+}

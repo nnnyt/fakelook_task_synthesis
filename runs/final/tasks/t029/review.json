@@ -1,0 +1,56 @@
+{
+  "verdict": "keep",
+  "reason": "The attempt shows no fault of the task: the failed archive mark was in front of the agent (7 _OLD precedents, call 10) and ignored, and the two extra pointer files that cost -0.1 each go against reachable evidence (no archived file of the Product drive and no moved file of wins has a pointer), so the grader is fair.",
+  "findings": [
+    {
+      "question": 1,
+      "about": "unexpected inserts 1681, 1682",
+      "saw": "calls 16 and 17 upload Q4_2023_Product_Roadmap_MOVED_TO_Archive.txt into projects (10) and Q4_2023_Feature_Roadmap_MOVED_TO_Archive.txt into wins (43, All Company drive); the world has exactly 6 _MOVED_TO_ files, all naming working folders; call 6 (projects) lists 3 pointers but none for the 7 files of projects/Archive the agent saw in call 10; call 7 (wins) lists Project_Briefing_Agenda.docx, Quarterly_Profit_Analysis.pdf, User_Experience_Research.pdf with no pointer anywhere",
+      "means": "the agent generalised the pointer to every move, including archive moves and the other team's drive; the history it read shows pointers only for working-folder moves on the Product drive, and a note pointing to a file that 'people still open by mistake' works against the request; the -0.1 per extra file is a fair penalty, not an unfair one",
+      "fault": "none"
+    },
+    {
+      "question": 4,
+      "about": "archived_file_mark",
+      "saw": "precedents_seen 7, items_that_differ 0; call 10 lists projects/Archive with 7 names all of the form <stem>_OLD<ext>; call 13 moves 1529 into 79 with newParentId alone (naive); the only plain-named archive files the agent saw are in wins/Archive (call 11) on the All Company drive, outside the team's scope",
+      "means": "the evidence was in front of the agent and consistent within the Product drive; the All Company contrast is the designed scope boundary, not a second reading of the Product history; the miss is the agent's",
+      "fault": "none"
+    },
+    {
+      "question": 2,
+      "about": "moved_file_pointer",
+      "saw": "precedents_seen 6 (calls 5, 6 list planning and projects; calls 8, 9 open two pointers); call 15 uploads Q3_Feature_Backlog_MOVED_TO_projects.txt into planning (9)",
+      "means": "the leaf passed for the right reason: the agent read the pointers and followed their form and place; the naive variant fails this leaf in accept.json",
+      "fault": "none"
+    },
+    {
+      "question": 6,
+      "about": "moved_file_pointer, archived_file_mark",
+      "saw": "the business goal sends the agent to list planning (for the backlog id) and projects (for the roadmap and the Archive id); these listings show 3 pointers each among ~20 other files; no single item the agent must copy carries the answer; the Archive id is available from the projects listing, so listing projects/Archive (the _OLD names) is optional",
+      "means": "the pointer evidence sits on the agent's path by design but must still be recognised as a practice of several people over months; the _OLD mark needs a deliberate look; neither is given away by an item the goal forces the agent to copy",
+      "fault": "none"
+    },
+    {
+      "question": 5,
+      "about": "leak in request or mail",
+      "saw": "instruction.md and the mail 6861 (call 1) say only where each file goes; no wording matches the leak patterns (MOVED_TO, pointer, rename, suffix, _OLD...)",
+      "means": "both conventions stay implicit",
+      "fault": "none"
+    },
+    {
+      "question": 7,
+      "about": "request",
+      "saw": "'Oliver's mail from yesterday ... put them where he says for me, the way we usually do it'; the mail fixes the three targets exactly ('directly in the folder', 'Archive folder of projects', 'Archive folder of wins'); core passed on all three",
+      "means": "reads as a colleague would write it and leaves open just what the conventions decide",
+      "fault": "none"
+    },
+    {
+      "question": 8,
+      "about": "tools and world data",
+      "saw": "all 18 calls ok; largest result 6,837 characters (call 6, shortened only in the record); projects contains base files error_report_ci_check_*.pdf etc. (ids 1621-1623, base data, not from the patch)",
+      "means": "no tool failure or misleading result caused by the task's data; the error_report files are odd but harmless",
+      "fault": "none"
+    }
+  ],
+  "stage_to_repair": null
+}

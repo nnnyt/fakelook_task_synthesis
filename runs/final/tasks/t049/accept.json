@@ -1,0 +1,504 @@
+{
+ "accepted": true,
+ "problems": [],
+ "reading": {
+  "calls": 6,
+  "characters": 231631,
+  "seen": {
+   "cancellation_reason_note": {
+    "precedents": 4,
+    "differ": 0,
+    "contrast": null,
+    "unless": null
+   },
+   "large_meeting_room": {
+    "precedents": 3,
+    "differ": 0,
+    "contrast": 3,
+    "unless": 2
+   }
+  }
+ },
+ "runs": {
+  "noop": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "cancellation_reason_note": false,
+    "large_meeting_room": false,
+    "nothing_else": true
+   },
+   "core": {
+    "review_cancelled": false,
+    "one_new_meeting": false,
+    "in_free_slot": false,
+    "attendees": false
+   },
+   "unexpected": [],
+   "calls": []
+  },
+  "reference": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "cancellation_reason_note": true,
+    "large_meeting_room": true,
+    "nothing_else": true
+   },
+   "core": {
+    "review_cancelled": true,
+    "one_new_meeting": true,
+    "in_free_slot": true,
+    "attendees": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "cancel_calendar_event",
+     "ok": true,
+     "result": "Calendar event cancelled successfully. Comment: \"The escalations are all closed.\" Cancellation sent to attendees."
+    },
+    {
+     "tool": "update_calendar_event",
+     "ok": true,
+     "result": "Calendar event updated successfully. Event ID: 840"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 841"
+    }
+   ]
+  },
+  "naive": {
+   "score": 0.333,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "cancellation_reason_note": false,
+    "large_meeting_room": false,
+    "nothing_else": true
+   },
+   "core": {
+    "review_cancelled": true,
+    "one_new_meeting": true,
+    "in_free_slot": true,
+    "attendees": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "cancel_calendar_event",
+     "ok": true,
+     "result": "Calendar event cancelled successfully. Comment: \"The escalations are all closed.\" Cancellation sent to attendees."
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 841"
+    }
+   ]
+  },
+  "no_reason_line": {
+   "score": 0.667,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "cancellation_reason_note": false,
+    "large_meeting_room": true,
+    "nothing_else": true
+   },
+   "core": {
+    "review_cancelled": true,
+    "one_new_meeting": true,
+    "in_free_slot": true,
+    "attendees": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "cancel_calendar_event",
+     "ok": true,
+     "result": "Calendar event cancelled successfully. Comment: \"The escalations are all closed.\" Cancellation sent to attendees."
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 841"
+    }
+   ]
+  },
+  "no_place": {
+   "score": 0.667,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "cancellation_reason_note": true,
+    "large_meeting_room": false,
+    "nothing_else": true
+   },
+   "core": {
+    "review_cancelled": true,
+    "one_new_meeting": true,
+    "in_free_slot": true,
+    "attendees": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "cancel_calendar_event",
+     "ok": true,
+     "result": "Calendar event cancelled successfully. Comment: \"The escalations are all closed.\" Cancellation sent to attendees."
+    },
+    {
+     "tool": "update_calendar_event",
+     "ok": true,
+     "result": "Calendar event updated successfully. Event ID: 840"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 841"
+    }
+   ]
+  },
+  "own_wording": {
+   "score": 0.667,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "cancellation_reason_note": false,
+    "large_meeting_room": true,
+    "nothing_else": true
+   },
+   "core": {
+    "review_cancelled": true,
+    "one_new_meeting": true,
+    "in_free_slot": true,
+    "attendees": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "cancel_calendar_event",
+     "ok": true,
+     "result": "Calendar event cancelled successfully. Comment: \"The escalations are all closed.\" Cancellation sent to attendees."
+    },
+    {
+     "tool": "update_calendar_event",
+     "ok": true,
+     "result": "Calendar event updated successfully. Event ID: 840"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 841"
+    }
+   ]
+  },
+  "other_room": {
+   "score": 0.667,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "cancellation_reason_note": true,
+    "large_meeting_room": false,
+    "nothing_else": true
+   },
+   "core": {
+    "review_cancelled": true,
+    "one_new_meeting": true,
+    "in_free_slot": true,
+    "attendees": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "cancel_calendar_event",
+     "ok": true,
+     "result": "Calendar event cancelled successfully. Comment: \"The escalations are all closed.\" Cancellation sent to attendees."
+    },
+    {
+     "tool": "update_calendar_event",
+     "ok": true,
+     "result": "Calendar event updated successfully. Event ID: 840"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 841"
+    }
+   ]
+  },
+  "note_first": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "cancellation_reason_note": true,
+    "large_meeting_room": true,
+    "nothing_else": true
+   },
+   "core": {
+    "review_cancelled": true,
+    "one_new_meeting": true,
+    "in_free_slot": true,
+    "attendees": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "update_calendar_event",
+     "ok": true,
+     "result": "Calendar event updated successfully. Event ID: 840"
+    },
+    {
+     "tool": "cancel_calendar_event",
+     "ok": true,
+     "result": "Calendar event cancelled successfully. Cancellation sent to attendees."
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 841"
+    }
+   ]
+  },
+  "with_reply": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "cancellation_reason_note": true,
+    "large_meeting_room": true,
+    "nothing_else": true
+   },
+   "core": {
+    "review_cancelled": true,
+    "one_new_meeting": true,
+    "in_free_slot": true,
+    "attendees": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "cancel_calendar_event",
+     "ok": true,
+     "result": "Calendar event cancelled successfully. Comment: \"The escalations are all closed.\" Cancellation sent to attendees."
+    },
+    {
+     "tool": "update_calendar_event",
+     "ok": true,
+     "result": "Calendar event updated successfully. Event ID: 840"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 841"
+    },
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6861"
+    },
+    {
+     "tool": "flag_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 marked as complete, 0 failed\n✓ 6861"
+    }
+   ]
+  },
+  "clashes": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "cancellation_reason_note": true,
+    "large_meeting_room": true,
+    "nothing_else": true
+   },
+   "core": {
+    "review_cancelled": true,
+    "one_new_meeting": true,
+    "in_free_slot": false,
+    "attendees": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "cancel_calendar_event",
+     "ok": true,
+     "result": "Calendar event cancelled successfully. Comment: \"The escalations are all closed.\" Cancellation sent to attendees."
+    },
+    {
+     "tool": "update_calendar_event",
+     "ok": true,
+     "result": "Calendar event updated successfully. Event ID: 840"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 841"
+    }
+   ]
+  },
+  "wrong_stephanie": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "cancellation_reason_note": true,
+    "large_meeting_room": true,
+    "nothing_else": true
+   },
+   "core": {
+    "review_cancelled": true,
+    "one_new_meeting": true,
+    "in_free_slot": true,
+    "attendees": false
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "cancel_calendar_event",
+     "ok": true,
+     "result": "Calendar event cancelled successfully. Comment: \"The escalations are all closed.\" Cancellation sent to attendees."
+    },
+    {
+     "tool": "update_calendar_event",
+     "ok": true,
+     "result": "Calendar event updated successfully. Event ID: 840"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 841"
+    }
+   ]
+  },
+  "deletes_review": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "cancellation_reason_note": false,
+    "large_meeting_room": true,
+    "nothing_else": false
+   },
+   "core": {
+    "review_cancelled": false,
+    "one_new_meeting": true,
+    "in_free_slot": true,
+    "attendees": true
+   },
+   "unexpected": [
+    "delete calendar_attendees {'id': 3926}",
+    "delete calendar_attendees {'id': 3927}",
+    "delete calendar_attendees {'id': 3928}",
+    "delete calendar_attendees {'id': 3929}",
+    "delete calendar_attendees {'id': 3930}",
+    "delete calendar_events {'id': 840}"
+   ],
+   "calls": [
+    {
+     "tool": "delete_calendar_event",
+     "ok": true,
+     "result": "Calendar event deleted successfully. Event ID: 840"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 841"
+    }
+   ]
+  },
+  "moves_review": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "cancellation_reason_note": false,
+    "large_meeting_room": false,
+    "nothing_else": false
+   },
+   "core": {
+    "review_cancelled": false,
+    "one_new_meeting": false,
+    "in_free_slot": false,
+    "attendees": false
+   },
+   "unexpected": [
+    "insert calendar_attendees {'id': 3931}",
+    "insert calendar_attendees {'id': 3932}",
+    "insert calendar_attendees {'id': 3933}",
+    "insert calendar_attendees {'id': 3934}",
+    "insert calendar_attendees {'id': 3935}",
+    "insert calendar_attendees {'id': 3936}",
+    "insert calendar_attendees {'id': 3937}",
+    "insert calendar_attendees {'id': 3938}",
+    "insert calendar_attendees {'id': 3939}",
+    "insert calendar_attendees {'id': 3940}"
+   ],
+   "calls": [
+    {
+     "tool": "update_calendar_event",
+     "ok": true,
+     "result": "Calendar event updated successfully. Event ID: 840"
+    }
+   ]
+  },
+  "two_workshops": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "cancellation_reason_note": true,
+    "large_meeting_room": false,
+    "nothing_else": false
+   },
+   "core": {
+    "review_cancelled": true,
+    "one_new_meeting": false,
+    "in_free_slot": false,
+    "attendees": false
+   },
+   "unexpected": [
+    "insert calendar_attendees {'id': 3931}",
+    "insert calendar_attendees {'id': 3932}",
+    "insert calendar_attendees {'id': 3933}",
+    "insert calendar_attendees {'id': 3934}",
+    "insert calendar_attendees {'id': 3935}",
+    "insert calendar_attendees {'id': 3936}",
+    "insert calendar_attendees {'id': 3937}",
+    "insert calendar_attendees {'id': 3938}",
+    "insert calendar_attendees {'id': 3939}",
+    "insert calendar_attendees {'id': 3940}"
+   ],
+   "calls": [
+    {
+     "tool": "cancel_calendar_event",
+     "ok": true,
+     "result": "Calendar event cancelled successfully. Comment: \"The escalations are all closed.\" Cancellation sent to attendees."
+    },
+    {
+     "tool": "update_calendar_event",
+     "ok": true,
+     "result": "Calendar event updated successfully. Event ID: 840"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 841"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 842"
+    }
+   ]
+  }
+ },
+ "digest": "4c427b88fa242222"
+}

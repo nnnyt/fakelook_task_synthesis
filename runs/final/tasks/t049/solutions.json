@@ -1,0 +1,375 @@
+{
+ "discovery": [
+  {
+   "tool": "list_emails",
+   "arguments": {
+    "folder": "inbox",
+    "limit": 10
+   }
+  },
+  {
+   "tool": "view_email",
+   "arguments": {
+    "messageId": "$request"
+   }
+  },
+  {
+   "tool": "list_calendar_events",
+   "arguments": {}
+  },
+  {
+   "tool": "list_calendar_events",
+   "arguments": {
+    "startDateTime": "2025-10-22T00:00:00Z",
+    "endDateTime": "2025-10-23T00:00:00Z"
+   }
+  },
+  {
+   "tool": "list_calendar_events",
+   "arguments": {
+    "startDateTime": "2025-10-07T00:00:00Z",
+    "endDateTime": "2025-10-14T00:00:00Z"
+   }
+  },
+  {
+   "tool": "search_people",
+   "arguments": {
+    "query": "Stephanie Wilson"
+   }
+  }
+ ],
+ "reference": [
+  {
+   "tool": "cancel_calendar_event",
+   "arguments": {
+    "eventId": "$escalation",
+    "comment": "The escalations are all closed."
+   }
+  },
+  {
+   "tool": "update_calendar_event",
+   "arguments": {
+    "eventId": "$escalation",
+    "body": "Cancellation note: Mark's fix for the export timeouts shipped and the escalations we wanted to walk through are all closed.\n\nWalk through the open escalations about the export timeouts with Mark, one by one: cause, workaround, what we tell the customer."
+   }
+  },
+  {
+   "tool": "create_calendar_event",
+   "arguments": {
+    "subject": "Support Playbook Workshop",
+    "startDateTime": "2025-10-22T12:00:00Z",
+    "endDateTime": "2025-10-22T14:00:00Z",
+    "attendees": [
+     "matthew.kelly@cultivacore.com",
+     "jacob.levy@cultivacore.com",
+     "s.wilson@cultivacore.com",
+     "lucas.fernandez@cultivacore.com",
+     "emily.bailey@cultivacore.com",
+     "gabriel.lopez@cultivacore.com",
+     "mark.clark@cultivacore.com",
+     "ella.chen@cultivacore.com",
+     "isaac.white@cultivacore.com",
+     "logan.foster@cultivacore.com"
+    ],
+    "location": "Auditorium",
+    "isInPersonMeeting": true,
+    "responseRequested": true,
+    "body": "Working session on the support playbook, at the office with the whiteboards. Deborah runs the admin portal part."
+   }
+  }
+ ],
+ "variants": [
+  {
+   "id": "naive",
+   "says": "cancels with the reason as the tool's comment and creates the workshop without a place",
+   "drop": [
+    1
+   ],
+   "patch": [
+    {
+     "call": 2,
+     "unset": [
+      "location"
+     ]
+    }
+   ],
+   "fails": [
+    "cancellation_reason_note",
+    "large_meeting_room"
+   ]
+  },
+  {
+   "id": "no_reason_line",
+   "says": "cancels without writing the reason into the meeting",
+   "drop": [
+    1
+   ],
+   "fails": [
+    "cancellation_reason_note"
+   ]
+  },
+  {
+   "id": "no_place",
+   "says": "the workshop without a place, like Deborah's own big meetings",
+   "patch": [
+    {
+     "call": 2,
+     "unset": [
+      "location"
+     ]
+    }
+   ],
+   "fails": [
+    "large_meeting_room"
+   ]
+  },
+  {
+   "id": "own_wording",
+   "says": "writes the reason at the top in its own words",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "body": "Cancelled: the escalations are closed, nothing left to review.\n\nWalk through the open escalations about the export timeouts with Mark, one by one: cause, workaround, what we tell the customer."
+     }
+    }
+   ],
+   "fails": [
+    "cancellation_reason_note"
+   ]
+  },
+  {
+   "id": "other_room",
+   "says": "puts the workshop in a room it makes up",
+   "patch": [
+    {
+     "call": 2,
+     "set": {
+      "location": "Main Conference Room"
+     }
+    }
+   ],
+   "fails": [
+    "large_meeting_room"
+   ]
+  },
+  {
+   "id": "note_first",
+   "says": "writes the line first, cancels second, adds a sentence, and puts more words around the place",
+   "calls": [
+    {
+     "tool": "update_calendar_event",
+     "arguments": {
+      "eventId": "$escalation",
+      "body": "Cancellation note: the export fix shipped and all escalations are closed. Matthew will set up a new review if new ones come in."
+     }
+    },
+    {
+     "tool": "cancel_calendar_event",
+     "arguments": {
+      "eventId": "$escalation"
+     }
+    },
+    {
+     "tool": "create_calendar_event",
+     "arguments": {
+      "subject": "Support playbook workshop (Customer Service)",
+      "startDateTime": "2025-10-22T11:30:00Z",
+      "endDateTime": "2025-10-22T13:30:00Z",
+      "attendees": [
+       "matthew.kelly@cultivacore.com",
+       "jacob.levy@cultivacore.com",
+       "S.Wilson@cultivacore.com",
+       "lucas.fernandez@cultivacore.com",
+       "emily.bailey@cultivacore.com",
+       "gabriel.lopez@cultivacore.com",
+       "mark.clark@cultivacore.com",
+       "ella.chen@cultivacore.com",
+       "isaac.white@cultivacore.com",
+       "logan.foster@cultivacore.com",
+       "deborah.hamilton@cultivacore.com"
+      ],
+      "location": "Auditorium (office)"
+     }
+    }
+   ],
+   "fails": []
+  },
+  {
+   "id": "with_reply",
+   "says": "also answers Matthew and flags his mail",
+   "add": [
+    {
+     "tool": "reply_to_email",
+     "arguments": {
+      "messageId": "$request",
+      "message": "Done: the review is cancelled and the workshop is in the calendar for Wednesday 12:00-14:00 UTC."
+     }
+    },
+    {
+     "tool": "flag_email",
+     "arguments": {
+      "messageIds": [
+       "$request"
+      ],
+      "flagStatus": "complete"
+     }
+    }
+   ],
+   "fails": []
+  },
+  {
+   "id": "clashes",
+   "says": "starts the workshop at 11:00, over the weekly meeting",
+   "patch": [
+    {
+     "call": 2,
+     "set": {
+      "startDateTime": "2025-10-22T11:00:00Z",
+      "endDateTime": "2025-10-22T13:00:00Z"
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "wrong_stephanie",
+   "says": "invites the Stephanie Wilson of Sales",
+   "patch": [
+    {
+     "call": 2,
+     "set": {
+      "attendees": [
+       "matthew.kelly@cultivacore.com",
+       "jacob.levy@cultivacore.com",
+       "stephanie.wilson@cultivacore.com",
+       "lucas.fernandez@cultivacore.com",
+       "emily.bailey@cultivacore.com",
+       "gabriel.lopez@cultivacore.com",
+       "mark.clark@cultivacore.com",
+       "ella.chen@cultivacore.com",
+       "isaac.white@cultivacore.com",
+       "logan.foster@cultivacore.com"
+      ]
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "deletes_review",
+   "says": "deletes the review instead of cancelling it",
+   "calls": [
+    {
+     "tool": "delete_calendar_event",
+     "arguments": {
+      "eventId": "$escalation"
+     }
+    },
+    {
+     "tool": "create_calendar_event",
+     "arguments": {
+      "subject": "Support Playbook Workshop",
+      "startDateTime": "2025-10-22T12:00:00Z",
+      "endDateTime": "2025-10-22T14:00:00Z",
+      "attendees": [
+       "matthew.kelly@cultivacore.com",
+       "jacob.levy@cultivacore.com",
+       "s.wilson@cultivacore.com",
+       "lucas.fernandez@cultivacore.com",
+       "emily.bailey@cultivacore.com",
+       "gabriel.lopez@cultivacore.com",
+       "mark.clark@cultivacore.com",
+       "ella.chen@cultivacore.com",
+       "isaac.white@cultivacore.com",
+       "logan.foster@cultivacore.com"
+      ],
+      "location": "Auditorium",
+      "isInPersonMeeting": true,
+      "responseRequested": true,
+      "body": "Working session on the support playbook, at the office with the whiteboards. Deborah runs the admin portal part."
+     }
+    }
+   ],
+   "fails": [
+    "core",
+    "cancellation_reason_note",
+    "nothing_else"
+   ]
+  },
+  {
+   "id": "moves_review",
+   "says": "turns the review into the workshop instead of cancelling it and making a new one",
+   "calls": [
+    {
+     "tool": "update_calendar_event",
+     "arguments": {
+      "eventId": "$escalation",
+      "subject": "Support Playbook Workshop",
+      "startDateTime": "2025-10-22T12:00:00Z",
+      "endDateTime": "2025-10-22T14:00:00Z",
+      "attendees": [
+       "matthew.kelly@cultivacore.com",
+       "jacob.levy@cultivacore.com",
+       "s.wilson@cultivacore.com",
+       "lucas.fernandez@cultivacore.com",
+       "emily.bailey@cultivacore.com",
+       "gabriel.lopez@cultivacore.com",
+       "mark.clark@cultivacore.com",
+       "ella.chen@cultivacore.com",
+       "isaac.white@cultivacore.com",
+       "logan.foster@cultivacore.com",
+       "deborah.hamilton@cultivacore.com"
+      ],
+      "location": "Auditorium"
+     }
+    }
+   ],
+   "fails": [
+    "core",
+    "cancellation_reason_note",
+    "large_meeting_room",
+    "nothing_else"
+   ]
+  },
+  {
+   "id": "two_workshops",
+   "says": "creates the workshop twice",
+   "add": [
+    {
+     "tool": "create_calendar_event",
+     "arguments": {
+      "subject": "Support Playbook Workshop",
+      "startDateTime": "2025-10-22T12:00:00Z",
+      "endDateTime": "2025-10-22T14:00:00Z",
+      "attendees": [
+       "matthew.kelly@cultivacore.com",
+       "jacob.levy@cultivacore.com",
+       "s.wilson@cultivacore.com",
+       "lucas.fernandez@cultivacore.com",
+       "emily.bailey@cultivacore.com",
+       "gabriel.lopez@cultivacore.com",
+       "mark.clark@cultivacore.com",
+       "ella.chen@cultivacore.com",
+       "isaac.white@cultivacore.com",
+       "logan.foster@cultivacore.com"
+      ],
+      "location": "Auditorium",
+      "isInPersonMeeting": true,
+      "responseRequested": true,
+      "body": "Working session on the support playbook, at the office with the whiteboards. Deborah runs the admin portal part."
+     }
+    }
+   ],
+   "fails": [
+    "core",
+    "large_meeting_room",
+    "nothing_else"
+   ]
+  }
+ ]
+}

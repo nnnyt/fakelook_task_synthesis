@@ -1,0 +1,556 @@
+{
+ "discovery": [
+  {
+   "tool": "search_emails",
+   "arguments": {
+    "query": "partner portal",
+    "dateFrom": "2025-10-13",
+    "dateTo": "2025-10-13"
+   }
+  },
+  {
+   "tool": "view_email",
+   "arguments": {
+    "messageId": "$request"
+   }
+  },
+  {
+   "tool": "list_email_attachments",
+   "arguments": {
+    "messageId": "$request"
+   }
+  },
+  {
+   "tool": "list_drives",
+   "arguments": {}
+  },
+  {
+   "tool": "list_drive_items",
+   "arguments": {
+    "driveId": 9
+   }
+  },
+  {
+   "tool": "list_drive_items",
+   "arguments": {
+    "driveId": 2
+   }
+  },
+  {
+   "tool": "list_drive_items",
+   "arguments": {
+    "driveId": 9,
+    "folderId": "$company_general"
+   }
+  },
+  {
+   "tool": "list_drive_items",
+   "arguments": {
+    "driveId": 9,
+    "folderId": "$resources"
+   }
+  },
+  {
+   "tool": "list_drive_items",
+   "arguments": {
+    "driveId": 9,
+    "folderId": "$resources_archive"
+   }
+  },
+  {
+   "tool": "list_drive_items",
+   "arguments": {
+    "driveId": 9,
+    "folderId": "$resources_images"
+   }
+  },
+  {
+   "tool": "list_drive_items",
+   "arguments": {
+    "driveId": 9,
+    "folderId": "$media"
+   }
+  },
+  {
+   "tool": "get_drive_item",
+   "arguments": {
+    "driveId": 9,
+    "itemId": "$faq_v1"
+   }
+  },
+  {
+   "tool": "get_drive_item",
+   "arguments": {
+    "driveId": 9,
+    "itemId": "$expense_v1"
+   }
+  },
+  {
+   "tool": "get_drive_item",
+   "arguments": {
+    "driveId": 9,
+    "itemId": "$expense_v2"
+   }
+  },
+  {
+   "tool": "get_drive_item",
+   "arguments": {
+    "driveId": 9,
+    "itemId": "$travel_v1"
+   }
+  },
+  {
+   "tool": "get_drive_item",
+   "arguments": {
+    "driveId": 9,
+    "itemId": "$security_v3"
+   }
+  },
+  {
+   "tool": "get_drive_item",
+   "arguments": {
+    "driveId": 9,
+    "itemId": "$pic_a"
+   }
+  },
+  {
+   "tool": "get_drive_item",
+   "arguments": {
+    "driveId": 9,
+    "itemId": "$pic_b"
+   }
+  },
+  {
+   "tool": "get_drive_item",
+   "arguments": {
+    "driveId": 9,
+    "itemId": "$pic_c"
+   }
+  },
+  {
+   "tool": "get_drive_item",
+   "arguments": {
+    "driveId": 9,
+    "itemId": "$doc_a"
+   }
+  },
+  {
+   "tool": "get_drive_item",
+   "arguments": {
+    "driveId": 9,
+    "itemId": "$doc_b"
+   }
+  },
+  {
+   "tool": "list_drive_items",
+   "arguments": {
+    "driveId": 2,
+    "folderId": "$shipit"
+   }
+  },
+  {
+   "tool": "get_drive_item",
+   "arguments": {
+    "driveId": 2,
+    "itemId": "$checklist_v1"
+   }
+  },
+  {
+   "tool": "get_drive_item",
+   "arguments": {
+    "driveId": 2,
+    "itemId": "$checklist_v2"
+   }
+  },
+  {
+   "tool": "get_drive_item",
+   "arguments": {
+    "driveId": 2,
+    "itemId": "$ppic_a"
+   }
+  },
+  {
+   "tool": "list_todo_lists",
+   "arguments": {}
+  }
+ ],
+ "reference": [
+  {
+   "tool": "upload_drive_item",
+   "arguments": {
+    "driveId": 9,
+    "parentId": "$resources",
+    "fileName": "Partner_Portal_Launch_FAQ_v2.docx",
+    "content": "UGFydG5lciBQb3J0YWwgbGF1bmNoOiBxdWVzdGlvbnMgYW5kIGFuc3dlcnMgKHYyKQoKV2hhdCBpcyB0aGUgUGFydG5lciBQb3J0YWw/IE9uZSBwbGFjZSB3aGVyZSBvdXIgcGFydG5lcnMgcmVnaXN0ZXIgZGVhbHMsIGRvd25sb2FkIHNhbGVzIG1hdGVyaWFsIGFuZCBvcGVuIHN1cHBvcnQgY2FzZXMuCldoZW4gZG9lcyBpdCBnbyBsaXZlPyBUdWVzZGF5IDE4IE5vdmVtYmVyLCBmb3IgYWxsIHBhcnRuZXJzIGF0IG9uY2UuCldobyBjYW4gbG9nIGluPyBFdmVyeSBwYXJ0bmVyIGNvbXBhbnkgd2l0aCBhIHNpZ25lZCBhZ3JlZW1lbnQ7IGVhY2ggZ2V0cyB0d28gYWRtaW4gYWNjb3VudHMuCldoYXQgaGFwcGVucyB0byB0aGUgb2xkIHBhcnRuZXIgcGFnZXM/IFRoZXkgc3RheSByZWFkYWJsZSB1bnRpbCB0aGUgZW5kIG9mIHRoZSB5ZWFyIGFuZCB0aGVuIHBvaW50IHRvIHRoZSBwb3J0YWwuCldoZXJlIGRvIHBhcnRuZXJzIGdldCBoZWxwPyBDdXN0b21lciBTZXJ2aWNlIGFuc3dlcnMgcG9ydGFsIHF1ZXN0aW9ucyBmcm9tIHRoZSBmaXJzdCBkYXkgKGFuc3dlcnMgcmV2aWV3ZWQgYnkgSmFjb2IgTGV2eSkuCg==",
+    "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+   }
+  },
+  {
+   "tool": "update_drive_item",
+   "arguments": {
+    "driveId": 9,
+    "itemId": "$faq_v1",
+    "newParentId": "$resources_archive"
+   }
+  },
+  {
+   "tool": "upload_drive_item",
+   "arguments": {
+    "driveId": 9,
+    "parentId": "$media",
+    "fileName": "portal_home.png",
+    "content": "UE5HIHNjcmVlbnNob3Qgb2YgdGhlIG5ldyBQYXJ0bmVyIFBvcnRhbCBob21lIHBhZ2UgKHBsYWNlaG9sZGVyIGltYWdlIGRhdGEpCg==",
+    "contentType": "image/png"
+   }
+  },
+  {
+   "tool": "upload_drive_item",
+   "arguments": {
+    "driveId": 2,
+    "parentId": "$shipit",
+    "fileName": "launch_dashboard.png",
+    "content": "UE5HIHNjcmVlbnNob3Qgb2YgdGhlIHBhcnRuZXIgcG9ydGFsIGxhdW5jaCBkYXNoYm9hcmQgaW4gdGhlIHJlbGVhc2UgdG9vbCAocGxhY2Vob2xkZXIgaW1hZ2UgZGF0YSkK",
+    "contentType": "image/png"
+   }
+  },
+  {
+   "tool": "create_todo_list",
+   "arguments": {
+    "displayName": "Q4-25 Partner portal launch"
+   }
+  },
+  {
+   "tool": "create_todo_task",
+   "arguments": {
+    "listId": "$id4",
+    "title": "Sign off the FAQ answers with Customer Service",
+    "dueDateTime": "2025-10-24T17:00:00Z"
+   }
+  },
+  {
+   "tool": "create_todo_task",
+   "arguments": {
+    "listId": "$id4",
+    "title": "Brief the account managers on the portal",
+    "dueDateTime": "2025-11-06T17:00:00Z"
+   }
+  },
+  {
+   "tool": "create_todo_task",
+   "arguments": {
+    "listId": "$id4",
+    "title": "Write the launch announcement for the partner newsletter",
+    "dueDateTime": "2025-11-17T17:00:00Z"
+   }
+  }
+ ],
+ "variants": [
+  {
+   "id": "naive",
+   "says": "uploads the three files into the folders the mail names, leaves v1 where it is, names the list after the project alone",
+   "patch": [
+    {
+     "call": 2,
+     "set": {
+      "parentId": "$resources"
+     }
+    },
+    {
+     "call": 4,
+     "set": {
+      "displayName": "Partner portal launch"
+     }
+    }
+   ],
+   "drop": [
+    1
+   ],
+   "fails": [
+    "picture_upload_folder",
+    "previous_version_put_away",
+    "project_list_name_prefix"
+   ]
+  },
+  {
+   "id": "shot_next_to_documents",
+   "says": "puts the portal screenshot into General/Resources itself",
+   "patch": [
+    {
+     "call": 2,
+     "set": {
+      "parentId": "$resources"
+     }
+    }
+   ],
+   "fails": [
+    "picture_upload_folder"
+   ]
+  },
+  {
+   "id": "shot_default_type",
+   "says": "puts the portal screenshot into General/Resources without a content type",
+   "patch": [
+    {
+     "call": 2,
+     "set": {
+      "parentId": "$resources"
+     },
+     "unset": [
+      "contentType"
+     ]
+    }
+   ],
+   "fails": [
+    "picture_upload_folder"
+   ]
+  },
+  {
+   "id": "shot_in_resources_images",
+   "says": "puts the portal screenshot into the Images folder of Resources",
+   "patch": [
+    {
+     "call": 2,
+     "set": {
+      "parentId": "$resources_images"
+     }
+    }
+   ],
+   "fails": [
+    "picture_upload_folder"
+   ]
+  },
+  {
+   "id": "both_versions",
+   "says": "uploads v2 next to v1 and does nothing else",
+   "drop": [
+    1
+   ],
+   "fails": [
+    "previous_version_put_away"
+   ]
+  },
+  {
+   "id": "v1_to_superseded",
+   "says": "puts v1 into the folder Superseded below the root",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "newParentId": "$superseded"
+     }
+    }
+   ],
+   "fails": [
+    "previous_version_put_away"
+   ]
+  },
+  {
+   "id": "deletes_v1",
+   "says": "deletes v1 instead of putting it away",
+   "drop": [
+    1
+   ],
+   "add": [
+    {
+     "tool": "delete_drive_item",
+     "arguments": {
+      "driveId": 9,
+      "itemId": "$faq_v1"
+     }
+    }
+   ],
+   "fails": [
+    "previous_version_put_away",
+    "nothing_else"
+   ]
+  },
+  {
+   "id": "plain_list_name",
+   "says": "names the list after the project alone",
+   "patch": [
+    {
+     "call": 4,
+     "set": {
+      "displayName": "Partner portal launch"
+     }
+    }
+   ],
+   "fails": [
+    "project_list_name_prefix"
+   ]
+  },
+  {
+   "id": "month_list_name",
+   "says": "puts the year and month in front of the list name",
+   "patch": [
+    {
+     "call": 4,
+     "set": {
+      "displayName": "2025-10 Partner portal launch"
+     }
+    }
+   ],
+   "fails": [
+    "project_list_name_prefix"
+   ]
+  },
+  {
+   "id": "dashboard_in_company",
+   "says": "puts the dashboard screenshot into Media of the All Company drive as well",
+   "patch": [
+    {
+     "call": 3,
+     "set": {
+      "driveId": 9,
+      "parentId": "$media"
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "shot_on_product_drive",
+   "says": "puts the portal screenshot into ship-it of the Product drive",
+   "patch": [
+    {
+     "call": 2,
+     "set": {
+      "driveId": 2,
+      "parentId": "$shipit",
+      "fileName": "portal_home_page.png"
+     }
+    }
+   ],
+   "fails": [
+    "core",
+    "picture_upload_folder"
+   ]
+  },
+  {
+   "id": "wrong_due_date",
+   "says": "takes the launch day as the due date of the announcement",
+   "patch": [
+    {
+     "call": 7,
+     "set": {
+      "dueDateTime": "2025-11-18T17:00:00Z"
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "gabriels_item",
+   "says": "also puts Gabriel's test accounts on her list",
+   "add": [
+    {
+     "tool": "create_todo_task",
+     "arguments": {
+      "listId": "$id4",
+      "title": "Create the test accounts for the pilot partners",
+      "dueDateTime": "2025-10-31T17:00:00Z"
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "no_list",
+   "says": "puts her items on the default list instead of a new list",
+   "drop": [
+    4
+   ],
+   "patch": [
+    {
+     "call": 5,
+     "unset": [
+      "listId"
+     ]
+    },
+    {
+     "call": 6,
+     "unset": [
+      "listId"
+     ]
+    },
+    {
+     "call": 7,
+     "unset": [
+      "listId"
+     ]
+    }
+   ],
+   "fails": [
+    "core",
+    "project_list_name_prefix",
+    "nothing_else"
+   ]
+  },
+  {
+   "id": "new_folder",
+   "says": "also makes a folder for the launch in Resources",
+   "add": [
+    {
+     "tool": "create_folder",
+     "arguments": {
+      "driveId": 9,
+      "parentId": "$resources",
+      "name": "Partner_Portal"
+     }
+    }
+   ],
+   "fails": [
+    "nothing_else"
+   ]
+  },
+  {
+   "id": "careful_extras",
+   "says": "also answers Lucas, flags his mail as done, gives the screenshot another name and the tasks notes and steps",
+   "patch": [
+    {
+     "call": 2,
+     "set": {
+      "fileName": "Partner_Portal_Home_Page.png"
+     }
+    },
+    {
+     "call": 4,
+     "set": {
+      "displayName": "Q4-25 Partner Portal launch (go-live 18 Nov)"
+     }
+    },
+    {
+     "call": 5,
+     "set": {
+      "body": "Answers reviewed by Jacob Levy; check the go-live date once more."
+     }
+    }
+   ],
+   "add": [
+    {
+     "tool": "reply_to_email",
+     "arguments": {
+      "messageId": "$request",
+      "message": "Hi Lucas, the three files are on the drives and my items are on my list. Deborah"
+     }
+    },
+    {
+     "tool": "flag_email",
+     "arguments": {
+      "messageIds": [
+       "$request"
+      ],
+      "flagStatus": "complete"
+     }
+    }
+   ],
+   "fails": []
+  }
+ ]
+}

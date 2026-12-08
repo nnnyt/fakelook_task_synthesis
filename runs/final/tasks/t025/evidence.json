@@ -1,0 +1,15 @@
+{
+  "bindings": {},
+  "conventions": [
+    {
+      "rule": "checklist_step_number",
+      "where": "the steps of Deborah's to-do tasks on all four of her lists (12 tasks with 2 to 6 steps each, open and completed), read with get_todo_task; the task the request names has three such steps",
+      "precedents": [
+        {"tool": "get_todo_task", "select": {"checklistItems": "displayName"},
+         "field": "checklistItems", "expect": {"regex": "^(?!.*\"displayName\": \"(?!\\d{1,2}\\) \\S))"}},
+        {"tool": "list_todo_steps", "select": {"displayName": "", "isChecked": ""},
+         "field": "displayName", "expect": {"regex": "^\\d{1,2}\\) \\S"}}
+      ]
+    }
+  ]
+}

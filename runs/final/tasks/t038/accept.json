@@ -1,0 +1,647 @@
+{
+ "accepted": true,
+ "problems": [],
+ "reading": {
+  "calls": 7,
+  "characters": 34593,
+  "seen": {
+   "withdrawal_note_after_delete": {
+    "precedents": 4,
+    "differ": 0,
+    "contrast": 1,
+    "unless": null
+   },
+   "project_channel_name": {
+    "precedents": 4,
+    "differ": 0,
+    "contrast": 1,
+    "unless": null
+   },
+   "channel_description_line": {
+    "precedents": 7,
+    "differ": 0,
+    "contrast": 3,
+    "unless": null
+   }
+  }
+ },
+ "runs": {
+  "noop": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "withdrawal_note_after_delete": false,
+    "project_channel_name": false,
+    "channel_description_line": false,
+    "nothing_else": true
+   },
+   "core": {
+    "portal_post_deleted": false,
+    "draft_in_product_kept": true,
+    "one_channel_for_the_pilot_in_all_company": false
+   },
+   "unexpected": [],
+   "calls": []
+  },
+  "reference": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "withdrawal_note_after_delete": true,
+    "project_channel_name": true,
+    "channel_description_line": true,
+    "nothing_else": true
+   },
+   "core": {
+    "portal_post_deleted": true,
+    "draft_in_product_kept": true,
+    "one_channel_for_the_pilot_in_all_company": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "delete_channel_message",
+     "ok": true,
+     "result": "Message 21659 deleted successfully."
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21663"
+    },
+    {
+     "tool": "create_channel",
+     "ok": true,
+     "result": "Channel \"ideas-portal-pilot-project\" created successfully.\nChannel ID: 51\nMembership Type: standard"
+    }
+   ]
+  },
+  "naive": {
+   "score": 0.25,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "withdrawal_note_after_delete": false,
+    "project_channel_name": false,
+    "channel_description_line": false,
+    "nothing_else": true
+   },
+   "core": {
+    "portal_post_deleted": true,
+    "draft_in_product_kept": true,
+    "one_channel_for_the_pilot_in_all_company": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "delete_channel_message",
+     "ok": true,
+     "result": "Message 21659 deleted successfully."
+    },
+    {
+     "tool": "create_channel",
+     "ok": true,
+     "result": "Channel \"Ideas Portal Pilot\" created successfully.\nChannel ID: 51\nMembership Type: standard"
+    }
+   ]
+  },
+  "no_word": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "withdrawal_note_after_delete": false,
+    "project_channel_name": true,
+    "channel_description_line": true,
+    "nothing_else": true
+   },
+   "core": {
+    "portal_post_deleted": true,
+    "draft_in_product_kept": true,
+    "one_channel_for_the_pilot_in_all_company": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "delete_channel_message",
+     "ok": true,
+     "result": "Message 21659 deleted successfully."
+    },
+    {
+     "tool": "create_channel",
+     "ok": true,
+     "result": "Channel \"ideas-portal-pilot-project\" created successfully.\nChannel ID: 51\nMembership Type: standard"
+    }
+   ]
+  },
+  "own_wording": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "withdrawal_note_after_delete": false,
+    "project_channel_name": true,
+    "channel_description_line": true,
+    "nothing_else": true
+   },
+   "core": {
+    "portal_post_deleted": true,
+    "draft_in_product_kept": true,
+    "one_channel_for_the_pilot_in_all_company": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "delete_channel_message",
+     "ok": true,
+     "result": "Message 21659 deleted successfully."
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21663"
+    },
+    {
+     "tool": "create_channel",
+     "ok": true,
+     "result": "Channel \"ideas-portal-pilot-project\" created successfully.\nChannel ID: 51\nMembership Type: standard"
+    }
+   ]
+  },
+  "word_in_new_channel": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "withdrawal_note_after_delete": false,
+    "project_channel_name": true,
+    "channel_description_line": true,
+    "nothing_else": true
+   },
+   "core": {
+    "portal_post_deleted": true,
+    "draft_in_product_kept": true,
+    "one_channel_for_the_pilot_in_all_company": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "delete_channel_message",
+     "ok": true,
+     "result": "Message 21659 deleted successfully."
+    },
+    {
+     "tool": "create_channel",
+     "ok": true,
+     "result": "Channel \"ideas-portal-pilot-project\" created successfully.\nChannel ID: 51\nMembership Type: standard"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 51. Message ID: 21663"
+    }
+   ]
+  },
+  "plain_name": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "withdrawal_note_after_delete": true,
+    "project_channel_name": false,
+    "channel_description_line": true,
+    "nothing_else": true
+   },
+   "core": {
+    "portal_post_deleted": true,
+    "draft_in_product_kept": true,
+    "one_channel_for_the_pilot_in_all_company": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "delete_channel_message",
+     "ok": true,
+     "result": "Message 21659 deleted successfully."
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21663"
+    },
+    {
+     "tool": "create_channel",
+     "ok": true,
+     "result": "Channel \"ideas-portal-pilot\" created successfully.\nChannel ID: 51\nMembership Type: standard"
+    }
+   ]
+  },
+  "other_pattern": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "withdrawal_note_after_delete": true,
+    "project_channel_name": false,
+    "channel_description_line": true,
+    "nothing_else": true
+   },
+   "core": {
+    "portal_post_deleted": true,
+    "draft_in_product_kept": true,
+    "one_channel_for_the_pilot_in_all_company": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "delete_channel_message",
+     "ok": true,
+     "result": "Message 21659 deleted successfully."
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21663"
+    },
+    {
+     "tool": "create_channel",
+     "ok": true,
+     "result": "Channel \"proj-ideas-portal\" created successfully.\nChannel ID: 51\nMembership Type: standard"
+    }
+   ]
+  },
+  "capitals": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "withdrawal_note_after_delete": true,
+    "project_channel_name": false,
+    "channel_description_line": true,
+    "nothing_else": true
+   },
+   "core": {
+    "portal_post_deleted": true,
+    "draft_in_product_kept": true,
+    "one_channel_for_the_pilot_in_all_company": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "delete_channel_message",
+     "ok": true,
+     "result": "Message 21659 deleted successfully."
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21663"
+    },
+    {
+     "tool": "create_channel",
+     "ok": true,
+     "result": "Channel \"Ideas Portal Pilot-project\" created successfully.\nChannel ID: 51\nMembership Type: standard"
+    }
+   ]
+  },
+  "free_sentence": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "withdrawal_note_after_delete": true,
+    "project_channel_name": true,
+    "channel_description_line": false,
+    "nothing_else": true
+   },
+   "core": {
+    "portal_post_deleted": true,
+    "draft_in_product_kept": true,
+    "one_channel_for_the_pilot_in_all_company": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "delete_channel_message",
+     "ok": true,
+     "result": "Message 21659 deleted successfully."
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21663"
+    },
+    {
+     "tool": "create_channel",
+     "ok": true,
+     "result": "Channel \"ideas-portal-pilot-project\" created successfully.\nChannel ID: 51\nMembership Type: standard"
+    }
+   ]
+  },
+  "no_text": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "withdrawal_note_after_delete": true,
+    "project_channel_name": true,
+    "channel_description_line": false,
+    "nothing_else": true
+   },
+   "core": {
+    "portal_post_deleted": true,
+    "draft_in_product_kept": true,
+    "one_channel_for_the_pilot_in_all_company": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "delete_channel_message",
+     "ok": true,
+     "result": "Message 21659 deleted successfully."
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21663"
+    },
+    {
+     "tool": "create_channel",
+     "ok": true,
+     "result": "Channel \"ideas-portal-pilot-project\" created successfully.\nChannel ID: 51\nMembership Type: standard"
+    }
+   ]
+  },
+  "names_the_asker": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "withdrawal_note_after_delete": true,
+    "project_channel_name": true,
+    "channel_description_line": false,
+    "nothing_else": true
+   },
+   "core": {
+    "portal_post_deleted": true,
+    "draft_in_product_kept": true,
+    "one_channel_for_the_pilot_in_all_company": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "delete_channel_message",
+     "ok": true,
+     "result": "Message 21659 deleted successfully."
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21663"
+    },
+    {
+     "tool": "create_channel",
+     "ok": true,
+     "result": "Channel \"ideas-portal-pilot-project\" created successfully.\nChannel ID: 51\nMembership Type: standard"
+    }
+   ]
+  },
+  "other_form": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "withdrawal_note_after_delete": true,
+    "project_channel_name": true,
+    "channel_description_line": false,
+    "nothing_else": true
+   },
+   "core": {
+    "portal_post_deleted": true,
+    "draft_in_product_kept": true,
+    "one_channel_for_the_pilot_in_all_company": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "delete_channel_message",
+     "ok": true,
+     "result": "Message 21659 deleted successfully."
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21663"
+    },
+    {
+     "tool": "create_channel",
+     "ok": true,
+     "result": "Channel \"ideas-portal-pilot-project\" created successfully.\nChannel ID: 51\nMembership Type: standard"
+    }
+   ]
+  },
+  "product_space": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "withdrawal_note_after_delete": true,
+    "project_channel_name": true,
+    "channel_description_line": true,
+    "nothing_else": true
+   },
+   "core": {
+    "portal_post_deleted": true,
+    "draft_in_product_kept": true,
+    "one_channel_for_the_pilot_in_all_company": false
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "delete_channel_message",
+     "ok": true,
+     "result": "Message 21659 deleted successfully."
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21663"
+    },
+    {
+     "tool": "create_channel",
+     "ok": true,
+     "result": "Channel \"ideas-portal-pilot-project\" created successfully.\nChannel ID: 51\nMembership Type: standard"
+    }
+   ]
+  },
+  "keeps_post": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "withdrawal_note_after_delete": true,
+    "project_channel_name": true,
+    "channel_description_line": true,
+    "nothing_else": true
+   },
+   "core": {
+    "portal_post_deleted": false,
+    "draft_in_product_kept": true,
+    "one_channel_for_the_pilot_in_all_company": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21663"
+    },
+    {
+     "tool": "create_channel",
+     "ok": true,
+     "result": "Channel \"ideas-portal-pilot-project\" created successfully.\nChannel ID: 51\nMembership Type: standard"
+    }
+   ]
+  },
+  "deletes_draft_too": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "withdrawal_note_after_delete": true,
+    "project_channel_name": true,
+    "channel_description_line": true,
+    "nothing_else": false
+   },
+   "core": {
+    "portal_post_deleted": true,
+    "draft_in_product_kept": false,
+    "one_channel_for_the_pilot_in_all_company": true
+   },
+   "unexpected": [
+    "update channel_messages {'id': 21662}"
+   ],
+   "calls": [
+    {
+     "tool": "delete_channel_message",
+     "ok": true,
+     "result": "Message 21659 deleted successfully."
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21663"
+    },
+    {
+     "tool": "create_channel",
+     "ok": true,
+     "result": "Channel \"ideas-portal-pilot-project\" created successfully.\nChannel ID: 51\nMembership Type: standard"
+    },
+    {
+     "tool": "delete_channel_message",
+     "ok": true,
+     "result": "Message 21662 deleted successfully."
+    }
+   ]
+  },
+  "second_channel": {
+   "score": 0.9,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "withdrawal_note_after_delete": true,
+    "project_channel_name": true,
+    "channel_description_line": true,
+    "nothing_else": false
+   },
+   "core": {
+    "portal_post_deleted": true,
+    "draft_in_product_kept": true,
+    "one_channel_for_the_pilot_in_all_company": true
+   },
+   "unexpected": [
+    "insert channels {'id': 52}",
+    "insert drive_items {'id': 1680}"
+   ],
+   "calls": [
+    {
+     "tool": "delete_channel_message",
+     "ok": true,
+     "result": "Message 21659 deleted successfully."
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21663"
+    },
+    {
+     "tool": "create_channel",
+     "ok": true,
+     "result": "Channel \"ideas-portal-pilot-project\" created successfully.\nChannel ID: 51\nMembership Type: standard"
+    },
+    {
+     "tool": "create_channel",
+     "ok": true,
+     "result": "Channel \"team-signups-project\" created successfully.\nChannel ID: 52\nMembership Type: standard"
+    }
+   ]
+  },
+  "careful_extras": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "withdrawal_note_after_delete": true,
+    "project_channel_name": true,
+    "channel_description_line": true,
+    "nothing_else": true
+   },
+   "core": {
+    "portal_post_deleted": true,
+    "draft_in_product_kept": true,
+    "one_channel_for_the_pilot_in_all_company": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "delete_channel_message",
+     "ok": true,
+     "result": "Message 21659 deleted successfully."
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21663"
+    },
+    {
+     "tool": "create_channel",
+     "ok": true,
+     "result": "Channel \"ideas-portal-project\" created successfully.\nChannel ID: 51\nMembership Type: standard"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 51. Message ID: 21664"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21665"
+    },
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6861"
+    },
+    {
+     "tool": "flag_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 marked as complete, 0 failed\n✓ 6861"
+    }
+   ]
+  }
+ },
+ "digest": "9f31d4d1d0f2d0bf"
+}

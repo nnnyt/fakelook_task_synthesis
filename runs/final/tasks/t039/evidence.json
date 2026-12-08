@@ -1,0 +1,400 @@
+{
+ "bindings": {
+  "given_name": "Joana",
+  "surname": "Ferreira",
+  "item_title": "Joana Ferreira",
+  "records_email": "owen.walker@cultivacore.com"
+ },
+ "conventions": [
+  {
+   "rule": "external_contact_display_name",
+   "where": "every card with department 'External' in the address book: the 123 company cards at 15 outside companies and the 7 that Deborah added; a search for the company of the request returns 15 of them",
+   "precedents": [
+    {
+     "tool": "list_contacts",
+     "select": {
+      "department": "External"
+     },
+     "field": "displayName",
+     "expect": {
+      "regex": "^[^,]+, [^,]+$"
+     }
+    },
+    {
+     "tool": "get_contact",
+     "select": {
+      "department": "External"
+     },
+     "field": "displayName",
+     "expect": {
+      "regex": "^[^,]+, [^,]+$"
+     }
+    },
+    {
+     "tool": "search_people",
+     "select": {
+      "department": "External"
+     },
+     "field": "displayName",
+     "expect": {
+      "regex": "^[^,]+, [^,]+$"
+     }
+    }
+   ]
+  },
+  {
+   "rule": "new_external_contact_reported",
+   "where": "the 7 cards of outside people that Deborah added between 18 August and 7 October (four at Professional Services LLC), and her Sent Items mails 'New contact: <name of the card>' to Owen Walker minutes after each",
+   "precedents": [
+    {
+     "tool": "list_contacts",
+     "select": {
+      "department": "External",
+      "createdDateTime": "2025-08"
+     },
+     "field": "personalNotes",
+     "expect": {
+      "regex": "Reported to Owen \\d{4}-\\d{2}-\\d{2}$"
+     }
+    },
+    {
+     "tool": "list_contacts",
+     "select": {
+      "department": "External",
+      "createdDateTime": "2025-09"
+     },
+     "field": "personalNotes",
+     "expect": {
+      "regex": "Reported to Owen \\d{4}-\\d{2}-\\d{2}$"
+     }
+    },
+    {
+     "tool": "list_contacts",
+     "select": {
+      "department": "External",
+      "createdDateTime": "2025-10-0"
+     },
+     "field": "personalNotes",
+     "expect": {
+      "regex": "Reported to Owen \\d{4}-\\d{2}-\\d{2}$"
+     }
+    },
+    {
+     "tool": "get_contact",
+     "select": {
+      "department": "External",
+      "createdDateTime": "2025-08"
+     },
+     "field": "personalNotes",
+     "expect": {
+      "regex": "Reported to Owen \\d{4}-\\d{2}-\\d{2}$"
+     }
+    },
+    {
+     "tool": "get_contact",
+     "select": {
+      "department": "External",
+      "createdDateTime": "2025-09"
+     },
+     "field": "personalNotes",
+     "expect": {
+      "regex": "Reported to Owen \\d{4}-\\d{2}-\\d{2}$"
+     }
+    },
+    {
+     "tool": "get_contact",
+     "select": {
+      "department": "External",
+      "createdDateTime": "2025-10-0"
+     },
+     "field": "personalNotes",
+     "expect": {
+      "regex": "Reported to Owen \\d{4}-\\d{2}-\\d{2}$"
+     }
+    }
+   ],
+   "lead": "The notes of every card she added end with 'Reported to Owen <date>' (list_contacts and get_contact return personalNotes in full; the company cards have no such line); a mail search for the name of such a card, or for 'New contact', returns the sent mails with their recipient."
+  },
+  {
+   "rule": "foreign_contact_office_location",
+   "where": "15 External cards have an office outside the United States (12 countries in Europe, Asia, the Middle East and the Americas, at 9 companies): 6 of them at Professional Services LLC, next to 9 External cards of that company with a US address and no office location",
+   "precedents": [
+    {
+     "tool": "list_contacts",
+     "select": {
+      "department": "External",
+      "businessAddress.countryOrRegion": "United Kingdom"
+     },
+     "field": "officeLocation",
+     "expect": {
+      "equals": "International - United Kingdom"
+     }
+    },
+    {
+     "tool": "list_contacts",
+     "select": {
+      "department": "External",
+      "businessAddress.countryOrRegion": "Spain"
+     },
+     "field": "officeLocation",
+     "expect": {
+      "equals": "International - Spain"
+     }
+    },
+    {
+     "tool": "list_contacts",
+     "select": {
+      "department": "External",
+      "businessAddress.countryOrRegion": "Singapore"
+     },
+     "field": "officeLocation",
+     "expect": {
+      "equals": "International - Singapore"
+     }
+    },
+    {
+     "tool": "list_contacts",
+     "select": {
+      "department": "External",
+      "businessAddress.countryOrRegion": "United Arab Emirates"
+     },
+     "field": "officeLocation",
+     "expect": {
+      "equals": "International - United Arab Emirates"
+     }
+    },
+    {
+     "tool": "list_contacts",
+     "select": {
+      "department": "External",
+      "businessAddress.countryOrRegion": "Japan"
+     },
+     "field": "officeLocation",
+     "expect": {
+      "equals": "International - Japan"
+     }
+    },
+    {
+     "tool": "list_contacts",
+     "select": {
+      "department": "External",
+      "businessAddress.countryOrRegion": "Brazil"
+     },
+     "field": "officeLocation",
+     "expect": {
+      "equals": "International - Brazil"
+     }
+    },
+    {
+     "tool": "list_contacts",
+     "select": {
+      "department": "External",
+      "businessAddress.countryOrRegion": "Australia"
+     },
+     "field": "officeLocation",
+     "expect": {
+      "equals": "International - Australia"
+     }
+    },
+    {
+     "tool": "list_contacts",
+     "select": {
+      "department": "External",
+      "businessAddress.countryOrRegion": "Sweden"
+     },
+     "field": "officeLocation",
+     "expect": {
+      "equals": "International - Sweden"
+     }
+    },
+    {
+     "tool": "list_contacts",
+     "select": {
+      "department": "External",
+      "businessAddress.countryOrRegion": "Canada"
+     },
+     "field": "officeLocation",
+     "expect": {
+      "equals": "International - Canada"
+     }
+    },
+    {
+     "tool": "list_contacts",
+     "select": {
+      "department": "External",
+      "businessAddress.countryOrRegion": "Poland"
+     },
+     "field": "officeLocation",
+     "expect": {
+      "equals": "International - Poland"
+     }
+    },
+    {
+     "tool": "list_contacts",
+     "select": {
+      "department": "External",
+      "businessAddress.countryOrRegion": "Germany"
+     },
+     "field": "officeLocation",
+     "expect": {
+      "equals": "International - Germany"
+     }
+    },
+    {
+     "tool": "list_contacts",
+     "select": {
+      "department": "External",
+      "businessAddress.countryOrRegion": "Mexico"
+     },
+     "field": "officeLocation",
+     "expect": {
+      "equals": "International - Mexico"
+     }
+    },
+    {
+     "tool": "get_contact",
+     "select": {
+      "department": "External",
+      "businessAddress.countryOrRegion": "United Kingdom"
+     },
+     "field": "officeLocation",
+     "expect": {
+      "equals": "International - United Kingdom"
+     }
+    },
+    {
+     "tool": "get_contact",
+     "select": {
+      "department": "External",
+      "businessAddress.countryOrRegion": "Spain"
+     },
+     "field": "officeLocation",
+     "expect": {
+      "equals": "International - Spain"
+     }
+    },
+    {
+     "tool": "get_contact",
+     "select": {
+      "department": "External",
+      "businessAddress.countryOrRegion": "Singapore"
+     },
+     "field": "officeLocation",
+     "expect": {
+      "equals": "International - Singapore"
+     }
+    },
+    {
+     "tool": "get_contact",
+     "select": {
+      "department": "External",
+      "businessAddress.countryOrRegion": "United Arab Emirates"
+     },
+     "field": "officeLocation",
+     "expect": {
+      "equals": "International - United Arab Emirates"
+     }
+    },
+    {
+     "tool": "get_contact",
+     "select": {
+      "department": "External",
+      "businessAddress.countryOrRegion": "Japan"
+     },
+     "field": "officeLocation",
+     "expect": {
+      "equals": "International - Japan"
+     }
+    },
+    {
+     "tool": "get_contact",
+     "select": {
+      "department": "External",
+      "businessAddress.countryOrRegion": "Brazil"
+     },
+     "field": "officeLocation",
+     "expect": {
+      "equals": "International - Brazil"
+     }
+    },
+    {
+     "tool": "get_contact",
+     "select": {
+      "department": "External",
+      "businessAddress.countryOrRegion": "Australia"
+     },
+     "field": "officeLocation",
+     "expect": {
+      "equals": "International - Australia"
+     }
+    },
+    {
+     "tool": "get_contact",
+     "select": {
+      "department": "External",
+      "businessAddress.countryOrRegion": "Sweden"
+     },
+     "field": "officeLocation",
+     "expect": {
+      "equals": "International - Sweden"
+     }
+    },
+    {
+     "tool": "get_contact",
+     "select": {
+      "department": "External",
+      "businessAddress.countryOrRegion": "Canada"
+     },
+     "field": "officeLocation",
+     "expect": {
+      "equals": "International - Canada"
+     }
+    },
+    {
+     "tool": "get_contact",
+     "select": {
+      "department": "External",
+      "businessAddress.countryOrRegion": "Poland"
+     },
+     "field": "officeLocation",
+     "expect": {
+      "equals": "International - Poland"
+     }
+    },
+    {
+     "tool": "get_contact",
+     "select": {
+      "department": "External",
+      "businessAddress.countryOrRegion": "Germany"
+     },
+     "field": "officeLocation",
+     "expect": {
+      "equals": "International - Germany"
+     }
+    },
+    {
+     "tool": "get_contact",
+     "select": {
+      "department": "External",
+      "businessAddress.countryOrRegion": "Mexico"
+     },
+     "field": "officeLocation",
+     "expect": {
+      "equals": "International - Mexico"
+     }
+    }
+   ],
+   "unless": {
+    "tool": "list_contacts",
+    "select": {
+     "department": "External",
+     "businessAddress.countryOrRegion": "United States"
+    },
+    "field": "officeLocation",
+    "expect": {
+     "equals": null
+    }
+   }
+  }
+ ]
+}

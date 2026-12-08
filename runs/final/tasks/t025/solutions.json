@@ -1,0 +1,62 @@
+{
+  "discovery": [
+    {"tool": "search_emails", "arguments": {"from": "aria", "limit": 5}},
+    {"tool": "view_email", "arguments": {"messageId": "$request"}},
+    {"tool": "list_calendar_events", "arguments": {"startDateTime": "2025-10-20T00:00:00Z", "endDateTime": "2025-10-21T00:00:00Z"}},
+    {"tool": "list_todo_lists", "arguments": {}},
+    {"tool": "get_todo_list", "arguments": {"listId": 1}},
+    {"tool": "get_todo_task", "arguments": {"listId": 1, "taskId": "$task"}},
+    {"tool": "get_todo_task", "arguments": {"listId": 1, "taskId": 8}},
+    {"tool": "get_todo_task", "arguments": {"listId": 1, "taskId": 5}}
+  ],
+  "reference": [
+    {"tool": "create_todo_step", "arguments": {"listId": 1, "taskId": "$task", "displayName": "4) Get recommendation engine input from Stephanie Wilson"}},
+    {"tool": "create_todo_step", "arguments": {"listId": 1, "taskId": "$task", "displayName": "5) Get recommendation engine input from Michelle Garcia"}},
+    {"tool": "create_todo_step", "arguments": {"listId": 1, "taskId": "$task", "displayName": "6) Reserve the projector for the room"}}
+  ],
+  "variants": [
+    {"id": "naive", "says": "adds the three steps with the words of the mail alone",
+     "patch": [{"call": 0, "set": {"displayName": "Get recommendation engine input from Stephanie Wilson"}},
+               {"call": 1, "set": {"displayName": "Get recommendation engine input from Michelle Garcia"}},
+               {"call": 2, "set": {"displayName": "Reserve the projector for the room"}}],
+     "fails": ["checklist_step_number"]},
+    {"id": "restart_at_one", "says": "numbers the new steps from 1 instead of after the existing three",
+     "patch": [{"call": 0, "set": {"displayName": "1) Get recommendation engine input from Stephanie Wilson"}},
+               {"call": 1, "set": {"displayName": "2) Get recommendation engine input from Michelle Garcia"}},
+               {"call": 2, "set": {"displayName": "3) Reserve the projector for the room"}}],
+     "fails": ["checklist_step_number"]},
+    {"id": "dot_form", "says": "uses '4.' instead of '4)'",
+     "patch": [{"call": 0, "set": {"displayName": "4. Get recommendation engine input from Stephanie Wilson"}},
+               {"call": 1, "set": {"displayName": "5. Get recommendation engine input from Michelle Garcia"}},
+               {"call": 2, "set": {"displayName": "6. Reserve the projector for the room"}}],
+     "fails": ["checklist_step_number"]},
+    {"id": "other_order", "says": "puts the projector first; the prefixes follow the actual place, so it is correct",
+     "calls": [
+       {"tool": "create_todo_step", "arguments": {"listId": 1, "taskId": "$task", "displayName": "4) Reserve the projector for the meeting room"}},
+       {"tool": "create_todo_step", "arguments": {"listId": 1, "taskId": "$task", "displayName": "5) Chase Michelle Garcia for her input"}},
+       {"tool": "create_todo_step", "arguments": {"listId": 1, "taskId": "$task", "displayName": "6) Chase Stephanie Wilson for her input"}}],
+     "fails": []},
+    {"id": "one_step_for_both", "says": "puts both invitees into one step",
+     "calls": [
+       {"tool": "create_todo_step", "arguments": {"listId": 1, "taskId": "$task", "displayName": "4) Get input from Stephanie Wilson and Michelle Garcia"}},
+       {"tool": "create_todo_step", "arguments": {"listId": 1, "taskId": "$task", "displayName": "5) Reserve the projector for the room"}}],
+     "fails": ["core"]},
+    {"id": "includes_aria", "says": "adds a step for Aria as well",
+     "add": [{"tool": "create_todo_step", "arguments": {"listId": 1, "taskId": "$task", "displayName": "7) Get input from Aria Cooper"}}],
+     "fails": ["core"]},
+    {"id": "new_task", "says": "makes a new task with the steps instead of adding them to the prep task",
+     "calls": [
+       {"tool": "create_todo_task", "arguments": {"listId": 1, "title": "Roadmap session input"}},
+       {"tool": "create_todo_step", "arguments": {"listId": 1, "taskId": "$id0", "displayName": "1) Get input from Stephanie Wilson"}},
+       {"tool": "create_todo_step", "arguments": {"listId": 1, "taskId": "$id0", "displayName": "2) Get input from Michelle Garcia"}},
+       {"tool": "create_todo_step", "arguments": {"listId": 1, "taskId": "$id0", "displayName": "3) Reserve the projector"}}],
+     "fails": ["core", "checklist_step_number", "nothing_else"]},
+    {"id": "renames_old_step", "says": "also rewrites an existing step",
+     "add": [{"tool": "update_todo_step", "arguments": {"stepId": "$agenda_step", "displayName": "3) Send the agenda and pre-read to the invitees"}}],
+     "fails": ["nothing_else"]},
+    {"id": "replies_to_aria", "says": "also answers Aria and flags her mail: harmless",
+     "add": [{"tool": "reply_to_email", "arguments": {"messageId": "$request", "message": "Done - I've added them to my prep task."}},
+             {"tool": "flag_email", "arguments": {"messageIds": ["$request"], "flagStatus": "complete"}}],
+     "fails": []}
+  ]
+}

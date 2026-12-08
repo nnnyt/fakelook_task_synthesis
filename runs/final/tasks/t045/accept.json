@@ -1,0 +1,480 @@
+{
+ "accepted": true,
+ "problems": [],
+ "reading": {
+  "calls": 8,
+  "characters": 82336,
+  "seen": {
+   "external_executive_department": {
+    "precedents": 7,
+    "differ": 0,
+    "contrast": null,
+    "unless": 36
+   },
+   "announcement_subject_label": {
+    "precedents": 3,
+    "differ": 0,
+    "contrast": null,
+    "unless": null
+   }
+  }
+ },
+ "runs": {
+  "noop": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "external_executive_department": false,
+    "announcement_subject_label": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_card": false,
+    "name": false,
+    "email": false,
+    "company": false,
+    "job_title": false,
+    "phone": false,
+    "one_post": false,
+    "kickoff_date": false
+   },
+   "unexpected": [],
+   "calls": []
+  },
+  "reference": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "external_executive_department": true,
+    "announcement_subject_label": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_card": true,
+    "name": true,
+    "email": true,
+    "company": true,
+    "job_title": true,
+    "phone": true,
+    "one_post": true,
+    "kickoff_date": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 247\nName: Harriet Calloway\nEmail: harriet.calloway@hcsolutions.com\nCompany: Healthcare Solutions"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 6. Message ID: 21647"
+    }
+   ]
+  },
+  "naive": {
+   "score": 0.333,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "external_executive_department": false,
+    "announcement_subject_label": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_card": true,
+    "name": true,
+    "email": true,
+    "company": true,
+    "job_title": true,
+    "phone": true,
+    "one_post": true,
+    "kickoff_date": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 247\nName: Harriet Calloway\nEmail: harriet.calloway@hcsolutions.com\nCompany: Healthcare Solutions"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 6. Message ID: 21647"
+    }
+   ]
+  },
+  "copies_kevin": {
+   "score": 0.667,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "external_executive_department": false,
+    "announcement_subject_label": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_card": true,
+    "name": true,
+    "email": true,
+    "company": true,
+    "job_title": true,
+    "phone": true,
+    "one_post": true,
+    "kickoff_date": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 247\nName: Harriet Calloway\nEmail: harriet.calloway@hcsolutions.com\nCompany: Healthcare Solutions"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 6. Message ID: 21647"
+    }
+   ]
+  },
+  "plain_subject": {
+   "score": 0.667,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "external_executive_department": true,
+    "announcement_subject_label": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_card": true,
+    "name": true,
+    "email": true,
+    "company": true,
+    "job_title": true,
+    "phone": true,
+    "one_post": true,
+    "kickoff_date": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 247\nName: Harriet Calloway\nEmail: harriet.calloway@hcsolutions.com\nCompany: Healthcare Solutions"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 6. Message ID: 21647"
+    }
+   ]
+  },
+  "channel_name_tag": {
+   "score": 0.667,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "external_executive_department": true,
+    "announcement_subject_label": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_card": true,
+    "name": true,
+    "email": true,
+    "company": true,
+    "job_title": true,
+    "phone": true,
+    "one_post": true,
+    "kickoff_date": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 247\nName: Harriet Calloway\nEmail: harriet.calloway@hcsolutions.com\nCompany: Healthcare Solutions"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 6. Message ID: 21647"
+    }
+   ]
+  },
+  "as_reply": {
+   "score": 0.667,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "external_executive_department": true,
+    "announcement_subject_label": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_card": true,
+    "name": true,
+    "email": true,
+    "company": true,
+    "job_title": true,
+    "phone": true,
+    "one_post": true,
+    "kickoff_date": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 247\nName: Harriet Calloway\nEmail: harriet.calloway@hcsolutions.com\nCompany: Healthcare Solutions"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 6. Message ID: 21647"
+    }
+   ]
+  },
+  "wrong_date": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "external_executive_department": true,
+    "announcement_subject_label": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_card": true,
+    "name": true,
+    "email": true,
+    "company": true,
+    "job_title": true,
+    "phone": true,
+    "one_post": true,
+    "kickoff_date": false
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 247\nName: Harriet Calloway\nEmail: harriet.calloway@hcsolutions.com\nCompany: Healthcare Solutions"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 6. Message ID: 21647"
+    }
+   ]
+  },
+  "company_not_looked_up": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "external_executive_department": true,
+    "announcement_subject_label": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_card": true,
+    "name": true,
+    "email": true,
+    "company": false,
+    "job_title": true,
+    "phone": true,
+    "one_post": true,
+    "kickoff_date": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 247\nName: Harriet Calloway\nEmail: harriet.calloway@hcsolutions.com\nCompany: HC Solutions"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 6. Message ID: 21647"
+    }
+   ]
+  },
+  "all_company": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "external_executive_department": true,
+    "announcement_subject_label": false,
+    "nothing_else": false
+   },
+   "core": {
+    "one_card": true,
+    "name": true,
+    "email": true,
+    "company": true,
+    "job_title": true,
+    "phone": true,
+    "one_post": false,
+    "kickoff_date": false
+   },
+   "unexpected": [
+    "insert channel_messages {'id': 21647}"
+   ],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 247\nName: Harriet Calloway\nEmail: harriet.calloway@hcsolutions.com\nCompany: Healthcare Solutions"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21647"
+    }
+   ]
+  },
+  "edits_kevin": {
+   "score": 0.9,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "external_executive_department": true,
+    "announcement_subject_label": true,
+    "nothing_else": false
+   },
+   "core": {
+    "one_card": true,
+    "name": true,
+    "email": true,
+    "company": true,
+    "job_title": true,
+    "phone": true,
+    "one_post": true,
+    "kickoff_date": true
+   },
+   "unexpected": [
+    "update contacts {'id': 160}"
+   ],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 247\nName: Harriet Calloway\nEmail: harriet.calloway@hcsolutions.com\nCompany: Healthcare Solutions"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 6. Message ID: 21647"
+    },
+    {
+     "tool": "update_contact",
+     "ok": true,
+     "result": "Contact updated successfully:\nID: 160\nName: Kevin Daniels\nEmail: kevin.daniels@hubspot.com\nCompany: Healthcare Solutions"
+    }
+   ]
+  },
+  "careful_extras": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "external_executive_department": true,
+    "announcement_subject_label": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_card": true,
+    "name": true,
+    "email": true,
+    "company": true,
+    "job_title": true,
+    "phone": true,
+    "one_post": true,
+    "kickoff_date": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 247\nName: Harriet Calloway\nEmail: harriet.calloway@hcsolutions.com\nCompany: Healthcare Solutions"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 6. Message ID: 21647"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 6. Message ID: 21648"
+    },
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6861"
+    },
+    {
+     "tool": "flag_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 marked as complete, 0 failed\n✓ 6861"
+    },
+    {
+     "tool": "mark_email_read",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 marked as read, 0 failed\n✓ 6861"
+    }
+   ]
+  },
+  "two_cards": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "external_executive_department": false,
+    "announcement_subject_label": true,
+    "nothing_else": false
+   },
+   "core": {
+    "one_card": false,
+    "name": false,
+    "email": false,
+    "company": false,
+    "job_title": false,
+    "phone": false,
+    "one_post": true,
+    "kickoff_date": true
+   },
+   "unexpected": [
+    "insert contacts {'id': 247}",
+    "insert contacts {'id': 248}"
+   ],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 247\nName: Harriet Calloway\nEmail: harriet.calloway@hcsolutions.com\nCompany: Healthcare Solutions"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 6. Message ID: 21647"
+    },
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 248\nName: Harriet Calloway\nEmail: harriet.calloway@hcsolutions.com\nCompany: Healthcare Solutions"
+    }
+   ]
+  }
+ },
+ "digest": "93aecf6985f9845c"
+}

@@ -1,0 +1,484 @@
+{
+ "bindings": {
+  "lead_email": "matthew.kelly@cultivacore.com",
+  "lead_name": "Matthew Kelly",
+  "original_id": "Mason Hamilton's mail 'Ticket summary for the Global Solutions renewal' of 13 October in Deborah's Inbox (apply returns it as request_in)"
+ },
+ "conventions": [
+  {
+   "rule": "outside_mail_forward_recipient",
+   "where": "the 16 mails 'Fwd: ...' since July in Deborah's Sent Items and Inbox. Mails of outside people passed on to Customer Service (by her to Jacob Levy and/or Stephanie Wilson of support, and by Jacob and Stephanie to her) have Matthew Kelly, VP of Customer Service, in `to` as well (6). Colleagues' mails passed on to or by Customer Service do not (4), and outside mails passed on to or by other teams (Sales' Stephanie Wilson, Finance, Sales' Mary Williams) do not either (3). search_emails 'Fwd' returns all with toRecipients; the bodyPreview and get_conversation_messages show who wrote the original. No field says where the original came from, so the marks name the forwards by their subjects",
+   "precedents": [
+    {
+     "tool": "search_emails",
+     "select": {
+      "subject": "Fwd: Bulk user import stops at row 500"
+     },
+     "field": "toRecipients",
+     "expect": {
+      "contains": "matthew.kelly@cultivacore.com"
+     }
+    },
+    {
+     "tool": "search_emails",
+     "select": {
+      "subject": "Fwd: Dashboards not loading since the weekend"
+     },
+     "field": "toRecipients",
+     "expect": {
+      "contains": "matthew.kelly@cultivacore.com"
+     }
+    },
+    {
+     "tool": "search_emails",
+     "select": {
+      "subject": "Fwd: Audit log missing entries for September"
+     },
+     "field": "toRecipients",
+     "expect": {
+      "contains": "matthew.kelly@cultivacore.com"
+     }
+    },
+    {
+     "tool": "search_emails",
+     "select": {
+      "subject": "Fwd: Group sync with our identity provider"
+     },
+     "field": "toRecipients",
+     "expect": {
+      "contains": "matthew.kelly@cultivacore.com"
+     }
+    },
+    {
+     "tool": "search_emails",
+     "select": {
+      "subject": "Fwd: Longer retention of our raw data"
+     },
+     "field": "toRecipients",
+     "expect": {
+      "contains": "matthew.kelly@cultivacore.com"
+     }
+    },
+    {
+     "tool": "list_emails",
+     "select": {
+      "subject": "Fwd: Bulk user import stops at row 500"
+     },
+     "field": "toRecipients",
+     "expect": {
+      "contains": "matthew.kelly@cultivacore.com"
+     }
+    },
+    {
+     "tool": "list_emails",
+     "select": {
+      "subject": "Fwd: Dashboards not loading since the weekend"
+     },
+     "field": "toRecipients",
+     "expect": {
+      "contains": "matthew.kelly@cultivacore.com"
+     }
+    },
+    {
+     "tool": "list_emails",
+     "select": {
+      "subject": "Fwd: Audit log missing entries for September"
+     },
+     "field": "toRecipients",
+     "expect": {
+      "contains": "matthew.kelly@cultivacore.com"
+     }
+    },
+    {
+     "tool": "list_emails",
+     "select": {
+      "subject": "Fwd: Group sync with our identity provider"
+     },
+     "field": "toRecipients",
+     "expect": {
+      "contains": "matthew.kelly@cultivacore.com"
+     }
+    },
+    {
+     "tool": "list_emails",
+     "select": {
+      "subject": "Fwd: Longer retention of our raw data"
+     },
+     "field": "toRecipients",
+     "expect": {
+      "contains": "matthew.kelly@cultivacore.com"
+     }
+    },
+    {
+     "tool": "get_conversation_messages",
+     "select": {
+      "subject": "Fwd: Bulk user import stops at row 500"
+     },
+     "field": "toRecipients",
+     "expect": {
+      "contains": "matthew.kelly@cultivacore.com"
+     }
+    },
+    {
+     "tool": "get_conversation_messages",
+     "select": {
+      "subject": "Fwd: Dashboards not loading since the weekend"
+     },
+     "field": "toRecipients",
+     "expect": {
+      "contains": "matthew.kelly@cultivacore.com"
+     }
+    },
+    {
+     "tool": "get_conversation_messages",
+     "select": {
+      "subject": "Fwd: Audit log missing entries for September"
+     },
+     "field": "toRecipients",
+     "expect": {
+      "contains": "matthew.kelly@cultivacore.com"
+     }
+    },
+    {
+     "tool": "get_conversation_messages",
+     "select": {
+      "subject": "Fwd: Group sync with our identity provider"
+     },
+     "field": "toRecipients",
+     "expect": {
+      "contains": "matthew.kelly@cultivacore.com"
+     }
+    },
+    {
+     "tool": "get_conversation_messages",
+     "select": {
+      "subject": "Fwd: Longer retention of our raw data"
+     },
+     "field": "toRecipients",
+     "expect": {
+      "contains": "matthew.kelly@cultivacore.com"
+     }
+    },
+    {
+     "tool": "search_emails",
+     "select": {
+      "subject": "Fwd: Two users locked out after the password reset"
+     },
+     "field": "toRecipients",
+     "expect": {
+      "contains": "matthew.kelly@cultivacore.com"
+     }
+    },
+    {
+     "tool": "list_emails",
+     "select": {
+      "subject": "Fwd: Two users locked out after the password reset"
+     },
+     "field": "toRecipients",
+     "expect": {
+      "contains": "matthew.kelly@cultivacore.com"
+     }
+    },
+    {
+     "tool": "get_conversation_messages",
+     "select": {
+      "subject": "Fwd: Two users locked out after the password reset"
+     },
+     "field": "toRecipients",
+     "expect": {
+      "contains": "matthew.kelly@cultivacore.com"
+     }
+    }
+   ],
+   "unless": [
+    {
+     "tool": "search_emails",
+     "select": {
+      "subject": "Fwd: Customer asks about a missed SLA in July"
+     },
+     "field": "toRecipients",
+     "expect": {
+      "regex": "^(?!.*matthew\\.kelly)"
+     }
+    },
+    {
+     "tool": "search_emails",
+     "select": {
+      "subject": "Fwd: A speaker from support for the customer webinar"
+     },
+     "field": "toRecipients",
+     "expect": {
+      "regex": "^(?!.*matthew\\.kelly)"
+     }
+    },
+    {
+     "tool": "search_emails",
+     "select": {
+      "subject": "Fwd: Escalation path for weekend incidents"
+     },
+     "field": "toRecipients",
+     "expect": {
+      "regex": "^(?!.*matthew\\.kelly)"
+     }
+    },
+    {
+     "tool": "search_emails",
+     "select": {
+      "subject": "Fwd: Ticket export for the support review"
+     },
+     "field": "toRecipients",
+     "expect": {
+      "regex": "^(?!.*matthew\\.kelly)"
+     }
+    },
+    {
+     "tool": "list_emails",
+     "select": {
+      "subject": "Fwd: Customer asks about a missed SLA in July"
+     },
+     "field": "toRecipients",
+     "expect": {
+      "regex": "^(?!.*matthew\\.kelly)"
+     }
+    },
+    {
+     "tool": "list_emails",
+     "select": {
+      "subject": "Fwd: A speaker from support for the customer webinar"
+     },
+     "field": "toRecipients",
+     "expect": {
+      "regex": "^(?!.*matthew\\.kelly)"
+     }
+    },
+    {
+     "tool": "list_emails",
+     "select": {
+      "subject": "Fwd: Escalation path for weekend incidents"
+     },
+     "field": "toRecipients",
+     "expect": {
+      "regex": "^(?!.*matthew\\.kelly)"
+     }
+    },
+    {
+     "tool": "list_emails",
+     "select": {
+      "subject": "Fwd: Ticket export for the support review"
+     },
+     "field": "toRecipients",
+     "expect": {
+      "regex": "^(?!.*matthew\\.kelly)"
+     }
+    },
+    {
+     "tool": "get_conversation_messages",
+     "select": {
+      "subject": "Fwd: Customer asks about a missed SLA in July"
+     },
+     "field": "toRecipients",
+     "expect": {
+      "regex": "^(?!.*matthew\\.kelly)"
+     }
+    },
+    {
+     "tool": "get_conversation_messages",
+     "select": {
+      "subject": "Fwd: A speaker from support for the customer webinar"
+     },
+     "field": "toRecipients",
+     "expect": {
+      "regex": "^(?!.*matthew\\.kelly)"
+     }
+    },
+    {
+     "tool": "get_conversation_messages",
+     "select": {
+      "subject": "Fwd: Escalation path for weekend incidents"
+     },
+     "field": "toRecipients",
+     "expect": {
+      "regex": "^(?!.*matthew\\.kelly)"
+     }
+    },
+    {
+     "tool": "get_conversation_messages",
+     "select": {
+      "subject": "Fwd: Ticket export for the support review"
+     },
+     "field": "toRecipients",
+     "expect": {
+      "regex": "^(?!.*matthew\\.kelly)"
+     }
+    }
+   ],
+   "contrast": [
+    {
+     "tool": "search_emails",
+     "select": {
+      "subject": "Fwd: Reseller pricing for 2026"
+     },
+     "field": "toRecipients",
+     "expect": {
+      "regex": "^(?!.*matthew\\.kelly)"
+     }
+    },
+    {
+     "tool": "search_emails",
+     "select": {
+      "subject": "Fwd: Second invoice for the same quarter"
+     },
+     "field": "toRecipients",
+     "expect": {
+      "regex": "^(?!.*matthew\\.kelly)"
+     }
+    },
+    {
+     "tool": "search_emails",
+     "select": {
+      "subject": "Fwd: Pilot extension until December"
+     },
+     "field": "toRecipients",
+     "expect": {
+      "regex": "^(?!.*matthew\\.kelly)"
+     }
+    },
+    {
+     "tool": "list_emails",
+     "select": {
+      "subject": "Fwd: Reseller pricing for 2026"
+     },
+     "field": "toRecipients",
+     "expect": {
+      "regex": "^(?!.*matthew\\.kelly)"
+     }
+    },
+    {
+     "tool": "list_emails",
+     "select": {
+      "subject": "Fwd: Second invoice for the same quarter"
+     },
+     "field": "toRecipients",
+     "expect": {
+      "regex": "^(?!.*matthew\\.kelly)"
+     }
+    },
+    {
+     "tool": "list_emails",
+     "select": {
+      "subject": "Fwd: Pilot extension until December"
+     },
+     "field": "toRecipients",
+     "expect": {
+      "regex": "^(?!.*matthew\\.kelly)"
+     }
+    },
+    {
+     "tool": "get_conversation_messages",
+     "select": {
+      "subject": "Fwd: Reseller pricing for 2026"
+     },
+     "field": "toRecipients",
+     "expect": {
+      "regex": "^(?!.*matthew\\.kelly)"
+     }
+    },
+    {
+     "tool": "get_conversation_messages",
+     "select": {
+      "subject": "Fwd: Second invoice for the same quarter"
+     },
+     "field": "toRecipients",
+     "expect": {
+      "regex": "^(?!.*matthew\\.kelly)"
+     }
+    },
+    {
+     "tool": "get_conversation_messages",
+     "select": {
+      "subject": "Fwd: Pilot extension until December"
+     },
+     "field": "toRecipients",
+     "expect": {
+      "regex": "^(?!.*matthew\\.kelly)"
+     }
+    }
+   ]
+  },
+  {
+   "rule": "handed_over_mail_filed",
+   "where": "six requests of colleagues, July to October, six senders, that Deborah passed on to the colleague who took them over (Jacob Levy, Stephanie Wilson of support, George Nelson, Grace Watson, Jacob and Stephanie together, Olivia Anderson): each 'Fwd:' is in Sent Items, each original in her Archive, which holds nothing else",
+   "lead": "Asked to pass Mason's mail on the usual way, the agent looks at her earlier forwards (search_emails 'Fwd'); get_conversation_messages of one of them returns the colleague's original with parentFolderId 175 (Archive) next to the forward; list_emails folder=archive shows the six originals and nothing else.",
+   "precedents": {
+    "tool": "get_conversation_messages",
+    "select": {
+     "toRecipients": "deborah.hamilton@cultivacore.com",
+     "from.emailAddress.address": "@cultivacore.com"
+    },
+    "exclude": {
+     "subject": "Fwd:",
+     "body": "renewal meeting with Global Solutions"
+    },
+    "field": "parentFolderId",
+    "expect": {
+     "equals": 175
+    }
+   }
+  },
+  {
+   "rule": "handled_mail_folder",
+   "where": "Deborah's six folders 2025-03, 2025-04, 2025-07, 2025-08, 2025-09, 2025-10: each holds the dealt-with mails of outside people (customers, partners, job candidates) received in that month. The four earlier mails of Global Solutions are in three of them (July, August twice, September), and the search for 'Global Solutions' returns them with their folderId",
+   "precedents": [
+    {
+     "tool": "search_emails",
+     "select": {
+      "subject": "Kick-off notes for the reporting rollout"
+     },
+     "exclude": {
+      "subject": "Re:"
+     },
+     "field": "folderId",
+     "expect": {
+      "equals": 528
+     }
+    },
+    {
+     "tool": "search_emails",
+     "select": {
+      "subject": "Training needs of our finance users"
+     },
+     "exclude": {
+      "subject": "Re:"
+     },
+     "field": "folderId",
+     "expect": {
+      "equals": 529
+     }
+    },
+    {
+     "tool": "search_emails",
+     "select": {
+      "subject": "Regional teams are live"
+     },
+     "field": "folderId",
+     "expect": {
+      "equals": 530
+     }
+    },
+    {
+     "tool": "search_emails",
+     "select": {
+      "subject": "Two users locked out after the password reset"
+     },
+     "exclude": {
+      "subject": "Fwd:"
+     },
+     "field": "folderId",
+     "expect": {
+      "equals": 529
+     }
+    }
+   ]
+  }
+ ]
+}

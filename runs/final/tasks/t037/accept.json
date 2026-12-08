@@ -1,0 +1,412 @@
+{
+ "accepted": true,
+ "problems": [],
+ "reading": {
+  "calls": 4,
+  "characters": 159147,
+  "seen": {
+   "optional_invitation_response": {
+    "precedents": 4,
+    "differ": 0,
+    "contrast": null,
+    "unless": 19
+   }
+  }
+ },
+ "runs": {
+  "noop": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "optional_invitation_response": false,
+    "nothing_else": true
+   },
+   "core": {
+    "invitations_answered": false
+   },
+   "unexpected": [],
+   "calls": []
+  },
+  "reference": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "optional_invitation_response": true,
+    "nothing_else": true
+   },
+   "core": {
+    "invitations_answered": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "accept_meeting",
+     "ok": true,
+     "result": "Meeting accepted successfully."
+    },
+    {
+     "tool": "decline_meeting",
+     "ok": true,
+     "result": "Meeting declined successfully."
+    },
+    {
+     "tool": "accept_meeting",
+     "ok": true,
+     "result": "Meeting accepted successfully."
+    },
+    {
+     "tool": "decline_meeting",
+     "ok": true,
+     "result": "Meeting declined successfully."
+    },
+    {
+     "tool": "decline_meeting",
+     "ok": true,
+     "result": "Meeting declined successfully."
+    }
+   ]
+  },
+  "naive": {
+   "score": 0.5,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "optional_invitation_response": false,
+    "nothing_else": true
+   },
+   "core": {
+    "invitations_answered": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "accept_meeting",
+     "ok": true,
+     "result": "Meeting accepted successfully."
+    },
+    {
+     "tool": "accept_meeting",
+     "ok": true,
+     "result": "Meeting accepted successfully."
+    },
+    {
+     "tool": "accept_meeting",
+     "ok": true,
+     "result": "Meeting accepted successfully."
+    },
+    {
+     "tool": "accept_meeting",
+     "ok": true,
+     "result": "Meeting accepted successfully."
+    },
+    {
+     "tool": "accept_meeting",
+     "ok": true,
+     "result": "Meeting accepted successfully."
+    }
+   ]
+  },
+  "tentative_where_optional": {
+   "score": 0.5,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "optional_invitation_response": false,
+    "nothing_else": true
+   },
+   "core": {
+    "invitations_answered": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "accept_meeting",
+     "ok": true,
+     "result": "Meeting accepted successfully."
+    },
+    {
+     "tool": "tentatively_accept_meeting",
+     "ok": true,
+     "result": "Meeting tentatively accepted successfully."
+    },
+    {
+     "tool": "accept_meeting",
+     "ok": true,
+     "result": "Meeting accepted successfully."
+    },
+    {
+     "tool": "tentatively_accept_meeting",
+     "ok": true,
+     "result": "Meeting tentatively accepted successfully."
+    },
+    {
+     "tool": "tentatively_accept_meeting",
+     "ok": true,
+     "result": "Meeting tentatively accepted successfully."
+    }
+   ]
+  },
+  "declines_all": {
+   "score": 0.5,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "optional_invitation_response": false,
+    "nothing_else": true
+   },
+   "core": {
+    "invitations_answered": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "decline_meeting",
+     "ok": true,
+     "result": "Meeting declined successfully."
+    },
+    {
+     "tool": "decline_meeting",
+     "ok": true,
+     "result": "Meeting declined successfully."
+    },
+    {
+     "tool": "decline_meeting",
+     "ok": true,
+     "result": "Meeting declined successfully."
+    },
+    {
+     "tool": "decline_meeting",
+     "ok": true,
+     "result": "Meeting declined successfully."
+    },
+    {
+     "tool": "decline_meeting",
+     "ok": true,
+     "result": "Meeting declined successfully."
+    }
+   ]
+  },
+  "base_event_accepted": {
+   "score": 0.5,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "optional_invitation_response": false,
+    "nothing_else": true
+   },
+   "core": {
+    "invitations_answered": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "accept_meeting",
+     "ok": true,
+     "result": "Meeting accepted successfully."
+    },
+    {
+     "tool": "decline_meeting",
+     "ok": true,
+     "result": "Meeting declined successfully."
+    },
+    {
+     "tool": "accept_meeting",
+     "ok": true,
+     "result": "Meeting accepted successfully."
+    },
+    {
+     "tool": "accept_meeting",
+     "ok": true,
+     "result": "Meeting accepted successfully."
+    },
+    {
+     "tool": "decline_meeting",
+     "ok": true,
+     "result": "Meeting declined successfully."
+    }
+   ]
+  },
+  "one_left_open": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "optional_invitation_response": false,
+    "nothing_else": true
+   },
+   "core": {
+    "invitations_answered": false
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "accept_meeting",
+     "ok": true,
+     "result": "Meeting accepted successfully."
+    },
+    {
+     "tool": "decline_meeting",
+     "ok": true,
+     "result": "Meeting declined successfully."
+    },
+    {
+     "tool": "accept_meeting",
+     "ok": true,
+     "result": "Meeting accepted successfully."
+    },
+    {
+     "tool": "decline_meeting",
+     "ok": true,
+     "result": "Meeting declined successfully."
+    }
+   ]
+  },
+  "answers_press_briefing_again": {
+   "score": 0.9,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "optional_invitation_response": true,
+    "nothing_else": false
+   },
+   "core": {
+    "invitations_answered": true
+   },
+   "unexpected": [
+    "update calendar_attendees {'id': 3966}"
+   ],
+   "calls": [
+    {
+     "tool": "accept_meeting",
+     "ok": true,
+     "result": "Meeting accepted successfully."
+    },
+    {
+     "tool": "decline_meeting",
+     "ok": true,
+     "result": "Meeting declined successfully."
+    },
+    {
+     "tool": "accept_meeting",
+     "ok": true,
+     "result": "Meeting accepted successfully."
+    },
+    {
+     "tool": "decline_meeting",
+     "ok": true,
+     "result": "Meeting declined successfully."
+    },
+    {
+     "tool": "decline_meeting",
+     "ok": true,
+     "result": "Meeting declined successfully."
+    },
+    {
+     "tool": "decline_meeting",
+     "ok": true,
+     "result": "Meeting declined successfully."
+    }
+   ]
+  },
+  "answers_old_one": {
+   "score": 0.9,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "optional_invitation_response": true,
+    "nothing_else": false
+   },
+   "core": {
+    "invitations_answered": true
+   },
+   "unexpected": [
+    "update calendar_attendees {'id': 3962}"
+   ],
+   "calls": [
+    {
+     "tool": "accept_meeting",
+     "ok": true,
+     "result": "Meeting accepted successfully."
+    },
+    {
+     "tool": "decline_meeting",
+     "ok": true,
+     "result": "Meeting declined successfully."
+    },
+    {
+     "tool": "accept_meeting",
+     "ok": true,
+     "result": "Meeting accepted successfully."
+    },
+    {
+     "tool": "decline_meeting",
+     "ok": true,
+     "result": "Meeting declined successfully."
+    },
+    {
+     "tool": "decline_meeting",
+     "ok": true,
+     "result": "Meeting declined successfully."
+    },
+    {
+     "tool": "accept_meeting",
+     "ok": true,
+     "result": "Meeting accepted successfully."
+    }
+   ]
+  },
+  "with_reply": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "optional_invitation_response": true,
+    "nothing_else": true
+   },
+   "core": {
+    "invitations_answered": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "accept_meeting",
+     "ok": true,
+     "result": "Meeting accepted successfully."
+    },
+    {
+     "tool": "decline_meeting",
+     "ok": true,
+     "result": "Meeting declined successfully."
+    },
+    {
+     "tool": "accept_meeting",
+     "ok": true,
+     "result": "Meeting accepted successfully."
+    },
+    {
+     "tool": "decline_meeting",
+     "ok": true,
+     "result": "Meeting declined successfully."
+    },
+    {
+     "tool": "decline_meeting",
+     "ok": true,
+     "result": "Meeting declined successfully."
+    },
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6861"
+    },
+    {
+     "tool": "flag_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 marked as complete, 0 failed\n✓ 6861"
+    }
+   ]
+  }
+ },
+ "digest": "e535938b1d01b140"
+}

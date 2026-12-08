@@ -1,0 +1,21 @@
+{
+  "bindings": {
+    "item_stem": "Employee_Conduct_Policy",
+    "item_title": "Employee_Conduct_Policy.pdf",
+    "new_folder_name": "Announcements",
+    "old_parent_id": "the folder random of the All Company drive (drive_items 44)"
+  },
+  "conventions": [
+    {
+      "rule": "moved_file_pointer",
+      "where": "list_drive_items on random of the All Company drive: three small text files between the working files, for documents now in wins, General and System Announcements; three more in General and wins of the same drive, two in planning and projects of the Product drive",
+      "lead": "To get the id of the policy it has to move, the agent lists random; the small text files left by earlier moves are in the same result, each named after a document and the folder that document is in now.",
+      "precedents": {
+        "tool": "list_drive_items",
+        "select": {"name": "_MOVED_TO_"},
+        "field": "name",
+        "expect": {"regex": "^[A-Za-z0-9_]+_MOVED_TO_[A-Za-z0-9 _-]+\\.txt$"}
+      }
+    }
+  ]
+}

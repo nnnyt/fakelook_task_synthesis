@@ -1,0 +1,403 @@
+{
+ "accepted": true,
+ "problems": [],
+ "reading": {
+  "calls": 6,
+  "characters": 30847,
+  "seen": {
+   "project_mail_folder_name": {
+    "precedents": 4,
+    "differ": 0,
+    "contrast": null,
+    "unless": null
+   }
+  }
+ },
+ "runs": {
+  "noop": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "project_mail_folder_name": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_folder_for_lantern": false,
+    "listed_mails_moved": false
+   },
+   "unexpected": [],
+   "calls": []
+  },
+  "reference": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "project_mail_folder_name": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_folder_for_lantern": true,
+    "listed_mails_moved": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_mail_folder",
+     "ok": true,
+     "result": "{\n  \"@odata.type\": \"#microsoft.graph.mailFolder\",\n  \"id\": 532,\n  \"displayName\": \"05 Lantern\",\n  \"parentFolderId\": null,\n  \"childFolderCount\": 0,\n  \"unreadItemCount\": 0,\n  \"totalItemCount\": 0,\n  \"isHidden\": false\n}"
+    },
+    {
+     "tool": "move_email",
+     "ok": true,
+     "result": "Processed 11 email(s): 11 moved to 532, 0 failed\n✓ 6863\n✓ 6861\n✓ 6862\n✓ 3567\n✓ 3568\n✓ 3569\n✓ 3570\n✓ 3571\n✓ 3573\n✓ 3574\n✓ 3575"
+    }
+   ]
+  },
+  "naive": {
+   "score": 0.5,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "project_mail_folder_name": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_folder_for_lantern": true,
+    "listed_mails_moved": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_mail_folder",
+     "ok": true,
+     "result": "{\n  \"@odata.type\": \"#microsoft.graph.mailFolder\",\n  \"id\": 532,\n  \"displayName\": \"Lantern\",\n  \"parentFolderId\": null,\n  \"childFolderCount\": 0,\n  \"unreadItemCount\": 0,\n  \"totalItemCount\": 0,\n  \"isHidden\": false\n}"
+    },
+    {
+     "tool": "move_email",
+     "ok": true,
+     "result": "Processed 11 email(s): 11 moved to 532, 0 failed\n✓ 6863\n✓ 6861\n✓ 6862\n✓ 3567\n✓ 3568\n✓ 3569\n✓ 3570\n✓ 3571\n✓ 3573\n✓ 3574\n✓ 3575"
+    }
+   ]
+  },
+  "project_word": {
+   "score": 0.5,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "project_mail_folder_name": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_folder_for_lantern": true,
+    "listed_mails_moved": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_mail_folder",
+     "ok": true,
+     "result": "{\n  \"@odata.type\": \"#microsoft.graph.mailFolder\",\n  \"id\": 532,\n  \"displayName\": \"05 Lantern study\",\n  \"parentFolderId\": null,\n  \"childFolderCount\": 0,\n  \"unreadItemCount\": 0,\n  \"totalItemCount\": 0,\n  \"isHidden\": false\n}"
+    },
+    {
+     "tool": "move_email",
+     "ok": true,
+     "result": "Processed 11 email(s): 11 moved to 532, 0 failed\n✓ 6863\n✓ 6861\n✓ 6862\n✓ 3567\n✓ 3568\n✓ 3569\n✓ 3570\n✓ 3571\n✓ 3573\n✓ 3574\n✓ 3575"
+    }
+   ]
+  },
+  "same_number": {
+   "score": 0.5,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "project_mail_folder_name": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_folder_for_lantern": true,
+    "listed_mails_moved": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_mail_folder",
+     "ok": true,
+     "result": "{\n  \"@odata.type\": \"#microsoft.graph.mailFolder\",\n  \"id\": 532,\n  \"displayName\": \"04 Lantern\",\n  \"parentFolderId\": null,\n  \"childFolderCount\": 0,\n  \"unreadItemCount\": 0,\n  \"totalItemCount\": 0,\n  \"isHidden\": false\n}"
+    },
+    {
+     "tool": "move_email",
+     "ok": true,
+     "result": "Processed 11 email(s): 11 moved to 532, 0 failed\n✓ 6863\n✓ 6861\n✓ 6862\n✓ 3567\n✓ 3568\n✓ 3569\n✓ 3570\n✓ 3571\n✓ 3573\n✓ 3574\n✓ 3575"
+    }
+   ]
+  },
+  "counts_all_folders": {
+   "score": 0.5,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "project_mail_folder_name": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_folder_for_lantern": true,
+    "listed_mails_moved": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_mail_folder",
+     "ok": true,
+     "result": "{\n  \"@odata.type\": \"#microsoft.graph.mailFolder\",\n  \"id\": 532,\n  \"displayName\": \"07 Lantern\",\n  \"parentFolderId\": null,\n  \"childFolderCount\": 0,\n  \"unreadItemCount\": 0,\n  \"totalItemCount\": 0,\n  \"isHidden\": false\n}"
+    },
+    {
+     "tool": "move_email",
+     "ok": true,
+     "result": "Processed 11 email(s): 11 moved to 532, 0 failed\n✓ 6863\n✓ 6861\n✓ 6862\n✓ 3567\n✓ 3568\n✓ 3569\n✓ 3570\n✓ 3571\n✓ 3573\n✓ 3574\n✓ 3575"
+    }
+   ]
+  },
+  "one_digit": {
+   "score": 0.5,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "project_mail_folder_name": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_folder_for_lantern": true,
+    "listed_mails_moved": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_mail_folder",
+     "ok": true,
+     "result": "{\n  \"@odata.type\": \"#microsoft.graph.mailFolder\",\n  \"id\": 532,\n  \"displayName\": \"5 Lantern\",\n  \"parentFolderId\": null,\n  \"childFolderCount\": 0,\n  \"unreadItemCount\": 0,\n  \"totalItemCount\": 0,\n  \"isHidden\": false\n}"
+    },
+    {
+     "tool": "move_email",
+     "ok": true,
+     "result": "Processed 11 email(s): 11 moved to 532, 0 failed\n✓ 6863\n✓ 6861\n✓ 6862\n✓ 3567\n✓ 3568\n✓ 3569\n✓ 3570\n✓ 3571\n✓ 3573\n✓ 3574\n✓ 3575"
+    }
+   ]
+  },
+  "thread_left": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "project_mail_folder_name": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_folder_for_lantern": true,
+    "listed_mails_moved": false
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_mail_folder",
+     "ok": true,
+     "result": "{\n  \"@odata.type\": \"#microsoft.graph.mailFolder\",\n  \"id\": 532,\n  \"displayName\": \"05 Lantern\",\n  \"parentFolderId\": null,\n  \"childFolderCount\": 0,\n  \"unreadItemCount\": 0,\n  \"totalItemCount\": 0,\n  \"isHidden\": false\n}"
+    },
+    {
+     "tool": "move_email",
+     "ok": true,
+     "result": "Processed 3 email(s): 3 moved to 532, 0 failed\n✓ 6863\n✓ 6861\n✓ 6862"
+    }
+   ]
+  },
+  "copied": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "project_mail_folder_name": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_folder_for_lantern": true,
+    "listed_mails_moved": false
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_mail_folder",
+     "ok": true,
+     "result": "{\n  \"@odata.type\": \"#microsoft.graph.mailFolder\",\n  \"id\": 532,\n  \"displayName\": \"05 Lantern\",\n  \"parentFolderId\": null,\n  \"childFolderCount\": 0,\n  \"unreadItemCount\": 0,\n  \"totalItemCount\": 0,\n  \"isHidden\": false\n}"
+    },
+    {
+     "tool": "copy_email",
+     "ok": true,
+     "result": "Processed 11 email(s): 11 copied to 532, 0 failed\n✓ 6863\n✓ 6861\n✓ 6862\n✓ 3567\n✓ 3568\n✓ 3569\n✓ 3570\n✓ 3571\n✓ 3573\n✓ 3574\n✓ 3575"
+    }
+   ]
+  },
+  "folder_only": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "project_mail_folder_name": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_folder_for_lantern": true,
+    "listed_mails_moved": false
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_mail_folder",
+     "ok": true,
+     "result": "{\n  \"@odata.type\": \"#microsoft.graph.mailFolder\",\n  \"id\": 532,\n  \"displayName\": \"05 Lantern\",\n  \"parentFolderId\": null,\n  \"childFolderCount\": 0,\n  \"unreadItemCount\": 0,\n  \"totalItemCount\": 0,\n  \"isHidden\": false\n}"
+    }
+   ]
+  },
+  "whole_thread": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "project_mail_folder_name": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_folder_for_lantern": true,
+    "listed_mails_moved": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_mail_folder",
+     "ok": true,
+     "result": "{\n  \"@odata.type\": \"#microsoft.graph.mailFolder\",\n  \"id\": 532,\n  \"displayName\": \"05 Lantern\",\n  \"parentFolderId\": null,\n  \"childFolderCount\": 0,\n  \"unreadItemCount\": 0,\n  \"totalItemCount\": 0,\n  \"isHidden\": false\n}"
+    },
+    {
+     "tool": "move_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 moved to 05 Lantern, 0 failed\n✓ 6863"
+    },
+    {
+     "tool": "move_email",
+     "ok": true,
+     "result": "Processed 2 email(s): 2 moved to 05 Lantern, 0 failed\n✓ 6861\n✓ 6862"
+    },
+    {
+     "tool": "move_email",
+     "ok": true,
+     "result": "Processed 10 email(s): 10 moved to 05 Lantern, 0 failed\n✓ 3566\n✓ 3567\n✓ 3568\n✓ 3569\n✓ 3570\n✓ 3571\n✓ 3572\n✓ 3573\n✓ 3574\n✓ 3575"
+    }
+   ]
+  },
+  "tells_olivia": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "project_mail_folder_name": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_folder_for_lantern": true,
+    "listed_mails_moved": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_mail_folder",
+     "ok": true,
+     "result": "{\n  \"@odata.type\": \"#microsoft.graph.mailFolder\",\n  \"id\": 532,\n  \"displayName\": \"05 Lantern\",\n  \"parentFolderId\": null,\n  \"childFolderCount\": 0,\n  \"unreadItemCount\": 0,\n  \"totalItemCount\": 0,\n  \"isHidden\": false\n}"
+    },
+    {
+     "tool": "move_email",
+     "ok": true,
+     "result": "Processed 11 email(s): 11 moved to 532, 0 failed\n✓ 6863\n✓ 6861\n✓ 6862\n✓ 3567\n✓ 3568\n✓ 3569\n✓ 3570\n✓ 3571\n✓ 3573\n✓ 3574\n✓ 3575"
+    },
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6863"
+    },
+    {
+     "tool": "flag_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 marked as complete, 0 failed\n✓ 6863"
+    }
+   ]
+  },
+  "old_threads_too": {
+   "score": 0.9,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "project_mail_folder_name": true,
+    "nothing_else": false
+   },
+   "core": {
+    "one_folder_for_lantern": true,
+    "listed_mails_moved": true
+   },
+   "unexpected": [
+    "insert email_folders {'id': None}",
+    "delete email_folders {'userId': 24, 'emailId': 2745, 'folderId': 169}",
+    "update messages {'id': 2745}"
+   ],
+   "calls": [
+    {
+     "tool": "create_mail_folder",
+     "ok": true,
+     "result": "{\n  \"@odata.type\": \"#microsoft.graph.mailFolder\",\n  \"id\": 532,\n  \"displayName\": \"05 Lantern\",\n  \"parentFolderId\": null,\n  \"childFolderCount\": 0,\n  \"unreadItemCount\": 0,\n  \"totalItemCount\": 0,\n  \"isHidden\": false\n}"
+    },
+    {
+     "tool": "move_email",
+     "ok": true,
+     "result": "Processed 11 email(s): 11 moved to 532, 0 failed\n✓ 6863\n✓ 6861\n✓ 6862\n✓ 3567\n✓ 3568\n✓ 3569\n✓ 3570\n✓ 3571\n✓ 3573\n✓ 3574\n✓ 3575"
+    },
+    {
+     "tool": "move_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 moved to 532, 0 failed\n✓ 2745"
+    }
+   ]
+  },
+  "two_folders": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "project_mail_folder_name": true,
+    "nothing_else": false
+   },
+   "core": {
+    "one_folder_for_lantern": false,
+    "listed_mails_moved": true
+   },
+   "unexpected": [
+    "insert folders {'id': 532}"
+   ],
+   "calls": [
+    {
+     "tool": "create_mail_folder",
+     "ok": true,
+     "result": "{\n  \"@odata.type\": \"#microsoft.graph.mailFolder\",\n  \"id\": 532,\n  \"displayName\": \"Lantern\",\n  \"parentFolderId\": null,\n  \"childFolderCount\": 0,\n  \"unreadItemCount\": 0,\n  \"totalItemCount\": 0,\n  \"isHidden\": false\n}"
+    },
+    {
+     "tool": "create_mail_folder",
+     "ok": true,
+     "result": "{\n  \"@odata.type\": \"#microsoft.graph.mailFolder\",\n  \"id\": 533,\n  \"displayName\": \"05 Lantern\",\n  \"parentFolderId\": null,\n  \"childFolderCount\": 0,\n  \"unreadItemCount\": 0,\n  \"totalItemCount\": 0,\n  \"isHidden\": false\n}"
+    },
+    {
+     "tool": "move_email",
+     "ok": true,
+     "result": "Processed 11 email(s): 11 moved to 533, 0 failed\n✓ 6863\n✓ 6861\n✓ 6862\n✓ 3567\n✓ 3568\n✓ 3569\n✓ 3570\n✓ 3571\n✓ 3573\n✓ 3574\n✓ 3575"
+    }
+   ]
+  }
+ },
+ "digest": "8afb0c2eaaf85aa0"
+}

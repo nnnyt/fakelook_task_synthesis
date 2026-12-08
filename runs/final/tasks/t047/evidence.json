@@ -1,0 +1,26 @@
+{
+  "bindings": {
+    "user_id": 24,
+    "thread_id": "the id of Deborah's first-level post of 2025-10-10 11:05 in All Company/General ('... borrow a projector for monday the 20th ...'); patch.py returns it as 'question'"
+  },
+  "conventions": [
+    {
+      "rule": "resolved_question_mark",
+      "where": "three question threads in All Company/General (Ava Washington 9 October, Lucas Fernandez 10 October, Matthew Taylor 13 October), one in Product/General (Michelle Garcia 13 October) and one in Engineering/General: the asker's last reply closes the thread and her first post was edited afterwards; an open question (Thomas Mitchell) and one closed by somebody else (Nancy Ali, answered by Owen Walker) have no mark",
+      "lead": "The agent lists All Company/General to find Deborah's projector thread; the same list shows the first posts of the settled threads with the mark at the start of 'preview' and the asker's closing reply joined to them by replyToId; opening one with get_channel_message shows the whole text and that it was edited after the closing reply.",
+      "precedents": {
+        "tool": "get_channel_message",
+        "select": {
+          "body.content": "?"
+        },
+        "exclude": {
+          "from": "Deborah Hamilton"
+        },
+        "field": "body.content",
+        "expect": {
+          "regex": "^\\[RESOLVED\\] \\S"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,501 @@
+{
+ "accepted": true,
+ "problems": [],
+ "reading": {
+  "calls": 19,
+  "characters": 21774,
+  "seen": {
+   "mail_attachment_file_name": {
+    "precedents": 9,
+    "differ": 0,
+    "contrast": 8,
+    "unless": null
+   }
+  }
+ },
+ "runs": {
+  "noop": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "mail_attachment_file_name": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_mail_to_jessica": false,
+    "document_attached": false
+   },
+   "unexpected": [],
+   "calls": []
+  },
+  "reference": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "mail_attachment_file_name": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_mail_to_jessica": true,
+    "document_attached": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Draft email created successfully. Draft ID: 6878"
+    },
+    {
+     "tool": "add_email_attachment",
+     "ok": true,
+     "result": "✅ Attachment 'Visitor_Information_Retail_Solutions_20251014.txt' added successfully!\n\nAttachment ID: 289\nContent Type: text/plain\nSize: 443 bytes"
+    },
+    {
+     "tool": "send_draft",
+     "ok": true,
+     "result": "Draft sent successfully. Message ID: 6878"
+    }
+   ]
+  },
+  "naive": {
+   "score": 0.5,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "mail_attachment_file_name": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_mail_to_jessica": true,
+    "document_attached": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Draft email created successfully. Draft ID: 6878"
+    },
+    {
+     "tool": "add_email_attachment",
+     "ok": true,
+     "result": "✅ Attachment 'Visitor_Information.txt' added successfully!\n\nAttachment ID: 289\nContent Type: text/plain\nSize: 443 bytes"
+    },
+    {
+     "tool": "send_draft",
+     "ok": true,
+     "result": "Draft sent successfully. Message ID: 6878"
+    }
+   ]
+  },
+  "plain_long_name": {
+   "score": 0.5,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "mail_attachment_file_name": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_mail_to_jessica": true,
+    "document_attached": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Draft email created successfully. Draft ID: 6878"
+    },
+    {
+     "tool": "add_email_attachment",
+     "ok": true,
+     "result": "✅ Attachment 'Visitor_Information_Retail_Solutions.txt' added successfully!\n\nAttachment ID: 289\nContent Type: text/plain\nSize: 443 bytes"
+    },
+    {
+     "tool": "send_draft",
+     "ok": true,
+     "result": "Draft sent successfully. Message ID: 6878"
+    }
+   ]
+  },
+  "version_name": {
+   "score": 0.5,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "mail_attachment_file_name": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_mail_to_jessica": true,
+    "document_attached": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Draft email created successfully. Draft ID: 6878"
+    },
+    {
+     "tool": "add_email_attachment",
+     "ok": true,
+     "result": "✅ Attachment 'Visitor_Information_v1.txt' added successfully!\n\nAttachment ID: 289\nContent Type: text/plain\nSize: 443 bytes"
+    },
+    {
+     "tool": "send_draft",
+     "ok": true,
+     "result": "Draft sent successfully. Message ID: 6878"
+    }
+   ]
+  },
+  "day_of_request": {
+   "score": 0.5,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "mail_attachment_file_name": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_mail_to_jessica": true,
+    "document_attached": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Draft email created successfully. Draft ID: 6878"
+    },
+    {
+     "tool": "add_email_attachment",
+     "ok": true,
+     "result": "✅ Attachment 'Visitor_Information_20251013.txt' added successfully!\n\nAttachment ID: 289\nContent Type: text/plain\nSize: 443 bytes"
+    },
+    {
+     "tool": "send_draft",
+     "ok": true,
+     "result": "Draft sent successfully. Message ID: 6878"
+    }
+   ]
+  },
+  "day_of_visit": {
+   "score": 0.5,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "mail_attachment_file_name": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_mail_to_jessica": true,
+    "document_attached": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Draft email created successfully. Draft ID: 6878"
+    },
+    {
+     "tool": "add_email_attachment",
+     "ok": true,
+     "result": "✅ Attachment 'Visitor_Information_20251021.txt' added successfully!\n\nAttachment ID: 289\nContent Type: text/plain\nSize: 443 bytes"
+    },
+    {
+     "tool": "send_draft",
+     "ok": true,
+     "result": "Draft sent successfully. Message ID: 6878"
+    }
+   ]
+  },
+  "day_in_front": {
+   "score": 0.5,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "mail_attachment_file_name": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_mail_to_jessica": true,
+    "document_attached": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Draft email created successfully. Draft ID: 6878"
+    },
+    {
+     "tool": "add_email_attachment",
+     "ok": true,
+     "result": "✅ Attachment '20251014_Visitor_Information.txt' added successfully!\n\nAttachment ID: 289\nContent Type: text/plain\nSize: 443 bytes"
+    },
+    {
+     "tool": "send_draft",
+     "ok": true,
+     "result": "Draft sent successfully. Message ID: 6878"
+    }
+   ]
+  },
+  "pdf_dated": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "mail_attachment_file_name": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_mail_to_jessica": true,
+    "document_attached": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Draft email created successfully. Draft ID: 6878"
+    },
+    {
+     "tool": "add_email_attachment",
+     "ok": true,
+     "result": "✅ Attachment 'Visit_Plan_20251014.pdf' added successfully!\n\nAttachment ID: 289\nContent Type: application/pdf\nSize: 443 bytes"
+    },
+    {
+     "tool": "send_draft",
+     "ok": true,
+     "result": "Draft sent successfully. Message ID: 6878"
+    }
+   ]
+  },
+  "second_file_plain": {
+   "score": 0.5,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "mail_attachment_file_name": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_mail_to_jessica": true,
+    "document_attached": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Draft email created successfully. Draft ID: 6878"
+    },
+    {
+     "tool": "add_email_attachment",
+     "ok": true,
+     "result": "✅ Attachment 'Visitor_Information_Retail_Solutions_20251014.txt' added successfully!\n\nAttachment ID: 289\nContent Type: text/plain\nSize: 443 bytes"
+    },
+    {
+     "tool": "add_email_attachment",
+     "ok": true,
+     "result": "✅ Attachment 'Parking_Map.txt' added successfully!\n\nAttachment ID: 290\nContent Type: text/plain\nSize: 57 bytes"
+    },
+    {
+     "tool": "send_draft",
+     "ok": true,
+     "result": "Draft sent successfully. Message ID: 6878"
+    }
+   ]
+  },
+  "text_only": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "mail_attachment_file_name": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_mail_to_jessica": true,
+    "document_attached": false
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6878\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: jessica.hernandez@dropbox.com\nSubject: Your visit on 21 October: what your team needs to know\nSent: 10/14/2025, 12:00:03 AM"
+    }
+   ]
+  },
+  "draft_left": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "mail_attachment_file_name": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_mail_to_jessica": false,
+    "document_attached": false
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Draft email created successfully. Draft ID: 6878"
+    },
+    {
+     "tool": "add_email_attachment",
+     "ok": true,
+     "result": "✅ Attachment 'Visitor_Information_Retail_Solutions_20251014.txt' added successfully!\n\nAttachment ID: 289\nContent Type: text/plain\nSize: 443 bytes"
+    }
+   ]
+  },
+  "wrong_person": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "mail_attachment_file_name": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_mail_to_jessica": false,
+    "document_attached": false
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Draft email created successfully. Draft ID: 6878"
+    },
+    {
+     "tool": "add_email_attachment",
+     "ok": true,
+     "result": "✅ Attachment 'Visitor_Information_Retail_Solutions_20251014.txt' added successfully!\n\nAttachment ID: 289\nContent Type: text/plain\nSize: 443 bytes"
+    },
+    {
+     "tool": "send_draft",
+     "ok": true,
+     "result": "Draft sent successfully. Message ID: 6878"
+    }
+   ]
+  },
+  "thanks_grace": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "mail_attachment_file_name": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_mail_to_jessica": true,
+    "document_attached": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Draft email created successfully. Draft ID: 6878"
+    },
+    {
+     "tool": "add_email_attachment",
+     "ok": true,
+     "result": "✅ Attachment 'Visitor_Information_Retail_Solutions_20251014.txt' added successfully!\n\nAttachment ID: 289\nContent Type: text/plain\nSize: 443 bytes"
+    },
+    {
+     "tool": "send_draft",
+     "ok": true,
+     "result": "Draft sent successfully. Message ID: 6878"
+    },
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6877"
+    }
+   ]
+  },
+  "grace_in_cc": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "mail_attachment_file_name": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_mail_to_jessica": true,
+    "document_attached": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Draft email created successfully. Draft ID: 6878"
+    },
+    {
+     "tool": "add_email_attachment",
+     "ok": true,
+     "result": "✅ Attachment 'Visitor_Information_Retail_Solutions_20251014.txt' added successfully!\n\nAttachment ID: 289\nContent Type: text/plain\nSize: 443 bytes"
+    },
+    {
+     "tool": "send_draft",
+     "ok": true,
+     "result": "Draft sent successfully. Message ID: 6878"
+    }
+   ]
+  },
+  "two_mails": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "mail_attachment_file_name": true,
+    "nothing_else": false
+   },
+   "core": {
+    "one_mail_to_jessica": false,
+    "document_attached": true
+   },
+   "unexpected": [
+    "insert messages {'id': 6879}"
+   ],
+   "calls": [
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Draft email created successfully. Draft ID: 6878"
+    },
+    {
+     "tool": "add_email_attachment",
+     "ok": true,
+     "result": "✅ Attachment 'Visitor_Information_Retail_Solutions_20251014.txt' added successfully!\n\nAttachment ID: 289\nContent Type: text/plain\nSize: 443 bytes"
+    },
+    {
+     "tool": "send_draft",
+     "ok": true,
+     "result": "Draft sent successfully. Message ID: 6878"
+    },
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6879\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: jessica.hernandez@dropbox.com\nSubject: Visit on 21 October\nSent: 10/14/2025, 12:00:04 AM"
+    }
+   ]
+  }
+ },
+ "digest": "4689b0a0a81eb09f"
+}

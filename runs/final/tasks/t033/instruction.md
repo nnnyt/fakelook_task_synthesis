@@ -1,0 +1,1 @@
+Lucas's mail from last night has three things he needs from me before Wednesday's exec review; please take care of all of them, the usual way. My status for this week: finished the onboarding A/B test readout, next up are the acceptance criteria for feature Y, and I'm blocked on the analytics team's API specs.

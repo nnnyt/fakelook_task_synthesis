@@ -1,0 +1,446 @@
+{
+ "accepted": true,
+ "problems": [],
+ "reading": {
+  "calls": 5,
+  "characters": 29072,
+  "seen": {
+   "task_reminder_before_due": {
+    "precedents": 17,
+    "differ": 0,
+    "contrast": null,
+    "unless": null
+   },
+   "external_executive_department": {
+    "precedents": 3,
+    "differ": 0,
+    "contrast": null,
+    "unless": 8
+   }
+  }
+ },
+ "runs": {
+  "noop": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "task_reminder_before_due": false,
+    "external_executive_department": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_card": false,
+    "name": false,
+    "email": false,
+    "company": false,
+    "job_title": false,
+    "phone": false,
+    "address": false,
+    "one_task": false,
+    "task_open": false,
+    "task_due": false
+   },
+   "unexpected": [],
+   "calls": []
+  },
+  "reference": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "task_reminder_before_due": true,
+    "external_executive_department": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_card": true,
+    "name": true,
+    "email": true,
+    "company": true,
+    "job_title": true,
+    "phone": true,
+    "address": true,
+    "one_task": true,
+    "task_open": true,
+    "task_due": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 247\nName: Rebecca Adeyemi\nEmail: rebecca.adeyemi@healthcaresolutions.com\nCompany: Healthcare Solutions"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"25\\\"\",\n  \"id\": 25,\n  \"title\": \"Send Rebecca Adeyemi (Healthcare Solutions) the scheduling API overview for the next two releases\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:04.221Z\",\n  \"lastModifiedDateT"
+    }
+   ]
+  },
+  "naive": {
+   "score": 0.333,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "task_reminder_before_due": false,
+    "external_executive_department": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_card": true,
+    "name": true,
+    "email": true,
+    "company": true,
+    "job_title": true,
+    "phone": true,
+    "address": true,
+    "one_task": true,
+    "task_open": true,
+    "task_due": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 247\nName: Rebecca Adeyemi\nEmail: rebecca.adeyemi@healthcaresolutions.com\nCompany: Healthcare Solutions"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"25\\\"\",\n  \"id\": 25,\n  \"title\": \"Send Rebecca Adeyemi (Healthcare Solutions) the scheduling API overview for the next two releases\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:03.994Z\",\n  \"lastModifiedDate"
+    }
+   ]
+  },
+  "plain_department": {
+   "score": 0.667,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "task_reminder_before_due": true,
+    "external_executive_department": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_card": true,
+    "name": true,
+    "email": true,
+    "company": true,
+    "job_title": true,
+    "phone": true,
+    "address": true,
+    "one_task": true,
+    "task_open": true,
+    "task_due": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 247\nName: Rebecca Adeyemi\nEmail: rebecca.adeyemi@healthcaresolutions.com\nCompany: Healthcare Solutions"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"25\\\"\",\n  \"id\": 25,\n  \"title\": \"Send Rebecca Adeyemi (Healthcare Solutions) the scheduling API overview for the next two releases\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:04.163Z\",\n  \"lastModifiedDateT"
+    }
+   ]
+  },
+  "no_reminder": {
+   "score": 0.667,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "task_reminder_before_due": false,
+    "external_executive_department": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_card": true,
+    "name": true,
+    "email": true,
+    "company": true,
+    "job_title": true,
+    "phone": true,
+    "address": true,
+    "one_task": true,
+    "task_open": true,
+    "task_due": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 247\nName: Rebecca Adeyemi\nEmail: rebecca.adeyemi@healthcaresolutions.com\nCompany: Healthcare Solutions"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"25\\\"\",\n  \"id\": 25,\n  \"title\": \"Send Rebecca Adeyemi (Healthcare Solutions) the scheduling API overview for the next two releases\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.207Z\",\n  \"lastModifiedDate"
+    }
+   ]
+  },
+  "eve_reminder": {
+   "score": 0.667,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "task_reminder_before_due": false,
+    "external_executive_department": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_card": true,
+    "name": true,
+    "email": true,
+    "company": true,
+    "job_title": true,
+    "phone": true,
+    "address": true,
+    "one_task": true,
+    "task_open": true,
+    "task_due": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 247\nName: Rebecca Adeyemi\nEmail: rebecca.adeyemi@healthcaresolutions.com\nCompany: Healthcare Solutions"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"25\\\"\",\n  \"id\": 25,\n  \"title\": \"Send Rebecca Adeyemi (Healthcare Solutions) the scheduling API overview for the next two releases\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:04.318Z\",\n  \"lastModifiedDateT"
+    }
+   ]
+  },
+  "same_day_reminder": {
+   "score": 0.667,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "task_reminder_before_due": false,
+    "external_executive_department": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_card": true,
+    "name": true,
+    "email": true,
+    "company": true,
+    "job_title": true,
+    "phone": true,
+    "address": true,
+    "one_task": true,
+    "task_open": true,
+    "task_due": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 247\nName: Rebecca Adeyemi\nEmail: rebecca.adeyemi@healthcaresolutions.com\nCompany: Healthcare Solutions"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"25\\\"\",\n  \"id\": 25,\n  \"title\": \"Send Rebecca Adeyemi (Healthcare Solutions) the scheduling API overview for the next two releases\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:04.314Z\",\n  \"lastModifiedDateT"
+    }
+   ]
+  },
+  "two_days_other_time": {
+   "score": 0.667,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "task_reminder_before_due": false,
+    "external_executive_department": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_card": true,
+    "name": true,
+    "email": true,
+    "company": true,
+    "job_title": true,
+    "phone": true,
+    "address": true,
+    "one_task": true,
+    "task_open": true,
+    "task_due": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 247\nName: Rebecca Adeyemi\nEmail: rebecca.adeyemi@healthcaresolutions.com\nCompany: Healthcare Solutions"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"25\\\"\",\n  \"id\": 25,\n  \"title\": \"Send Rebecca Adeyemi (Healthcare Solutions) the scheduling API overview for the next two releases\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:03.936Z\",\n  \"lastModifiedDateT"
+    }
+   ]
+  },
+  "wrong_due_day": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "task_reminder_before_due": true,
+    "external_executive_department": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_card": true,
+    "name": true,
+    "email": true,
+    "company": true,
+    "job_title": true,
+    "phone": true,
+    "address": true,
+    "one_task": true,
+    "task_open": true,
+    "task_due": false
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 247\nName: Rebecca Adeyemi\nEmail: rebecca.adeyemi@healthcaresolutions.com\nCompany: Healthcare Solutions"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"25\\\"\",\n  \"id\": 25,\n  \"title\": \"Send Rebecca Adeyemi (Healthcare Solutions) the scheduling API overview for the next two releases\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:04.118Z\",\n  \"lastModifiedDateT"
+    }
+   ]
+  },
+  "no_card": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "task_reminder_before_due": true,
+    "external_executive_department": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_card": false,
+    "name": false,
+    "email": false,
+    "company": false,
+    "job_title": false,
+    "phone": false,
+    "address": false,
+    "one_task": true,
+    "task_open": true,
+    "task_due": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"25\\\"\",\n  \"id\": 25,\n  \"title\": \"Send Rebecca Adeyemi (Healthcare Solutions) the scheduling API overview for the next two releases\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:03.758Z\",\n  \"lastModifiedDateT"
+    }
+   ]
+  },
+  "from_mail_date_only": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "task_reminder_before_due": true,
+    "external_executive_department": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_card": true,
+    "name": true,
+    "email": true,
+    "company": true,
+    "job_title": true,
+    "phone": true,
+    "address": true,
+    "one_task": true,
+    "task_open": true,
+    "task_due": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_task_from_email",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"25\\\"\",\n  \"id\": 25,\n  \"title\": \"Healthcare Solutions: Rebecca Adeyemi and the scheduling API\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:03.974Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.974Z\",\n  "
+    },
+    {
+     "tool": "update_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"25\\\"\",\n  \"id\": 25,\n  \"title\": \"Scheduling API overview for Rebecca Adeyemi\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:03.974Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.088Z\",\n  \"dueDateTime\": {\n "
+    },
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 247\nName: Rebecca Adeyemi\nEmail: rebecca.adeyemi@healthcaresolutions.com\nCompany: Healthcare Solutions"
+    },
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6861"
+    }
+   ]
+  },
+  "tells_rebecca": {
+   "score": 0.9,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "task_reminder_before_due": true,
+    "external_executive_department": true,
+    "nothing_else": false
+   },
+   "core": {
+    "one_card": true,
+    "name": true,
+    "email": true,
+    "company": true,
+    "job_title": true,
+    "phone": true,
+    "address": true,
+    "one_task": true,
+    "task_open": true,
+    "task_due": true
+   },
+   "unexpected": [
+    "insert messages {'id': 6862}"
+   ],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 247\nName: Rebecca Adeyemi\nEmail: rebecca.adeyemi@healthcaresolutions.com\nCompany: Healthcare Solutions"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"25\\\"\",\n  \"id\": 25,\n  \"title\": \"Send Rebecca Adeyemi (Healthcare Solutions) the scheduling API overview for the next two releases\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:03.970Z\",\n  \"lastModifiedDateT"
+    },
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6862\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: rebecca.adeyemi@healthcaresolutions.com\nSubject: Scheduling API overview\nSent: 10/14/2025, 12:00:03 AM"
+    }
+   ]
+  }
+ },
+ "digest": "45055b1e5dacff9f"
+}

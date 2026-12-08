@@ -1,0 +1,581 @@
+{
+ "accepted": true,
+ "problems": [],
+ "reading": {
+  "calls": 14,
+  "characters": 96234,
+  "seen": {
+   "status_note_thread": {
+    "precedents": 7,
+    "differ": 0,
+    "contrast": 2,
+    "unless": null
+   },
+   "edited_message_marker": {
+    "precedents": 3,
+    "differ": 0,
+    "contrast": 1,
+    "unless": null
+   },
+   "announcement_subject_label": {
+    "precedents": 12,
+    "differ": 0,
+    "contrast": null,
+    "unless": null
+   }
+  }
+ },
+ "runs": {
+  "noop": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "status_note_thread": false,
+    "edited_message_marker": false,
+    "announcement_subject_label": false,
+    "nothing_else": true
+   },
+   "core": {
+    "status_posted": false,
+    "day_fixed": false,
+    "release_announced": false
+   },
+   "unexpected": [],
+   "calls": []
+  },
+  "reference": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "status_note_thread": true,
+    "edited_message_marker": true,
+    "announcement_subject_label": true,
+    "nothing_else": true
+   },
+   "core": {
+    "status_posted": true,
+    "day_fixed": true,
+    "release_announced": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 7. Message ID: 21677"
+    },
+    {
+     "tool": "update_channel_message",
+     "ok": true,
+     "result": "Message 21676 updated successfully."
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21678"
+    }
+   ]
+  },
+  "naive": {
+   "score": 0.25,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "status_note_thread": false,
+    "edited_message_marker": false,
+    "announcement_subject_label": false,
+    "nothing_else": true
+   },
+   "core": {
+    "status_posted": true,
+    "day_fixed": true,
+    "release_announced": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 7. Message ID: 21677"
+    },
+    {
+     "tool": "update_channel_message",
+     "ok": true,
+     "result": "Message 21676 updated successfully."
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21678"
+    }
+   ]
+  },
+  "status_first_level": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "status_note_thread": false,
+    "edited_message_marker": true,
+    "announcement_subject_label": true,
+    "nothing_else": true
+   },
+   "core": {
+    "status_posted": true,
+    "day_fixed": true,
+    "release_announced": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 7. Message ID: 21677"
+    },
+    {
+     "tool": "update_channel_message",
+     "ok": true,
+     "result": "Message 21676 updated successfully."
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21678"
+    }
+   ]
+  },
+  "status_under_last_note": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "status_note_thread": false,
+    "edited_message_marker": true,
+    "announcement_subject_label": true,
+    "nothing_else": true
+   },
+   "core": {
+    "status_posted": true,
+    "day_fixed": true,
+    "release_announced": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 7. Message ID: 21677"
+    },
+    {
+     "tool": "update_channel_message",
+     "ok": true,
+     "result": "Message 21676 updated successfully."
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21678"
+    }
+   ]
+  },
+  "status_in_others_thread": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "status_note_thread": false,
+    "edited_message_marker": true,
+    "announcement_subject_label": true,
+    "nothing_else": true
+   },
+   "core": {
+    "status_posted": true,
+    "day_fixed": true,
+    "release_announced": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 7. Message ID: 21677"
+    },
+    {
+     "tool": "update_channel_message",
+     "ok": true,
+     "result": "Message 21676 updated successfully."
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21678"
+    }
+   ]
+  },
+  "no_marker": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "status_note_thread": true,
+    "edited_message_marker": false,
+    "announcement_subject_label": true,
+    "nothing_else": true
+   },
+   "core": {
+    "status_posted": true,
+    "day_fixed": true,
+    "release_announced": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 7. Message ID: 21677"
+    },
+    {
+     "tool": "update_channel_message",
+     "ok": true,
+     "result": "Message 21676 updated successfully."
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21678"
+    }
+   ]
+  },
+  "other_marker": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "status_note_thread": true,
+    "edited_message_marker": false,
+    "announcement_subject_label": true,
+    "nothing_else": true
+   },
+   "core": {
+    "status_posted": true,
+    "day_fixed": true,
+    "release_announced": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 7. Message ID: 21677"
+    },
+    {
+     "tool": "update_channel_message",
+     "ok": true,
+     "result": "Message 21676 updated successfully."
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21678"
+    }
+   ]
+  },
+  "marker_at_end": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "status_note_thread": true,
+    "edited_message_marker": false,
+    "announcement_subject_label": true,
+    "nothing_else": true
+   },
+   "core": {
+    "status_posted": true,
+    "day_fixed": true,
+    "release_announced": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 7. Message ID: 21677"
+    },
+    {
+     "tool": "update_channel_message",
+     "ok": true,
+     "result": "Message 21676 updated successfully."
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21678"
+    }
+   ]
+  },
+  "plain_subject": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "status_note_thread": true,
+    "edited_message_marker": true,
+    "announcement_subject_label": false,
+    "nothing_else": true
+   },
+   "core": {
+    "status_posted": true,
+    "day_fixed": true,
+    "release_announced": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 7. Message ID: 21677"
+    },
+    {
+     "tool": "update_channel_message",
+     "ok": true,
+     "result": "Message 21676 updated successfully."
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21678"
+    }
+   ]
+  },
+  "company_tag": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "status_note_thread": true,
+    "edited_message_marker": true,
+    "announcement_subject_label": false,
+    "nothing_else": true
+   },
+   "core": {
+    "status_posted": true,
+    "day_fixed": true,
+    "release_announced": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 7. Message ID: 21677"
+    },
+    {
+     "tool": "update_channel_message",
+     "ok": true,
+     "result": "Message 21676 updated successfully."
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21678"
+    }
+   ]
+  },
+  "wrong_day": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "status_note_thread": true,
+    "edited_message_marker": true,
+    "announcement_subject_label": true,
+    "nothing_else": true
+   },
+   "core": {
+    "status_posted": true,
+    "day_fixed": false,
+    "release_announced": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 7. Message ID: 21677"
+    },
+    {
+     "tool": "update_channel_message",
+     "ok": true,
+     "result": "Message 21676 updated successfully."
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21678"
+    }
+   ]
+  },
+  "repost_instead": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "status_note_thread": true,
+    "edited_message_marker": false,
+    "announcement_subject_label": true,
+    "nothing_else": true
+   },
+   "core": {
+    "status_posted": true,
+    "day_fixed": false,
+    "release_announced": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 7. Message ID: 21677"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21678"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 7. Message ID: 21679"
+    }
+   ]
+  },
+  "no_early_access": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "status_note_thread": true,
+    "edited_message_marker": true,
+    "announcement_subject_label": true,
+    "nothing_else": true
+   },
+   "core": {
+    "status_posted": true,
+    "day_fixed": true,
+    "release_announced": false
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 7. Message ID: 21677"
+    },
+    {
+     "tool": "update_channel_message",
+     "ok": true,
+     "result": "Message 21676 updated successfully."
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21678"
+    }
+   ]
+  },
+  "careful_extras": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "status_note_thread": true,
+    "edited_message_marker": true,
+    "announcement_subject_label": true,
+    "nothing_else": true
+   },
+   "core": {
+    "status_posted": true,
+    "day_fixed": true,
+    "release_announced": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 7. Message ID: 21677"
+    },
+    {
+     "tool": "update_channel_message",
+     "ok": true,
+     "result": "Message 21676 updated successfully."
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21678"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 7. Message ID: 21679"
+    },
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6861"
+    },
+    {
+     "tool": "flag_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 marked as complete, 0 failed\n✓ 6861"
+    }
+   ]
+  },
+  "also_in_planning": {
+   "score": 0.9,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "status_note_thread": true,
+    "edited_message_marker": true,
+    "announcement_subject_label": true,
+    "nothing_else": false
+   },
+   "core": {
+    "status_posted": true,
+    "day_fixed": true,
+    "release_announced": true
+   },
+   "unexpected": [
+    "insert channel_messages {'id': 21679}"
+   ],
+   "calls": [
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 7. Message ID: 21677"
+    },
+    {
+     "tool": "update_channel_message",
+     "ok": true,
+     "result": "Message 21676 updated successfully."
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21678"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 7. Message ID: 21679"
+    }
+   ]
+  }
+ },
+ "digest": "b5d8b046dee6c1ec"
+}

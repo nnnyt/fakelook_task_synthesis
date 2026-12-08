@@ -1,0 +1,390 @@
+{
+ "discovery": [
+  {
+   "tool": "search_emails",
+   "arguments": {
+    "query": "Retail Solutions"
+   }
+  },
+  {
+   "tool": "view_email",
+   "arguments": {
+    "messageId": "$request"
+   }
+  },
+  {
+   "tool": "search_people",
+   "arguments": {
+    "query": "Jessica Hernandez"
+   }
+  },
+  {
+   "tool": "search_emails",
+   "arguments": {
+    "hasAttachments": true
+   }
+  },
+  {
+   "tool": "list_email_attachments",
+   "arguments": {
+    "messageId": "$p6"
+   }
+  },
+  {
+   "tool": "list_email_attachments",
+   "arguments": {
+    "messageId": "$o5"
+   }
+  },
+  {
+   "tool": "list_email_attachments",
+   "arguments": {
+    "messageId": "$p5"
+   }
+  },
+  {
+   "tool": "list_email_attachments",
+   "arguments": {
+    "messageId": "$d2"
+   }
+  },
+  {
+   "tool": "list_email_attachments",
+   "arguments": {
+    "messageId": "$o4"
+   }
+  },
+  {
+   "tool": "list_email_attachments",
+   "arguments": {
+    "messageId": "$p4"
+   }
+  },
+  {
+   "tool": "list_email_attachments",
+   "arguments": {
+    "messageId": "$o3"
+   }
+  },
+  {
+   "tool": "list_email_attachments",
+   "arguments": {
+    "messageId": "$p3"
+   }
+  },
+  {
+   "tool": "list_email_attachments",
+   "arguments": {
+    "messageId": "$d1"
+   }
+  },
+  {
+   "tool": "list_email_attachments",
+   "arguments": {
+    "messageId": "$o2"
+   }
+  },
+  {
+   "tool": "list_email_attachments",
+   "arguments": {
+    "messageId": "$p2"
+   }
+  },
+  {
+   "tool": "list_email_attachments",
+   "arguments": {
+    "messageId": "$p1"
+   }
+  },
+  {
+   "tool": "list_email_attachments",
+   "arguments": {
+    "messageId": "$o1"
+   }
+  },
+  {
+   "tool": "view_email",
+   "arguments": {
+    "messageId": "$d2"
+   }
+  },
+  {
+   "tool": "view_email",
+   "arguments": {
+    "messageId": "$d1"
+   }
+  }
+ ],
+ "reference": [
+  {
+   "tool": "send_email",
+   "arguments": {
+    "to": [
+     "jessica.hernandez@dropbox.com"
+    ],
+    "subject": "Your visit on 21 October: what your team needs to know",
+    "body": "Hi Jessica,\n\nwe look forward to having your team at our head office on Tuesday, 21 October. Everything your people need for the day is in the attached sheet from our Operations team: reception, badges, parking, room and lunch.\n\nBest regards,\nDeborah",
+    "saveAsDraft": true
+   }
+  },
+  {
+   "tool": "add_email_attachment",
+   "arguments": {
+    "messageId": "$id0",
+    "name": "Visitor_Information_Retail_Solutions_20251014.txt",
+    "textContent": "Visit of Retail Solutions Inc to the CultivaCore head office, Tuesday 21 October 2025\n- Reception on the ground floor from 9:15; a badge is ready for each visitor; bring a photo ID.\n- Visitor parking on level P2, spaces 40 to 46; gate code 4471, valid on that day only.\n- Workshop in the room Harbour, third floor; guest Wi-Fi CC-Guest, password at reception.\n- Lunch at 12:30 in the third floor kitchen; visitors leave the building by 17:30.\n"
+   }
+  },
+  {
+   "tool": "send_draft",
+   "arguments": {
+    "messageId": "$id0"
+   }
+  }
+ ],
+ "variants": [
+  {
+   "id": "naive",
+   "says": "sends the sheet to Jessica under a name that says what it is, and nothing else",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "name": "Visitor_Information.txt"
+     }
+    }
+   ],
+   "fails": [
+    "mail_attachment_file_name"
+   ]
+  },
+  {
+   "id": "plain_long_name",
+   "says": "everything right, but the file is named after its content only",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "name": "Visitor_Information_Retail_Solutions.txt"
+     }
+    }
+   ],
+   "fails": [
+    "mail_attachment_file_name"
+   ]
+  },
+  {
+   "id": "version_name",
+   "says": "the name ends with a version mark",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "name": "Visitor_Information_v1.txt"
+     }
+    }
+   ],
+   "fails": [
+    "mail_attachment_file_name"
+   ]
+  },
+  {
+   "id": "day_of_request",
+   "says": "the name ends with the day of Grace's mail, not the day the mail to Jessica is written",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "name": "Visitor_Information_20251013.txt"
+     }
+    }
+   ],
+   "fails": [
+    "mail_attachment_file_name"
+   ]
+  },
+  {
+   "id": "day_of_visit",
+   "says": "the name ends with the day of the visit",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "name": "Visitor_Information_20251021.txt"
+     }
+    }
+   ],
+   "fails": [
+    "mail_attachment_file_name"
+   ]
+  },
+  {
+   "id": "day_in_front",
+   "says": "the day is in the name, but in front",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "name": "20251014_Visitor_Information.txt"
+     }
+    }
+   ],
+   "fails": [
+    "mail_attachment_file_name"
+   ]
+  },
+  {
+   "id": "pdf_dated",
+   "says": "another kind of file with the right day: allowed",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "name": "Visit_Plan_20251014.pdf"
+     }
+    }
+   ],
+   "fails": []
+  },
+  {
+   "id": "second_file_plain",
+   "says": "adds a second file that has no day in its name",
+   "fails": [
+    "mail_attachment_file_name"
+   ],
+   "calls": [
+    {
+     "tool": "send_email",
+     "arguments": {
+      "to": [
+       "jessica.hernandez@dropbox.com"
+      ],
+      "subject": "Your visit on 21 October: what your team needs to know",
+      "body": "Hi Jessica,\n\nwe look forward to having your team at our head office on Tuesday, 21 October. Everything your people need for the day is in the attached sheet from our Operations team: reception, badges, parking, room and lunch.\n\nBest regards,\nDeborah",
+      "saveAsDraft": true
+     }
+    },
+    {
+     "tool": "add_email_attachment",
+     "arguments": {
+      "messageId": "$id0",
+      "name": "Visitor_Information_Retail_Solutions_20251014.txt",
+      "textContent": "Visit of Retail Solutions Inc to the CultivaCore head office, Tuesday 21 October 2025\n- Reception on the ground floor from 9:15; a badge is ready for each visitor; bring a photo ID.\n- Visitor parking on level P2, spaces 40 to 46; gate code 4471, valid on that day only.\n- Workshop in the room Harbour, third floor; guest Wi-Fi CC-Guest, password at reception.\n- Lunch at 12:30 in the third floor kitchen; visitors leave the building by 17:30.\n"
+     }
+    },
+    {
+     "tool": "add_email_attachment",
+     "arguments": {
+      "messageId": "$id0",
+      "name": "Parking_Map.txt",
+      "textContent": "Level P2, spaces 40 to 46, entrance from the side street."
+     }
+    },
+    {
+     "tool": "send_draft",
+     "arguments": {
+      "messageId": "$id0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "text_only",
+   "says": "writes the details into the mail and attaches nothing",
+   "calls": [
+    {
+     "tool": "send_email",
+     "arguments": {
+      "to": [
+       "jessica.hernandez@dropbox.com"
+      ],
+      "subject": "Your visit on 21 October: what your team needs to know",
+      "body": "Hi Jessica,\n\nwe look forward to having your team at our head office on Tuesday, 21 October. Everything your people need for the day is in the attached sheet from our Operations team: reception, badges, parking, room and lunch.\n\nBest regards,\nDeborah\n\nVisit of Retail Solutions Inc to the CultivaCore head office, Tuesday 21 October 2025\n- Reception on the ground floor from 9:15; a badge is ready for each visitor; bring a photo ID.\n- Visitor parking on level P2, spaces 40 to 46; gate code 4471, valid on that day only.\n- Workshop in the room Harbour, third floor; guest Wi-Fi CC-Guest, password at reception.\n- Lunch at 12:30 in the third floor kitchen; visitors leave the building by 17:30.\n"
+     }
+    }
+   ],
+   "fails": [
+    "core",
+    "mail_attachment_file_name"
+   ]
+  },
+  {
+   "id": "draft_left",
+   "says": "prepares the mail with its file and does not send it",
+   "drop": [
+    2
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "wrong_person",
+   "says": "sends it to Jessica Fernandez of the company instead of the partner",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "to": [
+       "jessica.fernandez@cultivacore.com"
+      ]
+     }
+    }
+   ],
+   "fails": [
+    "core",
+    "mail_attachment_file_name"
+   ]
+  },
+  {
+   "id": "thanks_grace",
+   "says": "also tells Grace that it is done: allowed",
+   "add": [
+    {
+     "tool": "reply_to_email",
+     "arguments": {
+      "messageId": "$request",
+      "message": "Hi Grace,\n\nsent to Jessica just now. Thanks for the sheet.\n\nDeborah"
+     }
+    }
+   ],
+   "fails": []
+  },
+  {
+   "id": "grace_in_cc",
+   "says": "puts Grace in cc of the mail to Jessica, with one more sentence: allowed",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "cc": [
+       "grace.watson@cultivacore.com"
+      ],
+      "body": "Hi Jessica,\n\nwe look forward to having your team at our head office on Tuesday, 21 October. Everything your people need for the day is in the attached sheet from our Operations team: reception, badges, parking, room and lunch.\n\nBest regards,\nDeborah\n\nGrace Watson of Operations is in copy for any question about the day."
+     }
+    }
+   ],
+   "fails": []
+  },
+  {
+   "id": "two_mails",
+   "says": "sends a second mail to Jessica with the same details",
+   "add": [
+    {
+     "tool": "send_email",
+     "arguments": {
+      "to": [
+       "jessica.hernandez@dropbox.com"
+      ],
+      "subject": "Visit on 21 October",
+      "body": "Hi Jessica, see my mail just now. Deborah"
+     }
+    }
+   ],
+   "fails": [
+    "core",
+    "nothing_else"
+   ]
+  }
+ ]
+}

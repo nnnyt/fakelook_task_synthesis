@@ -1,0 +1,12 @@
+# t047
+
+- **Situation**: Deborah asked in All Company/General (10 October) where to borrow a projector for her Q4 roadmap planning on Monday 20 October. Daniel Hall (Operations) mailed on 13 October that he holds two loaners, the Epson (free until 14:00) and the BenQ (free from 13:00), and asks her to say in her thread which one fits her session; she asks to take the right one and close the thread.
+- **Anchors**: calendar event 635 "Strategic Roadmap Planning for Q4 2025" (20 October 13:45-15:00, calendar 1) makes the BenQ the only right projector. Channel 32 (All Company/General, team 9), with base question threads that their askers never closed (7729, 11852, ...): no mark, consistent with the convention.
+- **Correct state**: Deborah's question (patch id `question`) is not deleted, has a new reply of hers in its thread that names the BenQ, and its text now begins "[RESOLVED] " (edited). Allowed besides: more replies in her thread, a mail to Daniel, tidying his mail.
+- **History**: `resolved_question_mark` (process, company): all added, none changed. 3 settled threads in All Company/General (Ava Washington 9 Oct, Lucas Fernandez 10/13 Oct, Matthew Taylor 13 Oct), 1 in Product/General (Michelle Garcia), 1 in Engineering/General (not reachable). Each: first post marked with lastModifiedDateTime after the asker's closing reply. Contrast in the same list: an open question (Thomas Mitchell) and a thread settled by somebody else (Nancy Ali / Owen Walker), both unmarked. Lead: the marked first posts and the closing replies are in the same listing of General that the agent reads to find her thread (mark visible at the start of `preview`, replies joined by replyToId); get_channel_message shows the edit time.
+- **Solver's view**: instruction names Daniel's mail (search "projector") and the channel; the mail sends the agent to its calendar of 20 October; listing General (newest 50) shows her thread and all three marked threads. Discovery: 10 calls, about 25,500 characters.
+- **Doubts**:
+  - `benq_taken` looks for the word "BenQ" in a reply in her thread; a reply that names the projector only by its time ("the one free from 13:00") fails the core.
+  - A reply that names both projectors ("BenQ, not the Epson") passes; one that names only the Epson fails.
+  - The grader checks only that the question starts with "[RESOLVED] " (the spec's check), not that the rest of the old text is unchanged.
+  - The mail asks Deborah to "say in your thread which one you are taking", which leads to the reply but says nothing of the first post.

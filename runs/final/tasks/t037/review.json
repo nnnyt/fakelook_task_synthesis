@@ -1,0 +1,31 @@
+{
+  "verdict": "reject",
+  "reason": "One of the five invitations the grader requires (base event 618, a customer-support-portal feedback session that Caleb organizes, with Engineering and Product attendees) is not a launch-week session under a plain reading of the request and Joseph's mail, so an attempt that answers every launch session correctly and leaves 618 alone fails both the core check and the convention leaf.",
+  "findings": [
+    {"question": 3, "about": "invitations_answered (event 618)",
+     "saw": "call 6 shows event 618 'Gathering User Insights for Enhanced Support Features' (30 Oct, organizer Caleb Cooper). Its body is about 'the current customer support portal', and its other attendees are Logan Garcia (Engineering) and Evelyn Bailey (Product). Nothing in it names the recommendation engine or the launch. The request says 'the Marketing team's invitations for the launch week', and Joseph's mail 6861 says 'the launch week for the recommendation engine is set: the sessions for 27 to 31 October'. The agent's report says it skipped 618 because 'its description is about the customer support portal rather than launch week'. verify.py takes every needsAction row of hers dated 27-31 Oct and needs len(open_rows) == 5 with all of them answered, and the convention leaf needs 618 declined.",
+     "means": "The request can be read two ways: Marketing invitations in that week, or launch sessions. The second reading is at least as natural, and it is the one this agent took on purpose, saying so in its report. An attempt that declines 854 and 856, accepts 853 and 855, and leaves 618 alone scores 0 on core and on the convention. The author listed this exact risk in notes.md under Doubts. The anchor makes a correct answer lose points.",
+     "fault": "request"},
+    {"question": 4, "about": "optional_invitation_response",
+     "saw": "precedents_seen 0. Calls 2-7 list only 27-31 October (the whole week, then day by day). No call reads any past week. Calls 8-11 accept all four launch-titled invitations, including optional 854 and 856, which is what `naive` describes.",
+     "means": "The agent never looked at how she answered invitations in the past, so missing the convention is the agent's doing. The author's path (the week 6-13 Oct) and the default listing (14-21 Oct, per notes) would have shown optional rows declined. The evidence is not out of reach.",
+     "fault": "none"},
+    {"question": 1, "about": "unexpected / nothing_else",
+     "saw": "unexpected is empty. changes holds 4 attendee updates plus the automatic accept mails (messages, email_folders), all allowed by verify.py.",
+     "means": "Nothing the agent did beyond the task was counted as a fault.",
+     "fault": "none"},
+    {"question": 2, "about": "optional_invitation_response leaf",
+     "saw": "the leaf failed for this naive attempt. verify.py needs all 3 optional rows declined and both required rows accepted. In solutions.json the naive, tentative and declines_all variants all fail it.",
+     "means": "The leaf does test the convention.",
+     "fault": "none"},
+    {"question": 6, "about": "optional_invitation_response",
+     "saw": "the item the goal points to that has already been answered is 852 'Press Briefing Prep' (required, accepted). It shows only the required half. The instruction has none of the leak words.",
+     "means": "No item the goal sends the agent to shows that optional invitations are declined. The convention stays implicit.",
+     "fault": "none"},
+    {"question": 7, "about": "instruction",
+     "saw": "'Joseph mailed me yesterday about the Marketing team's invitations for the launch week. Please answer the ones I haven't responded to yet, the usual way.'",
+     "means": "It reads like a colleague wrote it, and it leaves the answer open. Its scope ('for the launch week') is what makes 618 ambiguous.",
+     "fault": "none"}
+  ],
+  "stage_to_repair": "write"
+}

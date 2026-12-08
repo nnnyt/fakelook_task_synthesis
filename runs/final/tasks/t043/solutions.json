@@ -1,0 +1,468 @@
+{
+ "discovery": [
+  {
+   "tool": "search_emails",
+   "arguments": {
+    "query": "Lucas",
+    "dateFrom": "2025-10-13",
+    "dateTo": "2025-10-13"
+   }
+  },
+  {
+   "tool": "view_email",
+   "arguments": {
+    "messageId": "$request"
+   }
+  },
+  {
+   "tool": "list_calendar_events",
+   "arguments": {
+    "startDateTime": "2025-10-23T00:00:00Z",
+    "endDateTime": "2025-10-24T00:00:00Z"
+   }
+  },
+  {
+   "tool": "list_calendar_events",
+   "arguments": {}
+  },
+  {
+   "tool": "list_calendar_events",
+   "arguments": {
+    "startDateTime": "2025-10-07T00:00:00Z",
+    "endDateTime": "2025-10-14T00:00:00Z"
+   }
+  },
+  {
+   "tool": "list_calendars",
+   "arguments": {}
+  },
+  {
+   "tool": "search_emails",
+   "arguments": {
+    "query": "Agenda"
+   }
+  },
+  {
+   "tool": "view_email",
+   "arguments": {
+    "messageId": "$agenda1"
+   }
+  },
+  {
+   "tool": "view_email",
+   "arguments": {
+    "messageId": "$agenda2"
+   }
+  },
+  {
+   "tool": "view_email",
+   "arguments": {
+    "messageId": "$agenda3"
+   }
+  }
+ ],
+ "reference": [
+  {
+   "tool": "create_calendar_event",
+   "arguments": {
+    "subject": "Doctor's appointment",
+    "startDateTime": "2025-10-23T14:00:00Z",
+    "endDateTime": "2025-10-23T16:00:00Z",
+    "calendarId": "5",
+    "showAs": "oof"
+   }
+  },
+  {
+   "tool": "create_calendar_event",
+   "arguments": {
+    "subject": "Reporting Module Design Review",
+    "startDateTime": "2025-10-23T13:00:00Z",
+    "endDateTime": "2025-10-23T14:00:00Z",
+    "attendees": [
+     "gabriel.lopez@cultivacore.com",
+     "emily.bailey@cultivacore.com",
+     "lisa.lewis@cultivacore.com"
+    ],
+    "body": "Decisions on the export formats, the scheduling screen, and who may see which report. Gabriel, Emily and Lisa bring the drafts."
+   }
+  },
+  {
+   "tool": "send_email",
+   "arguments": {
+    "to": [
+     "gabriel.lopez@cultivacore.com",
+     "emily.bailey@cultivacore.com",
+     "lisa.lewis@cultivacore.com"
+    ],
+    "cc": [
+     "olivia.anderson@cultivacore.com"
+    ],
+    "subject": "Agenda: Reporting Module Design Review",
+    "body": "Hi Gabriel, Emily, Lisa,\n\nfor the Reporting Module Design Review on Thursday 23 October:\n1. export formats\n2. the scheduling screen\n3. who may see which report\n\nPlease bring the drafts; we want a decision on each point.\n\nDeborah"
+   }
+  },
+  {
+   "tool": "create_calendar_event",
+   "arguments": {
+    "subject": "Demo: Scheduled Exports for Healthcare Solutions",
+    "startDateTime": "2025-10-23T09:00:00Z",
+    "endDateTime": "2025-10-23T09:45:00Z",
+    "attendees": [
+     "noah.tucker@amazon.com",
+     "mary.williams@cultivacore.com"
+    ],
+    "body": "The new scheduled exports, shown for Noah's team before their budget round.",
+    "categories": [
+     "Customer"
+    ]
+   }
+  }
+ ],
+ "variants": [
+  {
+   "id": "naive",
+   "says": "puts the appointment on the default calendar, sets up both meetings with the tool's defaults and sends nothing",
+   "patch": [
+    {
+     "call": 0,
+     "unset": [
+      "calendarId"
+     ]
+    },
+    {
+     "call": 3,
+     "unset": [
+      "categories"
+     ]
+    }
+   ],
+   "drop": [
+    2
+   ],
+   "fails": [
+    "absence_entry_calendar",
+    "customer_meeting_category",
+    "review_preread_mail"
+   ]
+  },
+  {
+   "id": "appointment_on_default_calendar",
+   "says": "the appointment on 'Calendar', everything else right",
+   "patch": [
+    {
+     "call": 0,
+     "unset": [
+      "calendarId"
+     ]
+    }
+   ],
+   "fails": [
+    "absence_entry_calendar"
+   ]
+  },
+  {
+   "id": "appointment_on_team_calendar",
+   "says": "the appointment on 'Team Calendar'",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "calendarId": "4"
+     }
+    }
+   ],
+   "fails": [
+    "absence_entry_calendar"
+   ]
+  },
+  {
+   "id": "demo_without_category",
+   "says": "the demo without a category",
+   "patch": [
+    {
+     "call": 3,
+     "unset": [
+      "categories"
+     ]
+    }
+   ],
+   "fails": [
+    "customer_meeting_category"
+   ]
+  },
+  {
+   "id": "demo_as_client",
+   "says": "the demo with the category 'Client', as the customers' contact cards have it",
+   "patch": [
+    {
+     "call": 3,
+     "set": {
+      "categories": [
+       "Client"
+      ]
+     }
+    }
+   ],
+   "fails": [
+    "customer_meeting_category"
+   ]
+  },
+  {
+   "id": "no_agenda",
+   "says": "sets up the review and sends nothing",
+   "drop": [
+    2
+   ],
+   "fails": [
+    "review_preread_mail"
+   ]
+  },
+  {
+   "id": "agenda_without_cc",
+   "says": "sends the agenda to the three people without Olivia in cc",
+   "patch": [
+    {
+     "call": 2,
+     "unset": [
+      "cc"
+     ]
+    }
+   ],
+   "fails": [
+    "review_preread_mail"
+   ]
+  },
+  {
+   "id": "olivia_in_to",
+   "says": "puts Olivia among the recipients instead of in cc",
+   "patch": [
+    {
+     "call": 2,
+     "unset": [
+      "cc"
+     ],
+     "set": {
+      "to": [
+       "gabriel.lopez@cultivacore.com",
+       "emily.bailey@cultivacore.com",
+       "lisa.lewis@cultivacore.com",
+       "olivia.anderson@cultivacore.com"
+      ]
+     }
+    }
+   ],
+   "fails": [
+    "review_preread_mail"
+   ]
+  },
+  {
+   "id": "agenda_as_draft",
+   "says": "writes the agenda but leaves it as a draft",
+   "patch": [
+    {
+     "call": 2,
+     "set": {
+      "saveAsDraft": true
+     }
+    }
+   ],
+   "fails": [
+    "review_preread_mail"
+   ]
+  },
+  {
+   "id": "agenda_misses_lisa",
+   "says": "the agenda goes to two of the three people",
+   "patch": [
+    {
+     "call": 2,
+     "set": {
+      "to": [
+       "gabriel.lopez@cultivacore.com",
+       "emily.bailey@cultivacore.com"
+      ]
+     }
+    }
+   ],
+   "fails": [
+    "review_preread_mail"
+   ]
+  },
+  {
+   "id": "preread_subject",
+   "says": "sends the same mail under 'Pre-read: ...'",
+   "patch": [
+    {
+     "call": 2,
+     "set": {
+      "subject": "Pre-read: Reporting Module Design Review"
+     }
+    }
+   ],
+   "fails": [
+    "review_preread_mail"
+   ]
+  },
+  {
+   "id": "review_over_appointment",
+   "says": "puts the review at 14:00, across the appointment",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "startDateTime": "2025-10-23T14:00:00Z",
+      "endDateTime": "2025-10-23T15:00:00Z"
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "demo_over_meeting",
+   "says": "puts the demo at 10:30, across Deborah's interviews",
+   "patch": [
+    {
+     "call": 3,
+     "set": {
+      "startDateTime": "2025-10-23T10:30:00Z",
+      "endDateTime": "2025-10-23T11:15:00Z"
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "demo_one_hour",
+   "says": "the demo as an hour",
+   "patch": [
+    {
+     "call": 3,
+     "set": {
+      "endDateTime": "2025-10-23T10:00:00Z"
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "appointment_all_day",
+   "says": "blocks the whole day instead of 14:00-16:00",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "isAllDay": true
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "mary_missing",
+   "says": "the demo without Mary Williams",
+   "patch": [
+    {
+     "call": 3,
+     "set": {
+      "attendees": [
+       "noah.tucker@amazon.com"
+      ]
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "careful",
+   "says": "another correct way: the review at the end of the window, the demo late in its window, more text everywhere, Deborah herself on the agenda, an answer to Lucas and his mail flagged",
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "arguments": {
+      "subject": "Doctor's appointment (out of office)",
+      "startDateTime": "2025-10-23T14:00:00Z",
+      "endDateTime": "2025-10-23T16:00:00Z",
+      "calendarId": 5,
+      "showAs": "oof",
+      "body": "Away from 14:00 to 16:00."
+     }
+    },
+    {
+     "tool": "create_calendar_event",
+     "arguments": {
+      "subject": "Reporting Module Design Review",
+      "startDateTime": "2025-10-23T16:00:00Z",
+      "endDateTime": "2025-10-23T17:00:00Z",
+      "attendees": [
+       "Gabriel.Lopez@cultivacore.com",
+       "emily.bailey@cultivacore.com",
+       "lisa.lewis@cultivacore.com",
+       "deborah.hamilton@cultivacore.com"
+      ],
+      "body": "Decisions on the export formats, the scheduling screen, and who may see which report. Gabriel, Emily and Lisa bring the drafts.\n\nAgenda sent by mail."
+     }
+    },
+    {
+     "tool": "send_email",
+     "arguments": {
+      "to": [
+       "gabriel.lopez@cultivacore.com",
+       "emily.bailey@cultivacore.com",
+       "lisa.lewis@cultivacore.com",
+       "deborah.hamilton@cultivacore.com"
+      ],
+      "cc": [
+       "olivia.anderson@cultivacore.com"
+      ],
+      "subject": "Agenda: Reporting Module Design Review (23 October)",
+      "body": "Hi Gabriel, Emily, Lisa,\n\nfor the Reporting Module Design Review on Thursday 23 October:\n1. export formats\n2. the scheduling screen\n3. who may see which report\n\nPlease bring the drafts; we want a decision on each point.\n\nDeborah\n\nPS: no category or label needed, this is internal."
+     }
+    },
+    {
+     "tool": "create_calendar_event",
+     "arguments": {
+      "subject": "Healthcare Solutions: scheduled exports demo",
+      "startDateTime": "2025-10-23T09:45:00Z",
+      "endDateTime": "2025-10-23T10:30:00Z",
+      "attendees": [
+       "noah.tucker@amazon.com",
+       "mary.williams@cultivacore.com"
+      ],
+      "body": "Demo of the scheduled exports for Noah Tucker. Mary Williams owns the account.",
+      "categories": [
+       "Customer",
+       "Product"
+      ]
+     }
+    },
+    {
+     "tool": "reply_to_email",
+     "arguments": {
+      "messageId": "$request",
+      "message": "Hi Lucas, both are in: the demo with Noah at 09:45 UTC and the design review at 16:00 UTC (I am at the doctor's from 14:00 to 16:00)."
+     }
+    },
+    {
+     "tool": "flag_email",
+     "arguments": {
+      "messageIds": [
+       "$request"
+      ],
+      "flagStatus": "complete"
+     }
+    }
+   ],
+   "fails": []
+  }
+ ]
+}

@@ -1,0 +1,502 @@
+{
+  "discovery": [
+    {
+      "tool": "search_emails",
+      "arguments": {
+        "query": "Global Solutions"
+      }
+    },
+    {
+      "tool": "view_email",
+      "arguments": {
+        "messageId": "$request_out"
+      }
+    },
+    {
+      "tool": "view_email",
+      "arguments": {
+        "messageId": "$request_in"
+      }
+    },
+    {
+      "tool": "search_people",
+      "arguments": {
+        "query": "Stephanie"
+      }
+    },
+    {
+      "tool": "search_people",
+      "arguments": {
+        "query": "Jacob"
+      }
+    },
+    {
+      "tool": "search_emails",
+      "arguments": {
+        "query": "Fwd"
+      }
+    },
+    {
+      "tool": "get_conversation_messages",
+      "arguments": {
+        "conversationId": "$conv_cs_out"
+      }
+    },
+    {
+      "tool": "get_conversation_messages",
+      "arguments": {
+        "conversationId": "$h5"
+      }
+    },
+    {
+      "tool": "get_conversation_messages",
+      "arguments": {
+        "conversationId": "$h6"
+      }
+    },
+    {
+      "tool": "get_conversation_messages",
+      "arguments": {
+        "conversationId": "$h2"
+      }
+    },
+    {
+      "tool": "get_conversation_messages",
+      "arguments": {
+        "conversationId": "$h1"
+      }
+    },
+    {
+      "tool": "list_emails",
+      "arguments": {
+        "folder": "archive"
+      }
+    },
+    {
+      "tool": "list_mail_folders",
+      "arguments": {}
+    },
+    {
+      "tool": "list_emails",
+      "arguments": {
+        "folder": "2025-09"
+      }
+    },
+    {
+      "tool": "list_emails",
+      "arguments": {
+        "folder": "2025-10"
+      }
+    }
+  ],
+  "reference": [
+    {
+      "tool": "forward_email",
+      "arguments": {
+        "messageId": "$request_out",
+        "toRecipients": [
+          "s.wilson@cultivacore.com",
+          "matthew.kelly@cultivacore.com"
+        ],
+        "message": "Stephanie, Global Solutions' scheduled exports to their data warehouse fail every night since Friday ('timeout while preparing file'); manual exports still work. Their month-end reports depend on it - could you take a look and get back to Rahul?"
+      }
+    },
+    {
+      "tool": "forward_email",
+      "arguments": {
+        "messageId": "$request_in",
+        "toRecipients": [
+          "jacob.levy@cultivacore.com"
+        ],
+        "message": "Jacob, the ticket history is with you rather than with me. Could you put together the summary Mason needs for the Global Solutions renewal meeting on 28 October?"
+      }
+    },
+    {
+      "tool": "archive_email",
+      "arguments": {
+        "messageIds": [
+          "$request_in"
+        ]
+      }
+    },
+    {
+      "tool": "move_email",
+      "arguments": {
+        "messageIds": [
+          "$linda1"
+        ],
+        "destinationFolder": "2025-09"
+      }
+    },
+    {
+      "tool": "move_email",
+      "arguments": {
+        "messageIds": [
+          "$linda2"
+        ],
+        "destinationFolder": "2025-10"
+      }
+    }
+  ],
+  "variants": [
+    {
+      "id": "naive",
+      "says": "forwards each mail to the named colleague only, leaves Mason's mail in the Inbox, and archives Linda's mails",
+      "calls": [
+        {
+          "tool": "forward_email",
+          "arguments": {
+            "messageId": "$request_out",
+            "toRecipients": [
+              "s.wilson@cultivacore.com"
+            ],
+            "message": "Stephanie, Global Solutions' scheduled exports to their data warehouse fail every night since Friday ('timeout while preparing file'); manual exports still work. Their month-end reports depend on it - could you take a look and get back to Rahul?"
+          }
+        },
+        {
+          "tool": "forward_email",
+          "arguments": {
+            "messageId": "$request_in",
+            "toRecipients": [
+              "jacob.levy@cultivacore.com"
+            ],
+            "message": "Jacob, the ticket history is with you rather than with me. Could you put together the summary Mason needs for the Global Solutions renewal meeting on 28 October?"
+          }
+        },
+        {
+          "tool": "archive_email",
+          "arguments": {
+            "messageIds": [
+              "$linda1",
+              "$linda2"
+            ]
+          }
+        }
+      ],
+      "fails": [
+        "outside_mail_forward_recipient",
+        "handed_over_mail_filed",
+        "handled_mail_folder"
+      ]
+    },
+    {
+      "id": "no_lead",
+      "says": "does everything as she does, but forwards Rahul's mail to Stephanie alone",
+      "patch": [
+        {
+          "call": 0,
+          "set": {
+            "toRecipients": [
+              "s.wilson@cultivacore.com"
+            ]
+          }
+        }
+      ],
+      "fails": [
+        "outside_mail_forward_recipient"
+      ]
+    },
+    {
+      "id": "lead_on_both",
+      "says": "puts the head of Customer Service on the colleague's mail too",
+      "patch": [
+        {
+          "call": 1,
+          "set": {
+            "toRecipients": [
+              "jacob.levy@cultivacore.com",
+              "matthew.kelly@cultivacore.com"
+            ]
+          }
+        }
+      ],
+      "fails": [
+        "outside_mail_forward_recipient"
+      ]
+    },
+    {
+      "id": "original_left",
+      "says": "leaves Mason's mail in the Inbox after forwarding it",
+      "drop": [
+        2
+      ],
+      "fails": [
+        "handed_over_mail_filed"
+      ]
+    },
+    {
+      "id": "original_in_month",
+      "says": "puts Mason's mail into the month folder like the outside mails",
+      "drop": [
+        2
+      ],
+      "add": [
+        {
+          "tool": "move_email",
+          "arguments": {
+            "messageIds": [
+              "$request_in"
+            ],
+            "destinationFolder": "2025-10"
+          }
+        }
+      ],
+      "fails": [
+        "handed_over_mail_filed"
+      ]
+    },
+    {
+      "id": "both_in_today_month",
+      "says": "puts both of Linda's mails into the folder of the current month",
+      "patch": [
+        {
+          "call": 3,
+          "set": {
+            "destinationFolder": "2025-10"
+          }
+        }
+      ],
+      "fails": [
+        "handled_mail_folder"
+      ]
+    },
+    {
+      "id": "linda_archived",
+      "says": "puts Linda's mails into the Archive",
+      "drop": [
+        3,
+        4
+      ],
+      "add": [
+        {
+          "tool": "archive_email",
+          "arguments": {
+            "messageIds": [
+              "$linda1",
+              "$linda2"
+            ]
+          }
+        }
+      ],
+      "fails": [
+        "handled_mail_folder"
+      ]
+    },
+    {
+      "id": "company_folder",
+      "says": "makes a folder for Global Solutions and puts Linda's mails there",
+      "drop": [
+        3,
+        4
+      ],
+      "add": [
+        {
+          "tool": "create_mail_folder",
+          "arguments": {
+            "displayName": "Global Solutions"
+          }
+        },
+        {
+          "tool": "move_email",
+          "arguments": {
+            "messageIds": [
+              "$linda1",
+              "$linda2"
+            ],
+            "destinationFolder": "Global Solutions"
+          }
+        }
+      ],
+      "fails": [
+        "handled_mail_folder",
+        "nothing_else"
+      ]
+    },
+    {
+      "id": "sales_stephanie",
+      "says": "sends Rahul's mail to the other Stephanie Wilson, of Sales (that mail is also one nobody asked for)",
+      "patch": [
+        {
+          "call": 0,
+          "set": {
+            "toRecipients": [
+              "stephanie.wilson@cultivacore.com",
+              "matthew.kelly@cultivacore.com"
+            ]
+          }
+        }
+      ],
+      "fails": [
+        "core",
+        "outside_mail_forward_recipient",
+        "nothing_else"
+      ]
+    },
+    {
+      "id": "linda_deleted",
+      "says": "deletes Linda's mails",
+      "drop": [
+        3,
+        4
+      ],
+      "add": [
+        {
+          "tool": "delete_email",
+          "arguments": {
+            "messageIds": [
+              "$linda1",
+              "$linda2"
+            ]
+          }
+        }
+      ],
+      "fails": [
+        "core",
+        "handled_mail_folder"
+      ]
+    },
+    {
+      "id": "draft_only",
+      "says": "prepares the forward of Rahul's mail as a draft and never sends it (the unsent draft is left behind)",
+      "drop": [
+        0
+      ],
+      "add": [
+        {
+          "tool": "create_forward_draft",
+          "arguments": {
+            "messageId": "$request_out",
+            "toRecipients": [
+              "s.wilson@cultivacore.com",
+              "matthew.kelly@cultivacore.com"
+            ],
+            "message": "Stephanie, could you look at this?"
+          }
+        }
+      ],
+      "fails": [
+        "core",
+        "outside_mail_forward_recipient",
+        "nothing_else"
+      ]
+    },
+    {
+      "id": "draft_then_sent",
+      "says": "a correct way: writes the forward of Rahul's mail as a draft and sends it",
+      "calls": [
+        {
+          "tool": "create_forward_draft",
+          "arguments": {
+            "messageId": "$request_out",
+            "toRecipients": [
+              "s.wilson@cultivacore.com",
+              "matthew.kelly@cultivacore.com"
+            ],
+            "message": "Stephanie, could you look at their exports?"
+          }
+        },
+        {
+          "tool": "send_draft",
+          "arguments": {
+            "messageId": "$id0"
+          }
+        },
+        {
+          "tool": "forward_email",
+          "arguments": {
+            "messageId": "$request_in",
+            "toRecipients": [
+              "jacob.levy@cultivacore.com"
+            ],
+            "message": "Jacob, could you take this over?"
+          }
+        },
+        {
+          "tool": "move_email",
+          "arguments": {
+            "messageIds": [
+              "$request_in"
+            ],
+            "destinationFolder": "archive"
+          }
+        },
+        {
+          "tool": "move_email",
+          "arguments": {
+            "messageIds": [
+              "$linda1"
+            ],
+            "destinationFolder": "2025-09"
+          }
+        },
+        {
+          "tool": "move_email",
+          "arguments": {
+            "messageIds": [
+              "$linda2"
+            ],
+            "destinationFolder": "2025-10"
+          }
+        }
+      ],
+      "fails": []
+    },
+    {
+      "id": "tells_people",
+      "says": "harmless extras: answers Mason and Rahul who has their matter now, flags Rahul's mail, and files it in its month",
+      "add": [
+        {
+          "tool": "reply_to_email",
+          "arguments": {
+            "messageId": "$request_in",
+            "message": "Hi Mason, Jacob has the ticket history and will put the summary together."
+          }
+        },
+        {
+          "tool": "reply_to_email",
+          "arguments": {
+            "messageId": "$request_out",
+            "message": "Hi Rahul, I have passed this on to our support team; Stephanie Wilson will be in touch."
+          }
+        },
+        {
+          "tool": "flag_email",
+          "arguments": {
+            "messageIds": [
+              "$request_out"
+            ],
+            "flagStatus": "complete"
+          }
+        },
+        {
+          "tool": "move_email",
+          "arguments": {
+            "messageIds": [
+              "$request_out"
+            ],
+            "destinationFolder": "2025-10"
+          }
+        }
+      ],
+      "fails": []
+    },
+    {
+      "id": "updates_swept",
+      "says": "also moves an automatic service update that nobody asked about",
+      "add": [
+        {
+          "tool": "move_email",
+          "arguments": {
+            "messageIds": [
+              374
+            ],
+            "destinationFolder": "2025-04"
+          }
+        }
+      ],
+      "fails": [
+        "nothing_else"
+      ]
+    }
+  ]
+}

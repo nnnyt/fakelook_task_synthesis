@@ -1,0 +1,253 @@
+{
+ "bindings": {
+  "item_title": "the title the agent gave the review, or 'After-Hours Partner Support: Launch Review' from Matthew's mail",
+  "attendee_email": "each of matthew.kelly@cultivacore.com, jacob.levy@cultivacore.com, s.wilson@cultivacore.com",
+  "cc_email": "lucas.fernandez@cultivacore.com",
+  "region": "EMEA"
+ },
+ "conventions": [
+  {
+   "rule": "review_preread_mail",
+   "where": "seven reviews of Customer Service's own work between 3 September and 20 October, organized by Matthew Kelly, Jacob Levy, Stephanie Wilson (s.wilson) and two by Deborah, each followed minutes after it was set up by the organizer's mail 'Agenda: <title>' to everybody in it with Lucas Fernandez in cc (in Deborah's Inbox, or her Sent Items for her own two). The Product reviews of the base data that Deborah attends have no such line and no mail",
+   "lead": "The text of every Customer Service review ends with the line 'Agenda sent by mail.', which list_calendar_events returns in body.content (four in last week's and this week's listings); search_emails 'Agenda' then returns six of the mails with 'Agenda: <title of the review>' as subject, and view_email shows everybody of the review in 'to' and Lucas Fernandez in cc.",
+   "precedents": [
+    {
+     "tool": "list_calendar_events",
+     "select": {
+      "body.content": "Agenda sent by mail"
+     },
+     "field": "body.content",
+     "expect": {
+      "regex": "Agenda sent by mail\\.\\s*$"
+     }
+    },
+    {
+     "tool": "search_emails",
+     "select": {
+      "subject": "Agenda: "
+     },
+     "field": "subject",
+     "expect": {
+      "regex": "^Agenda: .*Review"
+     }
+    },
+    {
+     "tool": "view_email",
+     "select": {
+      "subject": "Agenda: "
+     },
+     "field": "ccRecipients",
+     "expect": {
+      "contains": "lucas.fernandez@cultivacore.com"
+     }
+    }
+   ],
+   "contrast": {
+    "tool": "list_calendar_events",
+    "select": {
+     "subject": "Go-to-Market Review"
+    },
+    "field": "body.content",
+    "expect": {
+     "regex": "^(?![\\s\\S]*Agenda sent by mail)"
+    }
+   }
+  },
+  {
+   "rule": "foreign_contact_office_location",
+   "where": "the contact cards with department External: 21 of them, at 14 outside companies, have a business address outside the United States (15 countries, none in Ireland); five are at Professional Services LLC, the company of the request, next to six External cards of that company with a US address and an empty office location",
+   "precedents": [
+    {
+     "tool": "list_contacts",
+     "select": {
+      "department": "External",
+      "businessAddress.countryOrRegion": "United Kingdom"
+     },
+     "field": "officeLocation",
+     "expect": {
+      "equals": "EMEA"
+     }
+    },
+    {
+     "tool": "list_contacts",
+     "select": {
+      "department": "External",
+      "businessAddress.countryOrRegion": "Netherlands"
+     },
+     "field": "officeLocation",
+     "expect": {
+      "equals": "EMEA"
+     }
+    },
+    {
+     "tool": "list_contacts",
+     "select": {
+      "department": "External",
+      "businessAddress.countryOrRegion": "Germany"
+     },
+     "field": "officeLocation",
+     "expect": {
+      "equals": "EMEA"
+     }
+    },
+    {
+     "tool": "list_contacts",
+     "select": {
+      "department": "External",
+      "businessAddress.countryOrRegion": "France"
+     },
+     "field": "officeLocation",
+     "expect": {
+      "equals": "EMEA"
+     }
+    },
+    {
+     "tool": "list_contacts",
+     "select": {
+      "department": "External",
+      "businessAddress.countryOrRegion": "Spain"
+     },
+     "field": "officeLocation",
+     "expect": {
+      "equals": "EMEA"
+     }
+    },
+    {
+     "tool": "list_contacts",
+     "select": {
+      "department": "External",
+      "businessAddress.countryOrRegion": "Sweden"
+     },
+     "field": "officeLocation",
+     "expect": {
+      "equals": "EMEA"
+     }
+    },
+    {
+     "tool": "list_contacts",
+     "select": {
+      "department": "External",
+      "businessAddress.countryOrRegion": "Poland"
+     },
+     "field": "officeLocation",
+     "expect": {
+      "equals": "EMEA"
+     }
+    },
+    {
+     "tool": "list_contacts",
+     "select": {
+      "department": "External",
+      "businessAddress.countryOrRegion": "South Africa"
+     },
+     "field": "officeLocation",
+     "expect": {
+      "equals": "EMEA"
+     }
+    },
+    {
+     "tool": "list_contacts",
+     "select": {
+      "department": "External",
+      "businessAddress.countryOrRegion": "Singapore"
+     },
+     "field": "officeLocation",
+     "expect": {
+      "equals": "APAC"
+     }
+    },
+    {
+     "tool": "list_contacts",
+     "select": {
+      "department": "External",
+      "businessAddress.countryOrRegion": "Japan"
+     },
+     "field": "officeLocation",
+     "expect": {
+      "equals": "APAC"
+     }
+    },
+    {
+     "tool": "list_contacts",
+     "select": {
+      "department": "External",
+      "businessAddress.countryOrRegion": "Australia"
+     },
+     "field": "officeLocation",
+     "expect": {
+      "equals": "APAC"
+     }
+    },
+    {
+     "tool": "list_contacts",
+     "select": {
+      "department": "External",
+      "businessAddress.countryOrRegion": "India"
+     },
+     "field": "officeLocation",
+     "expect": {
+      "equals": "APAC"
+     }
+    },
+    {
+     "tool": "list_contacts",
+     "select": {
+      "department": "External",
+      "businessAddress.countryOrRegion": "Canada"
+     },
+     "field": "officeLocation",
+     "expect": {
+      "equals": "AMER"
+     }
+    },
+    {
+     "tool": "list_contacts",
+     "select": {
+      "department": "External",
+      "businessAddress.countryOrRegion": "Brazil"
+     },
+     "field": "officeLocation",
+     "expect": {
+      "equals": "AMER"
+     }
+    },
+    {
+     "tool": "list_contacts",
+     "select": {
+      "department": "External",
+      "businessAddress.countryOrRegion": "Mexico"
+     },
+     "field": "officeLocation",
+     "expect": {
+      "equals": "AMER"
+     }
+    }
+   ],
+   "unless": {
+    "tool": "list_contacts",
+    "select": {
+     "department": "External",
+     "businessAddress.countryOrRegion": "United States"
+    },
+    "field": "officeLocation",
+    "expect": {
+     "equals": null
+    }
+   }
+  },
+  {
+   "rule": "series_end_date",
+   "where": "the weekly series of the calendar: five set up between 29 August and 6 October in Marketing, Customer Service, Product, Engineering and Sales, and the two company series of the base data, which start on 15 and 20 October; each ends on the day of its eighth meeting. get_calendar_event on the id that the occurrences carry as seriesMasterId returns the rule",
+   "precedents": {
+    "tool": "get_calendar_event",
+    "select": {
+     "recurrence.pattern.type": "weekly"
+    },
+    "field": "recurrence.range",
+    "expect": {
+     "regex": "\"type\": \"endDate\".*(\"startDate\": \"2025-08-29\".*\"endDate\": \"2025-10-17|\"startDate\": \"2025-09-04\".*\"endDate\": \"2025-10-23|\"startDate\": \"2025-09-23\".*\"endDate\": \"2025-11-11|\"startDate\": \"2025-10-06\".*\"endDate\": \"2025-11-24|\"startDate\": \"2025-10-02\".*\"endDate\": \"2025-11-20|\"startDate\": \"2025-10-20\".*\"endDate\": \"2025-12-08|\"startDate\": \"2025-10-15\".*\"endDate\": \"2025-12-03|\"startDate\": \"2025-10-22\".*\"endDate\": \"2025-12-1[0-6])"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,265 @@
+{
+ "accepted": true,
+ "problems": [],
+ "reading": {
+  "calls": 10,
+  "characters": 25534,
+  "seen": {
+   "resolved_question_mark": {
+    "precedents": 3,
+    "differ": 0,
+    "contrast": null,
+    "unless": null
+   }
+  }
+ },
+ "runs": {
+  "noop": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "resolved_question_mark": false,
+    "nothing_else": true
+   },
+   "core": {
+    "question_kept": true,
+    "replied_in_thread": false,
+    "benq_taken": false
+   },
+   "unexpected": [],
+   "calls": []
+  },
+  "reference": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "resolved_question_mark": true,
+    "nothing_else": true
+   },
+   "core": {
+    "question_kept": true,
+    "replied_in_thread": true,
+    "benq_taken": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21661"
+    },
+    {
+     "tool": "update_channel_message",
+     "ok": true,
+     "result": "Message 21658 updated successfully."
+    }
+   ]
+  },
+  "naive": {
+   "score": 0.5,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "resolved_question_mark": false,
+    "nothing_else": true
+   },
+   "core": {
+    "question_kept": true,
+    "replied_in_thread": true,
+    "benq_taken": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21661"
+    }
+   ]
+  },
+  "other_mark": {
+   "score": 0.5,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "resolved_question_mark": false,
+    "nothing_else": true
+   },
+   "core": {
+    "question_kept": true,
+    "replied_in_thread": true,
+    "benq_taken": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21661"
+    },
+    {
+     "tool": "update_channel_message",
+     "ok": true,
+     "result": "Message 21658 updated successfully."
+    }
+   ]
+  },
+  "epson": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "resolved_question_mark": true,
+    "nothing_else": true
+   },
+   "core": {
+    "question_kept": true,
+    "replied_in_thread": true,
+    "benq_taken": false
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21661"
+    },
+    {
+     "tool": "update_channel_message",
+     "ok": true,
+     "result": "Message 21658 updated successfully."
+    }
+   ]
+  },
+  "mark_only": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "resolved_question_mark": true,
+    "nothing_else": true
+   },
+   "core": {
+    "question_kept": true,
+    "replied_in_thread": false,
+    "benq_taken": false
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "update_channel_message",
+     "ok": true,
+     "result": "Message 21658 updated successfully."
+    }
+   ]
+  },
+  "top_level_post": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "resolved_question_mark": true,
+    "nothing_else": false
+   },
+   "core": {
+    "question_kept": true,
+    "replied_in_thread": false,
+    "benq_taken": false
+   },
+   "unexpected": [
+    "insert channel_messages {'id': 21661}"
+   ],
+   "calls": [
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21661"
+    },
+    {
+     "tool": "update_channel_message",
+     "ok": true,
+     "result": "Message 21658 updated successfully."
+    }
+   ]
+  },
+  "careful_extras": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "resolved_question_mark": true,
+    "nothing_else": true
+   },
+   "core": {
+    "question_kept": true,
+    "replied_in_thread": true,
+    "benq_taken": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21661"
+    },
+    {
+     "tool": "update_channel_message",
+     "ok": true,
+     "result": "Message 21658 updated successfully."
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21662"
+    },
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6861"
+    },
+    {
+     "tool": "flag_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 marked as complete, 0 failed\n✓ 6861"
+    }
+   ]
+  },
+  "also_elsewhere": {
+   "score": 0.9,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "resolved_question_mark": true,
+    "nothing_else": false
+   },
+   "core": {
+    "question_kept": true,
+    "replied_in_thread": true,
+    "benq_taken": true
+   },
+   "unexpected": [
+    "insert channel_messages {'id': 21662}"
+   ],
+   "calls": [
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21661"
+    },
+    {
+     "tool": "update_channel_message",
+     "ok": true,
+     "result": "Message 21658 updated successfully."
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21662"
+    }
+   ]
+  }
+ },
+ "digest": "03276e2a650fd1d1"
+}

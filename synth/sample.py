@@ -166,7 +166,7 @@ def state_of(tid):
 
 def unfinished():
     """[(task, step, leftovers)] for every task that is not finished. A task is finished when its
-    writer rejected the spec (reject.json) or it has a review. Otherwise its next step is
+    writer rejected the spec (reject.json), or it is accepted and has a review. Otherwise its next step is
       write    it is not accepted (no acceptance run, a failed one, or a file changed since);
       try      it is accepted and no attempt is recorded;
       review   an attempt is recorded.
@@ -175,9 +175,10 @@ def unfinished():
     out = []
     for s in existing():
         tdir = config.tasks_dir() / s["id"]
-        if (tdir / "reject.json").exists() or (tdir / "review.json").exists():
+        accepted = accept_mod.standing(s["id"])[0]
+        if (tdir / "reject.json").exists() or (accepted and (tdir / "review.json").exists()):
             continue
-        if not accept_mod.standing(s["id"])[0]:
+        if not accepted:
             out.append((s["id"], "write", [p for p in tdir.iterdir() if p.name != "spec.json"]))
         else:
             out.append((s["id"], "review" if list(tdir.glob("trials/*.json")) else "try", []))

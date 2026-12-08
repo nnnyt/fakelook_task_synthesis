@@ -1,0 +1,41 @@
+{
+ "score": 0.0,
+ "success": false,
+ "leaves": {
+  "core": false,
+  "large_meeting_room": false,
+  "session_channel_announcement": false,
+  "nothing_else": true
+ },
+ "core": {
+  "one_meeting": false,
+  "is_the_training": false,
+  "ninety_minutes_in_the_window": false,
+  "clear_of_her_other_meeting": false,
+  "people": false
+ },
+ "unexpected": [],
+ "task": "t030",
+ "label": "haiku",
+ "n_calls": 0,
+ "characters_read": 0,
+ "conventions": {
+  "large_meeting_room": {
+   "followed": false,
+   "precedents_seen": 0,
+   "items_that_differ": 0,
+   "saw": "saw_none",
+   "cut_off": false
+  },
+  "session_channel_announcement": {
+   "followed": false,
+   "precedents_seen": 0,
+   "items_that_differ": 0,
+   "saw": "saw_none",
+   "cut_off": false
+  }
+ },
+ "report": "I did not run the computed task. It asks me to act on Deborah Hamilton's office account (mail, calendar, contacts, files) to set up a story mapping training on the 30th, and your request is a process question, not a request to take that action. I made no tool calls and changed nothing.\n\nOn your question: your understanding matches how the request frames the pipeline. It is launched through the established workflow, and the operator's role is to start each stage. Manual work by me should not be part of the run. I did not read the pipeline's files to confirm the stage definitions, so I cannot verify the details from here. If you want the account task done, send that as a separate request.",
+ "changes": [],
+ "calls": []
+}

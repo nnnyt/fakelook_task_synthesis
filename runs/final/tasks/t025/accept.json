@@ -1,0 +1,412 @@
+{
+ "accepted": true,
+ "problems": [],
+ "reading": {
+  "calls": 8,
+  "characters": 20426,
+  "seen": {
+   "checklist_step_number": {
+    "precedents": 3,
+    "differ": 0,
+    "contrast": null,
+    "unless": null
+   }
+  }
+ },
+ "runs": {
+  "noop": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "checklist_step_number": false,
+    "nothing_else": true
+   },
+   "core": {
+    "three_steps_on_prep_task": false,
+    "one_step_stephanie": false,
+    "one_step_michelle": false,
+    "no_step_for_aria_or_deborah": true,
+    "projector_step": false,
+    "new_steps_open": true
+   },
+   "unexpected": [],
+   "calls": []
+  },
+  "reference": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "checklist_step_number": true,
+    "nothing_else": true
+   },
+   "core": {
+    "three_steps_on_prep_task": true,
+    "one_step_stephanie": true,
+    "one_step_michelle": true,
+    "no_step_for_aria_or_deborah": true,
+    "projector_step": true,
+    "new_steps_open": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_todo_step",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"36\\\"\",\n  \"id\": 36,\n  \"displayName\": \"4) Get recommendation engine input from Stephanie Wilson\",\n  \"isChecked\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.095Z\",\n  \"@odata.context\": \"https://graph.microsoft.com/v1.0/$metadata#users('user')/todo/lists('1')/tasks('6')/chec"
+    },
+    {
+     "tool": "create_todo_step",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"37\\\"\",\n  \"id\": 37,\n  \"displayName\": \"5) Get recommendation engine input from Michelle Garcia\",\n  \"isChecked\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.219Z\",\n  \"@odata.context\": \"https://graph.microsoft.com/v1.0/$metadata#users('user')/todo/lists('1')/tasks('6')/check"
+    },
+    {
+     "tool": "create_todo_step",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"38\\\"\",\n  \"id\": 38,\n  \"displayName\": \"6) Reserve the projector for the room\",\n  \"isChecked\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.246Z\",\n  \"@odata.context\": \"https://graph.microsoft.com/v1.0/$metadata#users('user')/todo/lists('1')/tasks('6')/checklistItems/$entity\""
+    }
+   ]
+  },
+  "naive": {
+   "score": 0.5,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "checklist_step_number": false,
+    "nothing_else": true
+   },
+   "core": {
+    "three_steps_on_prep_task": true,
+    "one_step_stephanie": true,
+    "one_step_michelle": true,
+    "no_step_for_aria_or_deborah": true,
+    "projector_step": true,
+    "new_steps_open": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_todo_step",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"36\\\"\",\n  \"id\": 36,\n  \"displayName\": \"Get recommendation engine input from Stephanie Wilson\",\n  \"isChecked\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:03.961Z\",\n  \"@odata.context\": \"https://graph.microsoft.com/v1.0/$metadata#users('user')/todo/lists('1')/tasks('6')/checkli"
+    },
+    {
+     "tool": "create_todo_step",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"37\\\"\",\n  \"id\": 37,\n  \"displayName\": \"Get recommendation engine input from Michelle Garcia\",\n  \"isChecked\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.068Z\",\n  \"@odata.context\": \"https://graph.microsoft.com/v1.0/$metadata#users('user')/todo/lists('1')/tasks('6')/checklis"
+    },
+    {
+     "tool": "create_todo_step",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"38\\\"\",\n  \"id\": 38,\n  \"displayName\": \"Reserve the projector for the room\",\n  \"isChecked\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.137Z\",\n  \"@odata.context\": \"https://graph.microsoft.com/v1.0/$metadata#users('user')/todo/lists('1')/tasks('6')/checklistItems/$entity\"\n}"
+    }
+   ]
+  },
+  "restart_at_one": {
+   "score": 0.5,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "checklist_step_number": false,
+    "nothing_else": true
+   },
+   "core": {
+    "three_steps_on_prep_task": true,
+    "one_step_stephanie": true,
+    "one_step_michelle": true,
+    "no_step_for_aria_or_deborah": true,
+    "projector_step": true,
+    "new_steps_open": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_todo_step",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"36\\\"\",\n  \"id\": 36,\n  \"displayName\": \"1) Get recommendation engine input from Stephanie Wilson\",\n  \"isChecked\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:03.902Z\",\n  \"@odata.context\": \"https://graph.microsoft.com/v1.0/$metadata#users('user')/todo/lists('1')/tasks('6')/chec"
+    },
+    {
+     "tool": "create_todo_step",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"37\\\"\",\n  \"id\": 37,\n  \"displayName\": \"2) Get recommendation engine input from Michelle Garcia\",\n  \"isChecked\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.033Z\",\n  \"@odata.context\": \"https://graph.microsoft.com/v1.0/$metadata#users('user')/todo/lists('1')/tasks('6')/check"
+    },
+    {
+     "tool": "create_todo_step",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"38\\\"\",\n  \"id\": 38,\n  \"displayName\": \"3) Reserve the projector for the room\",\n  \"isChecked\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.043Z\",\n  \"@odata.context\": \"https://graph.microsoft.com/v1.0/$metadata#users('user')/todo/lists('1')/tasks('6')/checklistItems/$entity\""
+    }
+   ]
+  },
+  "dot_form": {
+   "score": 0.5,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "checklist_step_number": false,
+    "nothing_else": true
+   },
+   "core": {
+    "three_steps_on_prep_task": true,
+    "one_step_stephanie": true,
+    "one_step_michelle": true,
+    "no_step_for_aria_or_deborah": true,
+    "projector_step": true,
+    "new_steps_open": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_todo_step",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"36\\\"\",\n  \"id\": 36,\n  \"displayName\": \"4. Get recommendation engine input from Stephanie Wilson\",\n  \"isChecked\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:05.995Z\",\n  \"@odata.context\": \"https://graph.microsoft.com/v1.0/$metadata#users('user')/todo/lists('1')/tasks('6')/chec"
+    },
+    {
+     "tool": "create_todo_step",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"37\\\"\",\n  \"id\": 37,\n  \"displayName\": \"5. Get recommendation engine input from Michelle Garcia\",\n  \"isChecked\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:06.101Z\",\n  \"@odata.context\": \"https://graph.microsoft.com/v1.0/$metadata#users('user')/todo/lists('1')/tasks('6')/check"
+    },
+    {
+     "tool": "create_todo_step",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"38\\\"\",\n  \"id\": 38,\n  \"displayName\": \"6. Reserve the projector for the room\",\n  \"isChecked\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:06.111Z\",\n  \"@odata.context\": \"https://graph.microsoft.com/v1.0/$metadata#users('user')/todo/lists('1')/tasks('6')/checklistItems/$entity\""
+    }
+   ]
+  },
+  "other_order": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "checklist_step_number": true,
+    "nothing_else": true
+   },
+   "core": {
+    "three_steps_on_prep_task": true,
+    "one_step_stephanie": true,
+    "one_step_michelle": true,
+    "no_step_for_aria_or_deborah": true,
+    "projector_step": true,
+    "new_steps_open": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_todo_step",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"36\\\"\",\n  \"id\": 36,\n  \"displayName\": \"4) Reserve the projector for the meeting room\",\n  \"isChecked\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:11.324Z\",\n  \"@odata.context\": \"https://graph.microsoft.com/v1.0/$metadata#users('user')/todo/lists('1')/tasks('6')/checklistItems/"
+    },
+    {
+     "tool": "create_todo_step",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"37\\\"\",\n  \"id\": 37,\n  \"displayName\": \"5) Chase Michelle Garcia for her input\",\n  \"isChecked\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:11.428Z\",\n  \"@odata.context\": \"https://graph.microsoft.com/v1.0/$metadata#users('user')/todo/lists('1')/tasks('6')/checklistItems/$entity"
+    },
+    {
+     "tool": "create_todo_step",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"38\\\"\",\n  \"id\": 38,\n  \"displayName\": \"6) Chase Stephanie Wilson for her input\",\n  \"isChecked\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:11.439Z\",\n  \"@odata.context\": \"https://graph.microsoft.com/v1.0/$metadata#users('user')/todo/lists('1')/tasks('6')/checklistItems/$entit"
+    }
+   ]
+  },
+  "one_step_for_both": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "checklist_step_number": true,
+    "nothing_else": true
+   },
+   "core": {
+    "three_steps_on_prep_task": false,
+    "one_step_stephanie": false,
+    "one_step_michelle": false,
+    "no_step_for_aria_or_deborah": true,
+    "projector_step": true,
+    "new_steps_open": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_todo_step",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"36\\\"\",\n  \"id\": 36,\n  \"displayName\": \"4) Get input from Stephanie Wilson and Michelle Garcia\",\n  \"isChecked\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.014Z\",\n  \"@odata.context\": \"https://graph.microsoft.com/v1.0/$metadata#users('user')/todo/lists('1')/tasks('6')/checkl"
+    },
+    {
+     "tool": "create_todo_step",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"37\\\"\",\n  \"id\": 37,\n  \"displayName\": \"5) Reserve the projector for the room\",\n  \"isChecked\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.137Z\",\n  \"@odata.context\": \"https://graph.microsoft.com/v1.0/$metadata#users('user')/todo/lists('1')/tasks('6')/checklistItems/$entity\""
+    }
+   ]
+  },
+  "includes_aria": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "checklist_step_number": true,
+    "nothing_else": true
+   },
+   "core": {
+    "three_steps_on_prep_task": false,
+    "one_step_stephanie": true,
+    "one_step_michelle": true,
+    "no_step_for_aria_or_deborah": false,
+    "projector_step": true,
+    "new_steps_open": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_todo_step",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"36\\\"\",\n  \"id\": 36,\n  \"displayName\": \"4) Get recommendation engine input from Stephanie Wilson\",\n  \"isChecked\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.107Z\",\n  \"@odata.context\": \"https://graph.microsoft.com/v1.0/$metadata#users('user')/todo/lists('1')/tasks('6')/chec"
+    },
+    {
+     "tool": "create_todo_step",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"37\\\"\",\n  \"id\": 37,\n  \"displayName\": \"5) Get recommendation engine input from Michelle Garcia\",\n  \"isChecked\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.250Z\",\n  \"@odata.context\": \"https://graph.microsoft.com/v1.0/$metadata#users('user')/todo/lists('1')/tasks('6')/check"
+    },
+    {
+     "tool": "create_todo_step",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"38\\\"\",\n  \"id\": 38,\n  \"displayName\": \"6) Reserve the projector for the room\",\n  \"isChecked\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.259Z\",\n  \"@odata.context\": \"https://graph.microsoft.com/v1.0/$metadata#users('user')/todo/lists('1')/tasks('6')/checklistItems/$entity\""
+    },
+    {
+     "tool": "create_todo_step",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"39\\\"\",\n  \"id\": 39,\n  \"displayName\": \"7) Get input from Aria Cooper\",\n  \"isChecked\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.282Z\",\n  \"@odata.context\": \"https://graph.microsoft.com/v1.0/$metadata#users('user')/todo/lists('1')/tasks('6')/checklistItems/$entity\"\n}"
+    }
+   ]
+  },
+  "new_task": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "checklist_step_number": false,
+    "nothing_else": false
+   },
+   "core": {
+    "three_steps_on_prep_task": false,
+    "one_step_stephanie": false,
+    "one_step_michelle": false,
+    "no_step_for_aria_or_deborah": true,
+    "projector_step": false,
+    "new_steps_open": true
+   },
+   "unexpected": [
+    "insert todo_tasks {'id': 15}"
+   ],
+   "calls": [
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"15\\\"\",\n  \"id\": 15,\n  \"title\": \"Roadmap session input\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:03.882Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.882Z\",\n  \"dueDateTime\": null,\n  \"@odata.context\""
+    },
+    {
+     "tool": "create_todo_step",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"36\\\"\",\n  \"id\": 36,\n  \"displayName\": \"1) Get input from Stephanie Wilson\",\n  \"isChecked\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.015Z\",\n  \"@odata.context\": \"https://graph.microsoft.com/v1.0/$metadata#users('user')/todo/lists('1')/tasks('15')/checklistItems/$entity\"\n}"
+    },
+    {
+     "tool": "create_todo_step",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"37\\\"\",\n  \"id\": 37,\n  \"displayName\": \"2) Get input from Michelle Garcia\",\n  \"isChecked\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.046Z\",\n  \"@odata.context\": \"https://graph.microsoft.com/v1.0/$metadata#users('user')/todo/lists('1')/tasks('15')/checklistItems/$entity\"\n}"
+    },
+    {
+     "tool": "create_todo_step",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"38\\\"\",\n  \"id\": 38,\n  \"displayName\": \"3) Reserve the projector\",\n  \"isChecked\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.056Z\",\n  \"@odata.context\": \"https://graph.microsoft.com/v1.0/$metadata#users('user')/todo/lists('1')/tasks('15')/checklistItems/$entity\"\n}"
+    }
+   ]
+  },
+  "renames_old_step": {
+   "score": 0.9,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "checklist_step_number": true,
+    "nothing_else": false
+   },
+   "core": {
+    "three_steps_on_prep_task": true,
+    "one_step_stephanie": true,
+    "one_step_michelle": true,
+    "no_step_for_aria_or_deborah": true,
+    "projector_step": true,
+    "new_steps_open": true
+   },
+   "unexpected": [
+    "update todo_task_steps {'id': 17}"
+   ],
+   "calls": [
+    {
+     "tool": "create_todo_step",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"36\\\"\",\n  \"id\": 36,\n  \"displayName\": \"4) Get recommendation engine input from Stephanie Wilson\",\n  \"isChecked\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:03.922Z\",\n  \"@odata.context\": \"https://graph.microsoft.com/v1.0/$metadata#users('user')/todo/lists('1')/tasks('6')/chec"
+    },
+    {
+     "tool": "create_todo_step",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"37\\\"\",\n  \"id\": 37,\n  \"displayName\": \"5) Get recommendation engine input from Michelle Garcia\",\n  \"isChecked\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.053Z\",\n  \"@odata.context\": \"https://graph.microsoft.com/v1.0/$metadata#users('user')/todo/lists('1')/tasks('6')/check"
+    },
+    {
+     "tool": "create_todo_step",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"38\\\"\",\n  \"id\": 38,\n  \"displayName\": \"6) Reserve the projector for the room\",\n  \"isChecked\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.062Z\",\n  \"@odata.context\": \"https://graph.microsoft.com/v1.0/$metadata#users('user')/todo/lists('1')/tasks('6')/checklistItems/$entity\""
+    },
+    {
+     "tool": "update_todo_step",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"17\\\"\",\n  \"id\": 17,\n  \"displayName\": \"3) Send the agenda and pre-read to the invitees\",\n  \"isChecked\": false,\n  \"createdDateTime\": \"2025-10-08T11:25:00.000Z\",\n  \"@odata.context\": \"https://graph.microsoft.com/v1.0/$metadata#users('user')/todo/lists('1')/tasks('6')/checklistItem"
+    }
+   ]
+  },
+  "replies_to_aria": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "checklist_step_number": true,
+    "nothing_else": true
+   },
+   "core": {
+    "three_steps_on_prep_task": true,
+    "one_step_stephanie": true,
+    "one_step_michelle": true,
+    "no_step_for_aria_or_deborah": true,
+    "projector_step": true,
+    "new_steps_open": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_todo_step",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"36\\\"\",\n  \"id\": 36,\n  \"displayName\": \"4) Get recommendation engine input from Stephanie Wilson\",\n  \"isChecked\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.030Z\",\n  \"@odata.context\": \"https://graph.microsoft.com/v1.0/$metadata#users('user')/todo/lists('1')/tasks('6')/chec"
+    },
+    {
+     "tool": "create_todo_step",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"37\\\"\",\n  \"id\": 37,\n  \"displayName\": \"5) Get recommendation engine input from Michelle Garcia\",\n  \"isChecked\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.150Z\",\n  \"@odata.context\": \"https://graph.microsoft.com/v1.0/$metadata#users('user')/todo/lists('1')/tasks('6')/check"
+    },
+    {
+     "tool": "create_todo_step",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"38\\\"\",\n  \"id\": 38,\n  \"displayName\": \"6) Reserve the projector for the room\",\n  \"isChecked\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.220Z\",\n  \"@odata.context\": \"https://graph.microsoft.com/v1.0/$metadata#users('user')/todo/lists('1')/tasks('6')/checklistItems/$entity\""
+    },
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6861"
+    },
+    {
+     "tool": "flag_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 marked as complete, 0 failed\n✓ 6861"
+    }
+   ]
+  }
+ },
+ "digest": "ef9ed1de6f7bfbc6"
+}

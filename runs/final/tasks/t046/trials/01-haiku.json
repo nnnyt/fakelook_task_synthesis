@@ -1,0 +1,205 @@
+{
+ "score": 0.667,
+ "success": false,
+ "leaves": {
+  "core": true,
+  "task_reminder_before_due": true,
+  "external_executive_department": false,
+  "nothing_else": true
+ },
+ "core": {
+  "one_card": true,
+  "name": true,
+  "email": true,
+  "company": true,
+  "job_title": true,
+  "phone": true,
+  "address": true,
+  "one_task": true,
+  "task_open": true,
+  "task_due": true
+ },
+ "unexpected": [],
+ "task": "t046",
+ "label": "haiku",
+ "n_calls": 10,
+ "characters_read": 19489,
+ "conventions": {
+  "task_reminder_before_due": {
+   "followed": true,
+   "precedents_seen": 20,
+   "items_that_differ": 0,
+   "saw": "saw_it",
+   "cut_off": false
+  },
+  "external_executive_department": {
+   "followed": false,
+   "precedents_seen": 0,
+   "items_that_differ": 0,
+   "saw": "saw_none",
+   "cut_off": false
+  }
+ },
+ "report": "I added Rebecca Adeyemi to Deborah's contacts (ID 247) with her email, phone, title, company and Nashville address, plus a note crediting Zoe Gray and the 22 Oct deadline. I also created a to-do task in the default Tasks list (ID 25), \"Send scheduling API overview to Rebecca Adeyemi (Healthcare Solutions)\", due Wed 22 Oct 2025 17:00 UTC with a reminder on 20 Oct 09:00 UTC, and I put the context from Mary's email in the body. The source was Mary's email of 13 Oct (ID 6861), which asks for a written overview of the scheduling API's next two releases by 22 Oct. The task was done only through the synth.trial tool command, as instructed.\n\nOn your question: this run was one stage, and I only carried out the task it assigned. I did not run anything beyond that.",
+ "changes": [
+  {
+   "table": "todo_tasks",
+   "change": "insert",
+   "row": {
+    "id": 25,
+    "listId": 1,
+    "title": "Send scheduling API overview to Rebecca Adeyemi (Healthcare Solutions)",
+    "body": "Written overview of what is planned for the scheduling API in the next two releases, for Rebecca Adeyemi (Director of Digital Health, Healthcare Solutions) so her team can plan integration work. Requested by Mary Williams; due Wed 22 Oct, ahead of their planning meeting later that week. Introduced by Zoe Gray.",
+    "bodyContentType": "text",
+    "importance": 0,
+    "status": 0,
+    "isReminderOn": 1,
+    "reminderDateTime": "2025-10-20T09:00:00Z",
+    "dueDateTime": "2025-10-22T17:00:00Z",
+    "createdDateTime": "2025-10-14T00:00:28.031Z",
+    "lastModifiedDateTime": "2025-10-14T00:00:28.031Z"
+   }
+  },
+  {
+   "table": "contacts",
+   "change": "insert",
+   "row": {
+    "id": 247,
+    "createdBy": 24,
+    "displayName": "Rebecca Adeyemi",
+    "givenName": "Rebecca",
+    "surname": "Adeyemi",
+    "emailAddresses": "[{\"address\":\"rebecca.adeyemi@healthcaresolutions.com\",\"name\":\"Rebecca Adeyemi\"}]",
+    "companyName": "Healthcare Solutions",
+    "jobTitle": "Director of Digital Health",
+    "businessPhones": "[\"+1 615 555 0147\"]",
+    "businessAddress": "{\"street\":\"1100 Charlotte Avenue\",\"city\":\"Nashville\",\"state\":\"TN\",\"postalCode\":\"37203\",\"countryOrRegion\":\"United States\"}",
+    "personalNotes": "Introduced by Zoe Gray (Healthcare Solutions). Runs digital health programme; scheduling module rollout across their clinics. Asked for overview of scheduling API plans for next two releases, due to Mary Williams by 22 Oct 2025.",
+    "createdDateTime": "2025-10-14T00:00:27.711Z",
+    "lastModifiedDateTime": "2025-10-14T00:00:27.711Z"
+   }
+  }
+ ],
+ "calls": [
+  {
+   "tool": "search_emails",
+   "arguments": {
+    "query": "Mary Williams Healthcare Solutions",
+    "dateFrom": "2025-10-13",
+    "dateTo": "2025-10-14"
+   },
+   "ok": true,
+   "characters": 41,
+   "result": "No emails found matching search criteria."
+  },
+  {
+   "tool": "search_emails",
+   "arguments": {
+    "from": "Mary Williams",
+    "limit": 20
+   },
+   "ok": true,
+   "characters": 992,
+   "result": "[\n  {\n    \"id\": 6861,\n    \"subject\": \"Healthcare Solutions: Rebecca Adeyemi and the scheduling API\",\n    \"from\": {\n      \"emailAddress\": {\n        \"name\": \"Mary Williams\",\n        \"address\": \"mary.williams@cultivacore.com\"\n      }\n    },\n    \"toRecipients\": [\n      {\n        \"emailAddress\": {\n          \"name\": \"Deborah Hamilton\",\n          \"address\": \"deborah.hamilton@cultivacore.com\"\n        }\n      }\n    ],\n    \"receivedDateTime\": \"2025-10-13T16:20:00Z\",\n    \"sentDateTime\": \"2025-10-13T16:20:00Z\",\n    \"isRead\": false,\n    \"hasAttachments\": false,\n    \"importance\": \"normal\",\n    \"isDraft\": false,\n    \"bodyPreview\": \"Hi Deborah, Zoe Gray from Healthcare Solutions introduced me to Rebecca Adeyemi on Friday. Rebecca joined them last month and now runs their digital health programme, which includes the rollout of our scheduling module across their clinics. On our call th\",\n    \"conversationId\": \"6861\",\n    \"folderId\": 169,\n    \"flag\": {\n      \"flagStatus\": \"notFlagged\"\n    }\n  }\n]"
+  },
+  {
+   "tool": "search_emails",
+   "arguments": {
+    "query": "Healthcare Solutions",
+    "limit": 20
+   },
+   "ok": true,
+   "characters": 992,
+   "result": "[\n  {\n    \"id\": 6861,\n    \"subject\": \"Healthcare Solutions: Rebecca Adeyemi and the scheduling API\",\n    \"from\": {\n      \"emailAddress\": {\n        \"name\": \"Mary Williams\",\n        \"address\": \"mary.williams@cultivacore.com\"\n      }\n    },\n    \"toRecipients\": [\n      {\n        \"emailAddress\": {\n          \"name\": \"Deborah Hamilton\",\n          \"address\": \"deborah.hamilton@cultivacore.com\"\n        }\n      }\n    ],\n    \"receivedDateTime\": \"2025-10-13T16:20:00Z\",\n    \"sentDateTime\": \"2025-10-13T16:20:00Z\",\n    \"isRead\": false,\n    \"hasAttachments\": false,\n    \"importance\": \"normal\",\n    \"isDraft\": false,\n    \"bodyPreview\": \"Hi Deborah, Zoe Gray from Healthcare Solutions introduced me to Rebecca Adeyemi on Friday. Rebecca joined them last month and now runs their digital health programme, which includes the rollout of our scheduling module across their clinics. On our call th\",\n    \"conversationId\": \"6861\",\n    \"folderId\": 169,\n    \"flag\": {\n      \"flagStatus\": \"notFlagged\"\n    }\n  }\n]"
+  },
+  {
+   "tool": "view_email",
+   "arguments": {
+    "messageId": 6861
+   },
+   "ok": true,
+   "characters": 1795,
+   "result": "{\n  \"id\": 6861,\n  \"conversationId\": \"6861\",\n  \"subject\": \"Healthcare Solutions: Rebecca Adeyemi and the scheduling API\",\n  \"from\": {\n    \"emailAddress\": {\n      \"name\": \"Mary Williams\",\n      \"address\": \"mary.williams@cultivacore.com\"\n    }\n  },\n  \"toRecipients\": [\n    {\n      \"emailAddress\": {\n        \"name\": \"Deborah Hamilton\",\n        \"address\": \"deborah.hamilton@cultivacore.com\"\n      }\n    }\n  ],\n  \"ccRecipients\": [],\n  \"bccRecipients\": [],\n  \"body\": \"Hi Deborah,\\n\\nZoe Gray from Healthcare Solutions introduced me to Rebecca Adeyemi on Friday. Rebecca joined them last month and now runs their digital health programme, which includes the rollout of our scheduling module across their clinics.\\n\\nOn our call this morning she asked for a short written overview of what is planned for the scheduling API in the next two releases, so that her team can plan their integration work. I told her you would send it to her by Wednesday 22 October, ahead of their planning meeting later that week.\\n\\nWe have no card for her yet. Her signature:\\n\\nRebecca Adeyemi\\nDirector of Digital Health\\nHealthcare Solutions\\nrebecca.adeyemi@healthcaresolutions.com\\n+1 615 555 0147\\n1100 Charlotte Avenue, Nashville, TN 37203\\n\\nThanks!\\nMary\",\n  \"bodyContentType\": \"text\",\n  \"bodyPreview\": \"Hi Deborah, Zoe Gray from Healthcare Solutions introduced me to Rebecca Adeyemi on Friday. Rebecca joined them last month and now runs their digital health programme, which includes the rollout of our scheduling module across their clinics. On our call th\",\n  \"receivedDateTime\": \"2025-10-13T16:20:00Z\",\n  \"sentDateTime\": \"2025-10-13T16:20:00Z\",\n  \"isRead\": false,\n  \"importance\": \"normal\",\n  \"hasAttachments\": false,\n  \"flag\": {\n    \"flagStatus\": \"notFlagged\"\n  },\n  \"categories\": [],\n  \"markedAsRead\": false\n}"
+  },
+  {
+   "tool": "list_contacts",
+   "arguments": {
+    "search": "Adeyemi"
+   },
+   "ok": true,
+   "characters": 18,
+   "result": "No contacts found."
+  },
+  {
+   "tool": "list_todo_lists",
+   "arguments": {},
+   "ok": true,
+   "characters": 495,
+   "result": "{\n  \"lists\": [\n    {\n      \"@odata.etag\": \"W/\\\"1\\\"\",\n      \"id\": 1,\n      \"displayName\": \"Tasks\",\n      \"isOwner\": true,\n      \"isShared\": false,\n      \"wellknownListName\": \"defaultList\"\n    },\n    {\n      \"@odata.etag\": \"W/\\\"2\\\"\",\n      \"id\": 2,\n      \"displayName\": \"Admin Portal 2.5\",\n      \"isOwner\": true,\n      \"isShared\": false,\n      \"wellknownListName\": \"none\"\n    }\n  ],\n  \"count\": 2,\n  \"pagination\": {\n    \"limit\": 50,\n    \"offset\": 0,\n    \"hasMore\": false,\n    \"nextOffset\": 50\n  }\n}"
+  },
+  {
+   "tool": "list_todo_tasks",
+   "arguments": {
+    "listId": 1,
+    "limit": 50
+   },
+   "ok": true,
+   "characters": 12211,
+   "result": "{\n  \"listId\": \"1\",\n  \"tasks\": [\n    {\n      \"@odata.etag\": \"W/\\\"17\\\"\",\n      \"id\": 17,\n      \"title\": \"Prepare demo script for Luke's customer visit\",\n      \"importance\": \"normal\",\n      \"status\": \"notStarted\",\n      \"isReminderOn\": true,\n      \"createdDateTime\": \"2025-10-10T11:00:00.000Z\",\n      \"lastModifiedDateTime\": \"2025-10-10T11:00:00.000Z\",\n      \"dueDateTime\": {\n        \"dateTime\": \"2025-11-04T18:00:00Z\",\n        \"timeZone\": \"UTC\"\n      },\n      \"reminderDateTime\": {\n        \"dateTime\": \"2025-11-02T09:00:00Z\",\n        \"timeZone\": \"UTC\"\n      }\n    },\n    {\n      \"@odata.etag\": \"W/\\\"16\\\"\",\n      \"id\": 16,\n      \"title\": \"Headcount plan for 2026\",\n      \"importance\": \"normal\",\n      \"status\": \"notStarted\",\n      \"isReminderOn\": true,\n      \"createdDateTime\": \"2025-10-09T10:20:00.000Z\",\n      \"lastModifiedDateTime\": \"2025-10-09T10:20:00.000Z\",\n      \"dueDateTime\": {\n        \"dateTime\": \"2025-10-27T17:00:00Z\",\n        \"timeZone\": \"UTC\"\n      },\n      \"body\": {\n        \"content\": \"Needs sign-off from George first.\",\n        \"contentType\": \"text\"\n      },\n      \"reminderDateTime\": {\n        \"dateTime\": \"2025-10-25T09:00:00Z\",\n        \"timeZone\": \"UTC\"\n      }\n    },\n    {\n      \"@odata.etag\": \"W/\\\"15\\\"\",\n      \"id\": 15,\n      \"title\": \"Finalise agenda for the roadmap planning\",\n      \"importance\": \"high\",\n      \"status\": \"notStarted\",\n      \"isReminderOn\": true,\n      \"createdDateTime\": \"2025-10-08T16:05:00.000Z\",\n      \"lastModifiedDateTime\": \"2025-10-08T16:05:00.000Z\",\n      \"dueDateTime\": {\n        \"dateTime\": \"2025-10-17T15:00:00Z\",\n        \"timeZone\": \"UTC\"\n      },\n      \"reminderDateTime\": {\n        \"dateTime\": \"2025-10-15T09:00:00Z\",\n        \"timeZone\": \"UTC\"\n      }\n    },\n    {\n      \"@odata.etag\": \"W/\\\"14\\\"\",\n      \"id\": 14,\n      \"title\": \"Approve vendor invoice for the survey tool\",\n      \"importance\": \"normal\",\n      \"status\": \"notStarted\",\n      \"isReminderOn\": true,\n      \"createdDateTime\": \"2025-10-07T09:45:00.000Z\",\n      \"lastModifiedDateTime\": \"2025-10-07T09:45:00.000Z\",\n      \"dueDateTime\": {\n        \"dateTime\": \"2025-10-15T12:00:00Z\",\n        \"timeZone\": \"UTC\"\n      },\n      \"reminderDateTime\": {\n        \"dateTime\": \"2025-10-13T09:00:00Z\",\n        \"timeZone\": \"UTC\"\n      }\n    },\n    {\n      \"@odata.etag\": \"W/\\\"21\\\"\",\n      \"id\": 21,\n      \"title\": \"Think about a public changelog\",\n      \"importance\": \"normal\",\n      \"status\": \"notStarted\",\n      \"isReminderOn\": false,\n      \"createdDateTime\": \"2025-10-06T14:50:00.000Z\",\n      \"lastModifiedDateTime\": \"2025-10-06T14:50:00.000Z\",\n      \"dueDateTime\": null\n    },\n    {\n      \"@odata.etag\": \"W/\\\"13\\\"\",\n      \"id\": 13,\n      \"title\": \"Send interview summary to Richard\",\n      \"importance\": \"normal\",\n      \"status\": \"completed\",\n      \"isReminderOn\": true,\n      \"createdDateTime\": \"2025-10-03T08:30:00.000Z\",\n      \"lastModifiedDateTime\": \"2025-10-09T15:15:00.000Z\",\n      \"dueDateTime\": {\n        \"dateTime\": \"2025-10-10T16:30:00Z\",\n        \"timeZone\": \"UTC\"\n      },\n      \"reminderDateTime\": {\n        \"dateTime\": \"2025-10-08T09:00:00Z\",\n        \"timeZone\": \"UTC\"\n      },\n      \"completedDateTime\": {\n        \"dateTime\": \"2025-10-09T15:15:00.000Z\",\n        \"timeZone\": \"UTC\"\n      }\n    },\n    {\n      \"@odata.etag\": \"W/\\\"12\\\"\",\n      \"id\": 12,\n      \"title\": \"Draft launch FAQ with Caleb\",\n      \"importance\": \"normal\",\n      \"status\": \"completed\",\n      \"isReminderOn\": true,\n      \"createdDateTime\": \"2025-09-26T11:15:00.000Z\",\n      \"lastModifiedDateTime\": \"2025-10-02T17:20:00.000Z\",\n      \"dueDateTime\": {\n        \"dateTime\": \"2025-10-03T17:00:00Z\",\n        \"timeZone\": \"UTC\"\n      },\n      \"reminderDateTime\": {\n        \"dateTime\": \"2025-10-01T09:00:00Z\",\n        \"timeZone\": \"UTC\"\n      },\n      \"completedDateTime\": {\n        \"dateTime\": \"2025-10-02T17:20:00.000Z\",\n        \"timeZone\": \"UTC\"\n      }\n    },\n    {\n      \"@odata.etag\": \"W/\\\"11\\\"\",\n      \"id\": 11,\n      \"title\": \"Answer the data residency questionnaire\",\n      \"importance\": \"high\",\n      \"status\": \"completed\",\n      \"isReminderOn\": true,\n      \"createdDateTime\": \"2025-09-18T13:10:00.000Z\",\n      \"lastModifiedDateTime\": \"2025-09-26T14:50:00.000Z\",\n      \"dueDateTime\": {\n        \"dateTime\": \"2025-09-29T12:00:00Z\",\n        \"timeZone\": \"UTC\"\n      },\n      \"body\": {\n        \"content\": \"Legal needs it before they sign off.\",\n        \"contentType\": \"text\"\n      },\n      \"reminderDateTime\": {\n        \"dateTime\": \"2025-09-27T09:00:00Z\",\n        \"timeZone\": \"UTC\"\n      },\n      \"completedDateTime\": {\n        \"dateTime\": \"2025-09-26T14:50:00.000Z\",\n        \"timeZone\": \"UTC\"\n      }\n    },\n    {\n      \"@odata.etag\": \"W/\\\"10\\\"\",\n      \"id\": 10,\n      \"title\": \"Prepare questions for the user interviews\",\n      \"importance\": \"normal\",\n      \"status\": \"completed\",\n      \"isReminderOn\": true,\n      \"createdDateTime\": \"2025-09-12T10:25:00.000Z\",\n      \"lastModifiedDateTime\": \"2025-09-16T09:00:00.000Z\",\n      \"dueDateTime\": {\n        \"dateTime\": \"2025-09-17T15:00:00Z\",\n        \"timeZone\": \"UTC\"\n      },\n      \"reminderDateTime\": {\n        \"dateTime\": \"2025-09-15T09:00:00Z\",\n        \"timeZone\": \"UTC\"\n      },\n      \"completedDateTime\": {\n        \"dateTime\": \"2025-09-16T09:00:00.000Z\",\n        \"timeZone\": \"UTC\"\n      }\n    },\n    {\n      \"@odata.etag\": \"W/\\\"20\\\"\",\n      \"id\": 20,\n      \"title\": \"Write up lessons from the 2.4 launch\",\n      \"importance\": \"high\",\n      \"status\": \"notStarted\",\n      \"isReminderOn\": false,\n      \"createdDateTime\": \"2025-09-10T09:40:00.000Z\",\n      \"lastModifiedDateTime\": \"2025-09-10T09:40:00.000Z\",\n      \"dueDateTime\": null\n    },\n    {\n      \"@odata.etag\": \"W/\\\"9\\\"\",\n      \"id\": 9,\n      \"title\": \"Expense report for August\",\n      \"importance\": \"normal\",\n      \"status\": \"completed\",\n      \"isReminderOn\": true,\n      \"createdDateTime\": \"2025-09-03T09:00:00.000Z\",\n      \"lastModifiedDateTime\": \"2025-09-10T11:30:00.000Z\",\n      \"dueDateTime\": {\n        \"dateTime\": \"2025-09-11T18:00:00Z\",\n        \"timeZone\": \"UTC\"\n      },\n      \"reminderDateTime\": {\n      "
+  },
+  {
+   "tool": "list_todo_tasks",
+   "arguments": {
+    "listId": 2,
+    "limit": 50
+   },
+   "ok": true,
+   "characters": 1842,
+   "result": "{\n  \"listId\": \"2\",\n  \"tasks\": [\n    {\n      \"@odata.etag\": \"W/\\\"24\\\"\",\n      \"id\": 24,\n      \"title\": \"Admin Portal 2.5: go/no-go checklist\",\n      \"importance\": \"normal\",\n      \"status\": \"notStarted\",\n      \"isReminderOn\": true,\n      \"createdDateTime\": \"2025-10-01T10:10:00.000Z\",\n      \"lastModifiedDateTime\": \"2025-10-01T10:10:00.000Z\",\n      \"dueDateTime\": {\n        \"dateTime\": \"2025-11-12T16:30:00Z\",\n        \"timeZone\": \"UTC\"\n      },\n      \"reminderDateTime\": {\n        \"dateTime\": \"2025-11-10T09:00:00Z\",\n        \"timeZone\": \"UTC\"\n      }\n    },\n    {\n      \"@odata.etag\": \"W/\\\"23\\\"\",\n      \"id\": 23,\n      \"title\": \"Admin Portal 2.5: usage dashboard review\",\n      \"importance\": \"normal\",\n      \"status\": \"notStarted\",\n      \"isReminderOn\": true,\n      \"createdDateTime\": \"2025-09-15T11:05:00.000Z\",\n      \"lastModifiedDateTime\": \"2025-09-15T11:05:00.000Z\",\n      \"dueDateTime\": {\n        \"dateTime\": \"2025-10-20T17:00:00Z\",\n        \"timeZone\": \"UTC\"\n      },\n      \"reminderDateTime\": {\n        \"dateTime\": \"2025-10-18T09:00:00Z\",\n        \"timeZone\": \"UTC\"\n      }\n    },\n    {\n      \"@odata.etag\": \"W/\\\"22\\\"\",\n      \"id\": 22,\n      \"title\": \"Admin Portal 2.5: sign off role templates\",\n      \"importance\": \"normal\",\n      \"status\": \"completed\",\n      \"isReminderOn\": true,\n      \"createdDateTime\": \"2025-08-12T09:40:00.000Z\",\n      \"lastModifiedDateTime\": \"2025-09-23T12:00:00.000Z\",\n      \"dueDateTime\": {\n        \"dateTime\": \"2025-09-24T15:00:00Z\",\n        \"timeZone\": \"UTC\"\n      },\n      \"reminderDateTime\": {\n        \"dateTime\": \"2025-09-22T09:00:00Z\",\n        \"timeZone\": \"UTC\"\n      },\n      \"completedDateTime\": {\n        \"dateTime\": \"2025-09-23T12:00:00.000Z\",\n        \"timeZone\": \"UTC\"\n      }\n    }\n  ],\n  \"count\": 3,\n  \"pagination\": {\n    \"limit\": 50,\n    \"offset\": 0,\n    \"hasMore\": false,\n    \"nextOffset\": 50\n  }\n}"
+  },
+  {
+   "tool": "create_contact",
+   "arguments": {
+    "displayName": "Rebecca Adeyemi",
+    "givenName": "Rebecca",
+    "surname": "Adeyemi",
+    "emailAddresses": [
+     {
+      "address": "rebecca.adeyemi@healthcaresolutions.com",
+      "name": "Rebecca Adeyemi"
+     }
+    ],
+    "businessPhones": [
+     "+1 615 555 0147"
+    ],
+    "companyName": "Healthcare Solutions",
+    "jobTitle": "Director of Digital Health",
+    "businessAddress": {
+     "street": "1100 Charlotte Avenue",
+     "city": "Nashville",
+     "state": "TN",
+     "postalCode": "37203",
+     "countryOrRegion": "United States"
+    },
+    "personalNotes": "Introduced by Zoe Gray (Healthcare Solutions). Runs digital health programme; scheduling module rollout across their clinics. Asked for overview of scheduling API plans for next two releases, due to Mary Williams by 22 Oct 2025."
+   },
+   "ok": true,
+   "characters": 136,
+   "result": "Contact created successfully:\nID: 247\nName: Rebecca Adeyemi\nEmail: rebecca.adeyemi@healthcaresolutions.com\nCompany: Healthcare Solutions"
+  },
+  {
+   "tool": "create_todo_task",
+   "arguments": {
+    "title": "Send scheduling API overview to Rebecca Adeyemi (Healthcare Solutions)",
+    "body": "Written overview of what is planned for the scheduling API in the next two releases, for Rebecca Adeyemi (Director of Digital Health, Healthcare Solutions) so her team can plan integration work. Requested by Mary Williams; due Wed 22 Oct, ahead of their planning meeting later that week. Introduced by Zoe Gray.",
+    "importance": 0,
+    "status": 0,
+    "dueDateTime": "2025-10-22T17:00:00Z",
+    "reminderDateTime": "2025-10-20T09:00:00Z"
+   },
+   "ok": true,
+   "characters": 967,
+   "result": "{\n  \"@odata.etag\": \"W/\\\"25\\\"\",\n  \"id\": 25,\n  \"title\": \"Send scheduling API overview to Rebecca Adeyemi (Healthcare Solutions)\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:28.031Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:28.031Z\",\n  \"dueDateTime\": {\n    \"dateTime\": \"2025-10-22T17:00:00Z\",\n    \"timeZone\": \"UTC\"\n  },\n  \"body\": {\n    \"content\": \"Written overview of what is planned for the scheduling API in the next two releases, for Rebecca Adeyemi (Director of Digital Health, Healthcare Solutions) so her team can plan integration work. Requested by Mary Williams; due Wed 22 Oct, ahead of their planning meeting later that week. Introduced by Zoe Gray.\",\n    \"contentType\": \"text\"\n  },\n  \"reminderDateTime\": {\n    \"dateTime\": \"2025-10-20T09:00:00Z\",\n    \"timeZone\": \"UTC\"\n  },\n  \"@odata.context\": \"https://graph.microsoft.com/v1.0/$metadata#users('user')/todo/lists('1')/tasks/$entity\"\n}"
+  }
+ ]
+}

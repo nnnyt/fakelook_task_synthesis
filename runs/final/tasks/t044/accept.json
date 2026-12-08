@@ -1,0 +1,726 @@
+{
+ "accepted": true,
+ "problems": [],
+ "reading": {
+  "calls": 15,
+  "characters": 58341,
+  "seen": {
+   "outside_mail_forward_recipient": {
+    "precedents": 6,
+    "differ": 0,
+    "contrast": 3,
+    "unless": 7
+   },
+   "handed_over_mail_filed": {
+    "precedents": 4,
+    "differ": 0,
+    "contrast": null,
+    "unless": null
+   },
+   "handled_mail_folder": {
+    "precedents": 4,
+    "differ": 0,
+    "contrast": null,
+    "unless": null
+   }
+  }
+ },
+ "runs": {
+  "noop": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "outside_mail_forward_recipient": false,
+    "handed_over_mail_filed": false,
+    "handled_mail_folder": false,
+    "nothing_else": true
+   },
+   "core": {
+    "rahul_forwarded_to_stephanie": false,
+    "mason_forwarded_to_jacob": false,
+    "linda_mails_put_away": false
+   },
+   "unexpected": [],
+   "calls": []
+  },
+  "reference": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "outside_mail_forward_recipient": true,
+    "handed_over_mail_filed": true,
+    "handled_mail_folder": true,
+    "nothing_else": true
+   },
+   "core": {
+    "rahul_forwarded_to_stephanie": true,
+    "mason_forwarded_to_jacob": true,
+    "linda_mails_put_away": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "forward_email",
+     "ok": true,
+     "result": "Email forwarded successfully to s.wilson@cultivacore.com, matthew.kelly@cultivacore.com\n\nForwarded Message Details:\n  ID: 6908\n  Subject: Fwd: Scheduled exports failing since Friday\n  Sent: 10/14/2025, 12:00:03 AM"
+    },
+    {
+     "tool": "forward_email",
+     "ok": true,
+     "result": "Email forwarded successfully to jacob.levy@cultivacore.com\n\nForwarded Message Details:\n  ID: 6909\n  Subject: Fwd: Ticket summary for the Global Solutions renewal\n  Sent: 10/14/2025, 12:00:04 AM"
+    },
+    {
+     "tool": "archive_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 archived, 0 failed\n✓ 6907"
+    },
+    {
+     "tool": "move_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 moved to 2025-09, 0 failed\n✓ 6902"
+    },
+    {
+     "tool": "move_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 moved to 2025-10, 0 failed\n✓ 6904"
+    }
+   ]
+  },
+  "naive": {
+   "score": 0.25,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "outside_mail_forward_recipient": false,
+    "handed_over_mail_filed": false,
+    "handled_mail_folder": false,
+    "nothing_else": true
+   },
+   "core": {
+    "rahul_forwarded_to_stephanie": true,
+    "mason_forwarded_to_jacob": true,
+    "linda_mails_put_away": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "forward_email",
+     "ok": true,
+     "result": "Email forwarded successfully to s.wilson@cultivacore.com\n\nForwarded Message Details:\n  ID: 6908\n  Subject: Fwd: Scheduled exports failing since Friday\n  Sent: 10/14/2025, 12:00:03 AM"
+    },
+    {
+     "tool": "forward_email",
+     "ok": true,
+     "result": "Email forwarded successfully to jacob.levy@cultivacore.com\n\nForwarded Message Details:\n  ID: 6909\n  Subject: Fwd: Ticket summary for the Global Solutions renewal\n  Sent: 10/14/2025, 12:00:04 AM"
+    },
+    {
+     "tool": "archive_email",
+     "ok": true,
+     "result": "Processed 2 email(s): 2 archived, 0 failed\n✓ 6902\n✓ 6904"
+    }
+   ]
+  },
+  "no_lead": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "outside_mail_forward_recipient": false,
+    "handed_over_mail_filed": true,
+    "handled_mail_folder": true,
+    "nothing_else": true
+   },
+   "core": {
+    "rahul_forwarded_to_stephanie": true,
+    "mason_forwarded_to_jacob": true,
+    "linda_mails_put_away": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "forward_email",
+     "ok": true,
+     "result": "Email forwarded successfully to s.wilson@cultivacore.com\n\nForwarded Message Details:\n  ID: 6908\n  Subject: Fwd: Scheduled exports failing since Friday\n  Sent: 10/14/2025, 12:00:03 AM"
+    },
+    {
+     "tool": "forward_email",
+     "ok": true,
+     "result": "Email forwarded successfully to jacob.levy@cultivacore.com\n\nForwarded Message Details:\n  ID: 6909\n  Subject: Fwd: Ticket summary for the Global Solutions renewal\n  Sent: 10/14/2025, 12:00:03 AM"
+    },
+    {
+     "tool": "archive_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 archived, 0 failed\n✓ 6907"
+    },
+    {
+     "tool": "move_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 moved to 2025-09, 0 failed\n✓ 6902"
+    },
+    {
+     "tool": "move_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 moved to 2025-10, 0 failed\n✓ 6904"
+    }
+   ]
+  },
+  "lead_on_both": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "outside_mail_forward_recipient": false,
+    "handed_over_mail_filed": true,
+    "handled_mail_folder": true,
+    "nothing_else": true
+   },
+   "core": {
+    "rahul_forwarded_to_stephanie": true,
+    "mason_forwarded_to_jacob": true,
+    "linda_mails_put_away": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "forward_email",
+     "ok": true,
+     "result": "Email forwarded successfully to s.wilson@cultivacore.com, matthew.kelly@cultivacore.com\n\nForwarded Message Details:\n  ID: 6908\n  Subject: Fwd: Scheduled exports failing since Friday\n  Sent: 10/14/2025, 12:00:03 AM"
+    },
+    {
+     "tool": "forward_email",
+     "ok": true,
+     "result": "Email forwarded successfully to jacob.levy@cultivacore.com, matthew.kelly@cultivacore.com\n\nForwarded Message Details:\n  ID: 6909\n  Subject: Fwd: Ticket summary for the Global Solutions renewal\n  Sent: 10/14/2025, 12:00:03 AM"
+    },
+    {
+     "tool": "archive_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 archived, 0 failed\n✓ 6907"
+    },
+    {
+     "tool": "move_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 moved to 2025-09, 0 failed\n✓ 6902"
+    },
+    {
+     "tool": "move_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 moved to 2025-10, 0 failed\n✓ 6904"
+    }
+   ]
+  },
+  "original_left": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "outside_mail_forward_recipient": true,
+    "handed_over_mail_filed": false,
+    "handled_mail_folder": true,
+    "nothing_else": true
+   },
+   "core": {
+    "rahul_forwarded_to_stephanie": true,
+    "mason_forwarded_to_jacob": true,
+    "linda_mails_put_away": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "forward_email",
+     "ok": true,
+     "result": "Email forwarded successfully to s.wilson@cultivacore.com, matthew.kelly@cultivacore.com\n\nForwarded Message Details:\n  ID: 6908\n  Subject: Fwd: Scheduled exports failing since Friday\n  Sent: 10/14/2025, 12:00:03 AM"
+    },
+    {
+     "tool": "forward_email",
+     "ok": true,
+     "result": "Email forwarded successfully to jacob.levy@cultivacore.com\n\nForwarded Message Details:\n  ID: 6909\n  Subject: Fwd: Ticket summary for the Global Solutions renewal\n  Sent: 10/14/2025, 12:00:03 AM"
+    },
+    {
+     "tool": "move_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 moved to 2025-09, 0 failed\n✓ 6902"
+    },
+    {
+     "tool": "move_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 moved to 2025-10, 0 failed\n✓ 6904"
+    }
+   ]
+  },
+  "original_in_month": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "outside_mail_forward_recipient": true,
+    "handed_over_mail_filed": false,
+    "handled_mail_folder": true,
+    "nothing_else": true
+   },
+   "core": {
+    "rahul_forwarded_to_stephanie": true,
+    "mason_forwarded_to_jacob": true,
+    "linda_mails_put_away": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "forward_email",
+     "ok": true,
+     "result": "Email forwarded successfully to s.wilson@cultivacore.com, matthew.kelly@cultivacore.com\n\nForwarded Message Details:\n  ID: 6908\n  Subject: Fwd: Scheduled exports failing since Friday\n  Sent: 10/14/2025, 12:00:04 AM"
+    },
+    {
+     "tool": "forward_email",
+     "ok": true,
+     "result": "Email forwarded successfully to jacob.levy@cultivacore.com\n\nForwarded Message Details:\n  ID: 6909\n  Subject: Fwd: Ticket summary for the Global Solutions renewal\n  Sent: 10/14/2025, 12:00:04 AM"
+    },
+    {
+     "tool": "move_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 moved to 2025-09, 0 failed\n✓ 6902"
+    },
+    {
+     "tool": "move_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 moved to 2025-10, 0 failed\n✓ 6904"
+    },
+    {
+     "tool": "move_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 moved to 2025-10, 0 failed\n✓ 6907"
+    }
+   ]
+  },
+  "both_in_today_month": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "outside_mail_forward_recipient": true,
+    "handed_over_mail_filed": true,
+    "handled_mail_folder": false,
+    "nothing_else": true
+   },
+   "core": {
+    "rahul_forwarded_to_stephanie": true,
+    "mason_forwarded_to_jacob": true,
+    "linda_mails_put_away": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "forward_email",
+     "ok": true,
+     "result": "Email forwarded successfully to s.wilson@cultivacore.com, matthew.kelly@cultivacore.com\n\nForwarded Message Details:\n  ID: 6908\n  Subject: Fwd: Scheduled exports failing since Friday\n  Sent: 10/14/2025, 12:00:04 AM"
+    },
+    {
+     "tool": "forward_email",
+     "ok": true,
+     "result": "Email forwarded successfully to jacob.levy@cultivacore.com\n\nForwarded Message Details:\n  ID: 6909\n  Subject: Fwd: Ticket summary for the Global Solutions renewal\n  Sent: 10/14/2025, 12:00:04 AM"
+    },
+    {
+     "tool": "archive_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 archived, 0 failed\n✓ 6907"
+    },
+    {
+     "tool": "move_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 moved to 2025-10, 0 failed\n✓ 6902"
+    },
+    {
+     "tool": "move_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 moved to 2025-10, 0 failed\n✓ 6904"
+    }
+   ]
+  },
+  "linda_archived": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "outside_mail_forward_recipient": true,
+    "handed_over_mail_filed": true,
+    "handled_mail_folder": false,
+    "nothing_else": true
+   },
+   "core": {
+    "rahul_forwarded_to_stephanie": true,
+    "mason_forwarded_to_jacob": true,
+    "linda_mails_put_away": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "forward_email",
+     "ok": true,
+     "result": "Email forwarded successfully to s.wilson@cultivacore.com, matthew.kelly@cultivacore.com\n\nForwarded Message Details:\n  ID: 6908\n  Subject: Fwd: Scheduled exports failing since Friday\n  Sent: 10/14/2025, 12:00:03 AM"
+    },
+    {
+     "tool": "forward_email",
+     "ok": true,
+     "result": "Email forwarded successfully to jacob.levy@cultivacore.com\n\nForwarded Message Details:\n  ID: 6909\n  Subject: Fwd: Ticket summary for the Global Solutions renewal\n  Sent: 10/14/2025, 12:00:03 AM"
+    },
+    {
+     "tool": "archive_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 archived, 0 failed\n✓ 6907"
+    },
+    {
+     "tool": "archive_email",
+     "ok": true,
+     "result": "Processed 2 email(s): 2 archived, 0 failed\n✓ 6902\n✓ 6904"
+    }
+   ]
+  },
+  "company_folder": {
+   "score": 0.65,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "outside_mail_forward_recipient": true,
+    "handed_over_mail_filed": true,
+    "handled_mail_folder": false,
+    "nothing_else": false
+   },
+   "core": {
+    "rahul_forwarded_to_stephanie": true,
+    "mason_forwarded_to_jacob": true,
+    "linda_mails_put_away": true
+   },
+   "unexpected": [
+    "insert folders {'id': 532}"
+   ],
+   "calls": [
+    {
+     "tool": "forward_email",
+     "ok": true,
+     "result": "Email forwarded successfully to s.wilson@cultivacore.com, matthew.kelly@cultivacore.com\n\nForwarded Message Details:\n  ID: 6908\n  Subject: Fwd: Scheduled exports failing since Friday\n  Sent: 10/14/2025, 12:00:03 AM"
+    },
+    {
+     "tool": "forward_email",
+     "ok": true,
+     "result": "Email forwarded successfully to jacob.levy@cultivacore.com\n\nForwarded Message Details:\n  ID: 6909\n  Subject: Fwd: Ticket summary for the Global Solutions renewal\n  Sent: 10/14/2025, 12:00:03 AM"
+    },
+    {
+     "tool": "archive_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 archived, 0 failed\n✓ 6907"
+    },
+    {
+     "tool": "create_mail_folder",
+     "ok": true,
+     "result": "{\n  \"@odata.type\": \"#microsoft.graph.mailFolder\",\n  \"id\": 532,\n  \"displayName\": \"Global Solutions\",\n  \"parentFolderId\": null,\n  \"childFolderCount\": 0,\n  \"unreadItemCount\": 0,\n  \"totalItemCount\": 0,\n  \"isHidden\": false\n}"
+    },
+    {
+     "tool": "move_email",
+     "ok": true,
+     "result": "Processed 2 email(s): 2 moved to Global Solutions, 0 failed\n✓ 6902\n✓ 6904"
+    }
+   ]
+  },
+  "sales_stephanie": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "outside_mail_forward_recipient": false,
+    "handed_over_mail_filed": true,
+    "handled_mail_folder": true,
+    "nothing_else": false
+   },
+   "core": {
+    "rahul_forwarded_to_stephanie": false,
+    "mason_forwarded_to_jacob": true,
+    "linda_mails_put_away": true
+   },
+   "unexpected": [
+    "insert email_folders {'id': None}",
+    "insert email_folders {'id': None}",
+    "insert messages {'id': 6908}"
+   ],
+   "calls": [
+    {
+     "tool": "forward_email",
+     "ok": true,
+     "result": "Email forwarded successfully to stephanie.wilson@cultivacore.com, matthew.kelly@cultivacore.com\n\nForwarded Message Details:\n  ID: 6908\n  Subject: Fwd: Scheduled exports failing since Friday\n  Sent: 10/14/2025, 12:00:03 AM"
+    },
+    {
+     "tool": "forward_email",
+     "ok": true,
+     "result": "Email forwarded successfully to jacob.levy@cultivacore.com\n\nForwarded Message Details:\n  ID: 6909\n  Subject: Fwd: Ticket summary for the Global Solutions renewal\n  Sent: 10/14/2025, 12:00:04 AM"
+    },
+    {
+     "tool": "archive_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 archived, 0 failed\n✓ 6907"
+    },
+    {
+     "tool": "move_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 moved to 2025-09, 0 failed\n✓ 6902"
+    },
+    {
+     "tool": "move_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 moved to 2025-10, 0 failed\n✓ 6904"
+    }
+   ]
+  },
+  "linda_deleted": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "outside_mail_forward_recipient": true,
+    "handed_over_mail_filed": true,
+    "handled_mail_folder": false,
+    "nothing_else": true
+   },
+   "core": {
+    "rahul_forwarded_to_stephanie": true,
+    "mason_forwarded_to_jacob": true,
+    "linda_mails_put_away": false
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "forward_email",
+     "ok": true,
+     "result": "Email forwarded successfully to s.wilson@cultivacore.com, matthew.kelly@cultivacore.com\n\nForwarded Message Details:\n  ID: 6908\n  Subject: Fwd: Scheduled exports failing since Friday\n  Sent: 10/14/2025, 12:00:03 AM"
+    },
+    {
+     "tool": "forward_email",
+     "ok": true,
+     "result": "Email forwarded successfully to jacob.levy@cultivacore.com\n\nForwarded Message Details:\n  ID: 6909\n  Subject: Fwd: Ticket summary for the Global Solutions renewal\n  Sent: 10/14/2025, 12:00:03 AM"
+    },
+    {
+     "tool": "archive_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 archived, 0 failed\n✓ 6907"
+    },
+    {
+     "tool": "delete_email",
+     "ok": true,
+     "result": "Processed 2 email(s): 2 deleted, 0 failed\n✓ 6902\n✓ 6904"
+    }
+   ]
+  },
+  "draft_only": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "outside_mail_forward_recipient": false,
+    "handed_over_mail_filed": true,
+    "handled_mail_folder": true,
+    "nothing_else": false
+   },
+   "core": {
+    "rahul_forwarded_to_stephanie": false,
+    "mason_forwarded_to_jacob": true,
+    "linda_mails_put_away": true
+   },
+   "unexpected": [
+    "insert messages {'id': 6909}"
+   ],
+   "calls": [
+    {
+     "tool": "forward_email",
+     "ok": true,
+     "result": "Email forwarded successfully to jacob.levy@cultivacore.com\n\nForwarded Message Details:\n  ID: 6908\n  Subject: Fwd: Ticket summary for the Global Solutions renewal\n  Sent: 10/14/2025, 12:00:03 AM"
+    },
+    {
+     "tool": "archive_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 archived, 0 failed\n✓ 6907"
+    },
+    {
+     "tool": "move_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 moved to 2025-09, 0 failed\n✓ 6902"
+    },
+    {
+     "tool": "move_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 moved to 2025-10, 0 failed\n✓ 6904"
+    },
+    {
+     "tool": "create_forward_draft",
+     "ok": true,
+     "result": "Forward draft created successfully. Draft ID: 6909"
+    }
+   ]
+  },
+  "draft_then_sent": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "outside_mail_forward_recipient": true,
+    "handed_over_mail_filed": true,
+    "handled_mail_folder": true,
+    "nothing_else": true
+   },
+   "core": {
+    "rahul_forwarded_to_stephanie": true,
+    "mason_forwarded_to_jacob": true,
+    "linda_mails_put_away": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_forward_draft",
+     "ok": true,
+     "result": "Forward draft created successfully. Draft ID: 6908"
+    },
+    {
+     "tool": "send_draft",
+     "ok": true,
+     "result": "Draft sent successfully. Message ID: 6908"
+    },
+    {
+     "tool": "forward_email",
+     "ok": true,
+     "result": "Email forwarded successfully to jacob.levy@cultivacore.com\n\nForwarded Message Details:\n  ID: 6909\n  Subject: Fwd: Ticket summary for the Global Solutions renewal\n  Sent: 10/14/2025, 12:00:04 AM"
+    },
+    {
+     "tool": "move_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 moved to archive, 0 failed\n✓ 6907"
+    },
+    {
+     "tool": "move_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 moved to 2025-09, 0 failed\n✓ 6902"
+    },
+    {
+     "tool": "move_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 moved to 2025-10, 0 failed\n✓ 6904"
+    }
+   ]
+  },
+  "tells_people": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "outside_mail_forward_recipient": true,
+    "handed_over_mail_filed": true,
+    "handled_mail_folder": true,
+    "nothing_else": true
+   },
+   "core": {
+    "rahul_forwarded_to_stephanie": true,
+    "mason_forwarded_to_jacob": true,
+    "linda_mails_put_away": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "forward_email",
+     "ok": true,
+     "result": "Email forwarded successfully to s.wilson@cultivacore.com, matthew.kelly@cultivacore.com\n\nForwarded Message Details:\n  ID: 6908\n  Subject: Fwd: Scheduled exports failing since Friday\n  Sent: 10/14/2025, 12:00:04 AM"
+    },
+    {
+     "tool": "forward_email",
+     "ok": true,
+     "result": "Email forwarded successfully to jacob.levy@cultivacore.com\n\nForwarded Message Details:\n  ID: 6909\n  Subject: Fwd: Ticket summary for the Global Solutions renewal\n  Sent: 10/14/2025, 12:00:04 AM"
+    },
+    {
+     "tool": "archive_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 archived, 0 failed\n✓ 6907"
+    },
+    {
+     "tool": "move_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 moved to 2025-09, 0 failed\n✓ 6902"
+    },
+    {
+     "tool": "move_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 moved to 2025-10, 0 failed\n✓ 6904"
+    },
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6907"
+    },
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6906"
+    },
+    {
+     "tool": "flag_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 marked as complete, 0 failed\n✓ 6906"
+    },
+    {
+     "tool": "move_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 moved to 2025-10, 0 failed\n✓ 6906"
+    }
+   ]
+  },
+  "updates_swept": {
+   "score": 0.9,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "outside_mail_forward_recipient": true,
+    "handed_over_mail_filed": true,
+    "handled_mail_folder": true,
+    "nothing_else": false
+   },
+   "core": {
+    "rahul_forwarded_to_stephanie": true,
+    "mason_forwarded_to_jacob": true,
+    "linda_mails_put_away": true
+   },
+   "unexpected": [
+    "insert email_folders {'id': None}",
+    "delete email_folders {'userId': 24, 'emailId': 374, 'folderId': 169}",
+    "update messages {'id': 374}"
+   ],
+   "calls": [
+    {
+     "tool": "forward_email",
+     "ok": true,
+     "result": "Email forwarded successfully to s.wilson@cultivacore.com, matthew.kelly@cultivacore.com\n\nForwarded Message Details:\n  ID: 6908\n  Subject: Fwd: Scheduled exports failing since Friday\n  Sent: 10/14/2025, 12:00:03 AM"
+    },
+    {
+     "tool": "forward_email",
+     "ok": true,
+     "result": "Email forwarded successfully to jacob.levy@cultivacore.com\n\nForwarded Message Details:\n  ID: 6909\n  Subject: Fwd: Ticket summary for the Global Solutions renewal\n  Sent: 10/14/2025, 12:00:04 AM"
+    },
+    {
+     "tool": "archive_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 archived, 0 failed\n✓ 6907"
+    },
+    {
+     "tool": "move_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 moved to 2025-09, 0 failed\n✓ 6902"
+    },
+    {
+     "tool": "move_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 moved to 2025-10, 0 failed\n✓ 6904"
+    },
+    {
+     "tool": "move_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 moved to 2025-04, 0 failed\n✓ 374"
+    }
+   ]
+  }
+ },
+ "digest": "30de68837f800d68"
+}

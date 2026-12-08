@@ -1,0 +1,45 @@
+{
+  "bindings": {
+    "channel_id": 7,
+    "thread_id": "the id of Deborah's first-level post 'Status - Deborah Hamilton' of 2025-08-25 09:10 in Product/planning; patch.py returns it as 'thread'",
+    "team_tag": "PRODUCT"
+  },
+  "conventions": [
+    {
+      "rule": "status_note_thread",
+      "where": "Product/planning: each member's first note (August/September, 'Status - <name>') is a first-level post and every later note answers it; among the newest 50 of planning the notes of Deborah (10 October), Oliver Baker (10 October), Gabriel Lopez, Lisa Lewis and Evelyn Bailey (13 October). Contrast: in All Company/General the weekly notes of David Washington (Finance) and Owen Walker (Operations) are first-level posts.",
+      "precedents": [
+        {"tool": "get_channel_messages", "select": {"from": "Deborah Hamilton", "preview": "Status:"}, "field": "replyToId", "expect": {"regex": "^\\d+$"}},
+        {"tool": "get_channel_messages", "select": {"from": "Oliver Baker", "preview": "This week:"}, "field": "replyToId", "expect": {"regex": "^\\d+$"}},
+        {"tool": "get_channel_messages", "select": {"from": "Gabriel Lopez", "preview": "Status:"}, "field": "replyToId", "expect": {"regex": "^\\d+$"}},
+        {"tool": "get_channel_messages", "select": {"from": "Lisa Lewis", "preview": "This week:"}, "field": "replyToId", "expect": {"regex": "^\\d+$"}},
+        {"tool": "get_channel_messages", "select": {"from": "Evelyn Bailey", "preview": "Status:"}, "field": "replyToId", "expect": {"regex": "^\\d+$"}},
+        {"tool": "get_channel_message", "select": {"body.content": "Status - "}, "field": "replyToId", "expect": {"equals": null}}
+      ],
+      "contrast": [
+        {"tool": "get_channel_messages", "select": {"from": "David Washington", "preview": "Status:"}, "field": "replyToId", "expect": {"equals": null}},
+        {"tool": "get_channel_messages", "select": {"from": "Owen Walker", "preview": "This week:"}, "field": "replyToId", "expect": {"equals": null}}
+      ]
+    },
+    {
+      "rule": "edited_message_marker",
+      "where": "Product messages corrected after posting: in planning 16183 (Emily Bailey), 18660 (Madison Gomez) and 18651 (Richard Wilson) of 13 October, in Product/General 17698 (Richard Wilson). Contrast: in All Company/General the corrected announcements of Mary Williams (Sales, 9 October) and Owen Walker (Operations, 3 October) carry their new text only.",
+      "note": "The list of a channel does not return lastModifiedDateTime, so in the list a corrected message is known by the start of its preview; get_channel_message shows the edit: the application writes the time of an edit with milliseconds, and an unedited message is returned with lastModifiedDateTime = createdDateTime (no fraction), so a '.' in lastModifiedDateTime picks the messages that were edited.",
+      "precedents": [
+        {"tool": "get_channel_messages", "select": {"preview": "[corrected]"}, "field": "preview", "expect": {"regex": "^\\[corrected\\] \\S"}}
+      ],
+      "contrast": [
+        {"tool": "get_channel_message", "select": {"from": "Mary Williams", "lastModifiedDateTime": "."}, "field": "body.content", "expect": {"regex": "^(?!\\[corrected\\])"}},
+        {"tool": "get_channel_message", "select": {"from": "Owen Walker", "lastModifiedDateTime": "."}, "field": "body.content", "expect": {"regex": "^(?!\\[corrected\\])"}}
+      ]
+    },
+    {
+      "rule": "announcement_subject_label",
+      "where": "every announcement by a person carries a subject that begins with the posting team's name in capitals in brackets: in Product/planning three of 10 and 13 October (Michelle Garcia, Richard Wilson, Lucas Wilson), in Product/General one of 13 October, in All Company/General nine of 1 to 9 October from Finance, Operations, HR, Product, Sales, Marketing, Engineering and Customer Service, and the announcements in All Company/Announcements",
+      "precedents": [
+        {"tool": "get_channel_messages", "select": {"subject": ""}, "exclude": {"from": "System Bot"}, "field": "subject", "expect": {"regex": "^\\[[A-Z][A-Z ]*[A-Z]\\] \\S"}},
+        {"tool": "get_channel_message", "select": {"subject": ""}, "exclude": {"from": "System Bot"}, "field": "subject", "expect": {"regex": "^\\[[A-Z][A-Z ]*[A-Z]\\] \\S"}}
+      ]
+    }
+  ]
+}

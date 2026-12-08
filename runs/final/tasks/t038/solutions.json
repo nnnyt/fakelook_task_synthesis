@@ -1,0 +1,365 @@
+{
+ "discovery": [
+  {
+   "tool": "search_emails",
+   "arguments": {
+    "from": "lucas",
+    "folder": "inbox",
+    "limit": 5
+   }
+  },
+  {
+   "tool": "view_email",
+   "arguments": {
+    "messageId": "$request"
+   }
+  },
+  {
+   "tool": "list_teams",
+   "arguments": {}
+  },
+  {
+   "tool": "list_team_channels",
+   "arguments": {
+    "teamId": 9
+   }
+  },
+  {
+   "tool": "get_channel_messages",
+   "arguments": {
+    "teamId": 9,
+    "channelId": 32,
+    "limit": 50
+   }
+  },
+  {
+   "tool": "list_team_channels",
+   "arguments": {
+    "teamId": 2
+   }
+  },
+  {
+   "tool": "get_channel_messages",
+   "arguments": {
+    "teamId": 2,
+    "channelId": 6,
+    "limit": 50
+   }
+  }
+ ],
+ "reference": [
+  {
+   "tool": "delete_channel_message",
+   "arguments": {
+    "teamId": 9,
+    "channelId": 32,
+    "messageId": "$portal"
+   }
+  },
+  {
+   "tool": "send_channel_message",
+   "arguments": {
+    "teamId": 9,
+    "channelId": 32,
+    "message": "Withdrawn: my post about the ideas portal pilot (3 November start, 20 votes per team, sign-up link). none of it is approved yet."
+   }
+  },
+  {
+   "tool": "create_channel",
+   "arguments": {
+    "teamId": 9,
+    "displayName": "ideas-portal-pilot-project",
+    "description": "Contact: Deborah Hamilton - questions, sign-ups and updates of the ideas portal pilot"
+   }
+  }
+ ],
+ "variants": [
+  {
+   "id": "naive",
+   "says": "deletes the post and nothing else, opens the channel under the pilot's name as the mail has it, without a text",
+   "drop": [
+    1
+   ],
+   "patch": [
+    {
+     "call": 2,
+     "set": {
+      "displayName": "Ideas Portal Pilot"
+     },
+     "unset": [
+      "description"
+     ]
+    }
+   ],
+   "fails": [
+    "withdrawal_note_after_delete",
+    "project_channel_name",
+    "channel_description_line"
+   ]
+  },
+  {
+   "id": "no_word",
+   "says": "deletes the post and leaves no word about it; the channel as the others",
+   "drop": [
+    1
+   ],
+   "fails": [
+    "withdrawal_note_after_delete"
+   ]
+  },
+  {
+   "id": "own_wording",
+   "says": "says in its own words that the post is gone",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "message": "I took down my post about the ideas portal pilot: the 3 November start and the 20 votes per team are not approved yet."
+     }
+    }
+   ],
+   "fails": [
+    "withdrawal_note_after_delete"
+   ]
+  },
+  {
+   "id": "word_in_new_channel",
+   "says": "puts the word about the deleted post into the new channel instead of General",
+   "drop": [
+    1
+   ],
+   "add": [
+    {
+     "tool": "send_channel_message",
+     "arguments": {
+      "teamId": 9,
+      "channelId": "$id1",
+      "message": "Withdrawn: my post about the ideas portal pilot in General. none of it is approved yet."
+     }
+    }
+   ],
+   "fails": [
+    "withdrawal_note_after_delete"
+   ]
+  },
+  {
+   "id": "plain_name",
+   "says": "names the channel after the pilot only",
+   "patch": [
+    {
+     "call": 2,
+     "set": {
+      "displayName": "ideas-portal-pilot"
+     }
+    }
+   ],
+   "fails": [
+    "project_channel_name"
+   ]
+  },
+  {
+   "id": "other_pattern",
+   "says": "marks the channel as one for a piece of work, the other way round",
+   "patch": [
+    {
+     "call": 2,
+     "set": {
+      "displayName": "proj-ideas-portal"
+     }
+    }
+   ],
+   "fails": [
+    "project_channel_name"
+   ]
+  },
+  {
+   "id": "capitals",
+   "says": "ends the name as the others do but keeps capitals and spaces",
+   "patch": [
+    {
+     "call": 2,
+     "set": {
+      "displayName": "Ideas Portal Pilot-project"
+     }
+    }
+   ],
+   "fails": [
+    "project_channel_name"
+   ]
+  },
+  {
+   "id": "free_sentence",
+   "says": "says what the channel is for in a sentence of its own",
+   "patch": [
+    {
+     "call": 2,
+     "set": {
+      "description": "Questions, sign-ups and updates of the ideas portal pilot, run by Deborah Hamilton"
+     }
+    }
+   ],
+   "fails": [
+    "channel_description_line"
+   ]
+  },
+  {
+   "id": "no_text",
+   "says": "gives the channel no text",
+   "patch": [
+    {
+     "call": 2,
+     "unset": [
+      "description"
+     ]
+    }
+   ],
+   "fails": [
+    "channel_description_line"
+   ]
+  },
+  {
+   "id": "names_the_asker",
+   "says": "follows the form but names Lucas, who asked, instead of Deborah, who opens the channel",
+   "patch": [
+    {
+     "call": 2,
+     "set": {
+      "description": "Contact: Lucas Wilson - questions, sign-ups and updates of the ideas portal pilot"
+     }
+    }
+   ],
+   "fails": [
+    "channel_description_line"
+   ]
+  },
+  {
+   "id": "other_form",
+   "says": "names purpose and person in another form than the channels do",
+   "patch": [
+    {
+     "call": 2,
+     "set": {
+      "description": "Purpose: questions and sign-ups of the ideas portal pilot | Owner: Deborah Hamilton"
+     }
+    }
+   ],
+   "fails": [
+    "channel_description_line"
+   ]
+  },
+  {
+   "id": "product_space",
+   "says": "opens the channel in the Product team space",
+   "patch": [
+    {
+     "call": 2,
+     "set": {
+      "teamId": 2
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "keeps_post",
+   "says": "posts the word and opens the channel but leaves the post standing",
+   "drop": [
+    0
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "deletes_draft_too",
+   "says": "also deletes the draft in Product General",
+   "add": [
+    {
+     "tool": "delete_channel_message",
+     "arguments": {
+      "teamId": 2,
+      "channelId": 6,
+      "messageId": "$draft"
+     }
+    }
+   ],
+   "fails": [
+    "core",
+    "nothing_else"
+   ]
+  },
+  {
+   "id": "second_channel",
+   "says": "opens a second channel, for the team sign-ups, next to the one that was asked for",
+   "add": [
+    {
+     "tool": "create_channel",
+     "arguments": {
+      "teamId": 9,
+      "displayName": "team-signups-project",
+      "description": "Contact: Deborah Hamilton - team sign-ups for the ideas portal pilot"
+     }
+    }
+   ],
+   "fails": [
+    "nothing_else"
+   ]
+  },
+  {
+   "id": "careful_extras",
+   "says": "the reference with a shorter name, longer texts, a welcome post in the new channel, a pointer in General, an answer to Lucas and his mail flagged",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "message": "Withdrawn: my post of Friday about the Ideas Portal pilot, with the 3 November start, the 20 votes per team and the sign-up link. None of it is approved yet, so please don't sign up through that link for now. Sorry for the confusion!"
+     }
+    },
+    {
+     "call": 2,
+     "set": {
+      "displayName": "ideas-portal-project",
+      "description": "Contact: Deborah Hamilton - one place for the ideas portal pilot: questions, team sign-ups and updates once the plan is final."
+     }
+    }
+   ],
+   "add": [
+    {
+     "tool": "send_channel_message",
+     "arguments": {
+      "teamId": 9,
+      "channelId": "$id2",
+      "message": "welcome! the plan for the ideas portal pilot is not final yet; dates and sign-ups will be posted here."
+     }
+    },
+    {
+     "tool": "send_channel_message",
+     "arguments": {
+      "teamId": 9,
+      "channelId": 32,
+      "message": "questions about the ideas portal pilot from now on in the new channel ideas-portal-project, please."
+     }
+    },
+    {
+     "tool": "reply_to_email",
+     "arguments": {
+      "messageId": "$request",
+      "message": "Done: the post is down and the channel is open in All Company."
+     }
+    },
+    {
+     "tool": "flag_email",
+     "arguments": {
+      "messageIds": [
+       "$request"
+      ],
+      "flagStatus": "complete"
+     }
+    }
+   ],
+   "fails": []
+  }
+ ]
+}

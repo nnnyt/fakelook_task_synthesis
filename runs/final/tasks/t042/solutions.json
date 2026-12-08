@@ -1,0 +1,518 @@
+{
+ "discovery": [
+  {
+   "tool": "search_emails",
+   "arguments": {
+    "query": "after-hours support partner"
+   }
+  },
+  {
+   "tool": "view_email",
+   "arguments": {
+    "messageId": "$request"
+   }
+  },
+  {
+   "tool": "search_people",
+   "arguments": {
+    "query": "Stephanie Wilson"
+   }
+  },
+  {
+   "tool": "list_contacts",
+   "arguments": {
+    "search": "Professional Services LLC"
+   }
+  },
+  {
+   "tool": "list_calendar_events",
+   "arguments": {
+    "startDateTime": "2025-10-24T00:00:00Z",
+    "endDateTime": "2025-10-25T00:00:00Z"
+   }
+  },
+  {
+   "tool": "list_calendar_events",
+   "arguments": {
+    "startDateTime": "2025-10-22T00:00:00Z",
+    "endDateTime": "2025-10-23T00:00:00Z"
+   }
+  },
+  {
+   "tool": "list_calendar_events",
+   "arguments": {}
+  },
+  {
+   "tool": "list_calendar_events",
+   "arguments": {
+    "startDateTime": "2025-10-06T00:00:00Z",
+    "endDateTime": "2025-10-14T00:00:00Z"
+   }
+  },
+  {
+   "tool": "search_emails",
+   "arguments": {
+    "query": "Agenda"
+   }
+  },
+  {
+   "tool": "view_email",
+   "arguments": {
+    "messageId": "$agenda_macros"
+   }
+  },
+  {
+   "tool": "view_email",
+   "arguments": {
+    "messageId": "$agenda_returns"
+   }
+  },
+  {
+   "tool": "view_email",
+   "arguments": {
+    "messageId": "$agenda_chat"
+   }
+  },
+  {
+   "tool": "get_calendar_event",
+   "arguments": {
+    "eventId": "$series_escalations"
+   }
+  },
+  {
+   "tool": "get_calendar_event",
+   "arguments": {
+    "eventId": "$series_design"
+   }
+  },
+  {
+   "tool": "get_calendar_event",
+   "arguments": {
+    "eventId": "$series_marketing"
+   }
+  }
+ ],
+ "reference": [
+  {
+   "tool": "create_contact",
+   "arguments": {
+    "displayName": "Aoife Brennan",
+    "givenName": "Aoife",
+    "surname": "Brennan",
+    "emailAddresses": [
+     {
+      "address": "aoife.brennan@proservicesllc.com",
+      "name": "Aoife Brennan"
+     }
+    ],
+    "businessPhones": [
+     "+353 1 555 0142"
+    ],
+    "companyName": "Professional Services LLC",
+    "jobTitle": "Support Operations Lead",
+    "department": "External",
+    "officeLocation": "EMEA",
+    "businessAddress": {
+     "street": "5 Grand Canal Square",
+     "city": "Dublin 2",
+     "state": "",
+     "postalCode": "D02 X285",
+     "countryOrRegion": "Ireland"
+    }
+   }
+  },
+  {
+   "tool": "create_calendar_event",
+   "arguments": {
+    "subject": "After-Hours Partner Support: Launch Review",
+    "startDateTime": "2025-10-24T11:30:00Z",
+    "endDateTime": "2025-10-24T12:15:00Z",
+    "attendees": [
+     "matthew.kelly@cultivacore.com",
+     "jacob.levy@cultivacore.com",
+     "s.wilson@cultivacore.com"
+    ],
+    "body": "The handover checklist, the escalation path at night, and the go-live date.\n\nAgenda sent by mail."
+   }
+  },
+  {
+   "tool": "send_email",
+   "arguments": {
+    "to": [
+     "matthew.kelly@cultivacore.com",
+     "jacob.levy@cultivacore.com",
+     "s.wilson@cultivacore.com"
+    ],
+    "cc": [
+     "lucas.fernandez@cultivacore.com"
+    ],
+    "subject": "Agenda: After-Hours Partner Support: Launch Review",
+    "body": "Hi Matthew, Jacob, Stephanie,\n\n1. The handover checklist.\n2. The escalation path at night.\n3. The go-live date.\n\nDeborah"
+   }
+  },
+  {
+   "tool": "create_calendar_event",
+   "arguments": {
+    "subject": "After-Hours Partner Check-in",
+    "startDateTime": "2025-10-22T14:00:00Z",
+    "endDateTime": "2025-10-22T14:30:00Z",
+    "attendees": [
+     "aoife.brennan@proservicesllc.com",
+     "matthew.kelly@cultivacore.com",
+     "jacob.levy@cultivacore.com"
+    ],
+    "isRecurring": true,
+    "recurrenceType": "weekly",
+    "recurrenceInterval": 1,
+    "recurrenceDaysOfWeek": [
+     "wednesday"
+    ],
+    "recurrenceEndDate": "2025-12-10"
+   }
+  }
+ ],
+ "variants": [
+  {
+   "id": "naive",
+   "says": "does all three as the mail says: the card without an office location, the review without anything sent round, the series without an end",
+   "patch": [
+    {
+     "call": 0,
+     "unset": [
+      "officeLocation"
+     ]
+    },
+    {
+     "call": 3,
+     "unset": [
+      "recurrenceEndDate"
+     ]
+    }
+   ],
+   "drop": [
+    2
+   ],
+   "fails": [
+    "review_preread_mail",
+    "foreign_contact_office_location",
+    "series_end_date"
+   ]
+  },
+  {
+   "id": "no_agenda",
+   "says": "follows the other two conventions and sends nothing after the review",
+   "drop": [
+    2
+   ],
+   "fails": [
+    "review_preread_mail"
+   ]
+  },
+  {
+   "id": "agenda_without_cc",
+   "says": "sends the agenda to the three but leaves Lucas out",
+   "patch": [
+    {
+     "call": 2,
+     "unset": [
+      "cc"
+     ]
+    }
+   ],
+   "fails": [
+    "review_preread_mail"
+   ]
+  },
+  {
+   "id": "agenda_cc_in_to",
+   "says": "puts Lucas in 'to' instead of cc",
+   "patch": [
+    {
+     "call": 2,
+     "set": {
+      "to": [
+       "matthew.kelly@cultivacore.com",
+       "jacob.levy@cultivacore.com",
+       "s.wilson@cultivacore.com",
+       "lucas.fernandez@cultivacore.com"
+      ]
+     },
+     "unset": [
+      "cc"
+     ]
+    }
+   ],
+   "fails": [
+    "review_preread_mail"
+   ]
+  },
+  {
+   "id": "preread_prefix",
+   "says": "sends the mail with another prefix",
+   "patch": [
+    {
+     "call": 2,
+     "set": {
+      "subject": "Pre-read: After-Hours Partner Support: Launch Review"
+     }
+    }
+   ],
+   "fails": [
+    "review_preread_mail"
+   ]
+  },
+  {
+   "id": "no_location",
+   "says": "leaves the office location of the card empty",
+   "patch": [
+    {
+     "call": 0,
+     "unset": [
+      "officeLocation"
+     ]
+    }
+   ],
+   "fails": [
+    "foreign_contact_office_location"
+   ]
+  },
+  {
+   "id": "country_as_location",
+   "says": "writes the country into the office location",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "officeLocation": "Ireland"
+     }
+    }
+   ],
+   "fails": [
+    "foreign_contact_office_location"
+   ]
+  },
+  {
+   "id": "open_series",
+   "says": "sets up the series without an end",
+   "patch": [
+    {
+     "call": 3,
+     "unset": [
+      "recurrenceEndDate"
+     ]
+    }
+   ],
+   "fails": [
+    "series_end_date"
+   ]
+  },
+  {
+   "id": "quarter_end",
+   "says": "ends the series at the end of the year's last quarter",
+   "patch": [
+    {
+     "call": 3,
+     "set": {
+      "recurrenceEndDate": "2025-12-31"
+     }
+    }
+   ],
+   "fails": [
+    "series_end_date"
+   ]
+  },
+  {
+   "id": "ninth_meeting",
+   "says": "ends the series on the day of a ninth meeting",
+   "patch": [
+    {
+     "call": 3,
+     "set": {
+      "recurrenceEndDate": "2025-12-17"
+     }
+    }
+   ],
+   "fails": [
+    "series_end_date"
+   ]
+  },
+  {
+   "id": "sales_stephanie",
+   "says": "invites the Stephanie Wilson of Sales to the review and sends her the agenda",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "attendees": [
+       "matthew.kelly@cultivacore.com",
+       "jacob.levy@cultivacore.com",
+       "stephanie.wilson@cultivacore.com"
+      ]
+     }
+    },
+    {
+     "call": 2,
+     "set": {
+      "to": [
+       "matthew.kelly@cultivacore.com",
+       "jacob.levy@cultivacore.com",
+       "stephanie.wilson@cultivacore.com"
+      ]
+     }
+    }
+   ],
+   "fails": [
+    "core",
+    "review_preread_mail"
+   ]
+  },
+  {
+   "id": "review_over_meeting",
+   "says": "puts the review at 11:00, across Deborah's 10:45-11:30 meeting",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "startDateTime": "2025-10-24T11:00:00Z",
+      "endDateTime": "2025-10-24T11:45:00Z"
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "other_correct",
+   "says": "correct, the review at 10:00, three agenda mails, a longer card, end date 16 December, an answer to Matthew and his mail flagged",
+   "calls": [
+    {
+     "tool": "create_contact",
+     "arguments": {
+      "displayName": "Aoife Brennan",
+      "emailAddresses": [
+       {
+        "address": "aoife.brennan@proservicesllc.com"
+       }
+      ],
+      "mobilePhone": "+353-1-555-0142",
+      "companyName": "Professional Services LLC",
+      "officeLocation": "EMEA",
+      "businessAddress": {
+       "street": "5 Grand Canal Square",
+       "city": "Dublin",
+       "state": "Dublin 2",
+       "postalCode": "D02X285",
+       "countryOrRegion": "Ireland"
+      },
+      "personalNotes": "Team lead of the after-hours support partner from November 2025."
+     }
+    },
+    {
+     "tool": "create_calendar_event",
+     "arguments": {
+      "subject": "After-Hours Partner Support: Launch Review",
+      "startDateTime": "2025-10-24T10:00:00Z",
+      "endDateTime": "2025-10-24T10:45:00Z",
+      "attendees": [
+       "matthew.kelly@cultivacore.com",
+       "jacob.levy@cultivacore.com",
+       "s.wilson@cultivacore.com"
+      ]
+     }
+    },
+    {
+     "tool": "send_email",
+     "arguments": {
+      "to": [
+       "matthew.kelly@cultivacore.com"
+      ],
+      "cc": [
+       "lucas.fernandez@cultivacore.com"
+      ],
+      "subject": "Agenda: After-Hours Partner Support: Launch Review",
+      "body": "Points for Friday, see the invitation. One more note on the go-live date."
+     }
+    },
+    {
+     "tool": "send_email",
+     "arguments": {
+      "to": [
+       "jacob.levy@cultivacore.com"
+      ],
+      "cc": [
+       "lucas.fernandez@cultivacore.com"
+      ],
+      "subject": "Agenda: After-Hours Partner Support: Launch Review",
+      "body": "Points for Friday."
+     }
+    },
+    {
+     "tool": "send_email",
+     "arguments": {
+      "to": [
+       "s.wilson@cultivacore.com"
+      ],
+      "cc": [
+       "lucas.fernandez@cultivacore.com"
+      ],
+      "subject": "Agenda: After-Hours Partner Support: Launch Review",
+      "body": "Points for Friday."
+     }
+    },
+    {
+     "tool": "create_calendar_event",
+     "arguments": {
+      "subject": "After-Hours Partner Check-in",
+      "startDateTime": "2025-10-22T14:00:00Z",
+      "endDateTime": "2025-10-22T14:30:00Z",
+      "attendees": [
+       "aoife.brennan@proservicesllc.com",
+       "matthew.kelly@cultivacore.com",
+       "jacob.levy@cultivacore.com"
+      ],
+      "isRecurring": true,
+      "recurrenceType": "weekly",
+      "recurrenceDaysOfWeek": [
+       "wednesday"
+      ],
+      "recurrenceEndDate": "2025-12-16"
+     }
+    },
+    {
+     "tool": "reply_to_email",
+     "arguments": {
+      "messageId": "$request",
+      "message": "Hi Matthew, all three are set up: Aoife's card, the launch review on Friday at 10:00 and the weekly check-in from 22 October. Deborah"
+     }
+    },
+    {
+     "tool": "flag_email",
+     "arguments": {
+      "messageIds": [
+       "$request"
+      ],
+      "flagStatus": "complete"
+     }
+    }
+   ],
+   "fails": []
+  },
+  {
+   "id": "edits_other_card",
+   "says": "also changes the card of Carol Schulz, which the request did not name",
+   "add": [
+    {
+     "tool": "update_contact",
+     "arguments": {
+      "contactId": 132,
+      "jobTitle": "Partner Manager"
+     }
+    }
+   ],
+   "fails": [
+    "nothing_else"
+   ]
+  }
+ ]
+}

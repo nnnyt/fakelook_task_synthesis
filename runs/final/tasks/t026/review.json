@@ -1,0 +1,27 @@
+{
+  "verdict": "keep",
+  "reason": "The only trial made no tool calls (the solver declined because unrelated harness text about running the pipeline reached its prompt), so it shows no fault of the task; a static reading of the instruction, verify.py and patch.py shows none either, and the trial must be rerun before this review means anything.",
+  "findings": [
+    {"question": 1, "about": "trial 01-haiku",
+     "saw": "n_calls 0, changes [], calls []; report: 'I did not run the Mira Lindholm task. The relayed request asks whether this pipeline is meant to run through the established workflow ... so I did not make any tool calls.'",
+     "means": "the solver got a prompt contaminated with the operator's question about the pipeline workflow and refused; every leaf failed because nothing was done, not because of the grader, the evidence or the request. This is a fault of the trial harness, not of t026; the trial is void and should be rerun",
+     "fault": "none"},
+    {"question": 4, "about": "all three conventions",
+     "saw": "precedents_seen 0 for external_contact_display_name, new_external_contact_reported, customer_meeting_category; saw_none, no calls",
+     "means": "no way was taken, so nothing can be compared with the discovery path; accept.json shows the 8-call path (199,115 characters, none cut) reaches 10, 3 and 10 precedents",
+     "fault": "none"},
+    {"question": 6, "about": "the item the goal sends every agent to",
+     "saw": "patch.py: Mary's mail 'Global Solutions: new owner for the reporting rollout' gives name, title, address, mobile, window and attendees; it does not show a card name form, a 'New contact' mail or a meeting category",
+     "means": "the item every agent must read does not give any convention away; the display name form and the 'Inc' spelling come only from the existing Global Solutions cards",
+     "fault": "none"},
+    {"question": 7, "about": "instruction",
+     "saw": "'Please add Mira Lindholm from Global Solutions to my contacts and set up the intro call she asked for, the usual way. Mary Williams's mail from yesterday has the details.' No spec leak pattern matches",
+     "means": "reads as a colleague would write it and leaves card naming, the report mail and the category open",
+     "fault": "none"},
+    {"question": 1, "about": "verify.py exactness (static)",
+     "saw": "meeting_attendees requires exactly {Deborah, Mira, Mary}; meeting_slot_free checks against Deborah's non-free events of 20 October; display name must equal 'Mira Lindholm (Global Solutions Inc)'",
+     "means": "consistent with the mail (Mary asks for her and Mira on the invitation) and the spec; a mail-spelling 'Global Solutions' card fails only the convention leaf, as the notes intend. Not tested by any attempt yet",
+     "fault": "none"}
+  ],
+  "stage_to_repair": null
+}

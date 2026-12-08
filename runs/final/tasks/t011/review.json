@@ -1,0 +1,56 @@
+{
+  "verdict": "reject",
+  "reason": "The core check one_mail_to_the_group (verify.py line 112: mail is None unless exactly one new sent mail reaches the owners) fails every answer that writes to the seven managers separately, although neither the instruction ('send the product managers what he asks for') nor David's mail ('Could you write to them for me?') says one mail, so a defensible reading scores 0 on core, on the convention and on nothing_else.",
+  "findings": [
+    {
+      "question": 3,
+      "about": "one_mail_to_the_group",
+      "saw": "calls 9-15 send seven send_email calls, each to one of the seven right owners (Oliver Baker and Evelyn Bailey correctly left out), each addressed 'Hi <name>', with the reforecast, 24 October, the template and 'straight to David Washington'; verify.py line 111-112 takes the mail only when len(to_owners) == 1, so all five core checks fail and the seven inserts land in unexpected (line 129 'fine' only admits the one mail or mails to David/Deborah); solutions.json variant one_mail_each with the reference body fails core, convention and nothing_else by design",
+      "means": "whether to send one group mail or one personal mail each is not fixed by the request or by David's mail; personal mails to seven people are a choice a careful colleague would accept. The only thing that points to a group mail is 'the usual way', i.e. Deborah's history, which is the hint for the convention, not part of the business goal. The core thus depends on an undeclared reading, and because the convention is conditional on >= 6 recipients, the agent's own choice also removes the case the convention governs while the grader still fails it",
+      "fault": "request"
+    },
+    {
+      "question": 1,
+      "about": "the attempt's text",
+      "saw": "each of the seven bodies says 'Could you send me the revised Q4 figures' and later 'Send the finished sheet and any questions straight to David Washington'",
+      "means": "this attempt is not fully correct on its own merits (it partly redirects the numbers to Deborah), so its 0 is not wholly the grader's doing; the fault above is shown by the reference body sent per person (variant one_mail_each), which is correct and still scores 0",
+      "fault": "none"
+    },
+    {
+      "question": 2,
+      "about": "answers_go_to_david",
+      "saw": "verify.py line 120 passes when the text contains 'david' anywhere or David is a recipient; the reference names David as the sender of the template too",
+      "means": "a mail that says 'send the numbers to me' and mentions David only as the template's sender passes this leaf; the check is weak but makes no correct answer lose points",
+      "fault": "none"
+    },
+    {
+      "question": 4,
+      "about": "broad_mail_importance",
+      "saw": "precedents_seen 0; the 16 calls never list Sent Items or read any past mail of Deborah's; accept.json shows the discovery path (list_emails folder=sent limit 50) returns 4 precedents, 0 differing, 13 'unless' items to five people or fewer, all normal",
+      "means": "the agent did not look at the past; the evidence is reachable with the plain look 'the usual way' leads to and has one reading",
+      "fault": "none"
+    },
+    {
+      "question": 6,
+      "about": "broad_mail_importance",
+      "saw": "the item the goal sends every agent to is David's mail 6880: to Deborah alone, importance normal",
+      "means": "it shows nothing about importance of broad mails; no item gives the convention away",
+      "fault": "none"
+    },
+    {
+      "question": 7,
+      "about": "instruction wording",
+      "saw": "'David Washington in Finance mailed me yesterday about the Q4 budget reforecast. Please send the product managers what he asks for, the usual way; the details are in his mail.' No word of the leak list appears in it or in David's mail",
+      "means": "reads like a colleague, leaves importance open; the only gap is that it does not fix one mail to the group (finding 1)",
+      "fault": "none"
+    },
+    {
+      "question": 8,
+      "about": "tools",
+      "saw": "all 16 calls returned ok; search_emails from=David returned his mail alone; search_people returned one exact match for each name",
+      "means": "no tool failed or misled because of the task's data",
+      "fault": "none"
+    }
+  ],
+  "stage_to_repair": "write"
+}

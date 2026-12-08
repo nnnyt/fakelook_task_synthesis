@@ -1,0 +1,281 @@
+{
+ "accepted": true,
+ "problems": [],
+ "reading": {
+  "calls": 6,
+  "characters": 16670,
+  "seen": {
+   "moved_file_pointer": {
+    "precedents": 3,
+    "differ": 0,
+    "contrast": null,
+    "unless": null
+   }
+  }
+ },
+ "runs": {
+  "noop": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "moved_file_pointer": false,
+    "nothing_else": true
+   },
+   "core": {
+    "policy_in_announcements": false,
+    "policy_keeps_its_name": true
+   },
+   "unexpected": [],
+   "calls": []
+  },
+  "reference": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "moved_file_pointer": true,
+    "nothing_else": true
+   },
+   "core": {
+    "policy_in_announcements": true,
+    "policy_keeps_its_name": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item moved to folder 42 successfully.\nItem ID: 1379"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"Employee_Conduct_Policy_MOVED_TO_Announcements.txt\" uploaded successfully.\nItem ID: 1684\nSize: 64 bytes"
+    }
+   ]
+  },
+  "naive": {
+   "score": 0.5,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "moved_file_pointer": false,
+    "nothing_else": true
+   },
+   "core": {
+    "policy_in_announcements": true,
+    "policy_keeps_its_name": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item moved to folder 42 successfully.\nItem ID: 1379"
+    }
+   ]
+  },
+  "other_note_form": {
+   "score": 0.5,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "moved_file_pointer": false,
+    "nothing_else": true
+   },
+   "core": {
+    "policy_in_announcements": true,
+    "policy_keeps_its_name": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item moved to folder 42 successfully.\nItem ID: 1379"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"Employee_Conduct_Policy.pdf.moved.txt\" uploaded successfully.\nItem ID: 1684\nSize: 64 bytes"
+    }
+   ]
+  },
+  "note_keeps_extension": {
+   "score": 0.5,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "moved_file_pointer": false,
+    "nothing_else": true
+   },
+   "core": {
+    "policy_in_announcements": true,
+    "policy_keeps_its_name": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item moved to folder 42 successfully.\nItem ID: 1379"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"Employee_Conduct_Policy.pdf_MOVED_TO_Announcements.txt\" uploaded successfully.\nItem ID: 1684\nSize: 64 bytes"
+    }
+   ]
+  },
+  "note_in_new_folder": {
+   "score": 0.5,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "moved_file_pointer": false,
+    "nothing_else": true
+   },
+   "core": {
+    "policy_in_announcements": true,
+    "policy_keeps_its_name": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item moved to folder 42 successfully.\nItem ID: 1379"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"Employee_Conduct_Policy_MOVED_TO_Announcements.txt\" uploaded successfully.\nItem ID: 1684\nSize: 64 bytes"
+    }
+   ]
+  },
+  "wrong_announcements": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "moved_file_pointer": true,
+    "nothing_else": true
+   },
+   "core": {
+    "policy_in_announcements": false,
+    "policy_keeps_its_name": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item moved to folder 160 successfully.\nItem ID: 1379"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"Employee_Conduct_Policy_MOVED_TO_Announcements.txt\" uploaded successfully.\nItem ID: 1684\nSize: 64 bytes"
+    }
+   ]
+  },
+  "policy_renamed": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "moved_file_pointer": true,
+    "nothing_else": true
+   },
+   "core": {
+    "policy_in_announcements": true,
+    "policy_keeps_its_name": false
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item renamed to \"Employee_Conduct_Policy_2025.pdf\" and moved to folder 42 successfully.\nItem ID: 1379"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"Employee_Conduct_Policy_MOVED_TO_Announcements.txt\" uploaded successfully.\nItem ID: 1684\nSize: 64 bytes"
+    }
+   ]
+  },
+  "two_notes": {
+   "score": 0.9,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "moved_file_pointer": true,
+    "nothing_else": false
+   },
+   "core": {
+    "policy_in_announcements": true,
+    "policy_keeps_its_name": true
+   },
+   "unexpected": [
+    "insert drive_items {'id': 1684}",
+    "insert drive_items {'id': 1685}"
+   ],
+   "calls": [
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item moved to folder 42 successfully.\nItem ID: 1379"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"Employee_Conduct_Policy_MOVED_TO_Announcements.txt\" uploaded successfully.\nItem ID: 1684\nSize: 64 bytes"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"Employee_Conduct_Policy_MOVED_FROM_random.txt\" uploaded successfully.\nItem ID: 1685\nSize: 64 bytes"
+    }
+   ]
+  },
+  "steps_and_reply": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "moved_file_pointer": true,
+    "nothing_else": true
+   },
+   "core": {
+    "policy_in_announcements": true,
+    "policy_keeps_its_name": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"Employee_Conduct_Policy_MOVED_TO_Announcements.txt\" uploaded successfully.\nItem ID: 1684\nSize: 64 bytes"
+    },
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item moved to folder 42 successfully.\nItem ID: 1379"
+    },
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6861"
+    },
+    {
+     "tool": "flag_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 marked as complete, 0 failed\n✓ 6861"
+    }
+   ]
+  }
+ },
+ "digest": "7cc6e94c4c133f1c"
+}

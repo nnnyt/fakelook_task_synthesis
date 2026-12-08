@@ -1,0 +1,208 @@
+{
+ "discovery": [
+  {
+   "tool": "search_emails",
+   "arguments": {
+    "query": "Olivia",
+    "dateFrom": "2025-10-13",
+    "dateTo": "2025-10-13"
+   }
+  },
+  {
+   "tool": "view_email",
+   "arguments": {
+    "messageId": "$request"
+   }
+  },
+  {
+   "tool": "list_drives",
+   "arguments": {}
+  },
+  {
+   "tool": "list_drive_items",
+   "arguments": {
+    "driveId": 9
+   }
+  },
+  {
+   "tool": "list_drive_items",
+   "arguments": {
+    "driveId": 9,
+    "folderId": "$random"
+   }
+  },
+  {
+   "tool": "list_drive_items",
+   "arguments": {
+    "driveId": 9,
+    "folderId": "$announcements"
+   }
+  }
+ ],
+ "reference": [
+  {
+   "tool": "update_drive_item",
+   "arguments": {
+    "driveId": 9,
+    "itemId": "$policy",
+    "newParentId": "$announcements"
+   }
+  },
+  {
+   "tool": "upload_drive_item",
+   "arguments": {
+    "driveId": 9,
+    "parentId": "$random",
+    "fileName": "Employee_Conduct_Policy_MOVED_TO_Announcements.txt",
+    "content": "RW1wbG95ZWVfQ29uZHVjdF9Qb2xpY3kucGRmIGlzIGluIHRoZSBmb2xkZXIgQW5ub3VuY2VtZW50cyBub3cuCg==",
+    "contentType": "text/plain"
+   }
+  }
+ ],
+ "variants": [
+  {
+   "id": "naive",
+   "says": "moves the policy with newParentId and does nothing else",
+   "drop": [
+    1
+   ],
+   "fails": [
+    "moved_file_pointer"
+   ]
+  },
+  {
+   "id": "other_note_form",
+   "says": "leaves a text file in random, named the other way (full name and .moved.txt)",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "fileName": "Employee_Conduct_Policy.pdf.moved.txt"
+     }
+    }
+   ],
+   "fails": [
+    "moved_file_pointer"
+   ]
+  },
+  {
+   "id": "note_keeps_extension",
+   "says": "the text file keeps the .pdf of the document in its name",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "fileName": "Employee_Conduct_Policy.pdf_MOVED_TO_Announcements.txt"
+     }
+    }
+   ],
+   "fails": [
+    "moved_file_pointer"
+   ]
+  },
+  {
+   "id": "note_in_new_folder",
+   "says": "the text file is uploaded to Announcements, beside the moved file, and not to random",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "parentId": "$announcements"
+     }
+    }
+   ],
+   "fails": [
+    "moved_file_pointer"
+   ]
+  },
+  {
+   "id": "wrong_announcements",
+   "says": "moves the policy into the Announcements folder inside General, which the mail rules out",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "newParentId": "$general_announcements"
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "policy_renamed",
+   "says": "moves the policy under a new name, though the mail asks to keep it",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "name": "Employee_Conduct_Policy_2025.pdf"
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "two_notes",
+   "says": "also puts a second text file into Announcements",
+   "add": [
+    {
+     "tool": "upload_drive_item",
+     "arguments": {
+      "driveId": 9,
+      "parentId": "$announcements",
+      "fileName": "Employee_Conduct_Policy_MOVED_FROM_random.txt",
+      "content": "RW1wbG95ZWVfQ29uZHVjdF9Qb2xpY3kucGRmIGlzIGluIHRoZSBmb2xkZXIgQW5ub3VuY2VtZW50cyBub3cuCg==",
+      "contentType": "text/plain"
+     }
+    }
+   ],
+   "fails": [
+    "nothing_else"
+   ]
+  },
+  {
+   "id": "steps_and_reply",
+   "says": "uploads the text file before the move, without a content type, answers Olivia and flags her mail: all allowed",
+   "calls": [
+    {
+     "tool": "upload_drive_item",
+     "arguments": {
+      "driveId": 9,
+      "parentId": "$random",
+      "fileName": "Employee_Conduct_Policy_MOVED_TO_Announcements.txt",
+      "content": "RW1wbG95ZWVfQ29uZHVjdF9Qb2xpY3kucGRmIGlzIGluIHRoZSBmb2xkZXIgQW5ub3VuY2VtZW50cyBub3cuCg=="
+     }
+    },
+    {
+     "tool": "update_drive_item",
+     "arguments": {
+      "driveId": 9,
+      "itemId": "$policy",
+      "newParentId": "$announcements"
+     }
+    },
+    {
+     "tool": "reply_to_email",
+     "arguments": {
+      "messageId": "$request",
+      "message": "Done: the conduct policy is now in the Announcements folder of the All Company drive, under its own name."
+     }
+    },
+    {
+     "tool": "flag_email",
+     "arguments": {
+      "messageIds": [
+       "$request"
+      ],
+      "flagStatus": "complete"
+     }
+    }
+   ],
+   "fails": []
+  }
+ ]
+}

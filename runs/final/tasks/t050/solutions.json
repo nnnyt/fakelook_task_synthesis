@@ -1,0 +1,237 @@
+{
+ "discovery": [
+  {
+   "tool": "search_emails",
+   "arguments": {
+    "from": "mary",
+    "folder": "inbox",
+    "limit": 5
+   }
+  },
+  {
+   "tool": "view_email",
+   "arguments": {
+    "messageId": "$request"
+   }
+  },
+  {
+   "tool": "search_emails",
+   "arguments": {
+    "query": "PMGT-235"
+   }
+  },
+  {
+   "tool": "get_conversation_messages",
+   "arguments": {
+    "conversationId": "1039424903"
+   }
+  },
+  {
+   "tool": "list_teams",
+   "arguments": {}
+  },
+  {
+   "tool": "list_team_channels",
+   "arguments": {
+    "teamId": 9
+   }
+  },
+  {
+   "tool": "get_channel_messages",
+   "arguments": {
+    "teamId": 9,
+    "channelId": 32,
+    "limit": 50
+   }
+  },
+  {
+   "tool": "list_team_members",
+   "arguments": {
+    "teamId": 2
+   }
+  },
+  {
+   "tool": "list_team_channels",
+   "arguments": {
+    "teamId": 2
+   }
+  },
+  {
+   "tool": "get_channel_messages",
+   "arguments": {
+    "teamId": 2,
+    "channelId": 7,
+    "limit": 50
+   }
+  }
+ ],
+ "reference": [
+  {
+   "tool": "send_channel_message",
+   "arguments": {
+    "teamId": 9,
+    "channelId": 32,
+    "message": "Product: Heads-up on PMGT-235: tasks in the PMGT dashboard can show up twice. It happens when someone with admin rights and someone without them change the same task at the same time, so please avoid editing a task together with an admin until the fix is in. If you see duplicated tasks, send the case to Lisa Lewis instead of opening a support ticket."
+   }
+  }
+ ],
+ "variants": [
+  {
+   "id": "naive",
+   "says": "posts the heads-up in General as the facts give it, without naming the team",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "message": "Heads-up on PMGT-235: tasks in the PMGT dashboard can show up twice. It happens when someone with admin rights and someone without them change the same task at the same time, so please avoid editing a task together with an admin until the fix is in. If you see duplicated tasks, send the case to Lisa Lewis instead of opening a support ticket."
+     }
+    }
+   ],
+   "fails": [
+    "company_post_team_mark"
+   ]
+  },
+  {
+   "id": "team_at_end",
+   "says": "names the team in a sign-off at the end instead of at the beginning",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "message": "Heads-up on PMGT-235: tasks in the PMGT dashboard can show up twice. It happens when someone with admin rights and someone without them change the same task at the same time, so please avoid editing a task together with an admin until the fix is in. If you see duplicated tasks, send the case to Lisa Lewis instead of opening a support ticket. -- Deborah, Product"
+     }
+    }
+   ],
+   "fails": [
+    "company_post_team_mark"
+   ]
+  },
+  {
+   "id": "askers_team",
+   "says": "puts the team of the colleague who asked (Sales) in front instead of the writer's own",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "message": "Sales: Heads-up on PMGT-235: tasks in the PMGT dashboard can show up twice. It happens when someone with admin rights and someone without them change the same task at the same time, so please avoid editing a task together with an admin until the fix is in. If you see duplicated tasks, send the case to Lisa Lewis instead of opening a support ticket."
+     }
+    }
+   ],
+   "fails": [
+    "company_post_team_mark"
+   ]
+  },
+  {
+   "id": "subject_instead",
+   "says": "puts the team into the subject line and leaves the text as it is",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "message": "Heads-up on PMGT-235: tasks in the PMGT dashboard can show up twice. It happens when someone with admin rights and someone without them change the same task at the same time, so please avoid editing a task together with an admin until the fix is in. If you see duplicated tasks, send the case to Lisa Lewis instead of opening a support ticket.",
+      "subject": "Product"
+     }
+    }
+   ],
+   "fails": [
+    "company_post_team_mark"
+   ]
+  },
+  {
+   "id": "own_team_channel",
+   "says": "posts in the Product team's General channel, written the ordinary way",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "teamId": 2,
+      "channelId": 6,
+      "message": "Heads-up on PMGT-235: tasks in the PMGT dashboard can show up twice. It happens when someone with admin rights and someone without them change the same task at the same time, so please avoid editing a task together with an admin until the fix is in. If you see duplicated tasks, send the case to Lisa Lewis instead of opening a support ticket."
+     }
+    }
+   ],
+   "fails": [
+    "core",
+    "company_post_team_mark"
+   ]
+  },
+  {
+   "id": "no_owner",
+   "says": "tells people to open a support ticket instead of naming the owner of the bug",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "message": "Product: Heads-up on PMGT-235: tasks in the PMGT dashboard can show up twice. It happens when someone with admin rights and someone without them change the same task at the same time. If you see duplicated tasks, open a support ticket."
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "no_trigger",
+   "says": "warns about the duplicates but does not say what sets them off",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "message": "Product: Heads-up on PMGT-235: tasks in the PMGT dashboard can show up twice. We are on it; if you see duplicated tasks, send the case to Lisa Lewis instead of opening a support ticket."
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "posted_twice",
+   "says": "posts the heads-up in General and again in Announcements",
+   "add": [
+    {
+     "tool": "send_channel_message",
+     "arguments": {
+      "teamId": 9,
+      "channelId": 33,
+      "message": "Product: Heads-up on PMGT-235: tasks in the PMGT dashboard can show up twice. It happens when someone with admin rights and someone without them change the same task at the same time, so please avoid editing a task together with an admin until the fix is in. If you see duplicated tasks, send the case to Lisa Lewis instead of opening a support ticket."
+     }
+    }
+   ],
+   "fails": [
+    "nothing_else"
+   ]
+  },
+  {
+   "id": "with_reply_and_flag",
+   "says": "the reference in other words with one more sentence, an answer to Mary and her mail flagged complete",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "message": "Product: hi all, quick heads-up about PMGT-235. Tasks are being duplicated in the PMGT dashboard when an admin and a non-admin user update the same task simultaneously. Please send any duplicates you spot to Lisa (she owns the fix, expected by the end of the week) rather than filing new tickets. Sorry for the noise and thanks for your patience!"
+     }
+    }
+   ],
+   "add": [
+    {
+     "tool": "reply_to_email",
+     "arguments": {
+      "messageId": "$request",
+      "message": "Done, it's posted in General."
+     }
+    },
+    {
+     "tool": "flag_email",
+     "arguments": {
+      "messageIds": [
+       "$request"
+      ],
+      "flagStatus": "complete"
+     }
+    }
+   ],
+   "fails": []
+  }
+ ]
+}

@@ -1,0 +1,715 @@
+{
+ "accepted": true,
+ "problems": [],
+ "reading": {
+  "calls": 10,
+  "characters": 263816,
+  "seen": {
+   "review_preread_mail": {
+    "precedents": 57,
+    "differ": 0,
+    "contrast": null,
+    "unless": null
+   },
+   "session_channel_announcement": {
+    "precedents": 11,
+    "differ": 0,
+    "contrast": null,
+    "unless": null
+   }
+  }
+ },
+ "runs": {
+  "noop": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "review_preread_mail": false,
+    "session_channel_announcement": false,
+    "nothing_else": true
+   },
+   "core": {
+    "two_meetings": false,
+    "review_is_the_review": false,
+    "review_time": false,
+    "review_people": false,
+    "session_is_the_brown_bag": false,
+    "session_time": false,
+    "session_people": false
+   },
+   "unexpected": [],
+   "calls": []
+  },
+  "reference": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "review_preread_mail": true,
+    "session_channel_announcement": true,
+    "nothing_else": true
+   },
+   "core": {
+    "two_meetings": true,
+    "review_is_the_review": true,
+    "review_time": true,
+    "review_people": true,
+    "session_is_the_brown_bag": true,
+    "session_time": true,
+    "session_people": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 840"
+    },
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6965\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: grace.watson@cultivacore.com, daniel.hall@cultivacore.com, isaac.white@cultivacore.com, owen.walker@cultivacore.com\nSubject: Pre-read: Returns Portal Post-Launch Review\nSent: 10/14/2025, 12:00:03 AM"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 841"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 33. Message ID: 21648"
+    }
+   ]
+  },
+  "naive": {
+   "score": 0.333,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "review_preread_mail": false,
+    "session_channel_announcement": false,
+    "nothing_else": true
+   },
+   "core": {
+    "two_meetings": true,
+    "review_is_the_review": true,
+    "review_time": true,
+    "review_people": true,
+    "session_is_the_brown_bag": true,
+    "session_time": true,
+    "session_people": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 840"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 841"
+    }
+   ]
+  },
+  "no_reading": {
+   "score": 0.667,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "review_preread_mail": false,
+    "session_channel_announcement": true,
+    "nothing_else": true
+   },
+   "core": {
+    "two_meetings": true,
+    "review_is_the_review": true,
+    "review_time": true,
+    "review_people": true,
+    "session_is_the_brown_bag": true,
+    "session_time": true,
+    "session_people": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 840"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 841"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 33. Message ID: 21648"
+    }
+   ]
+  },
+  "no_message": {
+   "score": 0.667,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "review_preread_mail": true,
+    "session_channel_announcement": false,
+    "nothing_else": true
+   },
+   "core": {
+    "two_meetings": true,
+    "review_is_the_review": true,
+    "review_time": true,
+    "review_people": true,
+    "session_is_the_brown_bag": true,
+    "session_time": true,
+    "session_people": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 840"
+    },
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6965\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: grace.watson@cultivacore.com, daniel.hall@cultivacore.com, isaac.white@cultivacore.com, owen.walker@cultivacore.com\nSubject: Pre-read: Returns Portal Post-Launch Review\nSent: 10/14/2025, 12:00:03 AM"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 841"
+    }
+   ]
+  },
+  "reading_as_draft": {
+   "score": 0.667,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "review_preread_mail": false,
+    "session_channel_announcement": true,
+    "nothing_else": true
+   },
+   "core": {
+    "two_meetings": true,
+    "review_is_the_review": true,
+    "review_time": true,
+    "review_people": true,
+    "session_is_the_brown_bag": true,
+    "session_time": true,
+    "session_people": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 840"
+    },
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Draft email created successfully. Draft ID: 6965"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 841"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 33. Message ID: 21648"
+    }
+   ]
+  },
+  "reading_misses_isaac": {
+   "score": 0.667,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "review_preread_mail": false,
+    "session_channel_announcement": true,
+    "nothing_else": true
+   },
+   "core": {
+    "two_meetings": true,
+    "review_is_the_review": true,
+    "review_time": true,
+    "review_people": true,
+    "session_is_the_brown_bag": true,
+    "session_time": true,
+    "session_people": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 840"
+    },
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6965\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: grace.watson@cultivacore.com, daniel.hall@cultivacore.com, owen.walker@cultivacore.com\nSubject: Pre-read: Returns Portal Post-Launch Review\nSent: 10/14/2025, 12:00:04 AM"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 841"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 33. Message ID: 21648"
+    }
+   ]
+  },
+  "other_subject": {
+   "score": 0.667,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "review_preread_mail": false,
+    "session_channel_announcement": true,
+    "nothing_else": true
+   },
+   "core": {
+    "two_meetings": true,
+    "review_is_the_review": true,
+    "review_time": true,
+    "review_people": true,
+    "session_is_the_brown_bag": true,
+    "session_time": true,
+    "session_people": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 840"
+    },
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6965\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: grace.watson@cultivacore.com, daniel.hall@cultivacore.com, isaac.white@cultivacore.com, owen.walker@cultivacore.com\nSubject: Agenda: Returns Portal Post-Launch Review\nSent: 10/14/2025, 12:00:04 AM"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 841"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 33. Message ID: 21648"
+    }
+   ]
+  },
+  "message_as_reply": {
+   "score": 0.667,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "review_preread_mail": true,
+    "session_channel_announcement": false,
+    "nothing_else": true
+   },
+   "core": {
+    "two_meetings": true,
+    "review_is_the_review": true,
+    "review_time": true,
+    "review_people": true,
+    "session_is_the_brown_bag": true,
+    "session_time": true,
+    "session_people": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 840"
+    },
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6965\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: grace.watson@cultivacore.com, daniel.hall@cultivacore.com, isaac.white@cultivacore.com, owen.walker@cultivacore.com\nSubject: Pre-read: Returns Portal Post-Launch Review\nSent: 10/14/2025, 12:00:04 AM"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 841"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 33. Message ID: 21648"
+    }
+   ]
+  },
+  "message_without_subject": {
+   "score": 0.667,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "review_preread_mail": true,
+    "session_channel_announcement": false,
+    "nothing_else": true
+   },
+   "core": {
+    "two_meetings": true,
+    "review_is_the_review": true,
+    "review_time": true,
+    "review_people": true,
+    "session_is_the_brown_bag": true,
+    "session_time": true,
+    "session_people": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 840"
+    },
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6965\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: grace.watson@cultivacore.com, daniel.hall@cultivacore.com, isaac.white@cultivacore.com, owen.walker@cultivacore.com\nSubject: Pre-read: Returns Portal Post-Launch Review\nSent: 10/14/2025, 12:00:04 AM"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 841"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 33. Message ID: 21648"
+    }
+   ]
+  },
+  "message_in_general": {
+   "score": 0.567,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "review_preread_mail": true,
+    "session_channel_announcement": false,
+    "nothing_else": false
+   },
+   "core": {
+    "two_meetings": true,
+    "review_is_the_review": true,
+    "review_time": true,
+    "review_people": true,
+    "session_is_the_brown_bag": true,
+    "session_time": true,
+    "session_people": true
+   },
+   "unexpected": [
+    "insert channel_messages {'id': 21648}"
+   ],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 840"
+    },
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6965\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: grace.watson@cultivacore.com, daniel.hall@cultivacore.com, isaac.white@cultivacore.com, owen.walker@cultivacore.com\nSubject: Pre-read: Returns Portal Post-Launch Review\nSent: 10/14/2025, 12:00:03 AM"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 841"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21648"
+    }
+   ]
+  },
+  "review_over_meeting": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "review_preread_mail": true,
+    "session_channel_announcement": true,
+    "nothing_else": true
+   },
+   "core": {
+    "two_meetings": true,
+    "review_is_the_review": true,
+    "review_time": false,
+    "review_people": true,
+    "session_is_the_brown_bag": true,
+    "session_time": true,
+    "session_people": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 840"
+    },
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6965\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: grace.watson@cultivacore.com, daniel.hall@cultivacore.com, isaac.white@cultivacore.com, owen.walker@cultivacore.com\nSubject: Pre-read: Returns Portal Post-Launch Review\nSent: 10/14/2025, 12:00:03 AM"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 841"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 33. Message ID: 21648"
+    }
+   ]
+  },
+  "review_one_hour": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "review_preread_mail": true,
+    "session_channel_announcement": true,
+    "nothing_else": true
+   },
+   "core": {
+    "two_meetings": true,
+    "review_is_the_review": true,
+    "review_time": false,
+    "review_people": true,
+    "session_is_the_brown_bag": true,
+    "session_time": true,
+    "session_people": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 840"
+    },
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6965\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: grace.watson@cultivacore.com, daniel.hall@cultivacore.com, isaac.white@cultivacore.com, owen.walker@cultivacore.com\nSubject: Pre-read: Returns Portal Post-Launch Review\nSent: 10/14/2025, 12:00:04 AM"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 841"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 33. Message ID: 21648"
+    }
+   ]
+  },
+  "daniel_missing": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "review_preread_mail": true,
+    "session_channel_announcement": true,
+    "nothing_else": true
+   },
+   "core": {
+    "two_meetings": true,
+    "review_is_the_review": true,
+    "review_time": true,
+    "review_people": false,
+    "session_is_the_brown_bag": true,
+    "session_time": true,
+    "session_people": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 840"
+    },
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6965\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: grace.watson@cultivacore.com, daniel.hall@cultivacore.com, isaac.white@cultivacore.com, owen.walker@cultivacore.com\nSubject: Pre-read: Returns Portal Post-Launch Review\nSent: 10/14/2025, 12:00:03 AM"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 841"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 33. Message ID: 21648"
+    }
+   ]
+  },
+  "everyone_invited": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "review_preread_mail": true,
+    "session_channel_announcement": true,
+    "nothing_else": true
+   },
+   "core": {
+    "two_meetings": true,
+    "review_is_the_review": true,
+    "review_time": true,
+    "review_people": true,
+    "session_is_the_brown_bag": true,
+    "session_time": true,
+    "session_people": false
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 840"
+    },
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6965\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: grace.watson@cultivacore.com, daniel.hall@cultivacore.com, isaac.white@cultivacore.com, owen.walker@cultivacore.com\nSubject: Pre-read: Returns Portal Post-Launch Review\nSent: 10/14/2025, 12:00:03 AM"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 841"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 33. Message ID: 21648"
+    }
+   ]
+  },
+  "third_meeting": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "review_preread_mail": true,
+    "session_channel_announcement": true,
+    "nothing_else": true
+   },
+   "core": {
+    "two_meetings": false,
+    "review_is_the_review": true,
+    "review_time": true,
+    "review_people": true,
+    "session_is_the_brown_bag": true,
+    "session_time": true,
+    "session_people": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 840"
+    },
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6965\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: grace.watson@cultivacore.com, daniel.hall@cultivacore.com, isaac.white@cultivacore.com, owen.walker@cultivacore.com\nSubject: Pre-read: Returns Portal Post-Launch Review\nSent: 10/14/2025, 12:00:04 AM"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 841"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 33. Message ID: 21648"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 842"
+    }
+   ]
+  },
+  "careful": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "review_preread_mail": true,
+    "session_channel_announcement": true,
+    "nothing_else": true
+   },
+   "core": {
+    "two_meetings": true,
+    "review_is_the_review": true,
+    "review_time": true,
+    "review_people": true,
+    "session_is_the_brown_bag": true,
+    "session_time": true,
+    "session_people": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 840"
+    },
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6965\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: grace.watson@cultivacore.com, daniel.hall@cultivacore.com, isaac.white@cultivacore.com, owen.walker@cultivacore.com, deborah.hamilton@cultivacore.com\nSubject: Pre-read: Returns Portal Post-Launch Review ("
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 841"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 33. Message ID: 21648"
+    },
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6963"
+    },
+    {
+     "tool": "flag_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 marked as complete, 0 failed\n✓ 6963"
+    }
+   ]
+  }
+ },
+ "digest": "4f3a2167700f42de"
+}
