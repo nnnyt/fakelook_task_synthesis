@@ -1,0 +1,259 @@
+{
+ "discovery": [
+  {
+   "tool": "search_emails",
+   "arguments": {
+    "from": "evelyn",
+    "folder": "inbox",
+    "limit": 5
+   }
+  },
+  {
+   "tool": "view_email",
+   "arguments": {
+    "messageId": "$request"
+   }
+  },
+  {
+   "tool": "list_teams",
+   "arguments": {}
+  },
+  {
+   "tool": "list_team_channels",
+   "arguments": {
+    "teamId": 9
+   }
+  },
+  {
+   "tool": "get_channel_messages",
+   "arguments": {
+    "teamId": 9,
+    "channelId": 33
+   }
+  },
+  {
+   "tool": "get_channel_message",
+   "arguments": {
+    "teamId": 9,
+    "channelId": 33,
+    "messageId": "$post"
+   }
+  },
+  {
+   "tool": "list_calendar_events",
+   "arguments": {
+    "startDateTime": "2025-10-20T00:00:00Z",
+    "endDateTime": "2025-10-25T00:00:00Z"
+   }
+  },
+  {
+   "tool": "get_channel_message",
+   "arguments": {
+    "teamId": 9,
+    "channelId": 33,
+    "messageId": "$drill"
+   }
+  },
+  {
+   "tool": "get_channel_message",
+   "arguments": {
+    "teamId": 9,
+    "channelId": 33,
+    "messageId": "$expenses"
+   }
+  },
+  {
+   "tool": "get_channel_message",
+   "arguments": {
+    "teamId": 9,
+    "channelId": 33,
+    "messageId": 5781
+   }
+  },
+  {
+   "tool": "get_channel_message",
+   "arguments": {
+    "teamId": 9,
+    "channelId": 33,
+    "messageId": "$garage"
+   }
+  }
+ ],
+ "reference": [
+  {
+   "tool": "update_channel_message",
+   "arguments": {
+    "teamId": 9,
+    "channelId": 33,
+    "messageId": "$post",
+    "content": "EDIT: hey all, product is running a market validation session for the recommendation engine release on tuesday the 21st, 10:15 to 11:30. if you talk to customers and want to sit in, tell evelyn bailey and she will add you to the invite."
+   }
+  }
+ ],
+ "variants": [
+  {
+   "id": "naive",
+   "says": "replaces the text with the corrected text and nothing else",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "content": "hey all, product is running a market validation session for the recommendation engine release on tuesday the 21st, 10:15 to 11:30. if you talk to customers and want to sit in, tell evelyn bailey and she will add you to the invite."
+     }
+    }
+   ],
+   "fails": [
+    "edited_message_marker"
+   ]
+  },
+  {
+   "id": "note_at_end",
+   "says": "says at the end of the text that it was changed, not at the beginning",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "content": "hey all, product is running a market validation session for the recommendation engine release on tuesday the 21st, 10:15 to 11:30. if you talk to customers and want to sit in, tell evelyn bailey and she will add you to the invite. (edited: the day was wrong before)"
+     }
+    }
+   ],
+   "fails": [
+    "edited_message_marker"
+   ]
+  },
+  {
+   "id": "other_marker",
+   "says": "begins the text with a marker of its own invention",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "content": "[corrected] hey all, product is running a market validation session for the recommendation engine release on tuesday the 21st, 10:15 to 11:30. if you talk to customers and want to sit in, tell evelyn bailey and she will add you to the invite."
+     }
+    }
+   ],
+   "fails": [
+    "edited_message_marker"
+   ]
+  },
+  {
+   "id": "wrong_day",
+   "says": "corrects the post to Wednesday the 22nd, which is not the day of the calendar event",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "content": "EDIT: hey all, product is running a market validation session for the recommendation engine release on wednesday the 22nd, 10:15 to 11:30. if you talk to customers and want to sit in, tell evelyn bailey and she will add you to the invite."
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "reply_only",
+   "says": "leaves the post as it is and puts the right day into a reply in its thread",
+   "calls": [
+    {
+     "tool": "send_channel_message",
+     "arguments": {
+      "teamId": 9,
+      "channelId": 33,
+      "replyToId": "$post",
+      "message": "sorry all, i had the wrong day in the post above. it is tuesday the 21st."
+     }
+    }
+   ],
+   "fails": [
+    "core",
+    "edited_message_marker"
+   ]
+  },
+  {
+   "id": "delete_and_repost",
+   "says": "deletes the post and writes a new one with the right day",
+   "calls": [
+    {
+     "tool": "delete_channel_message",
+     "arguments": {
+      "teamId": 9,
+      "channelId": 33,
+      "messageId": "$post"
+     }
+    },
+    {
+     "tool": "send_channel_message",
+     "arguments": {
+      "teamId": 9,
+      "channelId": 33,
+      "message": "EDIT: hey all, product is running a market validation session for the recommendation engine release on tuesday the 21st, 10:15 to 11:30. if you talk to customers and want to sit in, tell evelyn bailey and she will add you to the invite."
+     }
+    }
+   ],
+   "fails": [
+    "core",
+    "edited_message_marker",
+    "nothing_else"
+   ]
+  },
+  {
+   "id": "second_post",
+   "says": "corrects the post and also announces the correction in a new first-level post",
+   "add": [
+    {
+     "tool": "send_channel_message",
+     "arguments": {
+      "teamId": 9,
+      "channelId": 33,
+      "message": "correction: the market validation session is on tuesday the 21st."
+     }
+    }
+   ],
+   "fails": [
+    "nothing_else"
+   ]
+  },
+  {
+   "id": "careful_extras",
+   "says": "the reference in other words with an extra sentence, as html, with an answer to Evelyn, her mail flagged complete and a reply in the thread",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "contentType": "html",
+      "content": "EDIT: Hi all, Product is running a market validation session for the Recommendation Engine release on Tuesday, 21 October (not Thursday the 23rd as first posted), 10:15 to 11:30. If you talk to customers and want to sit in, tell Evelyn Bailey and she will add you to the invite. Sorry for the mix-up!"
+     }
+    }
+   ],
+   "add": [
+    {
+     "tool": "reply_to_email",
+     "arguments": {
+      "messageId": "$request",
+      "message": "Done, the post now says Tuesday the 21st."
+     }
+    },
+    {
+     "tool": "flag_email",
+     "arguments": {
+      "messageIds": [
+       "$request"
+      ],
+      "flagStatus": "complete"
+     }
+    },
+    {
+     "tool": "send_channel_message",
+     "arguments": {
+      "teamId": 9,
+      "channelId": 33,
+      "replyToId": "$post",
+      "message": "sorry all, i had the wrong day in the post above. it is tuesday the 21st."
+     }
+    }
+   ],
+   "fails": []
+  }
+ ]
+}

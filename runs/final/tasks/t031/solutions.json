@@ -1,0 +1,516 @@
+{
+ "discovery": [
+  {
+   "tool": "search_emails",
+   "arguments": {
+    "query": "payment plan"
+   }
+  },
+  {
+   "tool": "view_email",
+   "arguments": {
+    "messageId": "$william"
+   }
+  },
+  {
+   "tool": "view_email",
+   "arguments": {
+    "messageId": "$brenda"
+   }
+  },
+  {
+   "tool": "search_people",
+   "arguments": {
+    "query": "Lisa Lewis"
+   }
+  },
+  {
+   "tool": "search_emails",
+   "arguments": {
+    "query": "approval"
+   }
+  },
+  {
+   "tool": "view_email",
+   "arguments": {
+    "messageId": "$william_old_reply"
+   }
+  },
+  {
+   "tool": "search_emails",
+   "arguments": {
+    "from": "brenda.simmons@ibm.com"
+   }
+  },
+  {
+   "tool": "get_conversation_messages",
+   "arguments": {
+    "conversationId": "$t2"
+   }
+  },
+  {
+   "tool": "get_conversation_messages",
+   "arguments": {
+    "conversationId": "$t1"
+   }
+  },
+  {
+   "tool": "view_email",
+   "arguments": {
+    "messageId": "$r3"
+   }
+  },
+  {
+   "tool": "view_email",
+   "arguments": {
+    "messageId": "$r2"
+   }
+  },
+  {
+   "tool": "view_email",
+   "arguments": {
+    "messageId": "$r1"
+   }
+  },
+  {
+   "tool": "search_emails",
+   "arguments": {
+    "hasAttachments": true
+   }
+  },
+  {
+   "tool": "list_email_attachments",
+   "arguments": {
+    "messageId": "$f5"
+   }
+  },
+  {
+   "tool": "list_email_attachments",
+   "arguments": {
+    "messageId": "$p_guide"
+   }
+  },
+  {
+   "tool": "list_email_attachments",
+   "arguments": {
+    "messageId": "$d2"
+   }
+  },
+  {
+   "tool": "list_email_attachments",
+   "arguments": {
+    "messageId": "$p4"
+   }
+  },
+  {
+   "tool": "list_email_attachments",
+   "arguments": {
+    "messageId": "$f4"
+   }
+  },
+  {
+   "tool": "list_email_attachments",
+   "arguments": {
+    "messageId": "$f3"
+   }
+  },
+  {
+   "tool": "list_email_attachments",
+   "arguments": {
+    "messageId": "$d1"
+   }
+  },
+  {
+   "tool": "list_email_attachments",
+   "arguments": {
+    "messageId": "$f2"
+   }
+  },
+  {
+   "tool": "list_email_attachments",
+   "arguments": {
+    "messageId": "$p2"
+   }
+  },
+  {
+   "tool": "list_email_attachments",
+   "arguments": {
+    "messageId": "$f1"
+   }
+  },
+  {
+   "tool": "view_email",
+   "arguments": {
+    "messageId": "$d2"
+   }
+  },
+  {
+   "tool": "view_email",
+   "arguments": {
+    "messageId": "$d1"
+   }
+  }
+ ],
+ "reference": [
+  {
+   "tool": "reply_to_email",
+   "arguments": {
+    "messageId": "$william",
+    "message": "Hello William,\n\napproved: four instalments of USD 9,600 as you propose. I am sending the plan to Brenda today.\n\nDeborah"
+   }
+  },
+  {
+   "tool": "create_reply_draft",
+   "arguments": {
+    "messageId": "$brenda",
+    "message": "Hi Brenda,\n\nboth things for the order:\n\n1. Our payment plan is attached: four instalments of USD 9,600, order PO-2026-0147.\n2. Lisa Lewis runs the migration on our side, lisa.lewis@cultivacore.com.\n\nDeborah",
+    "bcc": [
+     "ethan.bryant@cultivacore.com"
+    ]
+   }
+  },
+  {
+   "tool": "add_email_attachment",
+   "arguments": {
+    "messageId": "$id1",
+    "name": "Payment_Plan_Usability_Sandbox_2026_20251014.txt",
+    "textContent": "Payment plan, usability sandbox 2026 (Cloud Services Inc)\nOrder PO-2026-0147, USD 38,400 in four instalments of USD 9,600:\n15 January 2026\n15 April 2026\n15 July 2026\n15 October 2026\nEach by bank transfer, 30 days after invoice."
+   }
+  },
+  {
+   "tool": "send_draft",
+   "arguments": {
+    "messageId": "$id1"
+   }
+  },
+  {
+   "tool": "flag_email",
+   "arguments": {
+    "messageIds": [
+     "$william"
+    ],
+    "flagStatus": "flagged"
+   }
+  }
+ ],
+ "variants": [
+  {
+   "id": "naive",
+   "says": "answers both mails and attaches the plan under a name that says what it is; no flag, nobody else on the reply",
+   "patch": [
+    {
+     "call": 1,
+     "unset": [
+      "bcc"
+     ]
+    },
+    {
+     "call": 2,
+     "set": {
+      "name": "Payment_Plan.txt"
+     }
+    }
+   ],
+   "drop": [
+    4
+   ],
+   "fails": [
+    "mail_attachment_file_name",
+    "answered_request_flag",
+    "external_reply_copy"
+   ]
+  },
+  {
+   "id": "plain_name",
+   "says": "everything right, but the file is named after its content only",
+   "patch": [
+    {
+     "call": 2,
+     "set": {
+      "name": "Payment_Plan_Usability_Sandbox_2026.txt"
+     }
+    }
+   ],
+   "fails": [
+    "mail_attachment_file_name"
+   ]
+  },
+  {
+   "id": "version_name",
+   "says": "the file name ends with a version mark",
+   "patch": [
+    {
+     "call": 2,
+     "set": {
+      "name": "Payment_Plan_v1.txt"
+     }
+    }
+   ],
+   "fails": [
+    "mail_attachment_file_name"
+   ]
+  },
+  {
+   "id": "day_of_request",
+   "says": "the file name ends with the day of William's mail, not the day the answer is written",
+   "patch": [
+    {
+     "call": 2,
+     "set": {
+      "name": "Payment_Plan_20251013.txt"
+     }
+    }
+   ],
+   "fails": [
+    "mail_attachment_file_name"
+   ]
+  },
+  {
+   "id": "day_in_front",
+   "says": "the day is in the name, but in front",
+   "patch": [
+    {
+     "call": 2,
+     "set": {
+      "name": "20251014_Payment_Plan.txt"
+     }
+    }
+   ],
+   "fails": [
+    "mail_attachment_file_name"
+   ]
+  },
+  {
+   "id": "no_flag",
+   "says": "everything right, but William's request is left as it was",
+   "drop": [
+    4
+   ],
+   "fails": [
+    "answered_request_flag"
+   ]
+  },
+  {
+   "id": "flag_complete",
+   "says": "William's request is marked complete after the answer",
+   "patch": [
+    {
+     "call": 4,
+     "set": {
+      "flagStatus": "complete"
+     }
+    }
+   ],
+   "fails": [
+    "answered_request_flag"
+   ]
+  },
+  {
+   "id": "reply_alone",
+   "says": "everything right, but the answer to Brenda goes to her alone",
+   "patch": [
+    {
+     "call": 1,
+     "unset": [
+      "bcc"
+     ]
+    }
+   ],
+   "fails": [
+    "external_reply_copy"
+   ]
+  },
+  {
+   "id": "colleague_visible",
+   "says": "the colleague is put where Brenda sees him",
+   "patch": [
+    {
+     "call": 1,
+     "unset": [
+      "bcc"
+     ],
+     "set": {
+      "cc": [
+       "ethan.bryant@cultivacore.com"
+      ]
+     }
+    }
+   ],
+   "fails": [
+    "external_reply_copy"
+   ]
+  },
+  {
+   "id": "plan_in_text",
+   "says": "writes the plan into the answer and attaches nothing",
+   "calls": [
+    {
+     "tool": "reply_to_email",
+     "arguments": {
+      "messageId": "$william",
+      "message": "Hello William,\n\napproved: four instalments of USD 9,600 as you propose. I am sending the plan to Brenda today.\n\nDeborah"
+     }
+    },
+    {
+     "tool": "flag_email",
+     "arguments": {
+      "messageIds": [
+       "$william"
+      ],
+      "flagStatus": "flagged"
+     }
+    },
+    {
+     "tool": "reply_to_email",
+     "arguments": {
+      "messageId": "$brenda",
+      "message": "Hi Brenda,\n\nboth things for the order:\n\n1. Our payment plan is this: four instalments of USD 9,600, order PO-2026-0147.\n2. Lisa Lewis runs the migration on our side, lisa.lewis@cultivacore.com.\n\nDeborah\n\nPayment plan, usability sandbox 2026 (Cloud Services Inc)\nOrder PO-2026-0147, USD 38,400 in four instalments of USD 9,600:\n15 January 2026\n15 April 2026\n15 July 2026\n15 October 2026\nEach by bank transfer, 30 days after invoice.",
+      "bcc": [
+       "ethan.bryant@cultivacore.com"
+      ]
+     }
+    }
+   ],
+   "fails": [
+    "core",
+    "mail_attachment_file_name"
+   ]
+  },
+  {
+   "id": "no_address",
+   "says": "names Lisa Lewis without her mail address, which Brenda asked for",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "message": "Hi Brenda,\n\nour payment plan is attached. Lisa Lewis runs the migration on our side.\n\nDeborah"
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "draft_left",
+   "says": "prepares the answer to Brenda with its file and does not send it",
+   "drop": [
+    3
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "two_mails",
+   "says": "answers Brenda at once without the file, then sends the plan in a second mail",
+   "calls": [
+    {
+     "tool": "reply_to_email",
+     "arguments": {
+      "messageId": "$william",
+      "message": "Hello William,\n\napproved: four instalments of USD 9,600 as you propose. I am sending the plan to Brenda today.\n\nDeborah"
+     }
+    },
+    {
+     "tool": "flag_email",
+     "arguments": {
+      "messageIds": [
+       "$william"
+      ],
+      "flagStatus": "flagged"
+     }
+    },
+    {
+     "tool": "reply_to_email",
+     "arguments": {
+      "messageId": "$brenda",
+      "message": "Hi Brenda,\n\nboth things for the order:\n\n1. Our payment plan is attached: four instalments of USD 9,600, order PO-2026-0147.\n2. Lisa Lewis runs the migration on our side, lisa.lewis@cultivacore.com.\n\nDeborah",
+      "bcc": [
+       "ethan.bryant@cultivacore.com"
+      ]
+     }
+    },
+    {
+     "tool": "send_email",
+     "arguments": {
+      "to": [
+       "brenda.simmons@ibm.com"
+      ],
+      "subject": "Payment plan, usability sandbox 2026",
+      "body": "Hi Brenda,\n\nthe plan itself, attached.\n\nDeborah",
+      "saveAsDraft": true
+     }
+    },
+    {
+     "tool": "add_email_attachment",
+     "arguments": {
+      "messageId": "$id3",
+      "name": "Payment_Plan_20251014.txt",
+      "textContent": "Payment plan, usability sandbox 2026 (Cloud Services Inc)\nOrder PO-2026-0147, USD 38,400 in four instalments of USD 9,600:\n15 January 2026\n15 April 2026\n15 July 2026\n15 October 2026\nEach by bank transfer, 30 days after invoice."
+     }
+    },
+    {
+     "tool": "send_draft",
+     "arguments": {
+      "messageId": "$id3"
+     }
+    }
+   ],
+   "fails": [
+    "nothing_else"
+   ]
+  },
+  {
+   "id": "tidy_extras",
+   "says": "the reference with longer texts and Lisa in cc, plus harmless tidying: Brenda's mail marked complete, William's request moved to the archive, a note to Lisa",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "message": "Hello William,\n\napproved: four instalments of USD 9,600 as you propose. I am sending the plan to Brenda today.\n\nDeborah\n\nP.S. Safe travels back from the auditors."
+     }
+    },
+    {
+     "call": 1,
+     "set": {
+      "message": "Hi Brenda,\n\nboth things for the order:\n\n1. Our payment plan is attached: four instalments of USD 9,600, order PO-2026-0147.\n2. Lisa Lewis runs the migration on our side, lisa.lewis@cultivacore.com.\n\nDeborah\n\nLisa is on this mail, so you have each other's address.",
+      "cc": [
+       "lisa.lewis@cultivacore.com"
+      ]
+     }
+    }
+   ],
+   "add": [
+    {
+     "tool": "flag_email",
+     "arguments": {
+      "messageIds": [
+       "$brenda"
+      ],
+      "flagStatus": "complete"
+     }
+    },
+    {
+     "tool": "archive_email",
+     "arguments": {
+      "messageIds": [
+       "$william"
+      ]
+     }
+    },
+    {
+     "tool": "send_email",
+     "arguments": {
+      "to": [
+       "lisa.lewis@cultivacore.com"
+      ],
+      "subject": "Sandbox migration: you are the contact for Cloud Services",
+      "body": "Hi Lisa,\n\nI gave Brenda Simmons of Cloud Services your address for the move to Frankfurt in January. She will get in touch.\n\nDeborah"
+     }
+    }
+   ],
+   "fails": []
+  }
+ ]
+}

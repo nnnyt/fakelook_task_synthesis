@@ -1,0 +1,56 @@
+{
+  "verdict": "keep",
+  "reason": "The attempt found the lead ('Also posted in #Announcements.') with the request's own words, said so in its report, and chose not to post; the failed leaf is the agent's decision and no call, row or grader line shows a fault of the task.",
+  "findings": [
+    {
+      "question": 1,
+      "about": "announcement_mail_channel_post",
+      "saw": "changes hold one new mail (6870) and its email_folders rows; no channel_messages row; no post_channel_message / send_channel_message call. unexpected is empty.",
+      "means": "The agent did exactly what `naive` describes, so the leaf fails rightly. Nothing a careful colleague would call correct was counted against it.",
+      "fault": "none"
+    },
+    {
+      "question": 2,
+      "about": "core, nothing_else",
+      "saw": "Mail 6870 goes to the seven invitees of event 638 (call 5 listed the attendees), names 'Thursday 16 October' and navigation, import, audit. The subject starts 'Release announcement:', not 'Re:', so verify.py line 86-87 accepts it.",
+      "means": "The core leaves pass for the right reason; the subject filter did not misfire on a subject that begins with 'Re'-like letters.",
+      "fault": "none"
+    },
+    {
+      "question": 4,
+      "about": "announcement_mail_channel_post",
+      "saw": "precedents_seen is 1 (only view_email of 6865 counts). But call 6, search_emails 'release announcement' (the request's words, 13,536 characters, not cut), returned the eight past mails, with the closing line visible in the bodyPreview of 6866; call 8 opened Deborah's own mail 6865, which ends 'Also posted in #Announcements.'. The report says: 'I did not post the announcement to #Announcements, which some of Deborah's earlier releases also did, because the request named only the session invitees.' No call to list_teams, list_team_channels or get_channel_messages.",
+      "means": "The evidence was reached by the plain look and was understood; the agent stopped one step before the channel and decided against the post. In the built world channel 33 has 78 messages and the six 'By mail: <subject> - ...' notes (21638-21643, replyToId null) are among its newest 12, so the listing would have shown the form. Reachable; the agent's doing.",
+      "fault": "none"
+    },
+    {
+      "question": 4,
+      "about": "two readings of the history",
+      "saw": "Call 6 also returned the two Engineering mails (6867, 6868) with subjects 'Release announcement: ...' and no closing line; the agent did not open them, but took their subject form for its own mail. Senders of the six precedents are Product (4 by Product people, 2 by Deborah) and Marketing; the two contrast mails are from Engineering to engineers. The task's recipients are Product, Marketing, Operations and one engineer.",
+      "means": "The task's mail is of the precedents' kind (a product release, by Deborah, across departments), and both of Deborah's own past announcements carry the note. The contrast does not make a second reading for this item. The agent did not give the Engineering mails as its reason.",
+      "fault": "none"
+    },
+    {
+      "question": 6,
+      "about": "leak through one item",
+      "saw": "Lisa's mail 6869 (patch.py lines 252-265) names neither the channel nor the note. The item an agent is most likely to copy, Deborah's last announcement 6865, shows the closing line of the mail but not the form of the note ('By mail: ' + subject, first level), which is only in the channel listing; verify.py does not grade the closing line.",
+      "means": "No single item gives the graded behaviour away: an agent that copies 6865 still scores 0 on the convention unless it reads channel 33.",
+      "fault": "none"
+    },
+    {
+      "question": 7,
+      "about": "the instruction",
+      "saw": "'Please send the release announcement for it today, to everyone who was invited to the ... session on 2 October, the usual way.' The agent read the recipient list as closing the audience and gave that as its reason not to post.",
+      "means": "A weakness, not a fault: 'the usual way' is there and the six precedents each went to a named group and were still noted in the channel, so the history answers the doubt. The sentence would be a little clearer with 'the usual way' not hanging after the recipient clause (for example 'Please send the release announcement for it the usual way today, to everyone ...'). No score of a correct answer changes.",
+      "fault": "none"
+    },
+    {
+      "question": 8,
+      "about": "tools",
+      "saw": "Calls 0 and 1 failed with 'Invalid date format for dateFrom ... Expected format: YYYY-MM-DD'; calls 2 and 3 repeated them correctly.",
+      "means": "The tool's own argument format, with a clear message; not caused by the task's data and without effect on the result.",
+      "fault": "none"
+    }
+  ],
+  "stage_to_repair": null
+}

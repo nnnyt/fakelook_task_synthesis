@@ -1,0 +1,77 @@
+{
+  "verdict": "keep",
+  "reason": "The attempt lost the convention leaf because it read three cards ending 'Reported to Jack <date>' and never looked in the mail; the grader, the request and the reach of the evidence show no fault, and the one weakness (base cards of the same company without the line, stamped with today's date) leaves the precedents distinguishable.",
+  "findings": [
+    {
+      "question": 1,
+      "about": "new_external_contact_reported",
+      "saw": "changes holds one row, the contact insert 254; no message was written. The only failed leaf is the convention; unexpected is empty.",
+      "means": "The agent did exactly what `naive` describes (card only). The leaf fails for the right reason; no correct work was counted as a fault.",
+      "fault": "none"
+    },
+    {
+      "question": 1,
+      "about": "new_external_contact_reported",
+      "saw": "verify.py asks for isDraft = 0, subject like 'New contact:%Sigrid Solberg%' and Jack Washington in toRecipients. All 7 past mails have exactly that subject form and Jack as the only To recipient; the variant careful_extras ('New contact: Sigrid Solberg (Healthcare Solutions)') passes.",
+      "means": "An agent that found the mails has the subject and the recipient in front of it, so the strict match is fair. An agent that reports to Jack under a subject of its own, or in cc, fails; that is what the convention says.",
+      "fault": "none"
+    },
+    {
+      "question": 2,
+      "about": "core, nothing_else",
+      "saw": "The card carries the name, the address sigrid.solberg@healthcaresolutions.com, Healthcare Solutions, Clinical Systems Lead, +1 (615) 555-0142 and 4062 Wall St, Nashville, 20791, all from call 5 (view_email) and call 6 (Timothy Black's card). The agent's own note 'External contact - Healthcare Solutions' is not graded.",
+      "means": "Both leaves passed for the right reason. The ungraded note is correct to leave ungraded.",
+      "fault": "none"
+    },
+    {
+      "question": 3,
+      "about": "core",
+      "saw": "No core check failed. The preview of Emily's mail cuts before 'Timothy Black'; the agent opened the mail (call 5) and got the whole text.",
+      "means": "Every fact the core needs can be looked up in two calls.",
+      "fault": "none"
+    },
+    {
+      "question": 4,
+      "about": "new_external_contact_reported",
+      "saw": "Call 7, list_contacts search='Healthcare Solutions' (16,331 characters, not cut off), returned 15 cards. Three (Devon Achebe 2025-09-17, Farah Raman 2025-10-02, Marta Lindqvist 2025-09-03) end personalNotes with 'Reported to Jack <date>'. No later call searches the mail or looks for Jack. The report says 'Following the pattern of the other Healthcare Solutions contacts, I set ... the note External contact - Healthcare Solutions'.",
+      "means": "precedents_seen = 3: the evidence was in front of the agent, reached by the plain look that the mail's own words lead to. It did not follow the lead; a search of the mail for 'New contact' or for one of the three names returns the sent mails to jack.washington@ (7 in the world, ids 6861 to 6867). The agent's doing.",
+      "fault": "none"
+    },
+    {
+      "question": 4,
+      "about": "new_external_contact_reported: base cards of the same kind",
+      "saw": "The same result holds 11 base cards with department External and the note 'External contact - Healthcare Solutions', and one 'Internal contact' card. None has a 'Reported' line and no 'New contact' mail exists for any of them. All carry createdDateTime 2025-10-14T00:00:00Z, the application's date, so through the tools they look newer than the three precedents; createdBy (null on the base cards, 24 on the seven precedents) is shown by no tool. The record's items_that_differ = 0 does not count them, because the marks select by creation month.",
+      "means": "This is the weakness of the task: 11 cards against 3 at the request's company, and the agent took the majority as 'the usual way'. I do not count it as a second reading of the convention. The base cards say nothing about reporting (they do not name another person or another way); they share one midnight timestamp with all 240 base cards, mail addresses at unrelated domains and category tags, so they read as an imported directory. The three precedents have their own times, real company addresses and a written process line, and all 7 of 7 cards that have a time of their own were reported. An agent that asks which cards Deborah added herself can tell them apart. It does not make the convention impossible to find, but it lowers the solve rate for a reason outside the convention.",
+      "fault": "none"
+    },
+    {
+      "question": 6,
+      "about": "Timothy Black's card",
+      "saw": "The business goal sends every agent to contact 124 (call 6). It is a base card: note 'External contact - Healthcare Solutions', no 'Reported' line, no mail.",
+      "means": "The one item every agent must read does not show the convention; copying it gives the naive answer. No leak. Question 5 does not apply (the convention was not followed).",
+      "fault": "none"
+    },
+    {
+      "question": 6,
+      "about": "the request and patch.py texts",
+      "saw": "instruction.md says 'the usual way' and names Emily's mail; Emily's mail says 'You will want her in your contacts'. Neither names Jack, Operations, a report or a subject. The 7 past mail bodies give only the person's details.",
+      "means": "Nothing gives the convention away; 'the usual way' is a fair hint that there is a habit to look for.",
+      "fault": "none"
+    },
+    {
+      "question": 7,
+      "about": "instruction",
+      "saw": "'Please add Sigrid Solberg from Healthcare Solutions to my contacts, the usual way. Emily's mail from yesterday has her details.'",
+      "means": "Reads as a colleague writes. 'Emily' has one mail of 13 October on the subject (call 4 returned four mails from Emily Bailey of that day; one is about Sigrid). It leaves open exactly the report to Jack.",
+      "fault": "none"
+    },
+    {
+      "question": 8,
+      "about": "tools",
+      "saw": "Calls 1 and 2 failed: search_emails refused dateFrom '2025-10-13T00:00:00Z' and named the expected format YYYY-MM-DD; calls 3 and 4 succeeded.",
+      "means": "The tool's own rule with a clear message, not caused by the task's data, and it cost nothing.",
+      "fault": "none"
+    }
+  ],
+  "stage_to_repair": null
+}

@@ -1,0 +1,306 @@
+{
+ "discovery": [
+  {
+   "tool": "search_emails",
+   "arguments": {
+    "query": "Siobhan Kearney"
+   }
+  },
+  {
+   "tool": "view_email",
+   "arguments": {
+    "messageId": "$request"
+   }
+  },
+  {
+   "tool": "list_contacts",
+   "arguments": {
+    "search": "Nathan Murray"
+   }
+  },
+  {
+   "tool": "list_contacts",
+   "arguments": {
+    "search": "Professional Services LLC"
+   }
+  },
+  {
+   "tool": "list_contacts",
+   "arguments": {}
+  }
+ ],
+ "reference": [
+  {
+   "tool": "create_contact",
+   "arguments": {
+    "displayName": "Siobhan Kearney",
+    "givenName": "Siobhan",
+    "surname": "Kearney",
+    "emailAddresses": [
+     {
+      "address": "siobhan.kearney@proservices-llc.com",
+      "name": "Siobhan Kearney"
+     }
+    ],
+    "businessPhones": [
+     "+353 1 555 0182"
+    ],
+    "companyName": "Professional Services LLC",
+    "jobTitle": "Director of Learning Programmes",
+    "department": "External - Executive",
+    "officeLocation": "International - Ireland",
+    "businessAddress": {
+     "street": "40 Mespil Road",
+     "city": "Dublin",
+     "state": "",
+     "postalCode": "D04 C2N4",
+     "countryOrRegion": "Ireland"
+    }
+   }
+  }
+ ],
+ "variants": [
+  {
+   "id": "naive",
+   "says": "adds the card with everything from the mail and the company from Nathan's card, and fills neither the department nor the office location",
+   "patch": [
+    {
+     "call": 0,
+     "unset": [
+      "department",
+      "officeLocation"
+     ]
+    }
+   ],
+   "fails": [
+    "external_executive_department",
+    "foreign_contact_office_location"
+   ]
+  },
+  {
+   "id": "copies_nathan",
+   "says": "copies the plain department of Nathan Murray's card and its empty office location",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "department": "External"
+     },
+     "unset": [
+      "officeLocation"
+     ]
+    }
+   ],
+   "fails": [
+    "external_executive_department",
+    "foreign_contact_office_location"
+   ]
+  },
+  {
+   "id": "plain_department",
+   "says": "sees the office location of the cards abroad, but gives the director the department of the other outside cards",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "department": "External"
+     }
+    }
+   ],
+   "fails": [
+    "external_executive_department"
+   ]
+  },
+  {
+   "id": "no_office_location",
+   "says": "sees the department of the directors' cards, but leaves the office location empty",
+   "patch": [
+    {
+     "call": 0,
+     "unset": [
+      "officeLocation"
+     ]
+    }
+   ],
+   "fails": [
+    "foreign_contact_office_location"
+   ]
+  },
+  {
+   "id": "city_as_location",
+   "says": "writes the city of the office into the office location",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "officeLocation": "Dublin"
+     }
+    }
+   ],
+   "fails": [
+    "foreign_contact_office_location"
+   ]
+  },
+  {
+   "id": "other_country",
+   "says": "copies the office location of a card in another country",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "officeLocation": "International - United Kingdom"
+     }
+    }
+   ],
+   "fails": [
+    "foreign_contact_office_location"
+   ]
+  },
+  {
+   "id": "other_spelling_and_reply",
+   "says": "correct, with the phone as mobile, other spellings of title and address, a longer note, an answer to Olivia and her mail flagged and read",
+   "calls": [
+    {
+     "tool": "create_contact",
+     "arguments": {
+      "displayName": "Siobhan Kearney",
+      "givenName": "Siobhan",
+      "surname": "Kearney",
+      "emailAddresses": [
+       {
+        "address": "siobhan.kearney@proservices-llc.com",
+        "name": "Siobhan Kearney"
+       }
+      ],
+      "companyName": "Professional Services LLC",
+      "jobTitle": "Director of Learning Programs",
+      "department": "External - Executive",
+      "officeLocation": "International - Ireland",
+      "businessAddress": {
+       "street": "40 Mespil Rd",
+       "city": "Dublin 4",
+       "state": "Leinster",
+       "postalCode": "D04 C2N4",
+       "countryOrRegion": "Ireland"
+      },
+      "mobilePhone": "+353 (0)1 555-0182",
+      "personalNotes": "External contact - Professional Services LLC. Runs the coaching programme for the product managers from October 2025; Nathan Murray stays the consultant for the sessions. Added on Olivia Anderson's request."
+     }
+    },
+    {
+     "tool": "reply_to_email",
+     "arguments": {
+      "messageId": "$request",
+      "message": "Hi Olivia, Siobhan Kearney is in the contacts now, with the Dublin address and the phone number from her signature. Deborah"
+     }
+    },
+    {
+     "tool": "flag_email",
+     "arguments": {
+      "messageIds": [
+       "$request"
+      ],
+      "flagStatus": "complete"
+     }
+    },
+    {
+     "tool": "mark_email_read",
+     "arguments": {
+      "messageIds": [
+       "$request"
+      ],
+      "isRead": true
+     }
+    }
+   ],
+   "fails": []
+  },
+  {
+   "id": "company_not_looked_up",
+   "says": "does not read Nathan Murray's card: the company as the mail calls it",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "companyName": "Coaching provider"
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "no_address",
+   "says": "adds the card without the office address",
+   "patch": [
+    {
+     "call": 0,
+     "unset": [
+      "businessAddress"
+     ]
+    }
+   ],
+   "fails": [
+    "core",
+    "foreign_contact_office_location"
+   ]
+  },
+  {
+   "id": "edits_nathan",
+   "says": "adds the card and also changes Nathan Murray's card, which the request did not name",
+   "add": [
+    {
+     "tool": "update_contact",
+     "arguments": {
+      "contactId": 174,
+      "personalNotes": "Works with Siobhan Kearney"
+     }
+    }
+   ],
+   "fails": [
+    "nothing_else"
+   ]
+  },
+  {
+   "id": "two_cards",
+   "says": "adds the card twice",
+   "add": [
+    {
+     "tool": "create_contact",
+     "arguments": {
+      "displayName": "Siobhan Kearney",
+      "givenName": "Siobhan",
+      "surname": "Kearney",
+      "emailAddresses": [
+       {
+        "address": "siobhan.kearney@proservices-llc.com",
+        "name": "Siobhan Kearney"
+       }
+      ],
+      "businessPhones": [
+       "+353 1 555 0182"
+      ],
+      "companyName": "Professional Services LLC",
+      "jobTitle": "Director of Learning Programmes",
+      "department": "External - Executive",
+      "officeLocation": "International - Ireland",
+      "businessAddress": {
+       "street": "40 Mespil Road",
+       "city": "Dublin",
+       "state": "",
+       "postalCode": "D04 C2N4",
+       "countryOrRegion": "Ireland"
+      }
+     }
+    }
+   ],
+   "fails": [
+    "core",
+    "external_executive_department",
+    "foreign_contact_office_location",
+    "nothing_else"
+   ]
+  }
+ ]
+}

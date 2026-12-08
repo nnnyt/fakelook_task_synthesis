@@ -1,0 +1,511 @@
+{
+ "discovery": [
+  {
+   "tool": "search_emails",
+   "arguments": {
+    "query": "roadmap session",
+    "dateFrom": "2025-10-13",
+    "dateTo": "2025-10-13"
+   }
+  },
+  {
+   "tool": "view_email",
+   "arguments": {
+    "messageId": "$request"
+   }
+  },
+  {
+   "tool": "list_email_attachments",
+   "arguments": {
+    "messageId": "$request"
+   }
+  },
+  {
+   "tool": "list_drives",
+   "arguments": {}
+  },
+  {
+   "tool": "list_drive_items",
+   "arguments": {
+    "driveId": 2
+   }
+  },
+  {
+   "tool": "list_drive_items",
+   "arguments": {
+    "driveId": 9
+   }
+  },
+  {
+   "tool": "list_drive_items",
+   "arguments": {
+    "driveId": 2,
+    "folderId": "$planning"
+   }
+  },
+  {
+   "tool": "list_drive_items",
+   "arguments": {
+    "driveId": 2,
+    "folderId": "$planning_images"
+   }
+  },
+  {
+   "tool": "list_drive_items",
+   "arguments": {
+    "driveId": 2,
+    "folderId": "$planning_archive"
+   }
+  },
+  {
+   "tool": "get_drive_item",
+   "arguments": {
+    "driveId": 2,
+    "itemId": "$pic_a"
+   }
+  },
+  {
+   "tool": "get_drive_item",
+   "arguments": {
+    "driveId": 2,
+    "itemId": "$pic_b"
+   }
+  },
+  {
+   "tool": "get_drive_item",
+   "arguments": {
+    "driveId": 2,
+    "itemId": "$pic_c"
+   }
+  },
+  {
+   "tool": "get_drive_item",
+   "arguments": {
+    "driveId": 2,
+    "itemId": "$roadmap_v1"
+   }
+  },
+  {
+   "tool": "get_drive_item",
+   "arguments": {
+    "driveId": 2,
+    "itemId": "$pricing_v2"
+   }
+  },
+  {
+   "tool": "get_drive_item",
+   "arguments": {
+    "driveId": 2,
+    "itemId": "$capacity_v1"
+   }
+  },
+  {
+   "tool": "get_drive_item",
+   "arguments": {
+    "driveId": 2,
+    "itemId": "$pricing_v3"
+   }
+  },
+  {
+   "tool": "get_drive_item",
+   "arguments": {
+    "driveId": 2,
+    "itemId": "$roadmap_v2"
+   }
+  },
+  {
+   "tool": "list_drive_items",
+   "arguments": {
+    "driveId": 9,
+    "folderId": "$company_general"
+   }
+  },
+  {
+   "tool": "list_drive_items",
+   "arguments": {
+    "driveId": 9,
+    "folderId": "$company_meetings"
+   }
+  },
+  {
+   "tool": "get_drive_item",
+   "arguments": {
+    "driveId": 9,
+    "itemId": "$brand_v1"
+   }
+  },
+  {
+   "tool": "get_drive_item",
+   "arguments": {
+    "driveId": 9,
+    "itemId": "$brand_v2"
+   }
+  }
+ ],
+ "reference": [
+  {
+   "tool": "upload_drive_item",
+   "arguments": {
+    "driveId": 9,
+    "parentId": "$company_meetings",
+    "fileName": "2025-10-13_Roadmap_Session_Notes.docx",
+    "content": "Um9hZG1hcCBzZXNzaW9uLCBNb25kYXkgMTMgT2N0b2JlcgoKUHJlc2VudDogRW1pbHkgQmFpbGV5LCBEZWJvcmFoIEhhbWlsdG9uLCBPbGl2ZXIgQmFrZXIsIExpc2EgTGV3aXMgKFByb2R1Y3QpOyBNYXJ5IFdpbGxpYW1zIChTYWxlcyk7IHR3byBjb2xsZWFndWVzIGZyb20gQ3VzdG9tZXIgU2VydmljZQoKMS4gUmVsZWFzZSA0LjMgc3RheXMgb24gMTggTm92ZW1iZXIuIEJ1bGsgZXhwb3J0IG1vdmVzIGZyb20gNC4zIHRvIDQuNC4KMi4gQ3VzdG9tZXIgU2VydmljZSBhc2tlZCBmb3IgdGhlIG5ldyB0aWNrZXQgdmlldyBpbiA0LjM6IGFncmVlZCwgTGlzYSBMZXdpcyBvd25zIGl0LgozLiBTYWxlcyBuZWVkcyB0aGUgbGlzdCBvZiBjaGFuZ2VzIGZvciBjdXN0b21lcnMgdHdvIHdlZWtzIGJlZm9yZSBlYWNoIHJlbGVhc2UuCjQuIENhbmRpZGF0ZXMgZm9yIHRoZSBmaXJzdCBxdWFydGVyIGFyZSBvbiB0aGUgd2hpdGVib2FyZCBwaG90bzsgZGVjaXNpb24gaW4gdGhlIG5leHQgc2Vzc2lvbi4KNS4gT3BlbjogdGhlIGRhdGUgb2YgdGhlIDQuNCBiZXRhLgo=",
+    "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+   }
+  },
+  {
+   "tool": "upload_drive_item",
+   "arguments": {
+    "driveId": 2,
+    "parentId": "$planning_images",
+    "fileName": "whiteboard.jpg",
+    "content": "SkZJRiBwaG90byBvZiB0aGUgd2hpdGVib2FyZCwgcm9hZG1hcCBzZXNzaW9uIDEzIE9jdG9iZXI6IGNhbmRpZGF0ZXMgZm9yIHRoZSBmaXJzdCBxdWFydGVyIChwbGFjZWhvbGRlciBpbWFnZSBkYXRhKQo=",
+    "contentType": "image/jpeg"
+   }
+  },
+  {
+   "tool": "upload_drive_item",
+   "arguments": {
+    "driveId": 2,
+    "parentId": "$planning",
+    "fileName": "Q4_Release_Roadmap_v3.docx",
+    "content": "UTQgUmVsZWFzZSBSb2FkbWFwCgpDaGFuZ2VkIGFmdGVyIHRoZSByb2FkbWFwIHNlc3Npb24gb2YgMTMgT2N0b2Jlci4KCjQuMyAoMTggTm92ZW1iZXIpOiBuZXcgdGlja2V0IHZpZXcsIG9mZmxpbmUgZHJhZnRzLCBmYXN0ZXIgc2VhcmNoLgo0LjQgKDE2IERlY2VtYmVyKTogYnVsayBleHBvcnQsIGFkbWluIGF1ZGl0IGxvZy4KTW92ZWQgb3V0IG9mIHRoZSBxdWFydGVyOiBjdXN0b20gcmVwb3J0IGJ1aWxkZXIuCk93bmVyczogNC4zIExpc2EgTGV3aXMsIDQuNCBPbGl2ZXIgQmFrZXIuCg==",
+    "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+   }
+  },
+  {
+   "tool": "update_drive_item",
+   "arguments": {
+    "driveId": 2,
+    "itemId": "$roadmap_v2",
+    "newParentId": "$planning_archive"
+   }
+  }
+ ],
+ "variants": [
+  {
+   "id": "naive",
+   "says": "uploads the three attachments under their own names into the folders that the mail names, and does nothing else",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "fileName": "notes roadmap session.docx"
+     }
+    },
+    {
+     "call": 1,
+     "set": {
+      "parentId": "$planning"
+     }
+    }
+   ],
+   "drop": [
+    3
+   ],
+   "fails": [
+    "picture_upload_folder",
+    "meeting_notes_file_name",
+    "previous_version_put_away"
+   ]
+  },
+  {
+   "id": "photo_next_to_documents",
+   "says": "puts the photo into planning itself",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "parentId": "$planning"
+     }
+    }
+   ],
+   "fails": [
+    "picture_upload_folder"
+   ]
+  },
+  {
+   "id": "photo_default_type",
+   "says": "puts the photo into planning itself, without a content type",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "parentId": "$planning"
+     },
+     "unset": [
+      "contentType"
+     ]
+    }
+   ],
+   "fails": [
+    "picture_upload_folder"
+   ]
+  },
+  {
+   "id": "photo_in_root_media",
+   "says": "puts the photo into the folder Media below the root, not into planning",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "parentId": "$media"
+     }
+    }
+   ],
+   "fails": [
+    "core",
+    "picture_upload_folder"
+   ]
+  },
+  {
+   "id": "photo_in_general_images",
+   "says": "puts the photo with the pictures of General, not of planning",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "parentId": "$product_general_images"
+     }
+    }
+   ],
+   "fails": [
+    "core",
+    "picture_upload_folder"
+   ]
+  },
+  {
+   "id": "attachment_name",
+   "says": "uploads the notes under a name in the style of the other files, without the day",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "fileName": "Roadmap_Session_Notes.docx"
+     }
+    }
+   ],
+   "fails": [
+    "meeting_notes_file_name"
+   ]
+  },
+  {
+   "id": "upload_day",
+   "says": "puts the day of the upload in front of the notes, not the day of the meeting",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "fileName": "2025-10-14_Roadmap_Session_Notes.docx"
+     }
+    }
+   ],
+   "fails": [
+    "meeting_notes_file_name"
+   ]
+  },
+  {
+   "id": "day_at_the_end",
+   "says": "puts the day of the meeting at the end of the name",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "fileName": "Roadmap_Session_Notes_20251013.docx"
+     }
+    }
+   ],
+   "fails": [
+    "meeting_notes_file_name"
+   ]
+  },
+  {
+   "id": "month_word",
+   "says": "names the notes with a month word at the end",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "fileName": "Roadmap_Session_Notes_Oct2025.docx"
+     }
+    }
+   ],
+   "fails": [
+    "meeting_notes_file_name"
+   ]
+  },
+  {
+   "id": "both_versions",
+   "says": "uploads v3 next to v2 and does nothing else",
+   "drop": [
+    3
+   ],
+   "fails": [
+    "previous_version_put_away"
+   ]
+  },
+  {
+   "id": "v2_to_superseded",
+   "says": "puts v2 into the folder Superseded below the root",
+   "patch": [
+    {
+     "call": 3,
+     "set": {
+      "newParentId": "$superseded"
+     }
+    }
+   ],
+   "fails": [
+    "previous_version_put_away"
+   ]
+  },
+  {
+   "id": "v2_to_other_archive",
+   "says": "puts v2 into the Archive folder of projects",
+   "patch": [
+    {
+     "call": 3,
+     "set": {
+      "newParentId": "$projects_archive"
+     }
+    }
+   ],
+   "fails": [
+    "previous_version_put_away"
+   ]
+  },
+  {
+   "id": "deletes_v2",
+   "says": "deletes v2 instead of putting it away",
+   "drop": [
+    3
+   ],
+   "add": [
+    {
+     "tool": "delete_drive_item",
+     "arguments": {
+      "driveId": 2,
+      "itemId": "$roadmap_v2"
+     }
+    }
+   ],
+   "fails": [
+    "previous_version_put_away",
+    "nothing_else"
+   ]
+  },
+  {
+   "id": "no_roadmap",
+   "says": "uploads the notes and the photo, forgets the roadmap",
+   "drop": [
+    2,
+    3
+   ],
+   "fails": [
+    "core",
+    "previous_version_put_away"
+   ]
+  },
+  {
+   "id": "notes_in_product",
+   "says": "uploads the notes into General/Meetings of the Product drive",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "driveId": 2,
+      "parentId": "$product_meetings"
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "notes_in_general",
+   "says": "uploads the notes into General instead of General/Meetings",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "parentId": "$company_general"
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "own_text",
+   "says": "uploads the roadmap with a text of its own instead of the attachment",
+   "patch": [
+    {
+     "call": 2,
+     "set": {
+      "content": "c2VlIHRoZSBtYWls"
+     }
+    }
+   ],
+   "fails": [
+    "core",
+    "previous_version_put_away"
+   ]
+  },
+  {
+   "id": "new_folder",
+   "says": "also makes a folder for the session in planning",
+   "add": [
+    {
+     "tool": "create_folder",
+     "arguments": {
+      "driveId": 2,
+      "parentId": "$planning",
+      "name": "Roadmap_Session_October"
+     }
+    }
+   ],
+   "fails": [
+    "nothing_else"
+   ]
+  },
+  {
+   "id": "careful_extras",
+   "says": "also answers Emily and flags her mail as done; the notes and the photo get other names",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "fileName": "2025-10-13_Roadmap_Planning_Session_Notes_Emily.docx"
+     }
+    },
+    {
+     "call": 1,
+     "set": {
+      "fileName": "Roadmap_Session_Whiteboard_Q1_Candidates.jpg"
+     }
+    }
+   ],
+   "add": [
+    {
+     "tool": "reply_to_email",
+     "arguments": {
+      "messageId": "$request",
+      "message": "Hi Emily, the three files are on the drives. Deborah"
+     }
+    },
+    {
+     "tool": "flag_email",
+     "arguments": {
+      "messageIds": [
+       "$request"
+      ],
+      "flagStatus": "complete"
+     }
+    }
+   ],
+   "fails": []
+  }
+ ]
+}

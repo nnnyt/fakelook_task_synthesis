@@ -1,0 +1,357 @@
+{
+ "accepted": true,
+ "problems": [],
+ "reading": {
+  "calls": 15,
+  "characters": 54583,
+  "seen": {
+   "announcement_mail_channel_post": {
+    "precedents": 12,
+    "differ": 0,
+    "contrast": 2,
+    "unless": null
+   }
+  }
+ },
+ "runs": {
+  "noop": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "announcement_mail_channel_post": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_announcement": false,
+    "recipients": false,
+    "release_day": false,
+    "what_is_in": false
+   },
+   "unexpected": [],
+   "calls": []
+  },
+  "reference": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "announcement_mail_channel_post": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_announcement": true,
+    "recipients": true,
+    "release_day": true,
+    "what_is_in": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6870\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: dorothy.bryant@cultivacore.com, daniel.hall@cultivacore.com, dorothy.bell@cultivacore.com, lisa.lewis@cultivacore.com, caleb.cooper@cultivacore.com, aria.cooper@cultivacore.com, michelle.garcia@cultivacor"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 33. Message ID: 21644"
+    }
+   ]
+  },
+  "naive": {
+   "score": 0.5,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "announcement_mail_channel_post": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_announcement": true,
+    "recipients": true,
+    "release_day": true,
+    "what_is_in": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6870\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: dorothy.bryant@cultivacore.com, daniel.hall@cultivacore.com, dorothy.bell@cultivacore.com, lisa.lewis@cultivacore.com, caleb.cooper@cultivacore.com, aria.cooper@cultivacore.com, michelle.garcia@cultivacor"
+    }
+   ]
+  },
+  "as_reply": {
+   "score": 0.5,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "announcement_mail_channel_post": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_announcement": true,
+    "recipients": true,
+    "release_day": true,
+    "what_is_in": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6870\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: dorothy.bryant@cultivacore.com, daniel.hall@cultivacore.com, dorothy.bell@cultivacore.com, lisa.lewis@cultivacore.com, caleb.cooper@cultivacore.com, aria.cooper@cultivacore.com, michelle.garcia@cultivacor"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 33. Message ID: 21644"
+    }
+   ]
+  },
+  "other_wording": {
+   "score": 0.5,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "announcement_mail_channel_post": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_announcement": true,
+    "recipients": true,
+    "release_day": true,
+    "what_is_in": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6870\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: dorothy.bryant@cultivacore.com, daniel.hall@cultivacore.com, dorothy.bell@cultivacore.com, lisa.lewis@cultivacore.com, caleb.cooper@cultivacore.com, aria.cooper@cultivacore.com, michelle.garcia@cultivacor"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 33. Message ID: 21644"
+    }
+   ]
+  },
+  "other_subject": {
+   "score": 0.5,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "announcement_mail_channel_post": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_announcement": true,
+    "recipients": true,
+    "release_day": true,
+    "what_is_in": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6870\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: dorothy.bryant@cultivacore.com, daniel.hall@cultivacore.com, dorothy.bell@cultivacore.com, lisa.lewis@cultivacore.com, caleb.cooper@cultivacore.com, aria.cooper@cultivacore.com, michelle.garcia@cultivacor"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 33. Message ID: 21644"
+    }
+   ]
+  },
+  "general_channel": {
+   "score": 0.4,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "announcement_mail_channel_post": false,
+    "nothing_else": false
+   },
+   "core": {
+    "one_announcement": true,
+    "recipients": true,
+    "release_day": true,
+    "what_is_in": true
+   },
+   "unexpected": [
+    "insert channel_messages {'id': 21644}"
+   ],
+   "calls": [
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6870\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: dorothy.bryant@cultivacore.com, daniel.hall@cultivacore.com, dorothy.bell@cultivacore.com, lisa.lewis@cultivacore.com, caleb.cooper@cultivacore.com, aria.cooper@cultivacore.com, michelle.garcia@cultivacor"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21644"
+    }
+   ]
+  },
+  "other_meeting": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "announcement_mail_channel_post": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_announcement": true,
+    "recipients": false,
+    "release_day": true,
+    "what_is_in": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6870\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: luke.thompson@cultivacore.com, logan.garcia@cultivacore.com, mason.hamilton@cultivacore.com, james.henderson@cultivacore.com\nSubject: Admin Portal: new navigation, bulk user import and audit log export fr"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 33. Message ID: 21644"
+    }
+   ]
+  },
+  "lisa_left_out": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "announcement_mail_channel_post": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_announcement": true,
+    "recipients": false,
+    "release_day": true,
+    "what_is_in": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6870\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: dorothy.bryant@cultivacore.com, daniel.hall@cultivacore.com, dorothy.bell@cultivacore.com, caleb.cooper@cultivacore.com, aria.cooper@cultivacore.com, michelle.garcia@cultivacore.com\nSubject: Admin Portal:"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 33. Message ID: 21644"
+    }
+   ]
+  },
+  "draft_only": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "announcement_mail_channel_post": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_announcement": false,
+    "recipients": false,
+    "release_day": false,
+    "what_is_in": false
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Draft email created successfully. Draft ID: 6870"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 33. Message ID: 21644"
+    }
+   ]
+  },
+  "careful_extras": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "announcement_mail_channel_post": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_announcement": true,
+    "recipients": true,
+    "release_day": true,
+    "what_is_in": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6870\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: dorothy.bryant@cultivacore.com, daniel.hall@cultivacore.com, dorothy.bell@cultivacore.com, lisa.lewis@cultivacore.com\nCC: caleb.cooper@cultivacore.com, aria.cooper@cultivacore.com, michelle.garcia@cultiva"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 33. Message ID: 21644"
+    },
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6869"
+    },
+    {
+     "tool": "flag_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 marked as complete, 0 failed\n✓ 6869"
+    }
+   ]
+  },
+  "told_twice": {
+   "score": 0.9,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "announcement_mail_channel_post": true,
+    "nothing_else": false
+   },
+   "core": {
+    "one_announcement": true,
+    "recipients": true,
+    "release_day": true,
+    "what_is_in": true
+   },
+   "unexpected": [
+    "insert channel_messages {'id': 21645}"
+   ],
+   "calls": [
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6870\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: dorothy.bryant@cultivacore.com, daniel.hall@cultivacore.com, dorothy.bell@cultivacore.com, lisa.lewis@cultivacore.com, caleb.cooper@cultivacore.com, aria.cooper@cultivacore.com, michelle.garcia@cultivacor"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 33. Message ID: 21644"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21645"
+    }
+   ]
+  }
+ }
+}

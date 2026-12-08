@@ -1,0 +1,18 @@
+{
+ "bindings": {
+  "next_number": "05",
+  "project_name": "Lantern"
+ },
+ "conventions": [
+  {
+   "rule": "project_mail_folder_name",
+   "where": "Deborah's own mail folders in list_mail_folders, after the seven system folders and in the order she made them: one for each of her four earlier projects, between two folders that are not for a project (Newsletters, SecureNet Inc)",
+   "precedents": [
+    {"tool": "list_mail_folders", "select": {"displayName": "EngageOverflow"}, "field": "displayName", "expect": {"regex": "^01 EngageOverflow$"}},
+    {"tool": "list_mail_folders", "select": {"displayName": "Guardian Portal"}, "field": "displayName", "expect": {"regex": "^02 Guardian Portal$"}},
+    {"tool": "list_mail_folders", "select": {"displayName": "SmartTime"}, "field": "displayName", "expect": {"regex": "^03 SmartTime$"}},
+    {"tool": "list_mail_folders", "select": {"displayName": "Review Manager"}, "field": "displayName", "expect": {"regex": "^04 Review Manager$"}}
+   ]
+  }
+ ]
+}

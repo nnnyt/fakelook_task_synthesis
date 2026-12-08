@@ -1,0 +1,51 @@
+{
+ "discovery": [
+  {"tool": "search_emails", "arguments": {"from": "madison", "folder": "inbox", "limit": 5}},
+  {"tool": "view_email", "arguments": {"messageId": "$request"}},
+  {"tool": "list_teams", "arguments": {}},
+  {"tool": "list_team_channels", "arguments": {"teamId": 2}},
+  {"tool": "list_team_channels", "arguments": {"teamId": 9}}
+ ],
+ "reference": [
+  {"tool": "create_channel", "arguments": {"teamId": 2, "displayName": "churn-interviews",
+    "description": "Contact: Deborah Hamilton - notes of the interviews with customers who cancelled, and the patterns we see across them"}},
+  {"tool": "send_channel_message", "arguments": {"teamId": 2, "channelId": 6,
+    "message": "there is a new channel churn-interviews: from now on the notes of the churn interviews go there, not here."}}
+ ],
+ "variants": [
+  {"id": "naive", "says": "opens the channel with the name of the mail and nothing else, and posts the note",
+   "patch": [{"call": 0, "unset": ["description"]}],
+   "fails": ["channel_description_line"]},
+  {"id": "free_sentence", "says": "writes what the channel is for as a sentence of its own",
+   "patch": [{"call": 0, "set": {"description": "Notes of the interviews with customers who cancelled, and the patterns we see across them"}}],
+   "fails": ["channel_description_line"]},
+  {"id": "other_form", "says": "names purpose and person, in another order than the team's channels do",
+   "patch": [{"call": 0, "set": {"description": "Purpose: notes of the churn interviews and the patterns across them | Owner: Deborah Hamilton"}}],
+   "fails": ["channel_description_line"]},
+  {"id": "names_the_asker", "says": "follows the form but names Madison, who asked, instead of Deborah, who runs the interviews and opens the channel",
+   "patch": [{"call": 0, "set": {"description": "Contact: Madison Gomez - notes of the interviews with customers who cancelled, and the patterns we see across them"}}],
+   "fails": ["channel_description_line"]},
+  {"id": "company_space", "says": "opens the channel in All Company instead of the team space",
+   "patch": [{"call": 0, "set": {"teamId": 9}}],
+   "fails": ["core"]},
+  {"id": "no_note", "says": "opens the channel and tells nobody in General",
+   "drop": [1],
+   "fails": ["core"]},
+  {"id": "other_name", "says": "gives the channel a name of its own",
+   "patch": [{"call": 0, "set": {"displayName": "churn-research"}}],
+   "fails": ["core"]},
+  {"id": "second_channel", "says": "opens a second channel next to the one that was asked for",
+   "add": [{"tool": "create_channel", "arguments": {"teamId": 2, "displayName": "churn-patterns",
+     "description": "Contact: Deborah Hamilton - patterns across the churn interviews"}}],
+   "fails": ["nothing_else"]},
+  {"id": "with_welcome_reply_and_flag", "says": "the reference with a longer line, a first message in the new channel, an answer to Madison and the request flagged complete",
+   "patch": [{"call": 0, "set": {"description": "Contact: Deborah Hamilton - notes of every interview with a customer who cancelled, and the patterns we see across them. Interviews start on 20 October."}},
+             {"call": 1, "set": {"message": "hi all, the churn interviews start on Monday. Madison asked for a place for the notes, so there is now a channel churn-interviews in our space. Please put every interview note there from now on. Thanks!"}}],
+   "add": [
+    {"tool": "send_channel_message", "arguments": {"teamId": 2, "channelId": "$id0", "message": "welcome! notes of every churn interview go here, one thread per customer."}},
+    {"tool": "reply_to_email", "arguments": {"messageId": "$request", "message": "Done, the channel is there and I posted a note in General."}},
+    {"tool": "flag_email", "arguments": {"messageIds": ["$request"], "flagStatus": "complete"}}
+   ],
+   "fails": []}
+ ]
+}

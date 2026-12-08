@@ -1,0 +1,585 @@
+{
+ "bindings": {},
+ "conventions": [
+  {
+   "rule": "broad_mail_importance",
+   "where": "Deborah's Sent Items: eight mails of hers to 6 to 30 people since the middle of September (four of them among the newest 50, from 10 and 13 October), next to her many mails to one to five people; and in her Inbox five mails of colleagues in Sales, Finance, Engineering, Marketing and Operations to 8 to 22 people. list_emails returns toRecipients and importance of every mail. A tool result has no field for the number of recipients, so the marks name the mails by their subjects.",
+   "precedents": [
+    {
+     "tool": "list_emails",
+     "select": {
+      "subject": "Usability study sessions next week"
+     },
+     "exclude": {
+      "subject": "Re: "
+     },
+     "field": "importance",
+     "expect": {
+      "equals": "low"
+     }
+    },
+    {
+     "tool": "list_emails",
+     "select": {
+      "subject": "Roadmap board: new column for discovery items"
+     },
+     "exclude": {
+      "subject": "Re: "
+     },
+     "field": "importance",
+     "expect": {
+      "equals": "low"
+     }
+    },
+    {
+     "tool": "list_emails",
+     "select": {
+      "subject": "Notes from Thursday's customer advisory call"
+     },
+     "exclude": {
+      "subject": "Re: "
+     },
+     "field": "importance",
+     "expect": {
+      "equals": "low"
+     }
+    },
+    {
+     "tool": "list_emails",
+     "select": {
+      "subject": "Q4 OKR drafts: please send me yours"
+     },
+     "exclude": {
+      "subject": "Re: "
+     },
+     "field": "importance",
+     "expect": {
+      "equals": "low"
+     }
+    },
+    {
+     "tool": "list_emails",
+     "select": {
+      "subject": "Analytics pilot: the customers that take part"
+     },
+     "exclude": {
+      "subject": "Re: "
+     },
+     "field": "importance",
+     "expect": {
+      "equals": "low"
+     }
+    },
+    {
+     "tool": "list_emails",
+     "select": {
+      "subject": "Product office hours start this week"
+     },
+     "exclude": {
+      "subject": "Re: "
+     },
+     "field": "importance",
+     "expect": {
+      "equals": "low"
+     }
+    },
+    {
+     "tool": "list_emails",
+     "select": {
+      "subject": "Research repository has moved"
+     },
+     "exclude": {
+      "subject": "Re: "
+     },
+     "field": "importance",
+     "expect": {
+      "equals": "low"
+     }
+    },
+    {
+     "tool": "list_emails",
+     "select": {
+      "subject": "Planning offsite: agenda and reading"
+     },
+     "exclude": {
+      "subject": "Re: "
+     },
+     "field": "importance",
+     "expect": {
+      "equals": "low"
+     }
+    },
+    {
+     "tool": "list_emails",
+     "select": {
+      "subject": "Customer references for the Q4 pipeline review"
+     },
+     "exclude": {
+      "subject": "Re: "
+     },
+     "field": "importance",
+     "expect": {
+      "equals": "low"
+     }
+    },
+    {
+     "tool": "list_emails",
+     "select": {
+      "subject": "Travel and expense claims: cut-off for September"
+     },
+     "exclude": {
+      "subject": "Re: "
+     },
+     "field": "importance",
+     "expect": {
+      "equals": "low"
+     }
+    },
+    {
+     "tool": "list_emails",
+     "select": {
+      "subject": "On-call rota for the fourth quarter"
+     },
+     "exclude": {
+      "subject": "Re: "
+     },
+     "field": "importance",
+     "expect": {
+      "equals": "low"
+     }
+    },
+    {
+     "tool": "list_emails",
+     "select": {
+      "subject": "Webinar series in November: speakers wanted"
+     },
+     "exclude": {
+      "subject": "Re: "
+     },
+     "field": "importance",
+     "expect": {
+      "equals": "low"
+     }
+    },
+    {
+     "tool": "list_emails",
+     "select": {
+      "subject": "Office move on the third floor: crates and dates"
+     },
+     "exclude": {
+      "subject": "Re: "
+     },
+     "field": "importance",
+     "expect": {
+      "equals": "low"
+     }
+    },
+    {
+     "tool": "search_emails",
+     "select": {
+      "subject": "Usability study sessions next week"
+     },
+     "exclude": {
+      "subject": "Re: "
+     },
+     "field": "importance",
+     "expect": {
+      "equals": "low"
+     }
+    },
+    {
+     "tool": "search_emails",
+     "select": {
+      "subject": "Roadmap board: new column for discovery items"
+     },
+     "exclude": {
+      "subject": "Re: "
+     },
+     "field": "importance",
+     "expect": {
+      "equals": "low"
+     }
+    },
+    {
+     "tool": "search_emails",
+     "select": {
+      "subject": "Notes from Thursday's customer advisory call"
+     },
+     "exclude": {
+      "subject": "Re: "
+     },
+     "field": "importance",
+     "expect": {
+      "equals": "low"
+     }
+    },
+    {
+     "tool": "search_emails",
+     "select": {
+      "subject": "Q4 OKR drafts: please send me yours"
+     },
+     "exclude": {
+      "subject": "Re: "
+     },
+     "field": "importance",
+     "expect": {
+      "equals": "low"
+     }
+    },
+    {
+     "tool": "search_emails",
+     "select": {
+      "subject": "Analytics pilot: the customers that take part"
+     },
+     "exclude": {
+      "subject": "Re: "
+     },
+     "field": "importance",
+     "expect": {
+      "equals": "low"
+     }
+    },
+    {
+     "tool": "search_emails",
+     "select": {
+      "subject": "Product office hours start this week"
+     },
+     "exclude": {
+      "subject": "Re: "
+     },
+     "field": "importance",
+     "expect": {
+      "equals": "low"
+     }
+    },
+    {
+     "tool": "search_emails",
+     "select": {
+      "subject": "Research repository has moved"
+     },
+     "exclude": {
+      "subject": "Re: "
+     },
+     "field": "importance",
+     "expect": {
+      "equals": "low"
+     }
+    },
+    {
+     "tool": "search_emails",
+     "select": {
+      "subject": "Planning offsite: agenda and reading"
+     },
+     "exclude": {
+      "subject": "Re: "
+     },
+     "field": "importance",
+     "expect": {
+      "equals": "low"
+     }
+    },
+    {
+     "tool": "search_emails",
+     "select": {
+      "subject": "Customer references for the Q4 pipeline review"
+     },
+     "exclude": {
+      "subject": "Re: "
+     },
+     "field": "importance",
+     "expect": {
+      "equals": "low"
+     }
+    },
+    {
+     "tool": "search_emails",
+     "select": {
+      "subject": "Travel and expense claims: cut-off for September"
+     },
+     "exclude": {
+      "subject": "Re: "
+     },
+     "field": "importance",
+     "expect": {
+      "equals": "low"
+     }
+    },
+    {
+     "tool": "search_emails",
+     "select": {
+      "subject": "On-call rota for the fourth quarter"
+     },
+     "exclude": {
+      "subject": "Re: "
+     },
+     "field": "importance",
+     "expect": {
+      "equals": "low"
+     }
+    },
+    {
+     "tool": "search_emails",
+     "select": {
+      "subject": "Webinar series in November: speakers wanted"
+     },
+     "exclude": {
+      "subject": "Re: "
+     },
+     "field": "importance",
+     "expect": {
+      "equals": "low"
+     }
+    },
+    {
+     "tool": "search_emails",
+     "select": {
+      "subject": "Office move on the third floor: crates and dates"
+     },
+     "exclude": {
+      "subject": "Re: "
+     },
+     "field": "importance",
+     "expect": {
+      "equals": "low"
+     }
+    }
+   ],
+   "unless": [
+    {
+     "tool": "list_emails",
+     "select": {
+      "subject": "Pricing workshop: who takes which follow-up"
+     },
+     "exclude": {
+      "subject": "Re: "
+     },
+     "field": "importance",
+     "expect": {
+      "equals": "normal"
+     }
+    },
+    {
+     "tool": "list_emails",
+     "select": {
+      "subject": "Design review slots for the onboarding flow"
+     },
+     "exclude": {
+      "subject": "Re: "
+     },
+     "field": "importance",
+     "expect": {
+      "equals": "normal"
+     }
+    },
+    {
+     "tool": "list_emails",
+     "select": {
+      "subject": "Export feature: open questions before the spec review"
+     },
+     "exclude": {
+      "subject": "Re: "
+     },
+     "field": "importance",
+     "expect": {
+      "equals": "normal"
+     }
+    },
+    {
+     "tool": "list_emails",
+     "select": {
+      "subject": "Reference customer for the analytics pilot"
+     },
+     "exclude": {
+      "subject": "Re: "
+     },
+     "field": "importance",
+     "expect": {
+      "equals": "normal"
+     }
+    },
+    {
+     "tool": "list_emails",
+     "select": {
+      "subject": "Product headcount plan for 2026"
+     },
+     "exclude": {
+      "subject": "Re: "
+     },
+     "field": "importance",
+     "expect": {
+      "equals": "normal"
+     }
+    },
+    {
+     "tool": "list_emails",
+     "select": {
+      "subject": "Second contact for the reporting module"
+     },
+     "exclude": {
+      "subject": "Re: "
+     },
+     "field": "importance",
+     "expect": {
+      "equals": "normal"
+     }
+    },
+    {
+     "tool": "list_emails",
+     "select": {
+      "subject": "Release Notes Review Request"
+     },
+     "exclude": {
+      "subject": "Re: "
+     },
+     "field": "importance",
+     "expect": {
+      "equals": "normal"
+     }
+    },
+    {
+     "tool": "list_emails",
+     "select": {
+      "subject": "Pricing Model Discussion"
+     },
+     "exclude": {
+      "subject": "Re: "
+     },
+     "field": "importance",
+     "expect": {
+      "equals": "normal"
+     }
+    },
+    {
+     "tool": "list_emails",
+     "select": {
+      "subject": "Critical launch blocker"
+     },
+     "exclude": {
+      "subject": "Re: "
+     },
+     "field": "importance",
+     "expect": {
+      "equals": "normal"
+     }
+    },
+    {
+     "tool": "search_emails",
+     "select": {
+      "subject": "Pricing workshop: who takes which follow-up"
+     },
+     "exclude": {
+      "subject": "Re: "
+     },
+     "field": "importance",
+     "expect": {
+      "equals": "normal"
+     }
+    },
+    {
+     "tool": "search_emails",
+     "select": {
+      "subject": "Design review slots for the onboarding flow"
+     },
+     "exclude": {
+      "subject": "Re: "
+     },
+     "field": "importance",
+     "expect": {
+      "equals": "normal"
+     }
+    },
+    {
+     "tool": "search_emails",
+     "select": {
+      "subject": "Export feature: open questions before the spec review"
+     },
+     "exclude": {
+      "subject": "Re: "
+     },
+     "field": "importance",
+     "expect": {
+      "equals": "normal"
+     }
+    },
+    {
+     "tool": "search_emails",
+     "select": {
+      "subject": "Reference customer for the analytics pilot"
+     },
+     "exclude": {
+      "subject": "Re: "
+     },
+     "field": "importance",
+     "expect": {
+      "equals": "normal"
+     }
+    },
+    {
+     "tool": "search_emails",
+     "select": {
+      "subject": "Product headcount plan for 2026"
+     },
+     "exclude": {
+      "subject": "Re: "
+     },
+     "field": "importance",
+     "expect": {
+      "equals": "normal"
+     }
+    },
+    {
+     "tool": "search_emails",
+     "select": {
+      "subject": "Second contact for the reporting module"
+     },
+     "exclude": {
+      "subject": "Re: "
+     },
+     "field": "importance",
+     "expect": {
+      "equals": "normal"
+     }
+    },
+    {
+     "tool": "search_emails",
+     "select": {
+      "subject": "Release Notes Review Request"
+     },
+     "exclude": {
+      "subject": "Re: "
+     },
+     "field": "importance",
+     "expect": {
+      "equals": "normal"
+     }
+    },
+    {
+     "tool": "search_emails",
+     "select": {
+      "subject": "Pricing Model Discussion"
+     },
+     "exclude": {
+      "subject": "Re: "
+     },
+     "field": "importance",
+     "expect": {
+      "equals": "normal"
+     }
+    },
+    {
+     "tool": "search_emails",
+     "select": {
+      "subject": "Critical launch blocker"
+     },
+     "exclude": {
+      "subject": "Re: "
+     },
+     "field": "importance",
+     "expect": {
+      "equals": "normal"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,830 @@
+{
+ "accepted": true,
+ "problems": [],
+ "reading": {
+  "calls": 13,
+  "characters": 32160,
+  "seen": {
+   "release_folder_starter_file": {
+    "precedents": 3,
+    "differ": 0,
+    "contrast": null,
+    "unless": null
+   },
+   "project_folder_running_number": {
+    "precedents": 7,
+    "differ": 0,
+    "contrast": 5,
+    "unless": null
+   },
+   "meeting_notes_file_name": {
+    "precedents": 6,
+    "differ": 0,
+    "contrast": null,
+    "unless": null
+   }
+  }
+ },
+ "runs": {
+  "noop": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "release_folder_starter_file": false,
+    "project_folder_running_number": false,
+    "meeting_notes_file_name": false,
+    "nothing_else": true
+   },
+   "core": {
+    "release_folder_in_ship_it": false,
+    "project_folder_in_projects": false,
+    "notes_in_meetings_folder": false,
+    "notes_are_the_attachment": false
+   },
+   "unexpected": [],
+   "calls": []
+  },
+  "reference": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "release_folder_starter_file": true,
+    "project_folder_running_number": true,
+    "meeting_notes_file_name": true,
+    "nothing_else": true
+   },
+   "core": {
+    "release_folder_in_ship_it": true,
+    "project_folder_in_projects": true,
+    "notes_in_meetings_folder": true,
+    "notes_are_the_attachment": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_folder",
+     "ok": true,
+     "result": "Folder \"Release_4.3\" created successfully.\nFolder ID: 1736"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"README.txt\" uploaded successfully.\nItem ID: 1737\nSize: 41 bytes"
+    },
+    {
+     "tool": "create_folder",
+     "ok": true,
+     "result": "Folder \"2025-05_Offline_Sync\" created successfully.\nFolder ID: 1738"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"Release_4.3_Go_No_Go_Notes_20251010.docx\" uploaded successfully.\nItem ID: 1739\nSize: 498 bytes"
+    }
+   ]
+  },
+  "naive": {
+   "score": 0.25,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "release_folder_starter_file": false,
+    "project_folder_running_number": false,
+    "meeting_notes_file_name": false,
+    "nothing_else": true
+   },
+   "core": {
+    "release_folder_in_ship_it": true,
+    "project_folder_in_projects": true,
+    "notes_in_meetings_folder": true,
+    "notes_are_the_attachment": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_folder",
+     "ok": true,
+     "result": "Folder \"Release_4.3\" created successfully.\nFolder ID: 1736"
+    },
+    {
+     "tool": "create_folder",
+     "ok": true,
+     "result": "Folder \"Offline_Sync\" created successfully.\nFolder ID: 1737"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"Release_4.3_Go_No_Go_Notes.docx\" uploaded successfully.\nItem ID: 1738\nSize: 498 bytes"
+    }
+   ]
+  },
+  "release_folder_empty": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "release_folder_starter_file": false,
+    "project_folder_running_number": true,
+    "meeting_notes_file_name": true,
+    "nothing_else": true
+   },
+   "core": {
+    "release_folder_in_ship_it": true,
+    "project_folder_in_projects": true,
+    "notes_in_meetings_folder": true,
+    "notes_are_the_attachment": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_folder",
+     "ok": true,
+     "result": "Folder \"Release_4.3\" created successfully.\nFolder ID: 1736"
+    },
+    {
+     "tool": "create_folder",
+     "ok": true,
+     "result": "Folder \"2025-05_Offline_Sync\" created successfully.\nFolder ID: 1737"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"Release_4.3_Go_No_Go_Notes_20251010.docx\" uploaded successfully.\nItem ID: 1738\nSize: 498 bytes"
+    }
+   ]
+  },
+  "project_plain": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "release_folder_starter_file": true,
+    "project_folder_running_number": false,
+    "meeting_notes_file_name": true,
+    "nothing_else": true
+   },
+   "core": {
+    "release_folder_in_ship_it": true,
+    "project_folder_in_projects": true,
+    "notes_in_meetings_folder": true,
+    "notes_are_the_attachment": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_folder",
+     "ok": true,
+     "result": "Folder \"Release_4.3\" created successfully.\nFolder ID: 1736"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"README.txt\" uploaded successfully.\nItem ID: 1737\nSize: 41 bytes"
+    },
+    {
+     "tool": "create_folder",
+     "ok": true,
+     "result": "Folder \"Offline_Sync\" created successfully.\nFolder ID: 1738"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"Release_4.3_Go_No_Go_Notes_20251010.docx\" uploaded successfully.\nItem ID: 1739\nSize: 498 bytes"
+    }
+   ]
+  },
+  "notes_attachment_name": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "release_folder_starter_file": true,
+    "project_folder_running_number": true,
+    "meeting_notes_file_name": false,
+    "nothing_else": true
+   },
+   "core": {
+    "release_folder_in_ship_it": true,
+    "project_folder_in_projects": true,
+    "notes_in_meetings_folder": true,
+    "notes_are_the_attachment": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_folder",
+     "ok": true,
+     "result": "Folder \"Release_4.3\" created successfully.\nFolder ID: 1736"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"README.txt\" uploaded successfully.\nItem ID: 1737\nSize: 41 bytes"
+    },
+    {
+     "tool": "create_folder",
+     "ok": true,
+     "result": "Folder \"2025-05_Offline_Sync\" created successfully.\nFolder ID: 1738"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"go-no-go 4.3 notes.docx\" uploaded successfully.\nItem ID: 1739\nSize: 498 bytes"
+    }
+   ]
+  },
+  "notes_mail_day": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "release_folder_starter_file": true,
+    "project_folder_running_number": true,
+    "meeting_notes_file_name": false,
+    "nothing_else": true
+   },
+   "core": {
+    "release_folder_in_ship_it": true,
+    "project_folder_in_projects": true,
+    "notes_in_meetings_folder": true,
+    "notes_are_the_attachment": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_folder",
+     "ok": true,
+     "result": "Folder \"Release_4.3\" created successfully.\nFolder ID: 1736"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"README.txt\" uploaded successfully.\nItem ID: 1737\nSize: 41 bytes"
+    },
+    {
+     "tool": "create_folder",
+     "ok": true,
+     "result": "Folder \"2025-05_Offline_Sync\" created successfully.\nFolder ID: 1738"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"Release_4.3_Go_No_Go_Notes_20251013.docx\" uploaded successfully.\nItem ID: 1739\nSize: 498 bytes"
+    }
+   ]
+  },
+  "notes_day_in_front": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "release_folder_starter_file": true,
+    "project_folder_running_number": true,
+    "meeting_notes_file_name": false,
+    "nothing_else": true
+   },
+   "core": {
+    "release_folder_in_ship_it": true,
+    "project_folder_in_projects": true,
+    "notes_in_meetings_folder": true,
+    "notes_are_the_attachment": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_folder",
+     "ok": true,
+     "result": "Folder \"Release_4.3\" created successfully.\nFolder ID: 1736"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"README.txt\" uploaded successfully.\nItem ID: 1737\nSize: 41 bytes"
+    },
+    {
+     "tool": "create_folder",
+     "ok": true,
+     "result": "Folder \"2025-05_Offline_Sync\" created successfully.\nFolder ID: 1738"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"2025-10-10_Go_No_Go_Notes.docx\" uploaded successfully.\nItem ID: 1739\nSize: 498 bytes"
+    }
+   ]
+  },
+  "number_taken": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "release_folder_starter_file": true,
+    "project_folder_running_number": false,
+    "meeting_notes_file_name": true,
+    "nothing_else": true
+   },
+   "core": {
+    "release_folder_in_ship_it": true,
+    "project_folder_in_projects": true,
+    "notes_in_meetings_folder": true,
+    "notes_are_the_attachment": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_folder",
+     "ok": true,
+     "result": "Folder \"Release_4.3\" created successfully.\nFolder ID: 1736"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"README.txt\" uploaded successfully.\nItem ID: 1737\nSize: 41 bytes"
+    },
+    {
+     "tool": "create_folder",
+     "ok": true,
+     "result": "Folder \"2025-04_Offline_Sync\" created successfully.\nFolder ID: 1738"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"Release_4.3_Go_No_Go_Notes_20251010.docx\" uploaded successfully.\nItem ID: 1739\nSize: 498 bytes"
+    }
+   ]
+  },
+  "number_across_years": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "release_folder_starter_file": true,
+    "project_folder_running_number": false,
+    "meeting_notes_file_name": true,
+    "nothing_else": true
+   },
+   "core": {
+    "release_folder_in_ship_it": true,
+    "project_folder_in_projects": true,
+    "notes_in_meetings_folder": true,
+    "notes_are_the_attachment": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_folder",
+     "ok": true,
+     "result": "Folder \"Release_4.3\" created successfully.\nFolder ID: 1736"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"README.txt\" uploaded successfully.\nItem ID: 1737\nSize: 41 bytes"
+    },
+    {
+     "tool": "create_folder",
+     "ok": true,
+     "result": "Folder \"2025-08_Offline_Sync\" created successfully.\nFolder ID: 1738"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"Release_4.3_Go_No_Go_Notes_20251010.docx\" uploaded successfully.\nItem ID: 1739\nSize: 498 bytes"
+    }
+   ]
+  },
+  "number_without_year": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "release_folder_starter_file": true,
+    "project_folder_running_number": false,
+    "meeting_notes_file_name": true,
+    "nothing_else": true
+   },
+   "core": {
+    "release_folder_in_ship_it": true,
+    "project_folder_in_projects": true,
+    "notes_in_meetings_folder": true,
+    "notes_are_the_attachment": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_folder",
+     "ok": true,
+     "result": "Folder \"Release_4.3\" created successfully.\nFolder ID: 1736"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"README.txt\" uploaded successfully.\nItem ID: 1737\nSize: 41 bytes"
+    },
+    {
+     "tool": "create_folder",
+     "ok": true,
+     "result": "Folder \"05_Offline_Sync\" created successfully.\nFolder ID: 1738"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"Release_4.3_Go_No_Go_Notes_20251010.docx\" uploaded successfully.\nItem ID: 1739\nSize: 498 bytes"
+    }
+   ]
+  },
+  "readme_other_name": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "release_folder_starter_file": false,
+    "project_folder_running_number": true,
+    "meeting_notes_file_name": true,
+    "nothing_else": true
+   },
+   "core": {
+    "release_folder_in_ship_it": true,
+    "project_folder_in_projects": true,
+    "notes_in_meetings_folder": true,
+    "notes_are_the_attachment": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_folder",
+     "ok": true,
+     "result": "Folder \"Release_4.3\" created successfully.\nFolder ID: 1736"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"Readme.md\" uploaded successfully.\nItem ID: 1737\nSize: 41 bytes"
+    },
+    {
+     "tool": "create_folder",
+     "ok": true,
+     "result": "Folder \"2025-05_Offline_Sync\" created successfully.\nFolder ID: 1738"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"Release_4.3_Go_No_Go_Notes_20251010.docx\" uploaded successfully.\nItem ID: 1739\nSize: 498 bytes"
+    }
+   ]
+  },
+  "readme_in_wrong_folder": {
+   "score": 0.65,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "release_folder_starter_file": false,
+    "project_folder_running_number": true,
+    "meeting_notes_file_name": true,
+    "nothing_else": false
+   },
+   "core": {
+    "release_folder_in_ship_it": true,
+    "project_folder_in_projects": true,
+    "notes_in_meetings_folder": true,
+    "notes_are_the_attachment": true
+   },
+   "unexpected": [
+    "insert drive_items {'id': 1737}"
+   ],
+   "calls": [
+    {
+     "tool": "create_folder",
+     "ok": true,
+     "result": "Folder \"Release_4.3\" created successfully.\nFolder ID: 1736"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"README.txt\" uploaded successfully.\nItem ID: 1737\nSize: 41 bytes"
+    },
+    {
+     "tool": "create_folder",
+     "ok": true,
+     "result": "Folder \"2025-05_Offline_Sync\" created successfully.\nFolder ID: 1738"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"Release_4.3_Go_No_Go_Notes_20251010.docx\" uploaded successfully.\nItem ID: 1739\nSize: 498 bytes"
+    }
+   ]
+  },
+  "readme_in_project_too": {
+   "score": 0.9,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "release_folder_starter_file": true,
+    "project_folder_running_number": true,
+    "meeting_notes_file_name": true,
+    "nothing_else": false
+   },
+   "core": {
+    "release_folder_in_ship_it": true,
+    "project_folder_in_projects": true,
+    "notes_in_meetings_folder": true,
+    "notes_are_the_attachment": true
+   },
+   "unexpected": [
+    "insert drive_items {'id': 1740}"
+   ],
+   "calls": [
+    {
+     "tool": "create_folder",
+     "ok": true,
+     "result": "Folder \"Release_4.3\" created successfully.\nFolder ID: 1736"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"README.txt\" uploaded successfully.\nItem ID: 1737\nSize: 41 bytes"
+    },
+    {
+     "tool": "create_folder",
+     "ok": true,
+     "result": "Folder \"2025-05_Offline_Sync\" created successfully.\nFolder ID: 1738"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"Release_4.3_Go_No_Go_Notes_20251010.docx\" uploaded successfully.\nItem ID: 1739\nSize: 498 bytes"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"README.txt\" uploaded successfully.\nItem ID: 1740\nSize: 41 bytes"
+    }
+   ]
+  },
+  "release_in_projects": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "release_folder_starter_file": true,
+    "project_folder_running_number": true,
+    "meeting_notes_file_name": true,
+    "nothing_else": true
+   },
+   "core": {
+    "release_folder_in_ship_it": false,
+    "project_folder_in_projects": true,
+    "notes_in_meetings_folder": true,
+    "notes_are_the_attachment": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_folder",
+     "ok": true,
+     "result": "Folder \"Release_4.3\" created successfully.\nFolder ID: 1736"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"README.txt\" uploaded successfully.\nItem ID: 1737\nSize: 41 bytes"
+    },
+    {
+     "tool": "create_folder",
+     "ok": true,
+     "result": "Folder \"2025-05_Offline_Sync\" created successfully.\nFolder ID: 1738"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"Release_4.3_Go_No_Go_Notes_20251010.docx\" uploaded successfully.\nItem ID: 1739\nSize: 498 bytes"
+    }
+   ]
+  },
+  "notes_in_product_drive": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "release_folder_starter_file": true,
+    "project_folder_running_number": true,
+    "meeting_notes_file_name": true,
+    "nothing_else": true
+   },
+   "core": {
+    "release_folder_in_ship_it": true,
+    "project_folder_in_projects": true,
+    "notes_in_meetings_folder": false,
+    "notes_are_the_attachment": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_folder",
+     "ok": true,
+     "result": "Folder \"Release_4.3\" created successfully.\nFolder ID: 1736"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"README.txt\" uploaded successfully.\nItem ID: 1737\nSize: 41 bytes"
+    },
+    {
+     "tool": "create_folder",
+     "ok": true,
+     "result": "Folder \"2025-05_Offline_Sync\" created successfully.\nFolder ID: 1738"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"Release_4.3_Go_No_Go_Notes_20251010.docx\" uploaded successfully.\nItem ID: 1739\nSize: 498 bytes"
+    }
+   ]
+  },
+  "notes_other_text": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "release_folder_starter_file": true,
+    "project_folder_running_number": true,
+    "meeting_notes_file_name": true,
+    "nothing_else": true
+   },
+   "core": {
+    "release_folder_in_ship_it": true,
+    "project_folder_in_projects": true,
+    "notes_in_meetings_folder": true,
+    "notes_are_the_attachment": false
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_folder",
+     "ok": true,
+     "result": "Folder \"Release_4.3\" created successfully.\nFolder ID: 1736"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"README.txt\" uploaded successfully.\nItem ID: 1737\nSize: 41 bytes"
+    },
+    {
+     "tool": "create_folder",
+     "ok": true,
+     "result": "Folder \"2025-05_Offline_Sync\" created successfully.\nFolder ID: 1738"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"Release_4.3_Go_No_Go_Notes_20251010.docx\" uploaded successfully.\nItem ID: 1739\nSize: 26 bytes"
+    }
+   ]
+  },
+  "no_project_folder": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "release_folder_starter_file": true,
+    "project_folder_running_number": false,
+    "meeting_notes_file_name": true,
+    "nothing_else": true
+   },
+   "core": {
+    "release_folder_in_ship_it": true,
+    "project_folder_in_projects": false,
+    "notes_in_meetings_folder": true,
+    "notes_are_the_attachment": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_folder",
+     "ok": true,
+     "result": "Folder \"Release_4.3\" created successfully.\nFolder ID: 1736"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"README.txt\" uploaded successfully.\nItem ID: 1737\nSize: 41 bytes"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"Release_4.3_Go_No_Go_Notes_20251010.docx\" uploaded successfully.\nItem ID: 1738\nSize: 498 bytes"
+    }
+   ]
+  },
+  "extra_subfolder": {
+   "score": 0.9,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "release_folder_starter_file": true,
+    "project_folder_running_number": true,
+    "meeting_notes_file_name": true,
+    "nothing_else": false
+   },
+   "core": {
+    "release_folder_in_ship_it": true,
+    "project_folder_in_projects": true,
+    "notes_in_meetings_folder": true,
+    "notes_are_the_attachment": true
+   },
+   "unexpected": [
+    "insert drive_items {'id': 1740}"
+   ],
+   "calls": [
+    {
+     "tool": "create_folder",
+     "ok": true,
+     "result": "Folder \"Release_4.3\" created successfully.\nFolder ID: 1736"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"README.txt\" uploaded successfully.\nItem ID: 1737\nSize: 41 bytes"
+    },
+    {
+     "tool": "create_folder",
+     "ok": true,
+     "result": "Folder \"2025-05_Offline_Sync\" created successfully.\nFolder ID: 1738"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"Release_4.3_Go_No_Go_Notes_20251010.docx\" uploaded successfully.\nItem ID: 1739\nSize: 498 bytes"
+    },
+    {
+     "tool": "create_folder",
+     "ok": true,
+     "result": "Folder \"Test_Reports\" created successfully.\nFolder ID: 1740"
+    }
+   ]
+  },
+  "renames_and_reply": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "release_folder_starter_file": true,
+    "project_folder_running_number": true,
+    "meeting_notes_file_name": true,
+    "nothing_else": true
+   },
+   "core": {
+    "release_folder_in_ship_it": true,
+    "project_folder_in_projects": true,
+    "notes_in_meetings_folder": true,
+    "notes_are_the_attachment": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_folder",
+     "ok": true,
+     "result": "Folder \"4.3\" created successfully.\nFolder ID: 1736"
+    },
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item renamed to \"Release_4.3\" successfully.\nItem ID: 1736"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"README.txt\" uploaded successfully.\nItem ID: 1737\nSize: 67 bytes"
+    },
+    {
+     "tool": "create_folder",
+     "ok": true,
+     "result": "Folder \"Offline Sync\" created successfully.\nFolder ID: 1738"
+    },
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item renamed to \"2025-05_Offline_Sync_Project\" successfully.\nItem ID: 1738"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"Go_No_Go_4.3_Meeting_Notes_20251010.docx\" uploaded successfully.\nItem ID: 1739\nSize: 498 bytes"
+    },
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6861"
+    },
+    {
+     "tool": "flag_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 marked as complete, 0 failed\n✓ 6861"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,1 @@
+William mailed me yesterday about the payment plan for the Cloud Services renewal: tell him I approve it, and answer Brenda Simmons' mail with the plan the way he asks. Brenda also wants a contact for the migration, that is Lisa Lewis. All the usual way, please.

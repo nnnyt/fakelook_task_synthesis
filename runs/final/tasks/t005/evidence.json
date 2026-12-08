@@ -1,0 +1,31 @@
+{
+  "bindings": {"me_email": "deborah.hamilton@cultivacore.com"},
+  "conventions": [
+    {
+      "rule": "optional_invitation_response",
+      "where": "her calendar since the start of September: two or three invitations a week from other organizers where her own attendee row has the type optional, next to the many where it is required",
+      "precedents": {"tool": "list_calendar_events",
+                     "select": {"attendees": "\"address\": \"deborah.hamilton@cultivacore.com\"}, \"type\": \"optional\""},
+                     "exclude": {"attendees": "\"address\": \"deborah.hamilton@cultivacore.com\"}, \"type\": \"optional\", \"status\": {\"response\": \"needsAction\""},
+                     "field": "attendees",
+                     "expect": {"regex": "\"address\": \"deborah\\.hamilton@cultivacore\\.com\"\\}, \"type\": \"optional\", \"status\": \\{\"response\": \"declined\""}},
+      "unless": {"tool": "list_calendar_events",
+                 "select": {"attendees": "\"address\": \"deborah.hamilton@cultivacore.com\"}, \"type\": \"required\""},
+                 "exclude": {"attendees": "\"address\": \"deborah.hamilton@cultivacore.com\"}, \"type\": \"required\", \"status\": {\"response\": \"needsAction\"",
+                             "organizer": "deborah.hamilton@cultivacore.com"},
+                 "field": "attendees",
+                 "expect": {"regex": "\"address\": \"deborah\\.hamilton@cultivacore\\.com\"\\}, \"type\": \"required\", \"status\": \\{\"response\": \"accepted\""}}
+    },
+    {
+      "rule": "outside_guest_reminder",
+      "where": "the meetings in her calendar whose organizer is Deborah herself, two or three a week since the start of September with a guest from outside (the guest's attendee name is the address) and one a week with colleagues only",
+      "precedents": {"tool": "list_calendar_events",
+                     "select": {"organizer": "deborah.hamilton@cultivacore.com", "attendees.emailAddress.name": "@"},
+                     "field": "reminderMinutesBeforeStart", "expect": {"equals": 30}},
+      "unless": {"tool": "list_calendar_events",
+                 "select": {"organizer": "deborah.hamilton@cultivacore.com"},
+                 "exclude": {"attendees.emailAddress.name": "@"},
+                 "field": "reminderMinutesBeforeStart", "expect": {"equals": 15}}
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "bindings": {"period_prefix": "Q4-25", "item_title": "Help center migration"},
+  "conventions": [
+    {
+      "rule": "project_list_name_prefix",
+      "where": "the names of Deborah's to-do lists: six project lists opened between January and October 2025, next to the default list 'Tasks' and the standing list 'Reading'",
+      "precedents": {"tool": "list_todo_lists", "select": {"wellknownListName": "none"}, "exclude": {"displayName": "Reading"},
+                     "field": "displayName", "expect": {"regex": "^Q[1-4]-[0-9][0-9] \\S"}}
+    },
+    {
+      "rule": "project_list_standing_review",
+      "where": "the oldest task of each of Deborah's project lists, made in the same minute as the list",
+      "precedents": {"tool": "list_todo_tasks", "select": {"title": "status report"},
+                     "field": "recurrence", "expect": {"regex": "FREQ=MONTHLY"}},
+      "lead": "Asked for a new project list done the usual way, the agent lists her to-do lists and reads the tasks of the project lists; the same task is on every one of them, in the same look, as its oldest task with its recurrence."
+    }
+  ]
+}

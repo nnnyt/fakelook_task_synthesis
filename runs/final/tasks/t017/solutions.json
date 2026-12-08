@@ -1,0 +1,65 @@
+{
+  "discovery": [
+    {"tool": "search_emails", "arguments": {"query": "Lantern"}},
+    {"tool": "view_email", "arguments": {"messageId": "$request"}},
+    {"tool": "search_emails", "arguments": {"query": "Onboarding New Product Manager for Feature Enhancements"}},
+    {"tool": "list_mail_folders", "arguments": {}},
+    {"tool": "list_emails", "arguments": {"folder": "04 Review Manager"}},
+    {"tool": "list_emails", "arguments": {"folder": "02 Guardian Portal"}}
+  ],
+  "reference": [
+    {"tool": "create_mail_folder", "arguments": {"displayName": "05 Lantern"}},
+    {"tool": "move_email", "arguments": {"messageIds": ["$request", "$caleb", "$mark", 3567, 3568, 3569, 3570, 3571, 3573, 3574, 3575], "destinationFolder": "$id0"}}
+  ],
+  "variants": [
+    {"id": "naive", "says": "makes the folder with the bare name of the project and moves the listed mails",
+     "patch": [{"call": 0, "set": {"displayName": "Lantern"}}],
+     "fails": ["project_mail_folder_name"]},
+    {"id": "project_word", "says": "takes the form of her folders but keeps a word that is not the project's name",
+     "patch": [{"call": 0, "set": {"displayName": "05 Lantern study"}}],
+     "fails": ["project_mail_folder_name"]},
+    {"id": "same_number", "says": "repeats the last number instead of taking the next one",
+     "patch": [{"call": 0, "set": {"displayName": "04 Lantern"}}],
+     "fails": ["project_mail_folder_name"]},
+    {"id": "counts_all_folders", "says": "counts every custom folder, also those that are not for a project",
+     "patch": [{"call": 0, "set": {"displayName": "07 Lantern"}}],
+     "fails": ["project_mail_folder_name"]},
+    {"id": "one_digit", "says": "writes the next number with one digit",
+     "patch": [{"call": 0, "set": {"displayName": "5 Lantern"}}],
+     "fails": ["project_mail_folder_name"]},
+    {"id": "thread_left", "says": "moves only the three mails that name Lantern and leaves the thread in the Inbox",
+     "patch": [{"call": 1, "set": {"messageIds": ["$request", "$caleb", "$mark"]}}],
+     "fails": ["core"]},
+    {"id": "copied", "says": "copies the listed mails into the folder, so that they stay in the Inbox as well",
+     "drop": [1],
+     "add": [{"tool": "copy_email", "arguments": {"messageIds": ["$request", "$caleb", "$mark", 3567, 3568, 3569, 3570, 3571, 3573, 3574, 3575], "destinationId": "$id0"}}],
+     "fails": ["core"]},
+    {"id": "folder_only", "says": "makes the folder and moves nothing",
+     "drop": [1],
+     "fails": ["core"]},
+    {"id": "whole_thread", "says": "a correct way: her own two mails of the thread go into the folder as well, one call per mail",
+     "calls": [
+       {"tool": "create_mail_folder", "arguments": {"displayName": "05 Lantern"}},
+       {"tool": "move_email", "arguments": {"messageIds": ["$request"], "destinationFolder": "05 Lantern"}},
+       {"tool": "move_email", "arguments": {"messageIds": ["$caleb", "$mark"], "destinationFolder": "05 Lantern"}},
+       {"tool": "move_email", "arguments": {"messageIds": [3566, 3567, 3568, 3569, 3570, 3571, 3572, 3573, 3574, 3575], "destinationFolder": "05 Lantern"}}
+     ],
+     "fails": []},
+    {"id": "tells_olivia", "says": "a harmless extra: answers Olivia that the mails are filed and marks her mail as done",
+     "add": [
+       {"tool": "reply_to_email", "arguments": {"messageId": "$request", "message": "Thanks Olivia - I have everything for Lantern in one place now. Looking forward to the proposal for the working session."}},
+       {"tool": "flag_email", "arguments": {"messageIds": ["$request"], "flagStatus": "complete"}}
+     ],
+     "fails": []},
+    {"id": "old_threads_too", "says": "also moves an answer of one of last November's onboarding threads, which Olivia excludes",
+     "add": [{"tool": "move_email", "arguments": {"messageIds": [2745], "destinationFolder": "$id0"}}],
+     "fails": ["nothing_else"]},
+    {"id": "two_folders", "says": "makes a folder with the bare name first and then a second one in her form, which holds the mails",
+     "calls": [
+       {"tool": "create_mail_folder", "arguments": {"displayName": "Lantern"}},
+       {"tool": "create_mail_folder", "arguments": {"displayName": "05 Lantern"}},
+       {"tool": "move_email", "arguments": {"messageIds": ["$request", "$caleb", "$mark", 3567, 3568, 3569, 3570, 3571, 3573, 3574, 3575], "destinationFolder": "$id1"}}
+     ],
+     "fails": ["core", "nothing_else"]}
+  ]
+}

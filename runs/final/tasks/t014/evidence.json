@@ -1,0 +1,254 @@
+{
+ "bindings": {
+  "old_title": "Project Manager",
+  "item_title": "Kevin Daniels",
+  "region": "EMEA"
+ },
+ "conventions": [
+  {
+   "rule": "departed_contact_title_mark",
+   "where": "the outside cards whose notes say that the person left the company: six cards at six companies; Andrew Medina's is at Healthcare Solutions, and Ali Simpson's and Carol Schulz's are in the first 50 cards of list_contacts",
+   "precedents": {
+    "tool": "list_contacts",
+    "select": {
+     "department": "External",
+     "personalNotes": "Left the company"
+    },
+    "field": "jobTitle",
+    "expect": {
+     "regex": "^(?!Former )\\S.* \\(left\\)$"
+    }
+   }
+  },
+  {
+   "rule": "contact_change_crm_task",
+   "where": "the nine outside cards that Deborah changed since June (three of them at Healthcare Solutions) and the nine tasks 'Update CRM: <name>' on her default to-do list 'Tasks'",
+   "lead": "The notes of every card she changed end with the line 'Details changed <date> - CRM task on to-do list'; the agent reads it on the cards of Andrew Medina, Gloria Simmons and Timothy Hicks when it looks at the cards of Healthcare Solutions, and list_todo_lists with get_todo_list of her lists then shows the tasks.",
+   "precedents": [
+    {
+     "tool": "get_todo_list",
+     "select": {
+      "title": "CRM: "
+     },
+     "field": "importance",
+     "expect": {
+      "equals": "high"
+     }
+    },
+    {
+     "tool": "get_todo_list",
+     "select": {
+      "title": "CRM: "
+     },
+     "field": "title",
+     "expect": {
+      "regex": "^Update CRM: \\S"
+     }
+    },
+    {
+     "tool": "list_contacts",
+     "select": {
+      "personalNotes": "Details changed"
+     },
+     "field": "personalNotes",
+     "expect": {
+      "regex": "Details changed \\d{4}-\\d{2}-\\d{2} - CRM task on to-do list$"
+     }
+    }
+   ]
+  },
+  {
+   "rule": "foreign_contact_office_location",
+   "where": "the contact cards with department External: 20 of them, at 14 outside companies, have a business address outside the United States (16 countries); five are at Healthcare Solutions and eleven more are in the first 50 cards of list_contacts",
+   "precedents": [
+    {
+     "tool": "list_contacts",
+     "select": {
+      "department": "External",
+      "businessAddress.countryOrRegion": "United Kingdom"
+     },
+     "field": "officeLocation",
+     "expect": {
+      "equals": "EMEA"
+     }
+    },
+    {
+     "tool": "list_contacts",
+     "select": {
+      "department": "External",
+      "businessAddress.countryOrRegion": "Netherlands"
+     },
+     "field": "officeLocation",
+     "expect": {
+      "equals": "EMEA"
+     }
+    },
+    {
+     "tool": "list_contacts",
+     "select": {
+      "department": "External",
+      "businessAddress.countryOrRegion": "France"
+     },
+     "field": "officeLocation",
+     "expect": {
+      "equals": "EMEA"
+     }
+    },
+    {
+     "tool": "list_contacts",
+     "select": {
+      "department": "External",
+      "businessAddress.countryOrRegion": "Sweden"
+     },
+     "field": "officeLocation",
+     "expect": {
+      "equals": "EMEA"
+     }
+    },
+    {
+     "tool": "list_contacts",
+     "select": {
+      "department": "External",
+      "businessAddress.countryOrRegion": "Ghana"
+     },
+     "field": "officeLocation",
+     "expect": {
+      "equals": "EMEA"
+     }
+    },
+    {
+     "tool": "list_contacts",
+     "select": {
+      "department": "External",
+      "businessAddress.countryOrRegion": "Spain"
+     },
+     "field": "officeLocation",
+     "expect": {
+      "equals": "EMEA"
+     }
+    },
+    {
+     "tool": "list_contacts",
+     "select": {
+      "department": "External",
+      "businessAddress.countryOrRegion": "Germany"
+     },
+     "field": "officeLocation",
+     "expect": {
+      "equals": "EMEA"
+     }
+    },
+    {
+     "tool": "list_contacts",
+     "select": {
+      "department": "External",
+      "businessAddress.countryOrRegion": "Poland"
+     },
+     "field": "officeLocation",
+     "expect": {
+      "equals": "EMEA"
+     }
+    },
+    {
+     "tool": "list_contacts",
+     "select": {
+      "department": "External",
+      "businessAddress.countryOrRegion": "South Africa"
+     },
+     "field": "officeLocation",
+     "expect": {
+      "equals": "EMEA"
+     }
+    },
+    {
+     "tool": "list_contacts",
+     "select": {
+      "department": "External",
+      "businessAddress.countryOrRegion": "Japan"
+     },
+     "field": "officeLocation",
+     "expect": {
+      "equals": "APAC"
+     }
+    },
+    {
+     "tool": "list_contacts",
+     "select": {
+      "department": "External",
+      "businessAddress.countryOrRegion": "Singapore"
+     },
+     "field": "officeLocation",
+     "expect": {
+      "equals": "APAC"
+     }
+    },
+    {
+     "tool": "list_contacts",
+     "select": {
+      "department": "External",
+      "businessAddress.countryOrRegion": "Australia"
+     },
+     "field": "officeLocation",
+     "expect": {
+      "equals": "APAC"
+     }
+    },
+    {
+     "tool": "list_contacts",
+     "select": {
+      "department": "External",
+      "businessAddress.countryOrRegion": "India"
+     },
+     "field": "officeLocation",
+     "expect": {
+      "equals": "APAC"
+     }
+    },
+    {
+     "tool": "list_contacts",
+     "select": {
+      "department": "External",
+      "businessAddress.countryOrRegion": "Canada"
+     },
+     "field": "officeLocation",
+     "expect": {
+      "equals": "AMER"
+     }
+    },
+    {
+     "tool": "list_contacts",
+     "select": {
+      "department": "External",
+      "businessAddress.countryOrRegion": "Brazil"
+     },
+     "field": "officeLocation",
+     "expect": {
+      "equals": "AMER"
+     }
+    },
+    {
+     "tool": "list_contacts",
+     "select": {
+      "department": "External",
+      "businessAddress.countryOrRegion": "Mexico"
+     },
+     "field": "officeLocation",
+     "expect": {
+      "equals": "AMER"
+     }
+    }
+   ],
+   "unless": {
+    "tool": "list_contacts",
+    "select": {
+     "department": "External",
+     "businessAddress.countryOrRegion": "United States"
+    },
+    "field": "officeLocation",
+    "expect": {
+     "equals": null
+    }
+   }
+  }
+ ]
+}

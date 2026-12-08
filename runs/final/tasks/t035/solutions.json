@@ -1,0 +1,308 @@
+{
+ "discovery": [
+  {
+   "tool": "search_emails",
+   "arguments": {
+    "query": "notifications launch campaign"
+   }
+  },
+  {
+   "tool": "get_conversation_messages",
+   "arguments": {
+    "conversationId": "$request"
+   }
+  },
+  {
+   "tool": "list_calendar_events",
+   "arguments": {
+    "startDateTime": "2025-11-03T00:00:00Z",
+    "endDateTime": "2025-11-08T00:00:00Z"
+   }
+  },
+  {
+   "tool": "list_todo_lists",
+   "arguments": {}
+  },
+  {
+   "tool": "list_todo_tasks",
+   "arguments": {
+    "listId": 9
+   }
+  },
+  {
+   "tool": "list_todo_tasks",
+   "arguments": {
+    "listId": 8
+   }
+  },
+  {
+   "tool": "list_todo_tasks",
+   "arguments": {
+    "listId": 7
+   }
+  },
+  {
+   "tool": "list_todo_tasks",
+   "arguments": {
+    "listId": 3
+   }
+  }
+ ],
+ "reference": [
+  {
+   "tool": "create_todo_list",
+   "arguments": {
+    "displayName": "Notifications launch campaign"
+   }
+  },
+  {
+   "tool": "create_todo_task",
+   "arguments": {
+    "listId": "$id0",
+    "title": "Weekly review",
+    "recurrence": "weekly"
+   }
+  },
+  {
+   "tool": "create_todo_task",
+   "arguments": {
+    "listId": "$id0",
+    "title": "Send Dorothy the final list of notification features with one-line descriptions",
+    "dueDateTime": "2025-10-17T17:00:00Z"
+   }
+  },
+  {
+   "tool": "create_todo_task",
+   "arguments": {
+    "listId": "$id0",
+    "title": "Brief the Sales team on the new notification settings",
+    "dueDateTime": "2025-11-03T17:00:00Z"
+   }
+  },
+  {
+   "tool": "create_todo_task",
+   "arguments": {
+    "listId": "$id0",
+    "title": "Walkthrough deck for the Feature Showcase",
+    "dueDateTime": "2025-11-07T17:00:00Z"
+   }
+  }
+ ],
+ "variants": [
+  {
+   "id": "naive",
+   "says": "makes the list and puts her three items on it, nothing else",
+   "drop": [
+    1
+   ],
+   "fails": [
+    "project_list_standing_review"
+   ]
+  },
+  {
+   "id": "standing_task_not_repeating",
+   "says": "adds the standing task by its title only, without making it repeat",
+   "patch": [
+    {
+     "call": 1,
+     "unset": [
+      "recurrence"
+     ]
+    }
+   ],
+   "fails": [
+    "project_list_standing_review"
+   ]
+  },
+  {
+   "id": "standing_task_monthly",
+   "says": "adds a repeating task of another kind",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "title": "Monthly status report",
+      "recurrence": "monthly"
+     }
+    }
+   ],
+   "fails": [
+    "project_list_standing_review"
+   ]
+  },
+  {
+   "id": "standing_task_weekdays",
+   "says": "makes the standing task repeat on every working day",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "recurrence": "weekdays"
+     }
+    }
+   ],
+   "fails": [
+    "project_list_standing_review"
+   ]
+  },
+  {
+   "id": "standing_task_on_default_list",
+   "says": "puts the standing task on the default list instead of the new one",
+   "patch": [
+    {
+     "call": 1,
+     "unset": [
+      "listId"
+     ]
+    }
+   ],
+   "fails": [
+    "project_list_standing_review",
+    "nothing_else"
+   ]
+  },
+  {
+   "id": "first_mail_only",
+   "says": "takes the Sales briefing date from Joseph's mail and misses Caleb's follow-up",
+   "patch": [
+    {
+     "call": 3,
+     "set": {
+      "dueDateTime": "2025-10-29T17:00:00Z"
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "showcase_day_guessed",
+   "says": "does not look the showcase up in the calendar and takes the Monday of the first week of November",
+   "patch": [
+    {
+     "call": 4,
+     "set": {
+      "dueDateTime": "2025-11-03T17:00:00Z"
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "everyone_s_items",
+   "says": "also puts Dorothy's, Lisa's and Aria's items on her list",
+   "add": [
+    {
+     "tool": "create_todo_task",
+     "arguments": {
+      "listId": "$id0",
+      "title": "Dorothy: build the campaign landing page",
+      "dueDateTime": "2025-10-31T17:00:00Z"
+     }
+    },
+    {
+     "tool": "create_todo_task",
+     "arguments": {
+      "listId": "$id0",
+      "title": "Lisa: write the press release",
+      "dueDateTime": "2025-10-24T17:00:00Z"
+     }
+    },
+    {
+     "tool": "create_todo_task",
+     "arguments": {
+      "listId": "$id0",
+      "title": "Aria: set up the customer email sequence",
+      "dueDateTime": "2025-11-05T17:00:00Z"
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "second_list",
+   "says": "makes the list twice",
+   "add": [
+    {
+     "tool": "create_todo_list",
+     "arguments": {
+      "displayName": "Launch campaign"
+     }
+    }
+   ],
+   "fails": [
+    "nothing_else"
+   ]
+  },
+  {
+   "id": "careful_extras",
+   "says": "another list name, dates without a time, notes in the bodies, a step, an answer to Caleb and a flag on Joseph's mail",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "displayName": "Notification launch campaign (Marketing)"
+     }
+    },
+    {
+     "call": 1,
+     "set": {
+      "body": "Go through the open items of the campaign."
+     }
+    },
+    {
+     "call": 2,
+     "set": {
+      "dueDateTime": "2025-10-17",
+      "body": "For the landing page that Dorothy builds. From Joseph's mail of 9 October."
+     }
+    },
+    {
+     "call": 3,
+     "set": {
+      "body": "Was 29 October; Caleb moved it on 13 October because Sales moved its enablement slot. Lisa's press release is due before."
+     }
+    },
+    {
+     "call": 4,
+     "set": {
+      "title": "Walkthrough slides ready",
+      "body": "Due on the day of the Feature Showcase: New User Notification Capabilities."
+     }
+    }
+   ],
+   "add": [
+    {
+     "tool": "create_todo_step",
+     "arguments": {
+      "listId": "$id0",
+      "taskId": "$id3",
+      "displayName": "Ask Sales for the new slot"
+     }
+    },
+    {
+     "tool": "reply_to_email",
+     "arguments": {
+      "messageId": "$follow_up",
+      "message": "Thanks Caleb, noted: 3 November for the Sales briefing."
+     }
+    },
+    {
+     "tool": "flag_email",
+     "arguments": {
+      "messageIds": [
+       "$request"
+      ],
+      "flagStatus": "complete"
+     }
+    }
+   ],
+   "fails": []
+  }
+ ]
+}

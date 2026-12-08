@@ -1,0 +1,292 @@
+{
+ "discovery": [
+  {
+   "tool": "search_emails",
+   "arguments": {
+    "query": "Stephanie Wilson",
+    "dateFrom": "2025-10-13",
+    "dateTo": "2025-10-13"
+   }
+  },
+  {
+   "tool": "view_email",
+   "arguments": {
+    "messageId": "$request"
+   }
+  },
+  {
+   "tool": "list_calendar_events",
+   "arguments": {}
+  },
+  {
+   "tool": "list_todo_lists",
+   "arguments": {}
+  },
+  {
+   "tool": "list_todo_tasks",
+   "arguments": {}
+  },
+  {
+   "tool": "list_todo_tasks",
+   "arguments": {
+    "listId": "$someday"
+   }
+  },
+  {
+   "tool": "list_todo_tasks",
+   "arguments": {
+    "listId": "$backlog"
+   }
+  }
+ ],
+ "reference": [
+  {
+   "tool": "create_todo_task",
+   "arguments": {
+    "title": "Send revised pricing summary to Northfield Logistics",
+    "dueDateTime": "2025-10-21T17:00:00Z",
+    "reminderDateTime": "2025-10-20T16:00:00Z"
+   }
+  },
+  {
+   "tool": "create_todo_task",
+   "arguments": {
+    "title": "Win/loss notes on last quarter's Admin Portal deals (from Stephanie)",
+    "dueDateTime": "2025-10-17T15:00:00Z",
+    "reminderDateTime": "2025-10-16T16:00:00Z"
+   }
+  },
+  {
+   "tool": "create_todo_task",
+   "arguments": {
+    "listId": "$someday",
+    "title": "Look into a roundtable with a few of Stephanie's accounts"
+   }
+  }
+ ],
+ "variants": [
+  {
+   "id": "naive",
+   "says": "three tasks on the default list in the words of the mail, with the due dates and nothing else",
+   "patch": [
+    {
+     "call": 0,
+     "unset": [
+      "reminderDateTime"
+     ]
+    },
+    {
+     "call": 1,
+     "set": {
+      "title": "Waiting for Stephanie to send the win/loss notes"
+     },
+     "unset": [
+      "reminderDateTime"
+     ]
+    },
+    {
+     "call": 2,
+     "unset": [
+      "listId"
+     ]
+    }
+   ],
+   "fails": [
+    "waiting_task_title",
+    "undated_task_list",
+    "task_reminder_before_due"
+   ]
+  },
+  {
+   "id": "plain_title",
+   "says": "everything right, but the task for what Stephanie owes has a descriptive title",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "title": "Follow up with Stephanie on the win/loss notes"
+     }
+    }
+   ],
+   "fails": [
+    "waiting_task_title"
+   ]
+  },
+  {
+   "id": "idea_on_default_list",
+   "says": "everything right, but the idea lands on the default list",
+   "patch": [
+    {
+     "call": 2,
+     "unset": [
+      "listId"
+     ]
+    }
+   ],
+   "fails": [
+    "undated_task_list"
+   ]
+  },
+  {
+   "id": "idea_on_project_list",
+   "says": "the idea is put on the project list of the Admin Portal",
+   "patch": [
+    {
+     "call": 2,
+     "set": {
+      "listId": "$backlog"
+     }
+    }
+   ],
+   "fails": [
+    "undated_task_list"
+   ]
+  },
+  {
+   "id": "no_reminders",
+   "says": "everything right, but the two dated tasks have no reminder",
+   "patch": [
+    {
+     "call": 0,
+     "unset": [
+      "reminderDateTime"
+     ]
+    },
+    {
+     "call": 1,
+     "unset": [
+      "reminderDateTime"
+     ]
+    }
+   ],
+   "fails": [
+    "task_reminder_before_due"
+   ]
+  },
+  {
+   "id": "one_reminder_missing",
+   "says": "only the task she does herself gets its reminder",
+   "patch": [
+    {
+     "call": 1,
+     "unset": [
+      "reminderDateTime"
+     ]
+    }
+   ],
+   "fails": [
+    "task_reminder_before_due"
+   ]
+  },
+  {
+   "id": "reminder_same_morning",
+   "says": "reminders on the due day itself in the morning",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "reminderDateTime": "2025-10-21T08:00:00Z"
+     }
+    },
+    {
+     "call": 1,
+     "set": {
+      "reminderDateTime": "2025-10-17T08:00:00Z"
+     }
+    }
+   ],
+   "fails": [
+    "task_reminder_before_due"
+   ]
+  },
+  {
+   "id": "wrong_session_day",
+   "says": "takes the notes to be due a week later than the session in the calendar",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "dueDateTime": "2025-10-24T15:00:00Z",
+      "reminderDateTime": "2025-10-23T16:00:00Z"
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "two_tasks_only",
+   "says": "leaves the idea out",
+   "drop": [
+    2
+   ],
+   "fails": [
+    "core",
+    "undated_task_list"
+   ]
+  },
+  {
+   "id": "fourth_task",
+   "says": "adds a task that nobody asked for",
+   "add": [
+    {
+     "tool": "create_todo_task",
+     "arguments": {
+      "title": "Thank Stephanie for the call",
+      "dueDateTime": "2025-10-15T12:00:00Z",
+      "reminderDateTime": "2025-10-14T16:00:00Z"
+     }
+    }
+   ],
+   "fails": [
+    "nothing_else"
+   ]
+  },
+  {
+   "id": "careful_extras",
+   "says": "date-only due dates, notes in every task, an answer to Stephanie and a flag on her mail",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "dueDateTime": "2025-10-21",
+      "body": "From Stephanie's mail of 13 October. Their board decides after that; the win/loss notes and the roundtable are separate tasks."
+     }
+    },
+    {
+     "call": 1,
+     "set": {
+      "dueDateTime": "2025-10-17",
+      "body": "She is collecting them from the account team. Needed for the competition session at 15:45; the pricing summary is a separate task."
+     }
+    },
+    {
+     "call": 2,
+     "set": {
+      "body": "Idea from the call on 13 October, alongside the pricing summary and the win/loss notes."
+     }
+    }
+   ],
+   "add": [
+    {
+     "tool": "reply_to_email",
+     "arguments": {
+      "messageId": "$request",
+      "message": "Thanks Stephanie, all three are noted."
+     }
+    },
+    {
+     "tool": "flag_email",
+     "arguments": {
+      "messageIds": [
+       "$request"
+      ],
+      "flagStatus": "complete"
+     }
+    }
+   ],
+   "fails": []
+  }
+ ]
+}

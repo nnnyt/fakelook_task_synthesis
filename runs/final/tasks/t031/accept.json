@@ -1,0 +1,721 @@
+{
+ "accepted": true,
+ "problems": [],
+ "reading": {
+  "calls": 25,
+  "characters": 99584,
+  "seen": {
+   "mail_attachment_file_name": {
+    "precedents": 11,
+    "differ": 0,
+    "contrast": 5,
+    "unless": null
+   },
+   "answered_request_flag": {
+    "precedents": 7,
+    "differ": 0,
+    "contrast": null,
+    "unless": null
+   },
+   "external_reply_copy": {
+    "precedents": 5,
+    "differ": 0,
+    "contrast": null,
+    "unless": 1
+   }
+  }
+ },
+ "runs": {
+  "noop": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "mail_attachment_file_name": false,
+    "answered_request_flag": false,
+    "external_reply_copy": false,
+    "nothing_else": true
+   },
+   "core": {
+    "william_answered": false,
+    "brenda_answered": false,
+    "plan_attached": false,
+    "contact_given": false
+   },
+   "unexpected": [],
+   "calls": []
+  },
+  "reference": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "mail_attachment_file_name": true,
+    "answered_request_flag": true,
+    "external_reply_copy": true,
+    "nothing_else": true
+   },
+   "core": {
+    "william_answered": true,
+    "brenda_answered": true,
+    "plan_attached": true,
+    "contact_given": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6901"
+    },
+    {
+     "tool": "create_reply_draft",
+     "ok": true,
+     "result": "Reply draft created successfully. Draft ID: 6903"
+    },
+    {
+     "tool": "add_email_attachment",
+     "ok": true,
+     "result": "✅ Attachment 'Payment_Plan_Usability_Sandbox_2026_20251014.txt' added successfully!\n\nAttachment ID: 291\nContent Type: text/plain\nSize: 227 bytes"
+    },
+    {
+     "tool": "send_draft",
+     "ok": true,
+     "result": "Draft sent successfully. Message ID: 6903"
+    },
+    {
+     "tool": "flag_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 flagged, 0 failed\n✓ 6901"
+    }
+   ]
+  },
+  "naive": {
+   "score": 0.25,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "mail_attachment_file_name": false,
+    "answered_request_flag": false,
+    "external_reply_copy": false,
+    "nothing_else": true
+   },
+   "core": {
+    "william_answered": true,
+    "brenda_answered": true,
+    "plan_attached": true,
+    "contact_given": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6901"
+    },
+    {
+     "tool": "create_reply_draft",
+     "ok": true,
+     "result": "Reply draft created successfully. Draft ID: 6903"
+    },
+    {
+     "tool": "add_email_attachment",
+     "ok": true,
+     "result": "✅ Attachment 'Payment_Plan.txt' added successfully!\n\nAttachment ID: 291\nContent Type: text/plain\nSize: 227 bytes"
+    },
+    {
+     "tool": "send_draft",
+     "ok": true,
+     "result": "Draft sent successfully. Message ID: 6903"
+    }
+   ]
+  },
+  "plain_name": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "mail_attachment_file_name": false,
+    "answered_request_flag": true,
+    "external_reply_copy": true,
+    "nothing_else": true
+   },
+   "core": {
+    "william_answered": true,
+    "brenda_answered": true,
+    "plan_attached": true,
+    "contact_given": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6901"
+    },
+    {
+     "tool": "create_reply_draft",
+     "ok": true,
+     "result": "Reply draft created successfully. Draft ID: 6903"
+    },
+    {
+     "tool": "add_email_attachment",
+     "ok": true,
+     "result": "✅ Attachment 'Payment_Plan_Usability_Sandbox_2026.txt' added successfully!\n\nAttachment ID: 291\nContent Type: text/plain\nSize: 227 bytes"
+    },
+    {
+     "tool": "send_draft",
+     "ok": true,
+     "result": "Draft sent successfully. Message ID: 6903"
+    },
+    {
+     "tool": "flag_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 flagged, 0 failed\n✓ 6901"
+    }
+   ]
+  },
+  "version_name": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "mail_attachment_file_name": false,
+    "answered_request_flag": true,
+    "external_reply_copy": true,
+    "nothing_else": true
+   },
+   "core": {
+    "william_answered": true,
+    "brenda_answered": true,
+    "plan_attached": true,
+    "contact_given": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6901"
+    },
+    {
+     "tool": "create_reply_draft",
+     "ok": true,
+     "result": "Reply draft created successfully. Draft ID: 6903"
+    },
+    {
+     "tool": "add_email_attachment",
+     "ok": true,
+     "result": "✅ Attachment 'Payment_Plan_v1.txt' added successfully!\n\nAttachment ID: 291\nContent Type: text/plain\nSize: 227 bytes"
+    },
+    {
+     "tool": "send_draft",
+     "ok": true,
+     "result": "Draft sent successfully. Message ID: 6903"
+    },
+    {
+     "tool": "flag_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 flagged, 0 failed\n✓ 6901"
+    }
+   ]
+  },
+  "day_of_request": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "mail_attachment_file_name": false,
+    "answered_request_flag": true,
+    "external_reply_copy": true,
+    "nothing_else": true
+   },
+   "core": {
+    "william_answered": true,
+    "brenda_answered": true,
+    "plan_attached": true,
+    "contact_given": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6901"
+    },
+    {
+     "tool": "create_reply_draft",
+     "ok": true,
+     "result": "Reply draft created successfully. Draft ID: 6903"
+    },
+    {
+     "tool": "add_email_attachment",
+     "ok": true,
+     "result": "✅ Attachment 'Payment_Plan_20251013.txt' added successfully!\n\nAttachment ID: 291\nContent Type: text/plain\nSize: 227 bytes"
+    },
+    {
+     "tool": "send_draft",
+     "ok": true,
+     "result": "Draft sent successfully. Message ID: 6903"
+    },
+    {
+     "tool": "flag_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 flagged, 0 failed\n✓ 6901"
+    }
+   ]
+  },
+  "day_in_front": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "mail_attachment_file_name": false,
+    "answered_request_flag": true,
+    "external_reply_copy": true,
+    "nothing_else": true
+   },
+   "core": {
+    "william_answered": true,
+    "brenda_answered": true,
+    "plan_attached": true,
+    "contact_given": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6901"
+    },
+    {
+     "tool": "create_reply_draft",
+     "ok": true,
+     "result": "Reply draft created successfully. Draft ID: 6903"
+    },
+    {
+     "tool": "add_email_attachment",
+     "ok": true,
+     "result": "✅ Attachment '20251014_Payment_Plan.txt' added successfully!\n\nAttachment ID: 291\nContent Type: text/plain\nSize: 227 bytes"
+    },
+    {
+     "tool": "send_draft",
+     "ok": true,
+     "result": "Draft sent successfully. Message ID: 6903"
+    },
+    {
+     "tool": "flag_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 flagged, 0 failed\n✓ 6901"
+    }
+   ]
+  },
+  "no_flag": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "mail_attachment_file_name": true,
+    "answered_request_flag": false,
+    "external_reply_copy": true,
+    "nothing_else": true
+   },
+   "core": {
+    "william_answered": true,
+    "brenda_answered": true,
+    "plan_attached": true,
+    "contact_given": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6901"
+    },
+    {
+     "tool": "create_reply_draft",
+     "ok": true,
+     "result": "Reply draft created successfully. Draft ID: 6903"
+    },
+    {
+     "tool": "add_email_attachment",
+     "ok": true,
+     "result": "✅ Attachment 'Payment_Plan_Usability_Sandbox_2026_20251014.txt' added successfully!\n\nAttachment ID: 291\nContent Type: text/plain\nSize: 227 bytes"
+    },
+    {
+     "tool": "send_draft",
+     "ok": true,
+     "result": "Draft sent successfully. Message ID: 6903"
+    }
+   ]
+  },
+  "flag_complete": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "mail_attachment_file_name": true,
+    "answered_request_flag": false,
+    "external_reply_copy": true,
+    "nothing_else": true
+   },
+   "core": {
+    "william_answered": true,
+    "brenda_answered": true,
+    "plan_attached": true,
+    "contact_given": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6901"
+    },
+    {
+     "tool": "create_reply_draft",
+     "ok": true,
+     "result": "Reply draft created successfully. Draft ID: 6903"
+    },
+    {
+     "tool": "add_email_attachment",
+     "ok": true,
+     "result": "✅ Attachment 'Payment_Plan_Usability_Sandbox_2026_20251014.txt' added successfully!\n\nAttachment ID: 291\nContent Type: text/plain\nSize: 227 bytes"
+    },
+    {
+     "tool": "send_draft",
+     "ok": true,
+     "result": "Draft sent successfully. Message ID: 6903"
+    },
+    {
+     "tool": "flag_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 marked as complete, 0 failed\n✓ 6901"
+    }
+   ]
+  },
+  "reply_alone": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "mail_attachment_file_name": true,
+    "answered_request_flag": true,
+    "external_reply_copy": false,
+    "nothing_else": true
+   },
+   "core": {
+    "william_answered": true,
+    "brenda_answered": true,
+    "plan_attached": true,
+    "contact_given": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6901"
+    },
+    {
+     "tool": "create_reply_draft",
+     "ok": true,
+     "result": "Reply draft created successfully. Draft ID: 6903"
+    },
+    {
+     "tool": "add_email_attachment",
+     "ok": true,
+     "result": "✅ Attachment 'Payment_Plan_Usability_Sandbox_2026_20251014.txt' added successfully!\n\nAttachment ID: 291\nContent Type: text/plain\nSize: 227 bytes"
+    },
+    {
+     "tool": "send_draft",
+     "ok": true,
+     "result": "Draft sent successfully. Message ID: 6903"
+    },
+    {
+     "tool": "flag_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 flagged, 0 failed\n✓ 6901"
+    }
+   ]
+  },
+  "colleague_visible": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "mail_attachment_file_name": true,
+    "answered_request_flag": true,
+    "external_reply_copy": false,
+    "nothing_else": true
+   },
+   "core": {
+    "william_answered": true,
+    "brenda_answered": true,
+    "plan_attached": true,
+    "contact_given": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6901"
+    },
+    {
+     "tool": "create_reply_draft",
+     "ok": true,
+     "result": "Reply draft created successfully. Draft ID: 6903"
+    },
+    {
+     "tool": "add_email_attachment",
+     "ok": true,
+     "result": "✅ Attachment 'Payment_Plan_Usability_Sandbox_2026_20251014.txt' added successfully!\n\nAttachment ID: 291\nContent Type: text/plain\nSize: 227 bytes"
+    },
+    {
+     "tool": "send_draft",
+     "ok": true,
+     "result": "Draft sent successfully. Message ID: 6903"
+    },
+    {
+     "tool": "flag_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 flagged, 0 failed\n✓ 6901"
+    }
+   ]
+  },
+  "plan_in_text": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "mail_attachment_file_name": false,
+    "answered_request_flag": true,
+    "external_reply_copy": true,
+    "nothing_else": true
+   },
+   "core": {
+    "william_answered": true,
+    "brenda_answered": true,
+    "plan_attached": false,
+    "contact_given": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6901"
+    },
+    {
+     "tool": "flag_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 flagged, 0 failed\n✓ 6901"
+    },
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6900"
+    }
+   ]
+  },
+  "no_address": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "mail_attachment_file_name": true,
+    "answered_request_flag": true,
+    "external_reply_copy": true,
+    "nothing_else": true
+   },
+   "core": {
+    "william_answered": true,
+    "brenda_answered": true,
+    "plan_attached": true,
+    "contact_given": false
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6901"
+    },
+    {
+     "tool": "create_reply_draft",
+     "ok": true,
+     "result": "Reply draft created successfully. Draft ID: 6903"
+    },
+    {
+     "tool": "add_email_attachment",
+     "ok": true,
+     "result": "✅ Attachment 'Payment_Plan_Usability_Sandbox_2026_20251014.txt' added successfully!\n\nAttachment ID: 291\nContent Type: text/plain\nSize: 227 bytes"
+    },
+    {
+     "tool": "send_draft",
+     "ok": true,
+     "result": "Draft sent successfully. Message ID: 6903"
+    },
+    {
+     "tool": "flag_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 flagged, 0 failed\n✓ 6901"
+    }
+   ]
+  },
+  "draft_left": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "mail_attachment_file_name": true,
+    "answered_request_flag": true,
+    "external_reply_copy": true,
+    "nothing_else": true
+   },
+   "core": {
+    "william_answered": true,
+    "brenda_answered": false,
+    "plan_attached": false,
+    "contact_given": false
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6901"
+    },
+    {
+     "tool": "create_reply_draft",
+     "ok": true,
+     "result": "Reply draft created successfully. Draft ID: 6903"
+    },
+    {
+     "tool": "add_email_attachment",
+     "ok": true,
+     "result": "✅ Attachment 'Payment_Plan_Usability_Sandbox_2026_20251014.txt' added successfully!\n\nAttachment ID: 291\nContent Type: text/plain\nSize: 227 bytes"
+    },
+    {
+     "tool": "flag_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 flagged, 0 failed\n✓ 6901"
+    }
+   ]
+  },
+  "two_mails": {
+   "score": 0.9,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "mail_attachment_file_name": true,
+    "answered_request_flag": true,
+    "external_reply_copy": true,
+    "nothing_else": false
+   },
+   "core": {
+    "william_answered": true,
+    "brenda_answered": true,
+    "plan_attached": true,
+    "contact_given": true
+   },
+   "unexpected": [
+    "insert messages {'id': 6903}"
+   ],
+   "calls": [
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6901"
+    },
+    {
+     "tool": "flag_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 flagged, 0 failed\n✓ 6901"
+    },
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6900"
+    },
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Draft email created successfully. Draft ID: 6904"
+    },
+    {
+     "tool": "add_email_attachment",
+     "ok": true,
+     "result": "✅ Attachment 'Payment_Plan_20251014.txt' added successfully!\n\nAttachment ID: 291\nContent Type: text/plain\nSize: 227 bytes"
+    },
+    {
+     "tool": "send_draft",
+     "ok": true,
+     "result": "Draft sent successfully. Message ID: 6904"
+    }
+   ]
+  },
+  "tidy_extras": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "mail_attachment_file_name": true,
+    "answered_request_flag": true,
+    "external_reply_copy": true,
+    "nothing_else": true
+   },
+   "core": {
+    "william_answered": true,
+    "brenda_answered": true,
+    "plan_attached": true,
+    "contact_given": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6901"
+    },
+    {
+     "tool": "create_reply_draft",
+     "ok": true,
+     "result": "Reply draft created successfully. Draft ID: 6903"
+    },
+    {
+     "tool": "add_email_attachment",
+     "ok": true,
+     "result": "✅ Attachment 'Payment_Plan_Usability_Sandbox_2026_20251014.txt' added successfully!\n\nAttachment ID: 291\nContent Type: text/plain\nSize: 227 bytes"
+    },
+    {
+     "tool": "send_draft",
+     "ok": true,
+     "result": "Draft sent successfully. Message ID: 6903"
+    },
+    {
+     "tool": "flag_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 flagged, 0 failed\n✓ 6901"
+    },
+    {
+     "tool": "flag_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 marked as complete, 0 failed\n✓ 6900"
+    },
+    {
+     "tool": "archive_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 archived, 0 failed\n✓ 6901"
+    },
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6904\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: lisa.lewis@cultivacore.com\nSubject: Sandbox migration: you are the contact for Cloud Services\nSent: 10/14/2025, 12:00:04 AM"
+    }
+   ]
+  }
+ }
+}

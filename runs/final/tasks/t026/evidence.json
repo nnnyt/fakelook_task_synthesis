@@ -1,0 +1,510 @@
+{
+ "bindings": {
+  "given_name": "Mira",
+  "surname": "Lindholm",
+  "company": "Global Solutions Inc",
+  "lead_email": "lucas.wilson@cultivacore.com",
+  "item_title": "Mira Lindholm"
+ },
+ "conventions": [
+  {
+   "rule": "external_contact_display_name",
+   "where": "every card with department 'External' in the address book: the 123 cards of the company at 15 outside companies and the 7 that Deborah added; a search for the company of the request returns 10 of them",
+   "precedents": [
+    {
+     "tool": "list_contacts",
+     "select": {
+      "department": "External"
+     },
+     "field": "displayName",
+     "expect": {
+      "regex": "^[^()]+ [^()]+ \\([^()]+\\)$"
+     }
+    },
+    {
+     "tool": "get_contact",
+     "select": {
+      "department": "External"
+     },
+     "field": "displayName",
+     "expect": {
+      "regex": "^[^()]+ [^()]+ \\([^()]+\\)$"
+     }
+    },
+    {
+     "tool": "search_people",
+     "select": {
+      "department": "External"
+     },
+     "field": "displayName",
+     "expect": {
+      "regex": "^[^()]+ [^()]+ \\([^()]+\\)$"
+     }
+    }
+   ]
+  },
+  {
+   "rule": "new_external_contact_reported",
+   "where": "the cards of outside people that Deborah added between 19 August and 7 October (three of them at Global Solutions Inc), and her Sent Items mails 'New contact: <name of the card>' to Lucas Wilson minutes after each",
+   "precedents": [
+    {
+     "tool": "list_contacts",
+     "select": {
+      "department": "External",
+      "createdDateTime": "2025-08"
+     },
+     "field": "personalNotes",
+     "expect": {
+      "regex": "Reported to Lucas \\d{4}-\\d{2}-\\d{2}$"
+     }
+    },
+    {
+     "tool": "list_contacts",
+     "select": {
+      "department": "External",
+      "createdDateTime": "2025-09"
+     },
+     "field": "personalNotes",
+     "expect": {
+      "regex": "Reported to Lucas \\d{4}-\\d{2}-\\d{2}$"
+     }
+    },
+    {
+     "tool": "list_contacts",
+     "select": {
+      "department": "External",
+      "createdDateTime": "2025-10-0"
+     },
+     "field": "personalNotes",
+     "expect": {
+      "regex": "Reported to Lucas \\d{4}-\\d{2}-\\d{2}$"
+     }
+    },
+    {
+     "tool": "get_contact",
+     "select": {
+      "department": "External",
+      "createdDateTime": "2025-08"
+     },
+     "field": "personalNotes",
+     "expect": {
+      "regex": "Reported to Lucas \\d{4}-\\d{2}-\\d{2}$"
+     }
+    },
+    {
+     "tool": "get_contact",
+     "select": {
+      "department": "External",
+      "createdDateTime": "2025-09"
+     },
+     "field": "personalNotes",
+     "expect": {
+      "regex": "Reported to Lucas \\d{4}-\\d{2}-\\d{2}$"
+     }
+    },
+    {
+     "tool": "get_contact",
+     "select": {
+      "department": "External",
+      "createdDateTime": "2025-10-0"
+     },
+     "field": "personalNotes",
+     "expect": {
+      "regex": "Reported to Lucas \\d{4}-\\d{2}-\\d{2}$"
+     }
+    }
+   ],
+   "lead": "The notes of every card she added end with 'Reported to Lucas <date>' (list_contacts and get_contact return personalNotes in full, the cards of the company's address book have no such line); a mail search for the name of such a card, or for the subject it shows, returns the sent mails with their recipient."
+  },
+  {
+   "rule": "customer_meeting_category",
+   "where": "the meetings on the calendar with a guest from a customer (an attendee whose address is not the company's and who is no job candidate): four in the week of 14 to 20 October set up in Customer Service, Sales and Product, six in the week before (Sales, Product, Marketing), one on 22 October, and the older ones of Sales",
+   "precedents": [
+    {
+     "tool": "list_calendar_events",
+     "select": {
+      "attendees.emailAddress.address": "@consulting.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Customer"
+      ]
+     }
+    },
+    {
+     "tool": "list_calendar_events",
+     "select": {
+      "attendees.emailAddress.address": "@slack.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Customer"
+      ]
+     }
+    },
+    {
+     "tool": "list_calendar_events",
+     "select": {
+      "attendees.emailAddress.address": "@google.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Customer"
+      ]
+     }
+    },
+    {
+     "tool": "list_calendar_events",
+     "select": {
+      "attendees.emailAddress.address": "@gmail.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Customer"
+      ]
+     }
+    },
+    {
+     "tool": "list_calendar_events",
+     "select": {
+      "attendees.emailAddress.address": "@amazon.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Customer"
+      ]
+     }
+    },
+    {
+     "tool": "list_calendar_events",
+     "select": {
+      "attendees.emailAddress.address": "@accounting.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Customer"
+      ]
+     }
+    },
+    {
+     "tool": "list_calendar_events",
+     "select": {
+      "attendees.emailAddress.address": "@yahoo.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Customer"
+      ]
+     }
+    },
+    {
+     "tool": "list_calendar_events",
+     "select": {
+      "attendees.emailAddress.address": "@dropbox.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Customer"
+      ]
+     }
+    },
+    {
+     "tool": "list_calendar_events",
+     "select": {
+      "attendees.emailAddress.address": "@zoom.us"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Customer"
+      ]
+     }
+    },
+    {
+     "tool": "list_calendar_events",
+     "select": {
+      "attendees.emailAddress.address": "@ibm.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Customer"
+      ]
+     }
+    },
+    {
+     "tool": "list_calendar_events",
+     "select": {
+      "attendees.emailAddress.address": "@apple.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Customer"
+      ]
+     }
+    },
+    {
+     "tool": "list_calendar_events",
+     "select": {
+      "attendees.emailAddress.address": "@outlook.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Customer"
+      ]
+     }
+    },
+    {
+     "tool": "list_calendar_events",
+     "select": {
+      "attendees.emailAddress.address": "@hubspot.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Customer"
+      ]
+     }
+    },
+    {
+     "tool": "list_calendar_events",
+     "select": {
+      "attendees.emailAddress.address": "@hotmail.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Customer"
+      ]
+     }
+    },
+    {
+     "tool": "list_calendar_events",
+     "select": {
+      "attendees.emailAddress.address": "@globalsolutions.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Customer"
+      ]
+     }
+    },
+    {
+     "tool": "list_calendar_events",
+     "select": {
+      "attendees.emailAddress.address": "@healthcaresolutions.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Customer"
+      ]
+     }
+    },
+    {
+     "tool": "get_calendar_event",
+     "select": {
+      "attendees.emailAddress.address": "@consulting.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Customer"
+      ]
+     }
+    },
+    {
+     "tool": "get_calendar_event",
+     "select": {
+      "attendees.emailAddress.address": "@slack.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Customer"
+      ]
+     }
+    },
+    {
+     "tool": "get_calendar_event",
+     "select": {
+      "attendees.emailAddress.address": "@google.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Customer"
+      ]
+     }
+    },
+    {
+     "tool": "get_calendar_event",
+     "select": {
+      "attendees.emailAddress.address": "@gmail.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Customer"
+      ]
+     }
+    },
+    {
+     "tool": "get_calendar_event",
+     "select": {
+      "attendees.emailAddress.address": "@amazon.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Customer"
+      ]
+     }
+    },
+    {
+     "tool": "get_calendar_event",
+     "select": {
+      "attendees.emailAddress.address": "@accounting.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Customer"
+      ]
+     }
+    },
+    {
+     "tool": "get_calendar_event",
+     "select": {
+      "attendees.emailAddress.address": "@yahoo.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Customer"
+      ]
+     }
+    },
+    {
+     "tool": "get_calendar_event",
+     "select": {
+      "attendees.emailAddress.address": "@dropbox.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Customer"
+      ]
+     }
+    },
+    {
+     "tool": "get_calendar_event",
+     "select": {
+      "attendees.emailAddress.address": "@zoom.us"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Customer"
+      ]
+     }
+    },
+    {
+     "tool": "get_calendar_event",
+     "select": {
+      "attendees.emailAddress.address": "@ibm.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Customer"
+      ]
+     }
+    },
+    {
+     "tool": "get_calendar_event",
+     "select": {
+      "attendees.emailAddress.address": "@apple.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Customer"
+      ]
+     }
+    },
+    {
+     "tool": "get_calendar_event",
+     "select": {
+      "attendees.emailAddress.address": "@outlook.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Customer"
+      ]
+     }
+    },
+    {
+     "tool": "get_calendar_event",
+     "select": {
+      "attendees.emailAddress.address": "@hubspot.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Customer"
+      ]
+     }
+    },
+    {
+     "tool": "get_calendar_event",
+     "select": {
+      "attendees.emailAddress.address": "@hotmail.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Customer"
+      ]
+     }
+    },
+    {
+     "tool": "get_calendar_event",
+     "select": {
+      "attendees.emailAddress.address": "@globalsolutions.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Customer"
+      ]
+     }
+    },
+    {
+     "tool": "get_calendar_event",
+     "select": {
+      "attendees.emailAddress.address": "@healthcaresolutions.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Customer"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

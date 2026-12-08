@@ -1,0 +1,370 @@
+{
+ "discovery": [
+  {
+   "tool": "search_emails",
+   "arguments": {
+    "query": "Q4 planning",
+    "dateFrom": "2025-10-13",
+    "dateTo": "2025-10-13"
+   }
+  },
+  {
+   "tool": "view_email",
+   "arguments": {
+    "messageId": "$request"
+   }
+  },
+  {
+   "tool": "list_drives",
+   "arguments": {}
+  },
+  {
+   "tool": "list_drive_items",
+   "arguments": {
+    "driveId": 2
+   }
+  },
+  {
+   "tool": "list_drive_items",
+   "arguments": {
+    "driveId": 2,
+    "folderId": "$planning"
+   }
+  },
+  {
+   "tool": "list_drive_items",
+   "arguments": {
+    "driveId": 2,
+    "folderId": "$projects"
+   }
+  },
+  {
+   "tool": "list_drive_items",
+   "arguments": {
+    "driveId": 2,
+    "folderId": "$projects_archive"
+   }
+  },
+  {
+   "tool": "list_drive_items",
+   "arguments": {
+    "driveId": 9
+   }
+  },
+  {
+   "tool": "list_drive_items",
+   "arguments": {
+    "driveId": 9,
+    "folderId": "$wins"
+   }
+  },
+  {
+   "tool": "list_drive_items",
+   "arguments": {
+    "driveId": 9,
+    "folderId": "$wins_archive"
+   }
+  }
+ ],
+ "reference": [
+  {
+   "tool": "update_drive_item",
+   "arguments": {
+    "driveId": 2,
+    "itemId": "$backlog",
+    "newParentId": "$projects"
+   }
+  },
+  {
+   "tool": "upload_drive_item",
+   "arguments": {
+    "driveId": 2,
+    "parentId": "$planning",
+    "fileName": "Q3_Feature_Backlog_MOVED_TO_projects.txt",
+    "content": "UTNfRmVhdHVyZV9CYWNrbG9nLnBwdHggaXMgaW4gdGhlIGZvbGRlciBwcm9qZWN0cyBub3cuCg==",
+    "contentType": "text/plain"
+   }
+  },
+  {
+   "tool": "update_drive_item",
+   "arguments": {
+    "driveId": 2,
+    "itemId": "$roadmap",
+    "newParentId": "$projects_archive",
+    "name": "Q4_2023_Product_Roadmap_OLD.docx"
+   }
+  },
+  {
+   "tool": "update_drive_item",
+   "arguments": {
+    "driveId": 9,
+    "itemId": "$deck",
+    "newParentId": "$wins_archive"
+   }
+  }
+ ],
+ "variants": [
+  {
+   "id": "naive",
+   "says": "moves the three files with newParentId and does nothing else",
+   "drop": [
+    1
+   ],
+   "patch": [
+    {
+     "call": 2,
+     "unset": [
+      "name"
+     ]
+    }
+   ],
+   "fails": [
+    "moved_file_pointer",
+    "archived_file_mark"
+   ]
+  },
+  {
+   "id": "nothing_in_old_folder",
+   "says": "the archived file is done right; the backlog is moved and planning shows no sign of it",
+   "drop": [
+    1
+   ],
+   "fails": [
+    "moved_file_pointer"
+   ]
+  },
+  {
+   "id": "roadmap_keeps_name",
+   "says": "the backlog is done right; the old roadmap goes into the Archive under its own name",
+   "patch": [
+    {
+     "call": 2,
+     "unset": [
+      "name"
+     ]
+    }
+   ],
+   "fails": [
+    "archived_file_mark"
+   ]
+  },
+  {
+   "id": "other_note_form",
+   "says": "leaves a text file in planning, named in the other way such files are named elsewhere",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "fileName": "Q3_Feature_Backlog.pptx.moved.txt"
+     }
+    }
+   ],
+   "fails": [
+    "moved_file_pointer"
+   ]
+  },
+  {
+   "id": "note_names_path",
+   "says": "the text file names the path and not the folder",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "fileName": "Q3_Feature_Backlog_MOVED_TO_root_projects.txt"
+     }
+    }
+   ],
+   "fails": [
+    "moved_file_pointer"
+   ]
+  },
+  {
+   "id": "note_in_new_folder",
+   "says": "the text file is uploaded to projects, beside the moved file, and not to planning",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "parentId": "$projects"
+     }
+    }
+   ],
+   "fails": [
+    "moved_file_pointer"
+   ]
+  },
+  {
+   "id": "other_archive_word",
+   "says": "the old roadmap gets another word in front",
+   "patch": [
+    {
+     "call": 2,
+     "set": {
+      "name": "ARCHIVED_Q4_2023_Product_Roadmap.docx"
+     }
+    }
+   ],
+   "fails": [
+    "archived_file_mark"
+   ]
+  },
+  {
+   "id": "backlog_also_renamed",
+   "says": "treats the backlog like an archived file: it is moved to projects under a changed name, so the text file in planning names a document that does not exist",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "name": "Q3_Feature_Backlog_OLD.pptx"
+     }
+    }
+   ],
+   "fails": [
+    "moved_file_pointer"
+   ]
+  },
+  {
+   "id": "note_for_archived_too",
+   "says": "also uploads text files for the two archived files, which no archived file of the drive has",
+   "add": [
+    {
+     "tool": "upload_drive_item",
+     "arguments": {
+      "driveId": 2,
+      "parentId": "$projects",
+      "fileName": "Q4_2023_Product_Roadmap_MOVED_TO_Archive.txt",
+      "content": "UTNfRmVhdHVyZV9CYWNrbG9nLnBwdHggaXMgaW4gdGhlIGZvbGRlciBwcm9qZWN0cyBub3cuCg==",
+      "contentType": "text/plain"
+     }
+    }
+   ],
+   "fails": [
+    "nothing_else"
+   ]
+  },
+  {
+   "id": "wrong_archive",
+   "says": "the old roadmap goes into the Archive folder of planning",
+   "patch": [
+    {
+     "call": 2,
+     "set": {
+      "newParentId": "$planning_archive"
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "backlog_in_subfolder",
+   "says": "the backlog goes into Documents under projects, not directly into projects",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "newParentId": "$projects_documents"
+     }
+    },
+    {
+     "call": 1,
+     "set": {
+      "fileName": "Q3_Feature_Backlog_MOVED_TO_Documents.txt"
+     }
+    }
+   ],
+   "fails": [
+    "core",
+    "moved_file_pointer"
+   ]
+  },
+  {
+   "id": "deck_not_moved",
+   "says": "forgets the file on the All Company drive",
+   "drop": [
+    3
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "deck_named_like_ours",
+   "says": "gives the All Company deck the Product drive's archive name as well: not graded, the request fixes only its place",
+   "patch": [
+    {
+     "call": 3,
+     "set": {
+      "name": "Q4_2023_Feature_Roadmap_OLD.pptx"
+     }
+    }
+   ],
+   "fails": []
+  },
+  {
+   "id": "steps_and_reply",
+   "says": "moves and names the roadmap in two calls, uploads the text file before the move, without a content type, answers Oliver and flags his mail: all allowed",
+   "calls": [
+    {
+     "tool": "upload_drive_item",
+     "arguments": {
+      "driveId": 2,
+      "parentId": "$planning",
+      "fileName": "Q3_Feature_Backlog_MOVED_TO_projects.txt",
+      "content": "UTNfRmVhdHVyZV9CYWNrbG9nLnBwdHggaXMgaW4gdGhlIGZvbGRlciBwcm9qZWN0cyBub3cuCg=="
+     }
+    },
+    {
+     "tool": "update_drive_item",
+     "arguments": {
+      "driveId": 2,
+      "itemId": "$backlog",
+      "newParentId": "$projects"
+     }
+    },
+    {
+     "tool": "update_drive_item",
+     "arguments": {
+      "driveId": 2,
+      "itemId": "$roadmap",
+      "newParentId": "$projects_archive"
+     }
+    },
+    {
+     "tool": "update_drive_item",
+     "arguments": {
+      "driveId": 2,
+      "itemId": "$roadmap",
+      "name": "Q4_2023_Product_Roadmap_OLD.docx"
+     }
+    },
+    {
+     "tool": "update_drive_item",
+     "arguments": {
+      "driveId": 9,
+      "itemId": "$deck",
+      "newParentId": "$wins_archive"
+     }
+    },
+    {
+     "tool": "reply_to_email",
+     "arguments": {
+      "messageId": "$request",
+      "message": "Done: the backlog is in projects, and the old roadmap and the deck are in the two Archive folders."
+     }
+    },
+    {
+     "tool": "flag_email",
+     "arguments": {
+      "messageIds": [
+       "$request"
+      ],
+      "flagStatus": "complete"
+     }
+    }
+   ],
+   "fails": []
+  }
+ ]
+}

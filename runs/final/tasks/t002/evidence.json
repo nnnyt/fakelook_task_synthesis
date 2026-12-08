@@ -1,0 +1,71 @@
+{
+ "bindings": {
+  "folder_name": "SecureNet Inc",
+  "original_id": "David Washington's mail 'Purchase order for the SecureNet renewal' of 13 October in Deborah's Inbox (apply returns it as request)"
+ },
+ "conventions": [
+  {
+   "rule": "handled_mail_folder",
+   "where": "Deborah's three custom mail folders, each named after an outside company and holding the dealt-with mails of that company's people since March; search_emails shows their folderId, list_mail_folders the names",
+   "precedents": [
+    {
+     "tool": "search_emails",
+     "select": {
+      "from.emailAddress.address": "@securenetinc.com"
+     },
+     "exclude": {
+      "from.emailAddress.address": "updates@",
+      "subject": "Renewal quote for 2026"
+     },
+     "field": "folderId",
+     "expect": {
+      "equals": 527
+     }
+    },
+    {
+     "tool": "search_emails",
+     "select": {
+      "from.emailAddress.address": "@prosofttechnologies.com"
+     },
+     "exclude": {
+      "from.emailAddress.address": "updates@"
+     },
+     "field": "folderId",
+     "expect": {
+      "equals": 526
+     }
+    },
+    {
+     "tool": "search_emails",
+     "select": {
+      "from.emailAddress.address": "@harborviewresearch.com"
+     },
+     "field": "folderId",
+     "expect": {
+      "equals": 528
+     }
+    }
+   ]
+  },
+  {
+   "rule": "handed_over_mail_filed",
+   "where": "the seven requests of colleagues that Deborah forwarded to the colleague who took them, July to October: each original is in her Archive, its 'Fwd:' in Sent Items in the same conversation",
+   "lead": "The search for the SecureNet mails also returns an earlier forward of hers in Sent Items ('Fwd: Access to the security console for the contractor'); asked to forward the usual way, the agent searches for her other forwards (search_emails query 'Fwd') and opens their conversations to read her notes. get_conversation_messages returns the original next to the forward, with parentFolderId 175 (Archive) and not the Inbox. list_emails folder=archive shows the same originals, and nothing else is in that folder.",
+   "precedents": {
+    "tool": "get_conversation_messages",
+    "select": {
+     "toRecipients": "deborah.hamilton@cultivacore.com",
+     "from.emailAddress.address": "@cultivacore.com"
+    },
+    "exclude": {
+     "subject": "Fwd:",
+     "body": "Finance cannot release the payment"
+    },
+    "field": "parentFolderId",
+    "expect": {
+     "equals": 175
+    }
+   }
+  }
+ ]
+}

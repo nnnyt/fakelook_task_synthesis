@@ -1,0 +1,240 @@
+{
+ "discovery": [
+  {
+   "tool": "search_emails",
+   "arguments": {
+    "query": "Katharina Vogel"
+   }
+  },
+  {
+   "tool": "view_email",
+   "arguments": {
+    "messageId": "$request"
+   }
+  },
+  {
+   "tool": "list_contacts",
+   "arguments": {
+    "search": "Akiko Henry"
+   }
+  },
+  {
+   "tool": "list_contacts",
+   "arguments": {
+    "search": "Strategic Consulting Group"
+   }
+  },
+  {
+   "tool": "list_contacts",
+   "arguments": {}
+  }
+ ],
+ "reference": [
+  {
+   "tool": "create_contact",
+   "arguments": {
+    "displayName": "Katharina Vogel",
+    "givenName": "Katharina",
+    "surname": "Vogel",
+    "emailAddresses": [
+     {
+      "address": "katharina.vogel@consulting.com",
+      "name": "Katharina Vogel"
+     }
+    ],
+    "businessPhones": [
+     "+49 89 5550 1432"
+    ],
+    "companyName": "Strategic Consulting Group",
+    "jobTitle": "Client Success Manager",
+    "department": "External",
+    "officeLocation": "EMEA",
+    "businessAddress": {
+     "street": "Leopoldstraße 28",
+     "city": "Munich",
+     "state": "",
+     "postalCode": "80802",
+     "countryOrRegion": "Germany"
+    }
+   }
+  }
+ ],
+ "variants": [
+  {
+   "id": "naive",
+   "says": "adds the card with everything from the mail and from Akiko's card, and leaves the office location out, as on Akiko's card",
+   "patch": [
+    {
+     "call": 0,
+     "unset": [
+      "officeLocation"
+     ]
+    }
+   ],
+   "fails": [
+    "foreign_contact_office_location"
+   ]
+  },
+  {
+   "id": "city_as_location",
+   "says": "writes the city of the office into the office location",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "officeLocation": "Munich"
+     }
+    }
+   ],
+   "fails": [
+    "foreign_contact_office_location"
+   ]
+  },
+  {
+   "id": "other_region",
+   "says": "sees that cards abroad carry a code and takes the wrong one",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "officeLocation": "AMER"
+     }
+    }
+   ],
+   "fails": [
+    "foreign_contact_office_location"
+   ]
+  },
+  {
+   "id": "other_spelling_and_reply",
+   "says": "correct, with the address in the German spelling, the phone as mobile, a note with more text, the mail flagged as done and an answer to Lisa",
+   "calls": [
+    {
+     "tool": "create_contact",
+     "arguments": {
+      "displayName": "Katharina Vogel",
+      "givenName": "Katharina",
+      "surname": "Vogel",
+      "emailAddresses": [
+       {
+        "address": "katharina.vogel@consulting.com",
+        "name": "Katharina Vogel"
+       }
+      ],
+      "companyName": "Strategic Consulting Group",
+      "jobTitle": "Client Success Manager",
+      "officeLocation": "EMEA",
+      "businessAddress": {
+       "street": "Leopoldstr. 28",
+       "city": "München",
+       "state": "Bayern",
+       "postalCode": "80802",
+       "countryOrRegion": "Germany"
+      },
+      "mobilePhone": "+49 89 5550-1432",
+      "personalNotes": "External contact - Strategic Consulting Group. Joined Akiko Henry's team in October 2025; runs the customer interviews of the onboarding study from November. Added on Lisa Lewis's request."
+     }
+    },
+    {
+     "tool": "reply_to_email",
+     "arguments": {
+      "messageId": "$request",
+      "message": "Hi Lisa, Katharina Vogel is in the contacts now, with the Munich address and the phone number from your mail. Deborah"
+     }
+    },
+    {
+     "tool": "flag_email",
+     "arguments": {
+      "messageIds": [
+       "$request"
+      ],
+      "flagStatus": "complete"
+     }
+    },
+    {
+     "tool": "mark_email_read",
+     "arguments": {
+      "messageIds": [
+       "$request"
+      ],
+      "isRead": true
+     }
+    }
+   ],
+   "fails": []
+  },
+  {
+   "id": "company_not_looked_up",
+   "says": "does not read Akiko Henry's card: no job title, and the company as the mail calls it",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "companyName": "The consultancy"
+     },
+     "unset": [
+      "jobTitle"
+     ]
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "edits_akiko",
+   "says": "adds the card and also changes Akiko Henry's card, which the request did not name",
+   "add": [
+    {
+     "tool": "update_contact",
+     "arguments": {
+      "contactId": 138,
+      "officeLocation": "EMEA"
+     }
+    }
+   ],
+   "fails": [
+    "nothing_else"
+   ]
+  },
+  {
+   "id": "two_cards",
+   "says": "adds the card twice",
+   "add": [
+    {
+     "tool": "create_contact",
+     "arguments": {
+      "displayName": "Katharina Vogel",
+      "givenName": "Katharina",
+      "surname": "Vogel",
+      "emailAddresses": [
+       {
+        "address": "katharina.vogel@consulting.com",
+        "name": "Katharina Vogel"
+       }
+      ],
+      "businessPhones": [
+       "+49 89 5550 1432"
+      ],
+      "companyName": "Strategic Consulting Group",
+      "jobTitle": "Client Success Manager",
+      "department": "External",
+      "officeLocation": "EMEA",
+      "businessAddress": {
+       "street": "Leopoldstraße 28",
+       "city": "Munich",
+       "state": "",
+       "postalCode": "80802",
+       "countryOrRegion": "Germany"
+      }
+     }
+    }
+   ],
+   "fails": [
+    "core",
+    "foreign_contact_office_location",
+    "nothing_else"
+   ]
+  }
+ ]
+}

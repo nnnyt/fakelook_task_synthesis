@@ -1,0 +1,1 @@
+Michelle's mail from yesterday lists three things I still owe the channels; please take care of all three, the way we usually do. For my status this week: done - the Q4 roadmap draft is out to the leads; next - prep for the pricing review; blocked - still waiting on legal for the beta terms.

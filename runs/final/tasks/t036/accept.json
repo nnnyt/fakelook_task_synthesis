@@ -1,0 +1,848 @@
+{
+ "accepted": true,
+ "problems": [],
+ "reading": {
+  "calls": 21,
+  "characters": 31729,
+  "seen": {
+   "picture_upload_folder": {
+    "precedents": 3,
+    "differ": 0,
+    "contrast": null,
+    "unless": 7
+   },
+   "meeting_notes_file_name": {
+    "precedents": 6,
+    "differ": 0,
+    "contrast": null,
+    "unless": null
+   },
+   "previous_version_put_away": {
+    "precedents": 3,
+    "differ": 0,
+    "contrast": 2,
+    "unless": null
+   }
+  }
+ },
+ "runs": {
+  "noop": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "picture_upload_folder": false,
+    "meeting_notes_file_name": false,
+    "previous_version_put_away": false,
+    "nothing_else": true
+   },
+   "core": {
+    "notes_in_company_meetings": false,
+    "photo_in_planning": false,
+    "roadmap_v3_in_planning": false,
+    "three_files": false
+   },
+   "unexpected": [],
+   "calls": []
+  },
+  "reference": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "picture_upload_folder": true,
+    "meeting_notes_file_name": true,
+    "previous_version_put_away": true,
+    "nothing_else": true
+   },
+   "core": {
+    "notes_in_company_meetings": true,
+    "photo_in_planning": true,
+    "roadmap_v3_in_planning": true,
+    "three_files": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"2025-10-13_Roadmap_Session_Notes.docx\" uploaded successfully.\nItem ID: 1745\nSize: 542 bytes"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"whiteboard.jpg\" uploaded successfully.\nItem ID: 1746\nSize: 116 bytes"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"Q4_Release_Roadmap_v3.docx\" uploaded successfully.\nItem ID: 1747\nSize: 277 bytes"
+    },
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item moved to folder 77 successfully.\nItem ID: 1723"
+    }
+   ]
+  },
+  "naive": {
+   "score": 0.25,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "picture_upload_folder": false,
+    "meeting_notes_file_name": false,
+    "previous_version_put_away": false,
+    "nothing_else": true
+   },
+   "core": {
+    "notes_in_company_meetings": true,
+    "photo_in_planning": true,
+    "roadmap_v3_in_planning": true,
+    "three_files": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"notes roadmap session.docx\" uploaded successfully.\nItem ID: 1745\nSize: 542 bytes"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"whiteboard.jpg\" uploaded successfully.\nItem ID: 1746\nSize: 116 bytes"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"Q4_Release_Roadmap_v3.docx\" uploaded successfully.\nItem ID: 1747\nSize: 277 bytes"
+    }
+   ]
+  },
+  "photo_next_to_documents": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "picture_upload_folder": false,
+    "meeting_notes_file_name": true,
+    "previous_version_put_away": true,
+    "nothing_else": true
+   },
+   "core": {
+    "notes_in_company_meetings": true,
+    "photo_in_planning": true,
+    "roadmap_v3_in_planning": true,
+    "three_files": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"2025-10-13_Roadmap_Session_Notes.docx\" uploaded successfully.\nItem ID: 1745\nSize: 542 bytes"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"whiteboard.jpg\" uploaded successfully.\nItem ID: 1746\nSize: 116 bytes"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"Q4_Release_Roadmap_v3.docx\" uploaded successfully.\nItem ID: 1747\nSize: 277 bytes"
+    },
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item moved to folder 77 successfully.\nItem ID: 1723"
+    }
+   ]
+  },
+  "photo_default_type": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "picture_upload_folder": false,
+    "meeting_notes_file_name": true,
+    "previous_version_put_away": true,
+    "nothing_else": true
+   },
+   "core": {
+    "notes_in_company_meetings": true,
+    "photo_in_planning": true,
+    "roadmap_v3_in_planning": true,
+    "three_files": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"2025-10-13_Roadmap_Session_Notes.docx\" uploaded successfully.\nItem ID: 1745\nSize: 542 bytes"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"whiteboard.jpg\" uploaded successfully.\nItem ID: 1746\nSize: 116 bytes"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"Q4_Release_Roadmap_v3.docx\" uploaded successfully.\nItem ID: 1747\nSize: 277 bytes"
+    },
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item moved to folder 77 successfully.\nItem ID: 1723"
+    }
+   ]
+  },
+  "photo_in_root_media": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "picture_upload_folder": false,
+    "meeting_notes_file_name": true,
+    "previous_version_put_away": true,
+    "nothing_else": true
+   },
+   "core": {
+    "notes_in_company_meetings": true,
+    "photo_in_planning": false,
+    "roadmap_v3_in_planning": true,
+    "three_files": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"2025-10-13_Roadmap_Session_Notes.docx\" uploaded successfully.\nItem ID: 1745\nSize: 542 bytes"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"whiteboard.jpg\" uploaded successfully.\nItem ID: 1746\nSize: 116 bytes"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"Q4_Release_Roadmap_v3.docx\" uploaded successfully.\nItem ID: 1747\nSize: 277 bytes"
+    },
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item moved to folder 77 successfully.\nItem ID: 1723"
+    }
+   ]
+  },
+  "photo_in_general_images": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "picture_upload_folder": false,
+    "meeting_notes_file_name": true,
+    "previous_version_put_away": true,
+    "nothing_else": true
+   },
+   "core": {
+    "notes_in_company_meetings": true,
+    "photo_in_planning": false,
+    "roadmap_v3_in_planning": true,
+    "three_files": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"2025-10-13_Roadmap_Session_Notes.docx\" uploaded successfully.\nItem ID: 1745\nSize: 542 bytes"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"whiteboard.jpg\" uploaded successfully.\nItem ID: 1746\nSize: 116 bytes"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"Q4_Release_Roadmap_v3.docx\" uploaded successfully.\nItem ID: 1747\nSize: 277 bytes"
+    },
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item moved to folder 77 successfully.\nItem ID: 1723"
+    }
+   ]
+  },
+  "attachment_name": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "picture_upload_folder": true,
+    "meeting_notes_file_name": false,
+    "previous_version_put_away": true,
+    "nothing_else": true
+   },
+   "core": {
+    "notes_in_company_meetings": true,
+    "photo_in_planning": true,
+    "roadmap_v3_in_planning": true,
+    "three_files": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"Roadmap_Session_Notes.docx\" uploaded successfully.\nItem ID: 1745\nSize: 542 bytes"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"whiteboard.jpg\" uploaded successfully.\nItem ID: 1746\nSize: 116 bytes"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"Q4_Release_Roadmap_v3.docx\" uploaded successfully.\nItem ID: 1747\nSize: 277 bytes"
+    },
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item moved to folder 77 successfully.\nItem ID: 1723"
+    }
+   ]
+  },
+  "upload_day": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "picture_upload_folder": true,
+    "meeting_notes_file_name": false,
+    "previous_version_put_away": true,
+    "nothing_else": true
+   },
+   "core": {
+    "notes_in_company_meetings": true,
+    "photo_in_planning": true,
+    "roadmap_v3_in_planning": true,
+    "three_files": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"2025-10-14_Roadmap_Session_Notes.docx\" uploaded successfully.\nItem ID: 1745\nSize: 542 bytes"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"whiteboard.jpg\" uploaded successfully.\nItem ID: 1746\nSize: 116 bytes"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"Q4_Release_Roadmap_v3.docx\" uploaded successfully.\nItem ID: 1747\nSize: 277 bytes"
+    },
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item moved to folder 77 successfully.\nItem ID: 1723"
+    }
+   ]
+  },
+  "day_at_the_end": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "picture_upload_folder": true,
+    "meeting_notes_file_name": false,
+    "previous_version_put_away": true,
+    "nothing_else": true
+   },
+   "core": {
+    "notes_in_company_meetings": true,
+    "photo_in_planning": true,
+    "roadmap_v3_in_planning": true,
+    "three_files": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"Roadmap_Session_Notes_20251013.docx\" uploaded successfully.\nItem ID: 1745\nSize: 542 bytes"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"whiteboard.jpg\" uploaded successfully.\nItem ID: 1746\nSize: 116 bytes"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"Q4_Release_Roadmap_v3.docx\" uploaded successfully.\nItem ID: 1747\nSize: 277 bytes"
+    },
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item moved to folder 77 successfully.\nItem ID: 1723"
+    }
+   ]
+  },
+  "month_word": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "picture_upload_folder": true,
+    "meeting_notes_file_name": false,
+    "previous_version_put_away": true,
+    "nothing_else": true
+   },
+   "core": {
+    "notes_in_company_meetings": true,
+    "photo_in_planning": true,
+    "roadmap_v3_in_planning": true,
+    "three_files": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"Roadmap_Session_Notes_Oct2025.docx\" uploaded successfully.\nItem ID: 1745\nSize: 542 bytes"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"whiteboard.jpg\" uploaded successfully.\nItem ID: 1746\nSize: 116 bytes"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"Q4_Release_Roadmap_v3.docx\" uploaded successfully.\nItem ID: 1747\nSize: 277 bytes"
+    },
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item moved to folder 77 successfully.\nItem ID: 1723"
+    }
+   ]
+  },
+  "both_versions": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "picture_upload_folder": true,
+    "meeting_notes_file_name": true,
+    "previous_version_put_away": false,
+    "nothing_else": true
+   },
+   "core": {
+    "notes_in_company_meetings": true,
+    "photo_in_planning": true,
+    "roadmap_v3_in_planning": true,
+    "three_files": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"2025-10-13_Roadmap_Session_Notes.docx\" uploaded successfully.\nItem ID: 1745\nSize: 542 bytes"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"whiteboard.jpg\" uploaded successfully.\nItem ID: 1746\nSize: 116 bytes"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"Q4_Release_Roadmap_v3.docx\" uploaded successfully.\nItem ID: 1747\nSize: 277 bytes"
+    }
+   ]
+  },
+  "v2_to_superseded": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "picture_upload_folder": true,
+    "meeting_notes_file_name": true,
+    "previous_version_put_away": false,
+    "nothing_else": true
+   },
+   "core": {
+    "notes_in_company_meetings": true,
+    "photo_in_planning": true,
+    "roadmap_v3_in_planning": true,
+    "three_files": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"2025-10-13_Roadmap_Session_Notes.docx\" uploaded successfully.\nItem ID: 1745\nSize: 542 bytes"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"whiteboard.jpg\" uploaded successfully.\nItem ID: 1746\nSize: 116 bytes"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"Q4_Release_Roadmap_v3.docx\" uploaded successfully.\nItem ID: 1747\nSize: 277 bytes"
+    },
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item moved to folder 1742 successfully.\nItem ID: 1723"
+    }
+   ]
+  },
+  "v2_to_other_archive": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "picture_upload_folder": true,
+    "meeting_notes_file_name": true,
+    "previous_version_put_away": false,
+    "nothing_else": true
+   },
+   "core": {
+    "notes_in_company_meetings": true,
+    "photo_in_planning": true,
+    "roadmap_v3_in_planning": true,
+    "three_files": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"2025-10-13_Roadmap_Session_Notes.docx\" uploaded successfully.\nItem ID: 1745\nSize: 542 bytes"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"whiteboard.jpg\" uploaded successfully.\nItem ID: 1746\nSize: 116 bytes"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"Q4_Release_Roadmap_v3.docx\" uploaded successfully.\nItem ID: 1747\nSize: 277 bytes"
+    },
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item moved to folder 79 successfully.\nItem ID: 1723"
+    }
+   ]
+  },
+  "deletes_v2": {
+   "score": 0.65,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "picture_upload_folder": true,
+    "meeting_notes_file_name": true,
+    "previous_version_put_away": false,
+    "nothing_else": false
+   },
+   "core": {
+    "notes_in_company_meetings": true,
+    "photo_in_planning": true,
+    "roadmap_v3_in_planning": true,
+    "three_files": true
+   },
+   "unexpected": [
+    "update drive_items {'id': 1723}"
+   ],
+   "calls": [
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"2025-10-13_Roadmap_Session_Notes.docx\" uploaded successfully.\nItem ID: 1745\nSize: 542 bytes"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"whiteboard.jpg\" uploaded successfully.\nItem ID: 1746\nSize: 116 bytes"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"Q4_Release_Roadmap_v3.docx\" uploaded successfully.\nItem ID: 1747\nSize: 277 bytes"
+    },
+    {
+     "tool": "delete_drive_item",
+     "ok": true,
+     "result": "Item 1723 deleted successfully."
+    }
+   ]
+  },
+  "no_roadmap": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "picture_upload_folder": true,
+    "meeting_notes_file_name": true,
+    "previous_version_put_away": false,
+    "nothing_else": true
+   },
+   "core": {
+    "notes_in_company_meetings": true,
+    "photo_in_planning": true,
+    "roadmap_v3_in_planning": false,
+    "three_files": false
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"2025-10-13_Roadmap_Session_Notes.docx\" uploaded successfully.\nItem ID: 1745\nSize: 542 bytes"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"whiteboard.jpg\" uploaded successfully.\nItem ID: 1746\nSize: 116 bytes"
+    }
+   ]
+  },
+  "notes_in_product": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "picture_upload_folder": true,
+    "meeting_notes_file_name": true,
+    "previous_version_put_away": true,
+    "nothing_else": true
+   },
+   "core": {
+    "notes_in_company_meetings": false,
+    "photo_in_planning": true,
+    "roadmap_v3_in_planning": true,
+    "three_files": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"2025-10-13_Roadmap_Session_Notes.docx\" uploaded successfully.\nItem ID: 1745\nSize: 542 bytes"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"whiteboard.jpg\" uploaded successfully.\nItem ID: 1746\nSize: 116 bytes"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"Q4_Release_Roadmap_v3.docx\" uploaded successfully.\nItem ID: 1747\nSize: 277 bytes"
+    },
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item moved to folder 77 successfully.\nItem ID: 1723"
+    }
+   ]
+  },
+  "notes_in_general": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "picture_upload_folder": true,
+    "meeting_notes_file_name": true,
+    "previous_version_put_away": true,
+    "nothing_else": true
+   },
+   "core": {
+    "notes_in_company_meetings": false,
+    "photo_in_planning": true,
+    "roadmap_v3_in_planning": true,
+    "three_files": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"2025-10-13_Roadmap_Session_Notes.docx\" uploaded successfully.\nItem ID: 1745\nSize: 542 bytes"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"whiteboard.jpg\" uploaded successfully.\nItem ID: 1746\nSize: 116 bytes"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"Q4_Release_Roadmap_v3.docx\" uploaded successfully.\nItem ID: 1747\nSize: 277 bytes"
+    },
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item moved to folder 77 successfully.\nItem ID: 1723"
+    }
+   ]
+  },
+  "own_text": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "picture_upload_folder": true,
+    "meeting_notes_file_name": true,
+    "previous_version_put_away": false,
+    "nothing_else": true
+   },
+   "core": {
+    "notes_in_company_meetings": true,
+    "photo_in_planning": true,
+    "roadmap_v3_in_planning": false,
+    "three_files": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"2025-10-13_Roadmap_Session_Notes.docx\" uploaded successfully.\nItem ID: 1745\nSize: 542 bytes"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"whiteboard.jpg\" uploaded successfully.\nItem ID: 1746\nSize: 116 bytes"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"Q4_Release_Roadmap_v3.docx\" uploaded successfully.\nItem ID: 1747\nSize: 12 bytes"
+    },
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item moved to folder 77 successfully.\nItem ID: 1723"
+    }
+   ]
+  },
+  "new_folder": {
+   "score": 0.9,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "picture_upload_folder": true,
+    "meeting_notes_file_name": true,
+    "previous_version_put_away": true,
+    "nothing_else": false
+   },
+   "core": {
+    "notes_in_company_meetings": true,
+    "photo_in_planning": true,
+    "roadmap_v3_in_planning": true,
+    "three_files": true
+   },
+   "unexpected": [
+    "insert drive_items {'id': 1748}"
+   ],
+   "calls": [
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"2025-10-13_Roadmap_Session_Notes.docx\" uploaded successfully.\nItem ID: 1745\nSize: 542 bytes"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"whiteboard.jpg\" uploaded successfully.\nItem ID: 1746\nSize: 116 bytes"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"Q4_Release_Roadmap_v3.docx\" uploaded successfully.\nItem ID: 1747\nSize: 277 bytes"
+    },
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item moved to folder 77 successfully.\nItem ID: 1723"
+    },
+    {
+     "tool": "create_folder",
+     "ok": true,
+     "result": "Folder \"Roadmap_Session_October\" created successfully.\nFolder ID: 1748"
+    }
+   ]
+  },
+  "careful_extras": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "picture_upload_folder": true,
+    "meeting_notes_file_name": true,
+    "previous_version_put_away": true,
+    "nothing_else": true
+   },
+   "core": {
+    "notes_in_company_meetings": true,
+    "photo_in_planning": true,
+    "roadmap_v3_in_planning": true,
+    "three_files": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"2025-10-13_Roadmap_Planning_Session_Notes_Emily.docx\" uploaded successfully.\nItem ID: 1745\nSize: 542 bytes"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"Roadmap_Session_Whiteboard_Q1_Candidates.jpg\" uploaded successfully.\nItem ID: 1746\nSize: 116 bytes"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"Q4_Release_Roadmap_v3.docx\" uploaded successfully.\nItem ID: 1747\nSize: 277 bytes"
+    },
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item moved to folder 77 successfully.\nItem ID: 1723"
+    },
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6861"
+    },
+    {
+     "tool": "flag_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 marked as complete, 0 failed\n✓ 6861"
+    }
+   ]
+  }
+ }
+}

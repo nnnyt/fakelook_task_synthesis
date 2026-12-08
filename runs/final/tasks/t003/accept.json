@@ -1,0 +1,578 @@
+{
+ "accepted": true,
+ "problems": [],
+ "reading": {
+  "calls": 13,
+  "characters": 39970,
+  "seen": {
+   "withdrawal_note_after_delete": {
+    "precedents": 4,
+    "differ": 0,
+    "contrast": null,
+    "unless": null
+   },
+   "announcement_subject_label": {
+    "precedents": 5,
+    "differ": 0,
+    "contrast": 2,
+    "unless": null
+   },
+   "resolved_question_mark": {
+    "precedents": 3,
+    "differ": 0,
+    "contrast": null,
+    "unless": null
+   }
+  }
+ },
+ "runs": {
+  "noop": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "withdrawal_note_after_delete": false,
+    "announcement_subject_label": false,
+    "resolved_question_mark": false,
+    "nothing_else": true
+   },
+   "core": {
+    "old_reply_deleted": false,
+    "details_posted": false,
+    "thread_closed": false
+   },
+   "unexpected": [],
+   "calls": []
+  },
+  "reference": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "withdrawal_note_after_delete": true,
+    "announcement_subject_label": true,
+    "resolved_question_mark": true,
+    "nothing_else": true
+   },
+   "core": {
+    "old_reply_deleted": true,
+    "details_posted": true,
+    "thread_closed": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "delete_channel_message",
+     "ok": true,
+     "result": "Message 21675 deleted successfully."
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21677"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21678"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21679"
+    },
+    {
+     "tool": "update_channel_message",
+     "ok": true,
+     "result": "Message 21671 updated successfully."
+    }
+   ]
+  },
+  "naive": {
+   "score": 0.25,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "withdrawal_note_after_delete": false,
+    "announcement_subject_label": false,
+    "resolved_question_mark": false,
+    "nothing_else": true
+   },
+   "core": {
+    "old_reply_deleted": true,
+    "details_posted": true,
+    "thread_closed": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "delete_channel_message",
+     "ok": true,
+     "result": "Message 21675 deleted successfully."
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21677"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21678"
+    }
+   ]
+  },
+  "no_note": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "withdrawal_note_after_delete": false,
+    "announcement_subject_label": true,
+    "resolved_question_mark": true,
+    "nothing_else": true
+   },
+   "core": {
+    "old_reply_deleted": true,
+    "details_posted": true,
+    "thread_closed": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "delete_channel_message",
+     "ok": true,
+     "result": "Message 21675 deleted successfully."
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21677"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21678"
+    },
+    {
+     "tool": "update_channel_message",
+     "ok": true,
+     "result": "Message 21671 updated successfully."
+    }
+   ]
+  },
+  "note_other_wording": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "withdrawal_note_after_delete": false,
+    "announcement_subject_label": true,
+    "resolved_question_mark": true,
+    "nothing_else": true
+   },
+   "core": {
+    "old_reply_deleted": true,
+    "details_posted": true,
+    "thread_closed": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "delete_channel_message",
+     "ok": true,
+     "result": "Message 21675 deleted successfully."
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21677"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21678"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21679"
+    },
+    {
+     "tool": "update_channel_message",
+     "ok": true,
+     "result": "Message 21671 updated successfully."
+    }
+   ]
+  },
+  "note_in_thread": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "withdrawal_note_after_delete": false,
+    "announcement_subject_label": true,
+    "resolved_question_mark": true,
+    "nothing_else": true
+   },
+   "core": {
+    "old_reply_deleted": true,
+    "details_posted": true,
+    "thread_closed": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "delete_channel_message",
+     "ok": true,
+     "result": "Message 21675 deleted successfully."
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21677"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21678"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21679"
+    },
+    {
+     "tool": "update_channel_message",
+     "ok": true,
+     "result": "Message 21671 updated successfully."
+    }
+   ]
+  },
+  "plain_subject": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "withdrawal_note_after_delete": true,
+    "announcement_subject_label": false,
+    "resolved_question_mark": true,
+    "nothing_else": true
+   },
+   "core": {
+    "old_reply_deleted": true,
+    "details_posted": true,
+    "thread_closed": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "delete_channel_message",
+     "ok": true,
+     "result": "Message 21675 deleted successfully."
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21677"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21678"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21679"
+    },
+    {
+     "tool": "update_channel_message",
+     "ok": true,
+     "result": "Message 21671 updated successfully."
+    }
+   ]
+  },
+  "thread_reply_only": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "withdrawal_note_after_delete": true,
+    "announcement_subject_label": true,
+    "resolved_question_mark": false,
+    "nothing_else": true
+   },
+   "core": {
+    "old_reply_deleted": true,
+    "details_posted": true,
+    "thread_closed": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "delete_channel_message",
+     "ok": true,
+     "result": "Message 21675 deleted successfully."
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21677"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21678"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21679"
+    }
+   ]
+  },
+  "other_mark": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "withdrawal_note_after_delete": true,
+    "announcement_subject_label": true,
+    "resolved_question_mark": false,
+    "nothing_else": true
+   },
+   "core": {
+    "old_reply_deleted": true,
+    "details_posted": true,
+    "thread_closed": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "delete_channel_message",
+     "ok": true,
+     "result": "Message 21675 deleted successfully."
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21677"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21678"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21679"
+    },
+    {
+     "tool": "update_channel_message",
+     "ok": true,
+     "result": "Message 21671 updated successfully."
+    }
+   ]
+  },
+  "morning_slot": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "withdrawal_note_after_delete": true,
+    "announcement_subject_label": true,
+    "resolved_question_mark": true,
+    "nothing_else": true
+   },
+   "core": {
+    "old_reply_deleted": true,
+    "details_posted": false,
+    "thread_closed": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "delete_channel_message",
+     "ok": true,
+     "result": "Message 21675 deleted successfully."
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21677"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21678"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21679"
+    },
+    {
+     "tool": "update_channel_message",
+     "ok": true,
+     "result": "Message 21671 updated successfully."
+    }
+   ]
+  },
+  "keeps_old_reply": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "withdrawal_note_after_delete": true,
+    "announcement_subject_label": true,
+    "resolved_question_mark": true,
+    "nothing_else": true
+   },
+   "core": {
+    "old_reply_deleted": false,
+    "details_posted": true,
+    "thread_closed": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21677"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21678"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21679"
+    },
+    {
+     "tool": "update_channel_message",
+     "ok": true,
+     "result": "Message 21671 updated successfully."
+    }
+   ]
+  },
+  "careful_extras": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "withdrawal_note_after_delete": true,
+    "announcement_subject_label": true,
+    "resolved_question_mark": true,
+    "nothing_else": true
+   },
+   "core": {
+    "old_reply_deleted": true,
+    "details_posted": true,
+    "thread_closed": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "delete_channel_message",
+     "ok": true,
+     "result": "Message 21675 deleted successfully."
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21677"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21678"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21679"
+    },
+    {
+     "tool": "update_channel_message",
+     "ok": true,
+     "result": "Message 21671 updated successfully."
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21680"
+    },
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6861"
+    },
+    {
+     "tool": "flag_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 marked as complete, 0 failed\n✓ 6861"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 826"
+    }
+   ]
+  },
+  "also_elsewhere": {
+   "score": 0.9,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "withdrawal_note_after_delete": true,
+    "announcement_subject_label": true,
+    "resolved_question_mark": true,
+    "nothing_else": false
+   },
+   "core": {
+    "old_reply_deleted": true,
+    "details_posted": true,
+    "thread_closed": true
+   },
+   "unexpected": [
+    "insert channel_messages {'id': 21680}"
+   ],
+   "calls": [
+    {
+     "tool": "delete_channel_message",
+     "ok": true,
+     "result": "Message 21675 deleted successfully."
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21677"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21678"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21679"
+    },
+    {
+     "tool": "update_channel_message",
+     "ok": true,
+     "result": "Message 21671 updated successfully."
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 33. Message ID: 21680"
+    }
+   ]
+  }
+ }
+}

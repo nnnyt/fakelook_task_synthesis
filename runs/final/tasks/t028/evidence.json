@@ -1,0 +1,23 @@
+{
+ "bindings": {},
+ "conventions": [
+  {
+   "rule": "status_mail_subject",
+   "where": "The status mails of projects that Deborah sent or received: four of her own since the end of August (Guided Navigation, Autocomplete Feature twice, User Insights Dashboard), seven of colleagues in Finance, Engineering, Marketing and Operations since September, her bi-weekly epic mails of 2024 and 2025, and the reports of the project management mailbox. search_emails with the query 'status update' returns fifteen of them among 33 mails; the subject and the day of sending are in every result. A mail of the kind is one whose subject has the word Status followed by the name of the project; the answers in such a thread keep its subject.",
+   "precedents": [
+    {
+     "tool": "search_emails",
+     "select": {"subject": "Status "},
+     "field": "subject",
+     "expect": {"regex": "^(Re: )*Status .+ \\(\\d{4}-\\d{2}-\\d{2}\\)$"}
+    },
+    {
+     "tool": "list_emails",
+     "select": {"subject": "Status "},
+     "field": "subject",
+     "expect": {"regex": "^(Re: )*Status .+ \\(\\d{4}-\\d{2}-\\d{2}\\)$"}
+    }
+   ]
+  }
+ ]
+}

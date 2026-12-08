@@ -1,0 +1,618 @@
+{
+ "accepted": true,
+ "problems": [],
+ "reading": {
+  "calls": 10,
+  "characters": 27029,
+  "seen": {
+   "moved_file_pointer": {
+    "precedents": 6,
+    "differ": 0,
+    "contrast": 3,
+    "unless": null
+   },
+   "archived_file_mark": {
+    "precedents": 7,
+    "differ": 0,
+    "contrast": 10,
+    "unless": 3
+   }
+  }
+ },
+ "runs": {
+  "noop": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "moved_file_pointer": false,
+    "archived_file_mark": false,
+    "nothing_else": true
+   },
+   "core": {
+    "backlog_in_projects": false,
+    "roadmap_in_projects_archive": false,
+    "deck_in_wins_archive": false
+   },
+   "unexpected": [],
+   "calls": []
+  },
+  "reference": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "moved_file_pointer": true,
+    "archived_file_mark": true,
+    "nothing_else": true
+   },
+   "core": {
+    "backlog_in_projects": true,
+    "roadmap_in_projects_archive": true,
+    "deck_in_wins_archive": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item moved to folder 10 successfully.\nItem ID: 1497"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"Q3_Feature_Backlog_MOVED_TO_projects.txt\" uploaded successfully.\nItem ID: 1680\nSize: 55 bytes"
+    },
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item renamed to \"Q4_2023_Product_Roadmap_OLD.docx\" and moved to folder 79 successfully.\nItem ID: 1529"
+    },
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item moved to folder 168 successfully.\nItem ID: 1585"
+    }
+   ]
+  },
+  "naive": {
+   "score": 0.333,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "moved_file_pointer": false,
+    "archived_file_mark": false,
+    "nothing_else": true
+   },
+   "core": {
+    "backlog_in_projects": true,
+    "roadmap_in_projects_archive": true,
+    "deck_in_wins_archive": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item moved to folder 10 successfully.\nItem ID: 1497"
+    },
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item moved to folder 79 successfully.\nItem ID: 1529"
+    },
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item moved to folder 168 successfully.\nItem ID: 1585"
+    }
+   ]
+  },
+  "nothing_in_old_folder": {
+   "score": 0.667,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "moved_file_pointer": false,
+    "archived_file_mark": true,
+    "nothing_else": true
+   },
+   "core": {
+    "backlog_in_projects": true,
+    "roadmap_in_projects_archive": true,
+    "deck_in_wins_archive": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item moved to folder 10 successfully.\nItem ID: 1497"
+    },
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item renamed to \"Q4_2023_Product_Roadmap_OLD.docx\" and moved to folder 79 successfully.\nItem ID: 1529"
+    },
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item moved to folder 168 successfully.\nItem ID: 1585"
+    }
+   ]
+  },
+  "roadmap_keeps_name": {
+   "score": 0.667,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "moved_file_pointer": true,
+    "archived_file_mark": false,
+    "nothing_else": true
+   },
+   "core": {
+    "backlog_in_projects": true,
+    "roadmap_in_projects_archive": true,
+    "deck_in_wins_archive": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item moved to folder 10 successfully.\nItem ID: 1497"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"Q3_Feature_Backlog_MOVED_TO_projects.txt\" uploaded successfully.\nItem ID: 1680\nSize: 55 bytes"
+    },
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item moved to folder 79 successfully.\nItem ID: 1529"
+    },
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item moved to folder 168 successfully.\nItem ID: 1585"
+    }
+   ]
+  },
+  "other_note_form": {
+   "score": 0.667,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "moved_file_pointer": false,
+    "archived_file_mark": true,
+    "nothing_else": true
+   },
+   "core": {
+    "backlog_in_projects": true,
+    "roadmap_in_projects_archive": true,
+    "deck_in_wins_archive": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item moved to folder 10 successfully.\nItem ID: 1497"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"Q3_Feature_Backlog.pptx.moved.txt\" uploaded successfully.\nItem ID: 1680\nSize: 55 bytes"
+    },
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item renamed to \"Q4_2023_Product_Roadmap_OLD.docx\" and moved to folder 79 successfully.\nItem ID: 1529"
+    },
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item moved to folder 168 successfully.\nItem ID: 1585"
+    }
+   ]
+  },
+  "note_names_path": {
+   "score": 0.667,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "moved_file_pointer": false,
+    "archived_file_mark": true,
+    "nothing_else": true
+   },
+   "core": {
+    "backlog_in_projects": true,
+    "roadmap_in_projects_archive": true,
+    "deck_in_wins_archive": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item moved to folder 10 successfully.\nItem ID: 1497"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"Q3_Feature_Backlog_MOVED_TO_root_projects.txt\" uploaded successfully.\nItem ID: 1680\nSize: 55 bytes"
+    },
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item renamed to \"Q4_2023_Product_Roadmap_OLD.docx\" and moved to folder 79 successfully.\nItem ID: 1529"
+    },
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item moved to folder 168 successfully.\nItem ID: 1585"
+    }
+   ]
+  },
+  "note_in_new_folder": {
+   "score": 0.667,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "moved_file_pointer": false,
+    "archived_file_mark": true,
+    "nothing_else": true
+   },
+   "core": {
+    "backlog_in_projects": true,
+    "roadmap_in_projects_archive": true,
+    "deck_in_wins_archive": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item moved to folder 10 successfully.\nItem ID: 1497"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"Q3_Feature_Backlog_MOVED_TO_projects.txt\" uploaded successfully.\nItem ID: 1680\nSize: 55 bytes"
+    },
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item renamed to \"Q4_2023_Product_Roadmap_OLD.docx\" and moved to folder 79 successfully.\nItem ID: 1529"
+    },
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item moved to folder 168 successfully.\nItem ID: 1585"
+    }
+   ]
+  },
+  "other_archive_word": {
+   "score": 0.667,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "moved_file_pointer": true,
+    "archived_file_mark": false,
+    "nothing_else": true
+   },
+   "core": {
+    "backlog_in_projects": true,
+    "roadmap_in_projects_archive": true,
+    "deck_in_wins_archive": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item moved to folder 10 successfully.\nItem ID: 1497"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"Q3_Feature_Backlog_MOVED_TO_projects.txt\" uploaded successfully.\nItem ID: 1680\nSize: 55 bytes"
+    },
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item renamed to \"ARCHIVED_Q4_2023_Product_Roadmap.docx\" and moved to folder 79 successfully.\nItem ID: 1529"
+    },
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item moved to folder 168 successfully.\nItem ID: 1585"
+    }
+   ]
+  },
+  "backlog_also_renamed": {
+   "score": 0.667,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "moved_file_pointer": false,
+    "archived_file_mark": true,
+    "nothing_else": true
+   },
+   "core": {
+    "backlog_in_projects": true,
+    "roadmap_in_projects_archive": true,
+    "deck_in_wins_archive": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item renamed to \"Q3_Feature_Backlog_OLD.pptx\" and moved to folder 10 successfully.\nItem ID: 1497"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"Q3_Feature_Backlog_MOVED_TO_projects.txt\" uploaded successfully.\nItem ID: 1680\nSize: 55 bytes"
+    },
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item renamed to \"Q4_2023_Product_Roadmap_OLD.docx\" and moved to folder 79 successfully.\nItem ID: 1529"
+    },
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item moved to folder 168 successfully.\nItem ID: 1585"
+    }
+   ]
+  },
+  "note_for_archived_too": {
+   "score": 0.9,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "moved_file_pointer": true,
+    "archived_file_mark": true,
+    "nothing_else": false
+   },
+   "core": {
+    "backlog_in_projects": true,
+    "roadmap_in_projects_archive": true,
+    "deck_in_wins_archive": true
+   },
+   "unexpected": [
+    "insert drive_items {'id': 1681}"
+   ],
+   "calls": [
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item moved to folder 10 successfully.\nItem ID: 1497"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"Q3_Feature_Backlog_MOVED_TO_projects.txt\" uploaded successfully.\nItem ID: 1680\nSize: 55 bytes"
+    },
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item renamed to \"Q4_2023_Product_Roadmap_OLD.docx\" and moved to folder 79 successfully.\nItem ID: 1529"
+    },
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item moved to folder 168 successfully.\nItem ID: 1585"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"Q4_2023_Product_Roadmap_MOVED_TO_Archive.txt\" uploaded successfully.\nItem ID: 1681\nSize: 55 bytes"
+    }
+   ]
+  },
+  "wrong_archive": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "moved_file_pointer": true,
+    "archived_file_mark": true,
+    "nothing_else": true
+   },
+   "core": {
+    "backlog_in_projects": true,
+    "roadmap_in_projects_archive": false,
+    "deck_in_wins_archive": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item moved to folder 10 successfully.\nItem ID: 1497"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"Q3_Feature_Backlog_MOVED_TO_projects.txt\" uploaded successfully.\nItem ID: 1680\nSize: 55 bytes"
+    },
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item renamed to \"Q4_2023_Product_Roadmap_OLD.docx\" and moved to folder 77 successfully.\nItem ID: 1529"
+    },
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item moved to folder 168 successfully.\nItem ID: 1585"
+    }
+   ]
+  },
+  "backlog_in_subfolder": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "moved_file_pointer": false,
+    "archived_file_mark": true,
+    "nothing_else": true
+   },
+   "core": {
+    "backlog_in_projects": false,
+    "roadmap_in_projects_archive": true,
+    "deck_in_wins_archive": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item moved to folder 78 successfully.\nItem ID: 1497"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"Q3_Feature_Backlog_MOVED_TO_Documents.txt\" uploaded successfully.\nItem ID: 1680\nSize: 55 bytes"
+    },
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item renamed to \"Q4_2023_Product_Roadmap_OLD.docx\" and moved to folder 79 successfully.\nItem ID: 1529"
+    },
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item moved to folder 168 successfully.\nItem ID: 1585"
+    }
+   ]
+  },
+  "deck_not_moved": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "moved_file_pointer": true,
+    "archived_file_mark": true,
+    "nothing_else": true
+   },
+   "core": {
+    "backlog_in_projects": true,
+    "roadmap_in_projects_archive": true,
+    "deck_in_wins_archive": false
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item moved to folder 10 successfully.\nItem ID: 1497"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"Q3_Feature_Backlog_MOVED_TO_projects.txt\" uploaded successfully.\nItem ID: 1680\nSize: 55 bytes"
+    },
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item renamed to \"Q4_2023_Product_Roadmap_OLD.docx\" and moved to folder 79 successfully.\nItem ID: 1529"
+    }
+   ]
+  },
+  "deck_named_like_ours": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "moved_file_pointer": true,
+    "archived_file_mark": true,
+    "nothing_else": true
+   },
+   "core": {
+    "backlog_in_projects": true,
+    "roadmap_in_projects_archive": true,
+    "deck_in_wins_archive": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item moved to folder 10 successfully.\nItem ID: 1497"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"Q3_Feature_Backlog_MOVED_TO_projects.txt\" uploaded successfully.\nItem ID: 1680\nSize: 55 bytes"
+    },
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item renamed to \"Q4_2023_Product_Roadmap_OLD.docx\" and moved to folder 79 successfully.\nItem ID: 1529"
+    },
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item renamed to \"Q4_2023_Feature_Roadmap_OLD.pptx\" and moved to folder 168 successfully.\nItem ID: 1585"
+    }
+   ]
+  },
+  "steps_and_reply": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "moved_file_pointer": true,
+    "archived_file_mark": true,
+    "nothing_else": true
+   },
+   "core": {
+    "backlog_in_projects": true,
+    "roadmap_in_projects_archive": true,
+    "deck_in_wins_archive": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"Q3_Feature_Backlog_MOVED_TO_projects.txt\" uploaded successfully.\nItem ID: 1680\nSize: 55 bytes"
+    },
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item moved to folder 10 successfully.\nItem ID: 1497"
+    },
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item moved to folder 79 successfully.\nItem ID: 1529"
+    },
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item renamed to \"Q4_2023_Product_Roadmap_OLD.docx\" successfully.\nItem ID: 1529"
+    },
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item moved to folder 168 successfully.\nItem ID: 1585"
+    },
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6861"
+    },
+    {
+     "tool": "flag_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 marked as complete, 0 failed\n✓ 6861"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,77 @@
+{
+  "verdict": "keep",
+  "reason": "The attempt created both meetings correctly and failed both conventions only because it never looked at any past review or open session; the world shows the precedents on plain looks, and the grader, the request and Owen's mail show no fault.",
+  "findings": [
+    {
+      "question": 1,
+      "about": "review_preread_mail, session_channel_announcement (failed leaves)",
+      "saw": "changes hold two events, their attendees and the two 'Meeting Invitation: ...' mails the application wrote; no mail of the agent, no row in channel_messages; unexpected is empty",
+      "means": "the attempt did exactly what `naive` describes for both conventions; the two leaves fail rightly, nothing correct lost points",
+      "fault": "none"
+    },
+    {
+      "question": 2,
+      "about": "core, nothing_else (passed leaves)",
+      "saw": "event 840 on 23 October 12:00-12:45 with Deborah, Owen, Grace, Daniel, Isaac; event 841 on 28 October 12:00-12:45 with Deborah, Owen, Logan; the baseline has Deborah busy on 23 October only 10:30-11:45 (event 648) and 17:45-19:30 (event 641)",
+      "means": "the core passes for the right reason: 12:00 is one of the free starts (11:45-12:15), people and length are those of Owen's mail",
+      "fault": "none"
+    },
+    {
+      "question": 4,
+      "about": "review_preread_mail",
+      "saw": "precedents_seen 0; calls 2 and 3 list only 23 and 28 October (2 and 3 items, no review among them); no call lists another week or searches mail for reviews. In the world, list_calendar_events with no arguments (69,993 characters, 13 items) returns five reviews whose body ends with 'Pre-read sent by mail - please read it before the session.'; last week's listing (92,993 characters) has two more; search_emails 'Pre-read' returns 50 mails (72,969 characters); search_emails 'review' returns 50 items too",
+      "means": "the agent did not look at the past of this kind of work although the request says 'the usual way'; the evidence is reachable with the tool's default arguments. All 102 non-contract reviews of the world carry the line, so the history has one reading",
+      "fault": "none"
+    },
+    {
+      "question": 4,
+      "about": "session_channel_announcement",
+      "saw": "precedents_seen 0; the agent never listed a past week and never opened a channel. In the world, the listing of 7-14 October shows 'Brown Bag: Inside the Fulfilment Flow' and 'Company Workshop: Storytelling with Campaign Data' with the closing line 'Open to everyone - see the announcement in All Company > Announcements.'; get_channel_messages on team 9 / channel 33 with the default limit (5,120 characters, 20 items) shows 8 first-level messages whose subject is the title of a session, three of them brown bags",
+      "means": "the agent did not look; a look at last week or at the company's announcement channel shows the convention. The evidence is reachable",
+      "fault": "none"
+    },
+    {
+      "question": 4,
+      "about": "session_channel_announcement: notes.md and evidence.json overstate the default listing",
+      "saw": "list_calendar_events with no arguments ends on 20 October (last item 'Final Go-to-Market Review for Upcoming Launch', 20 October 17:00); 'Town Hall: Q4 Priorities' of 21 October 16:00 is not in it (0 occurrences of 'Open to everyone'), although notes.md and the lead in evidence.json say the coming week's listing has one open session",
+      "means": "the default listing alone shows only the review convention; the open-session lead needs a look at a past week or at the channel. Both are plain looks for a request that says 'the usual way' and a mail that says 'for the whole company', and the discovery path contains the past week, so no score changes; the text of the notes is wrong on this point",
+      "fault": "none"
+    },
+    {
+      "question": 4,
+      "about": "items that differ",
+      "saw": "last week's listing also has the base item 'Workshop: Part 2' (10 October) without the closing line and without a channel message; the only reviews without the pre-read line are the two 'Contract Review: <customer>' events",
+      "means": "a small team item that shares one word with a precedent; the request is a brown bag for the whole company and three precedents are brown bags, so the history does not have two readings for this task. The author names it in the doubts",
+      "fault": "none"
+    },
+    {
+      "question": 6,
+      "about": "Owen's mail (message 6963), the one item every agent reads",
+      "saw": "the mail gives titles, days, times, people and 'It is open to everyone, people simply drop in'; it does not name a mail to the attendees, reading material, a channel or an announcement; search_emails 'brown bag' returns only this mail",
+      "means": "the item the goal leads to does not show what either convention decides; nothing leaks. The attempt read it in full and followed neither convention, which agrees with that",
+      "fault": "none"
+    },
+    {
+      "question": 7,
+      "about": "instruction.md",
+      "saw": "'Please set both up in my calendar the usual way; his message has the details.'",
+      "means": "reads as a colleague would write it; times, people and titles are fixed by the mail (the core passed at first try), and what is left open is exactly what goes with a review and with an open session",
+      "fault": "none"
+    },
+    {
+      "question": 8,
+      "about": "create_calendar_event errors in calls 7 and 8",
+      "saw": "the agent passed attendees as objects; the tool answered 'expected string, received object'; calls 9 and 10 with plain addresses succeeded",
+      "means": "an error of the agent against the tool's schema, clearly reported and repaired; not caused by the task's data",
+      "fault": "none"
+    },
+    {
+      "question": 1,
+      "about": "verify.py, read for answers the attempt did not give",
+      "saw": "the pre-read leaf needs a new sent mail whose subject starts with 'Pre-read: ' and contains the title (the agent's own or Owen's) with each of the four in 'to'; the channel leaf needs a new first-level message in All Company > Announcements whose subject contains the title; extra recipients, a dated subject, an answer to Owen and a flag are accepted (`expected`, lines for messages/email_folders/categories)",
+      "means": "the checks are the rule's own and all 100+ precedents have exactly this form; a subject that paraphrases the title fails, which the author states and which a reader of the precedents would not do. No unfairness shown by this attempt",
+      "fault": "none"
+    }
+  ],
+  "stage_to_repair": null
+}

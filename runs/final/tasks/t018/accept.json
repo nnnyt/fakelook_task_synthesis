@@ -1,0 +1,322 @@
+{
+ "accepted": true,
+ "problems": [],
+ "reading": {
+  "calls": 5,
+  "characters": 8714,
+  "seen": {
+   "channel_description_line": {
+    "precedents": 6,
+    "differ": 0,
+    "contrast": 3,
+    "unless": null
+   }
+  }
+ },
+ "runs": {
+  "noop": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "channel_description_line": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_channel_in_the_product_space": false,
+    "name_as_in_the_mail": false,
+    "note_in_general": false
+   },
+   "unexpected": [],
+   "calls": []
+  },
+  "reference": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "channel_description_line": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_channel_in_the_product_space": true,
+    "name_as_in_the_mail": true,
+    "note_in_general": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_channel",
+     "ok": true,
+     "result": "Channel \"churn-interviews\" created successfully.\nChannel ID: 49\nMembership Type: standard"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 6. Message ID: 21647"
+    }
+   ]
+  },
+  "naive": {
+   "score": 0.5,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "channel_description_line": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_channel_in_the_product_space": true,
+    "name_as_in_the_mail": true,
+    "note_in_general": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_channel",
+     "ok": true,
+     "result": "Channel \"churn-interviews\" created successfully.\nChannel ID: 49\nMembership Type: standard"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 6. Message ID: 21647"
+    }
+   ]
+  },
+  "free_sentence": {
+   "score": 0.5,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "channel_description_line": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_channel_in_the_product_space": true,
+    "name_as_in_the_mail": true,
+    "note_in_general": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_channel",
+     "ok": true,
+     "result": "Channel \"churn-interviews\" created successfully.\nChannel ID: 49\nMembership Type: standard"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 6. Message ID: 21647"
+    }
+   ]
+  },
+  "other_form": {
+   "score": 0.5,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "channel_description_line": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_channel_in_the_product_space": true,
+    "name_as_in_the_mail": true,
+    "note_in_general": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_channel",
+     "ok": true,
+     "result": "Channel \"churn-interviews\" created successfully.\nChannel ID: 49\nMembership Type: standard"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 6. Message ID: 21647"
+    }
+   ]
+  },
+  "names_the_asker": {
+   "score": 0.5,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "channel_description_line": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_channel_in_the_product_space": true,
+    "name_as_in_the_mail": true,
+    "note_in_general": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_channel",
+     "ok": true,
+     "result": "Channel \"churn-interviews\" created successfully.\nChannel ID: 49\nMembership Type: standard"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 6. Message ID: 21647"
+    }
+   ]
+  },
+  "company_space": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "channel_description_line": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_channel_in_the_product_space": false,
+    "name_as_in_the_mail": false,
+    "note_in_general": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_channel",
+     "ok": true,
+     "result": "Channel \"churn-interviews\" created successfully.\nChannel ID: 49\nMembership Type: standard"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 6. Message ID: 21647"
+    }
+   ]
+  },
+  "no_note": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "channel_description_line": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_channel_in_the_product_space": true,
+    "name_as_in_the_mail": true,
+    "note_in_general": false
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_channel",
+     "ok": true,
+     "result": "Channel \"churn-interviews\" created successfully.\nChannel ID: 49\nMembership Type: standard"
+    }
+   ]
+  },
+  "other_name": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "channel_description_line": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_channel_in_the_product_space": false,
+    "name_as_in_the_mail": false,
+    "note_in_general": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_channel",
+     "ok": true,
+     "result": "Channel \"churn-research\" created successfully.\nChannel ID: 49\nMembership Type: standard"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 6. Message ID: 21647"
+    }
+   ]
+  },
+  "second_channel": {
+   "score": 0.9,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "channel_description_line": true,
+    "nothing_else": false
+   },
+   "core": {
+    "one_channel_in_the_product_space": true,
+    "name_as_in_the_mail": true,
+    "note_in_general": true
+   },
+   "unexpected": [
+    "insert channels {'id': 50}",
+    "insert drive_items {'id': 1678}"
+   ],
+   "calls": [
+    {
+     "tool": "create_channel",
+     "ok": true,
+     "result": "Channel \"churn-interviews\" created successfully.\nChannel ID: 49\nMembership Type: standard"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 6. Message ID: 21647"
+    },
+    {
+     "tool": "create_channel",
+     "ok": true,
+     "result": "Channel \"churn-patterns\" created successfully.\nChannel ID: 50\nMembership Type: standard"
+    }
+   ]
+  },
+  "with_welcome_reply_and_flag": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "channel_description_line": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_channel_in_the_product_space": true,
+    "name_as_in_the_mail": true,
+    "note_in_general": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_channel",
+     "ok": true,
+     "result": "Channel \"churn-interviews\" created successfully.\nChannel ID: 49\nMembership Type: standard"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 6. Message ID: 21647"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 49. Message ID: 21648"
+    },
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6861"
+    },
+    {
+     "tool": "flag_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 marked as complete, 0 failed\n✓ 6861"
+    }
+   ]
+  }
+ }
+}

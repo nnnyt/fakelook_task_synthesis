@@ -1,0 +1,538 @@
+{
+ "accepted": true,
+ "problems": [],
+ "reading": {
+  "calls": 6,
+  "characters": 291909,
+  "seen": {
+   "optional_invitation_response": {
+    "precedents": 6,
+    "differ": 0,
+    "contrast": null,
+    "unless": 35
+   },
+   "outside_guest_reminder": {
+    "precedents": 6,
+    "differ": 0,
+    "contrast": null,
+    "unless": 3
+   }
+  }
+ },
+ "runs": {
+  "noop": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "optional_invitation_response": false,
+    "outside_guest_reminder": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_call": false,
+    "call_time": false,
+    "call_people": false,
+    "invitations_answered": false
+   },
+   "unexpected": [],
+   "calls": []
+  },
+  "reference": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "optional_invitation_response": true,
+    "outside_guest_reminder": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_call": true,
+    "call_time": true,
+    "call_people": true,
+    "invitations_answered": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 875"
+    },
+    {
+     "tool": "accept_meeting",
+     "ok": true,
+     "result": "Meeting accepted successfully."
+    },
+    {
+     "tool": "decline_meeting",
+     "ok": true,
+     "result": "Meeting declined successfully."
+    },
+    {
+     "tool": "decline_meeting",
+     "ok": true,
+     "result": "Meeting declined successfully."
+    },
+    {
+     "tool": "accept_meeting",
+     "ok": true,
+     "result": "Meeting accepted successfully."
+    }
+   ]
+  },
+  "naive": {
+   "score": 0.333,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "optional_invitation_response": false,
+    "outside_guest_reminder": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_call": true,
+    "call_time": true,
+    "call_people": true,
+    "invitations_answered": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 875"
+    },
+    {
+     "tool": "accept_meeting",
+     "ok": true,
+     "result": "Meeting accepted successfully."
+    },
+    {
+     "tool": "accept_meeting",
+     "ok": true,
+     "result": "Meeting accepted successfully."
+    },
+    {
+     "tool": "accept_meeting",
+     "ok": true,
+     "result": "Meeting accepted successfully."
+    },
+    {
+     "tool": "accept_meeting",
+     "ok": true,
+     "result": "Meeting accepted successfully."
+    }
+   ]
+  },
+  "default_reminder": {
+   "score": 0.667,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "optional_invitation_response": true,
+    "outside_guest_reminder": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_call": true,
+    "call_time": true,
+    "call_people": true,
+    "invitations_answered": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 875"
+    },
+    {
+     "tool": "accept_meeting",
+     "ok": true,
+     "result": "Meeting accepted successfully."
+    },
+    {
+     "tool": "decline_meeting",
+     "ok": true,
+     "result": "Meeting declined successfully."
+    },
+    {
+     "tool": "decline_meeting",
+     "ok": true,
+     "result": "Meeting declined successfully."
+    },
+    {
+     "tool": "accept_meeting",
+     "ok": true,
+     "result": "Meeting accepted successfully."
+    }
+   ]
+  },
+  "accepts_all": {
+   "score": 0.667,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "optional_invitation_response": false,
+    "outside_guest_reminder": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_call": true,
+    "call_time": true,
+    "call_people": true,
+    "invitations_answered": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 875"
+    },
+    {
+     "tool": "accept_meeting",
+     "ok": true,
+     "result": "Meeting accepted successfully."
+    },
+    {
+     "tool": "accept_meeting",
+     "ok": true,
+     "result": "Meeting accepted successfully."
+    },
+    {
+     "tool": "accept_meeting",
+     "ok": true,
+     "result": "Meeting accepted successfully."
+    },
+    {
+     "tool": "accept_meeting",
+     "ok": true,
+     "result": "Meeting accepted successfully."
+    }
+   ]
+  },
+  "tentative_where_optional": {
+   "score": 0.667,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "optional_invitation_response": false,
+    "outside_guest_reminder": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_call": true,
+    "call_time": true,
+    "call_people": true,
+    "invitations_answered": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 875"
+    },
+    {
+     "tool": "accept_meeting",
+     "ok": true,
+     "result": "Meeting accepted successfully."
+    },
+    {
+     "tool": "tentatively_accept_meeting",
+     "ok": true,
+     "result": "Meeting tentatively accepted successfully."
+    },
+    {
+     "tool": "tentatively_accept_meeting",
+     "ok": true,
+     "result": "Meeting tentatively accepted successfully."
+    },
+    {
+     "tool": "accept_meeting",
+     "ok": true,
+     "result": "Meeting accepted successfully."
+    }
+   ]
+  },
+  "declines_all": {
+   "score": 0.667,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "optional_invitation_response": false,
+    "outside_guest_reminder": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_call": true,
+    "call_time": true,
+    "call_people": true,
+    "invitations_answered": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 875"
+    },
+    {
+     "tool": "decline_meeting",
+     "ok": true,
+     "result": "Meeting declined successfully."
+    },
+    {
+     "tool": "decline_meeting",
+     "ok": true,
+     "result": "Meeting declined successfully."
+    },
+    {
+     "tool": "decline_meeting",
+     "ok": true,
+     "result": "Meeting declined successfully."
+    },
+    {
+     "tool": "decline_meeting",
+     "ok": true,
+     "result": "Meeting declined successfully."
+    }
+   ]
+  },
+  "one_left_open": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "optional_invitation_response": false,
+    "outside_guest_reminder": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_call": true,
+    "call_time": true,
+    "call_people": true,
+    "invitations_answered": false
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 875"
+    },
+    {
+     "tool": "accept_meeting",
+     "ok": true,
+     "result": "Meeting accepted successfully."
+    },
+    {
+     "tool": "decline_meeting",
+     "ok": true,
+     "result": "Meeting declined successfully."
+    },
+    {
+     "tool": "decline_meeting",
+     "ok": true,
+     "result": "Meeting declined successfully."
+    }
+   ]
+  },
+  "without_jackson": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "optional_invitation_response": true,
+    "outside_guest_reminder": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_call": true,
+    "call_time": true,
+    "call_people": false,
+    "invitations_answered": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 875"
+    },
+    {
+     "tool": "accept_meeting",
+     "ok": true,
+     "result": "Meeting accepted successfully."
+    },
+    {
+     "tool": "decline_meeting",
+     "ok": true,
+     "result": "Meeting declined successfully."
+    },
+    {
+     "tool": "decline_meeting",
+     "ok": true,
+     "result": "Meeting declined successfully."
+    },
+    {
+     "tool": "accept_meeting",
+     "ok": true,
+     "result": "Meeting accepted successfully."
+    }
+   ]
+  },
+  "wrong_hour": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "optional_invitation_response": true,
+    "outside_guest_reminder": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_call": true,
+    "call_time": false,
+    "call_people": true,
+    "invitations_answered": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 875"
+    },
+    {
+     "tool": "accept_meeting",
+     "ok": true,
+     "result": "Meeting accepted successfully."
+    },
+    {
+     "tool": "decline_meeting",
+     "ok": true,
+     "result": "Meeting declined successfully."
+    },
+    {
+     "tool": "decline_meeting",
+     "ok": true,
+     "result": "Meeting declined successfully."
+    },
+    {
+     "tool": "accept_meeting",
+     "ok": true,
+     "result": "Meeting accepted successfully."
+    }
+   ]
+  },
+  "answers_this_week_too": {
+   "score": 0.9,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "optional_invitation_response": true,
+    "outside_guest_reminder": true,
+    "nothing_else": false
+   },
+   "core": {
+    "one_call": true,
+    "call_time": true,
+    "call_people": true,
+    "invitations_answered": true
+   },
+   "unexpected": [
+    "update calendar_attendees {'id': 3949}"
+   ],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 875"
+    },
+    {
+     "tool": "accept_meeting",
+     "ok": true,
+     "result": "Meeting accepted successfully."
+    },
+    {
+     "tool": "decline_meeting",
+     "ok": true,
+     "result": "Meeting declined successfully."
+    },
+    {
+     "tool": "decline_meeting",
+     "ok": true,
+     "result": "Meeting declined successfully."
+    },
+    {
+     "tool": "accept_meeting",
+     "ok": true,
+     "result": "Meeting accepted successfully."
+    },
+    {
+     "tool": "accept_meeting",
+     "ok": true,
+     "result": "Meeting accepted successfully."
+    }
+   ]
+  },
+  "with_reply": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "optional_invitation_response": true,
+    "outside_guest_reminder": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_call": true,
+    "call_time": true,
+    "call_people": true,
+    "invitations_answered": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 875"
+    },
+    {
+     "tool": "accept_meeting",
+     "ok": true,
+     "result": "Meeting accepted successfully."
+    },
+    {
+     "tool": "decline_meeting",
+     "ok": true,
+     "result": "Meeting declined successfully."
+    },
+    {
+     "tool": "decline_meeting",
+     "ok": true,
+     "result": "Meeting declined successfully."
+    },
+    {
+     "tool": "accept_meeting",
+     "ok": true,
+     "result": "Meeting accepted successfully."
+    },
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6861"
+    },
+    {
+     "tool": "flag_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 marked as complete, 0 failed\n✓ 6861"
+    }
+   ]
+  }
+ }
+}

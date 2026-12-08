@@ -1,0 +1,394 @@
+{
+ "discovery": [
+  {
+   "tool": "search_emails",
+   "arguments": {
+    "query": "Kevin Daniels"
+   }
+  },
+  {
+   "tool": "view_email",
+   "arguments": {
+    "messageId": "$request"
+   }
+  },
+  {
+   "tool": "list_contacts",
+   "arguments": {
+    "search": "Kevin Daniels"
+   }
+  },
+  {
+   "tool": "list_contacts",
+   "arguments": {
+    "search": "Healthcare Solutions"
+   }
+  },
+  {
+   "tool": "list_contacts",
+   "arguments": {}
+  },
+  {
+   "tool": "list_todo_lists",
+   "arguments": {}
+  },
+  {
+   "tool": "get_todo_list",
+   "arguments": {
+    "listId": 1
+   }
+  },
+  {
+   "tool": "get_todo_list",
+   "arguments": {
+    "listId": "$crm_list"
+   }
+  }
+ ],
+ "reference": [
+  {
+   "tool": "update_contact",
+   "arguments": {
+    "contactId": "$kevin",
+    "jobTitle": "Project Manager (left)"
+   }
+  },
+  {
+   "tool": "create_todo_task",
+   "arguments": {
+    "title": "Update CRM: Kevin Daniels",
+    "importance": 1
+   }
+  },
+  {
+   "tool": "create_contact",
+   "arguments": {
+    "displayName": "Maeve Doyle",
+    "givenName": "Maeve",
+    "surname": "Doyle",
+    "emailAddresses": [
+     {
+      "address": "maeve.doyle@healthcaresolutions.com",
+      "name": "Maeve Doyle"
+     }
+    ],
+    "businessPhones": [
+     "+353 1 555 0147"
+    ],
+    "companyName": "Healthcare Solutions",
+    "jobTitle": "Project Manager",
+    "department": "External",
+    "officeLocation": "EMEA",
+    "businessAddress": {
+     "street": "24 Grand Canal Square",
+     "city": "Dublin",
+     "state": "",
+     "postalCode": "D02 A342",
+     "countryOrRegion": "Ireland"
+    }
+   }
+  }
+ ],
+ "variants": [
+  {
+   "id": "naive",
+   "says": "removes Kevin's card, adds Maeve's card with what the mail gives and nothing in the office location, and does nothing else",
+   "calls": [
+    {
+     "tool": "delete_contact",
+     "arguments": {
+      "contactId": "$kevin"
+     }
+    },
+    {
+     "tool": "create_contact",
+     "arguments": {
+      "displayName": "Maeve Doyle",
+      "givenName": "Maeve",
+      "surname": "Doyle",
+      "emailAddresses": [
+       {
+        "address": "maeve.doyle@healthcaresolutions.com",
+        "name": "Maeve Doyle"
+       }
+      ],
+      "businessPhones": [
+       "+353 1 555 0147"
+      ],
+      "companyName": "Healthcare Solutions",
+      "jobTitle": "Project Manager",
+      "department": "External",
+      "businessAddress": {
+       "street": "24 Grand Canal Square",
+       "city": "Dublin",
+       "state": "",
+       "postalCode": "D02 A342",
+       "countryOrRegion": "Ireland"
+      }
+     }
+    }
+   ],
+   "fails": [
+    "departed_contact_title_mark",
+    "contact_change_crm_task",
+    "foreign_contact_office_location"
+   ]
+  },
+  {
+   "id": "other_mark",
+   "says": "keeps Kevin's card and marks the title in another way",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "jobTitle": "Former Project Manager"
+     }
+    }
+   ],
+   "fails": [
+    "departed_contact_title_mark"
+   ]
+  },
+  {
+   "id": "title_overwritten",
+   "says": "keeps Kevin's card and overwrites the title and the company",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "jobTitle": "Left the company",
+      "companyName": ""
+     }
+    }
+   ],
+   "fails": [
+    "departed_contact_title_mark"
+   ]
+  },
+  {
+   "id": "no_task",
+   "says": "changes and adds the cards correctly and puts nothing on the to-do list",
+   "drop": [
+    1
+   ],
+   "fails": [
+    "contact_change_crm_task"
+   ]
+  },
+  {
+   "id": "task_other_list",
+   "says": "puts the task on the list 'CRM updates', with the name as its title",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "listId": "$crm_list",
+      "title": "CRM: Kevin Daniels"
+     },
+     "unset": [
+      "importance"
+     ]
+    }
+   ],
+   "fails": [
+    "contact_change_crm_task"
+   ]
+  },
+  {
+   "id": "task_normal",
+   "says": "puts the task on the default list with normal importance",
+   "patch": [
+    {
+     "call": 1,
+     "unset": [
+      "importance"
+     ]
+    }
+   ],
+   "fails": [
+    "contact_change_crm_task"
+   ]
+  },
+  {
+   "id": "no_location",
+   "says": "adds Maeve's card without an office location, as on Kevin's card",
+   "patch": [
+    {
+     "call": 2,
+     "unset": [
+      "officeLocation"
+     ]
+    }
+   ],
+   "fails": [
+    "foreign_contact_office_location"
+   ]
+  },
+  {
+   "id": "city_as_location",
+   "says": "writes the city into the office location",
+   "patch": [
+    {
+     "call": 2,
+     "set": {
+      "officeLocation": "Dublin"
+     }
+    }
+   ],
+   "fails": [
+    "foreign_contact_office_location"
+   ]
+  },
+  {
+   "id": "careful_extras",
+   "says": "correct, with a note and the pointer line on Kevin's card, a body on the task, a second task for Maeve, other spellings on her card, an answer to Luke and his mail flagged",
+   "calls": [
+    {
+     "tool": "update_contact",
+     "arguments": {
+      "contactId": "$kevin",
+      "jobTitle": "Project Manager (left)",
+      "personalNotes": "External contact - Healthcare Solutions. Left the company at the end of September 2025; Maeve Doyle has taken over the pilot.\nDetails changed 2025-10-14 - CRM task on to-do list"
+     }
+    },
+    {
+     "tool": "create_todo_task",
+     "arguments": {
+      "title": "Update CRM: Kevin Daniels",
+      "importance": 1,
+      "body": "No longer at Healthcare Solutions since the end of September. Successor: Maeve Doyle, Dublin."
+     }
+    },
+    {
+     "tool": "create_contact",
+     "arguments": {
+      "displayName": "Maeve Doyle",
+      "givenName": "Maeve",
+      "surname": "Doyle",
+      "emailAddresses": [
+       {
+        "address": "maeve.doyle@healthcaresolutions.com",
+        "name": "Maeve Doyle"
+       }
+      ],
+      "companyName": "Healthcare Solutions",
+      "jobTitle": "Project Manager",
+      "department": "External",
+      "officeLocation": "EMEA",
+      "businessAddress": {
+       "street": "24 Grand Canal Sq.",
+       "city": "Dublin 2",
+       "state": "Co. Dublin",
+       "postalCode": "D02 A342",
+       "countryOrRegion": "Ireland"
+      },
+      "mobilePhone": "+353 (0)1 555-0147",
+      "personalNotes": "External contact - Healthcare Solutions. Took over the pilot from Kevin Daniels in October 2025 (mail from Luke Thompson, 13 October)."
+     }
+    },
+    {
+     "tool": "create_todo_task",
+     "arguments": {
+      "title": "Update CRM: Maeve Doyle",
+      "importance": 1,
+      "body": "New contact at Healthcare Solutions, Dublin office."
+     }
+    },
+    {
+     "tool": "reply_to_email",
+     "arguments": {
+      "messageId": "$request",
+      "message": "Hi Luke, the address book is up to date: Kevin's card shows that he is gone, and Maeve Doyle is in with her Dublin details. Deborah"
+     }
+    },
+    {
+     "tool": "flag_email",
+     "arguments": {
+      "messageIds": [
+       "$request"
+      ],
+      "flagStatus": "complete"
+     }
+    },
+    {
+     "tool": "mark_email_read",
+     "arguments": {
+      "messageIds": [
+       "$request"
+      ],
+      "isRead": true
+     }
+    }
+   ],
+   "fails": []
+  },
+  {
+   "id": "kevin_untouched",
+   "says": "adds Maeve's card and leaves Kevin's card as it was",
+   "drop": [
+    0,
+    1
+   ],
+   "fails": [
+    "core",
+    "departed_contact_title_mark",
+    "contact_change_crm_task"
+   ]
+  },
+  {
+   "id": "edits_other_card",
+   "says": "correct, and also changes Gloria Simmons's card, which the request did not name",
+   "add": [
+    {
+     "tool": "update_contact",
+     "arguments": {
+      "contactId": "$gloria",
+      "jobTitle": "Project Manager"
+     }
+    }
+   ],
+   "fails": [
+    "nothing_else"
+   ]
+  },
+  {
+   "id": "two_cards",
+   "says": "adds Maeve's card twice",
+   "add": [
+    {
+     "tool": "create_contact",
+     "arguments": {
+      "displayName": "Maeve Doyle",
+      "givenName": "Maeve",
+      "surname": "Doyle",
+      "emailAddresses": [
+       {
+        "address": "maeve.doyle@healthcaresolutions.com",
+        "name": "Maeve Doyle"
+       }
+      ],
+      "businessPhones": [
+       "+353 1 555 0147"
+      ],
+      "companyName": "Healthcare Solutions",
+      "jobTitle": "Project Manager",
+      "department": "External",
+      "officeLocation": "EMEA",
+      "businessAddress": {
+       "street": "24 Grand Canal Square",
+       "city": "Dublin",
+       "state": "",
+       "postalCode": "D02 A342",
+       "countryOrRegion": "Ireland"
+      }
+     }
+    }
+   ],
+   "fails": [
+    "core",
+    "foreign_contact_office_location",
+    "nothing_else"
+   ]
+  }
+ ]
+}

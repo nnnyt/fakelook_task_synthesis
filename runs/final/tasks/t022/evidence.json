@@ -1,0 +1,63 @@
+{
+ "bindings": {
+  "item_title": "the title the agent gave its meeting: 'Returns Portal Post-Launch Review' for review_preread_mail, 'Brown Bag: The Returns Portal in Practice' for session_channel_announcement",
+  "attendee_email": "each of grace.watson@cultivacore.com, daniel.hall@cultivacore.com, isaac.white@cultivacore.com, owen.walker@cultivacore.com",
+  "channel_id": 33
+ },
+ "conventions": [
+  {
+   "rule": "review_preread_mail",
+   "where": "every meeting of the calendar that is called a review (102, of all teams; contract reviews with a customer are not among them), and the mail 'Pre-read: <title>' that its organizer sent the people in it minutes after setting it up: in Deborah's Sent Items for her own reviews, in her Inbox for those of Engineering, Operations, Marketing, Customer Service and Finance",
+   "lead": "The text of every review ends with the line 'Pre-read sent by mail - please read it before the session.', which list_calendar_events returns in body.content (five reviews in the default listing of the coming week, two in last week's); search_emails with that word then returns the mails, each with the title of a review in the subject and the people of the review in toRecipients.",
+   "precedents": [
+    {
+     "tool": "list_calendar_events",
+     "select": {
+      "body.content": "Pre-read sent by mail"
+     },
+     "field": "body.content",
+     "expect": {
+      "regex": "Pre-read sent by mail - please read it before the session\\.(</p>)?\\s*(</body>\\s*</html>)?\\s*$"
+     }
+    },
+    {
+     "tool": "search_emails",
+     "select": {
+      "subject": "Pre-read"
+     },
+     "field": "subject",
+     "expect": {
+      "regex": "^Pre-read: .*Review"
+     }
+    }
+   ]
+  },
+  {
+   "rule": "session_channel_announcement",
+   "where": "nine sessions open to the whole company between 7 August and 21 October, set up by people of seven teams (one by Deborah), the all-hands of February, and the message that each organizer left in All Company > Announcements with the title of the session as its subject",
+   "lead": "The text of every past open session ends with the line 'Open to everyone - see the announcement in All Company > Announcements.', which list_calendar_events returns in body.content (two such sessions in last week's listing, one in the coming week's); get_channel_messages on that channel then shows the messages, each a first-level message with the session's title as subject.",
+   "precedents": [
+    {
+     "tool": "list_calendar_events",
+     "select": {
+      "body.content": "Open to everyone"
+     },
+     "field": "body.content",
+     "expect": {
+      "regex": "see the announcement in All Company > Announcements\\.(</p>)?\\s*(</body>\\s*</html>)?\\s*$"
+     }
+    },
+    {
+     "tool": "get_channel_messages",
+     "select": {
+      "preview": " UTC"
+     },
+     "field": "replyToId",
+     "expect": {
+      "equals": null
+     }
+    }
+   ]
+  }
+ ]
+}

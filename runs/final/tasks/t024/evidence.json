@@ -1,0 +1,24 @@
+{
+ "bindings": {},
+ "conventions": [
+  {
+   "rule": "edited_message_marker",
+   "where": "the channel messages that were corrected after posting: in All Company / Announcements four posts of Marketing, HR, Finance and Operations people (June to the end of September; three of them among the newest 20), one in All Company / General (Customer Service, 3 October) and one in Product / General (Product, 10 October)",
+   "note": "The list of a channel does not return lastModifiedDateTime, so in the list a corrected message is known only by the start of its preview; the first mark is therefore weak (it picks the previews that carry the word and checks that it stands at the start). The second mark is the real one: the application writes the time of an edit with milliseconds, and an unedited message is returned with lastModifiedDateTime = createdDateTime (no fraction), so a '.' in lastModifiedDateTime picks exactly the messages that were edited.",
+   "precedents": [
+    {
+     "tool": "get_channel_messages",
+     "select": {"preview": "EDIT"},
+     "field": "preview",
+     "expect": {"regex": "^EDIT: \\S"}
+    },
+    {
+     "tool": "get_channel_message",
+     "select": {"lastModifiedDateTime": "."},
+     "field": "body.content",
+     "expect": {"regex": "^EDIT: \\S"}
+    }
+   ]
+  }
+ ]
+}

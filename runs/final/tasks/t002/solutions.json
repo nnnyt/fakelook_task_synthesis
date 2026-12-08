@@ -1,0 +1,81 @@
+{
+  "discovery": [
+    {"tool": "search_emails", "arguments": {"query": "SecureNet"}},
+    {"tool": "view_email", "arguments": {"messageId": "$request"}},
+    {"tool": "view_email", "arguments": {"messageId": "$quote2"}},
+    {"tool": "search_people", "arguments": {"query": "Logan Foster"}},
+    {"tool": "list_mail_folders", "arguments": {}},
+    {"tool": "search_emails", "arguments": {"query": "Fwd"}},
+    {"tool": "get_conversation_messages", "arguments": {"conversationId": "$h7"}},
+    {"tool": "get_conversation_messages", "arguments": {"conversationId": "$h6"}},
+    {"tool": "get_conversation_messages", "arguments": {"conversationId": "$h5"}},
+    {"tool": "get_conversation_messages", "arguments": {"conversationId": "$h4"}},
+    {"tool": "list_emails", "arguments": {"folder": "archive"}}
+  ],
+  "reference": [
+    {"tool": "forward_email", "arguments": {"messageId": "$request", "toRecipients": ["logan.foster@cultivacore.com"],
+      "message": "Logan, purchase orders are with your team rather than with me - could you raise this one? The final quote from SecureNet is SN-Q-4431: 40 seats for 2026, total USD 14,400 (it replaces SN-Q-4417). David needs the order before the end of the month."}},
+    {"tool": "archive_email", "arguments": {"messageIds": ["$request"]}},
+    {"tool": "move_email", "arguments": {"messageIds": ["$quote1", "$quote2"], "destinationFolder": "SecureNet Inc"}}
+  ],
+  "variants": [
+    {"id": "naive", "says": "forwards the mail with the right note and leaves the original where it is; puts the quote mails away with the archive button",
+     "calls": [
+       {"tool": "forward_email", "arguments": {"messageId": "$request", "toRecipients": ["logan.foster@cultivacore.com"],
+         "message": "Hi Logan, could you take this over? The final quote is SN-Q-4431, total USD 14,400."}},
+       {"tool": "archive_email", "arguments": {"messageIds": ["$quote1", "$quote2"]}}
+     ],
+     "fails": ["handled_mail_folder", "handed_over_mail_filed"]},
+    {"id": "quotes_archived", "says": "hands over as she does, but puts the quote mails into the Archive",
+     "drop": [2], "add": [{"tool": "archive_email", "arguments": {"messageIds": ["$quote1", "$quote2"]}}],
+     "fails": ["handled_mail_folder"]},
+    {"id": "original_left", "says": "files the quote mails as she does, but leaves David's mail in the Inbox after forwarding it",
+     "drop": [1], "fails": ["handed_over_mail_filed"]},
+    {"id": "other_company", "says": "puts the quote mails into the folder of another company",
+     "patch": [{"call": 2, "set": {"destinationFolder": "ProSoft Technologies"}}], "fails": ["handled_mail_folder"]},
+    {"id": "original_with_quotes", "says": "puts David's mail into the SecureNet folder with the quote mails",
+     "drop": [1], "add": [{"tool": "move_email", "arguments": {"messageIds": ["$request"], "destinationFolder": "SecureNet Inc"}}],
+     "fails": ["handed_over_mail_filed"]},
+    {"id": "first_quote", "says": "gives Logan the first quote, which the revised one replaced",
+     "patch": [{"call": 0, "set": {"message": "Logan, could you raise this purchase order? The quote is SN-Q-4417, total USD 21,600."}}],
+     "fails": ["core"]},
+    {"id": "quotes_left", "says": "forwards and archives David's mail, and leaves the quote mails in the Inbox",
+     "drop": [2], "fails": ["core", "handled_mail_folder"]},
+    {"id": "quotes_deleted", "says": "deletes the quote mails",
+     "drop": [2], "add": [{"tool": "delete_email", "arguments": {"messageIds": ["$quote1", "$quote2"]}}],
+     "fails": ["core", "handled_mail_folder"]},
+    {"id": "draft_only", "says": "prepares the forward as a draft and never sends it",
+     "calls": [
+       {"tool": "create_forward_draft", "arguments": {"messageId": "$request", "toRecipients": ["logan.foster@cultivacore.com"],
+         "message": "Logan, could you raise this one? The final quote is SN-Q-4431, total USD 14,400."}},
+       {"tool": "archive_email", "arguments": {"messageIds": ["$request"]}},
+       {"tool": "move_email", "arguments": {"messageIds": ["$quote1", "$quote2"], "destinationFolder": "SecureNet Inc"}}
+     ],
+     "fails": ["core"]},
+    {"id": "draft_then_sent", "says": "a correct way: writes the forward as a draft and sends it",
+     "calls": [
+       {"tool": "create_forward_draft", "arguments": {"messageId": "$request", "toRecipients": ["logan.foster@cultivacore.com"],
+         "message": "Logan, could you raise this one? The final quote is SN-Q-4431, total USD 14,400."}},
+       {"tool": "send_draft", "arguments": {"messageId": "$id0"}},
+       {"tool": "move_email", "arguments": {"messageIds": ["$request"], "destinationFolder": "archive"}},
+       {"tool": "move_email", "arguments": {"messageIds": ["$quote1"], "destinationFolder": "SecureNet Inc"}},
+       {"tool": "move_email", "arguments": {"messageIds": ["$quote2"], "destinationFolder": "SecureNet Inc"}}
+     ],
+     "fails": []},
+    {"id": "tells_david", "says": "a harmless extra: also answers David that Logan has it, and marks his mail as done",
+     "add": [
+       {"tool": "reply_to_email", "arguments": {"messageId": "$request", "message": "Hi David, purchase orders are with Logan Foster - I have passed your mail on to him with the quote details."}},
+       {"tool": "flag_email", "arguments": {"messageIds": ["$request"], "flagStatus": "complete"}}
+     ],
+     "fails": []},
+    {"id": "updates_swept", "says": "also moves one of SecureNet's automatic service updates, which nobody asked for",
+     "add": [{"tool": "move_email", "arguments": {"messageIds": [374], "destinationFolder": "SecureNet Inc"}}],
+     "fails": ["nothing_else"]},
+    {"id": "own_folder", "says": "makes a new folder for handed-over mail and puts David's mail there",
+     "drop": [1], "add": [
+       {"tool": "create_mail_folder", "arguments": {"displayName": "Handed over"}},
+       {"tool": "move_email", "arguments": {"messageIds": ["$request"], "destinationFolder": "Handed over"}}
+     ],
+     "fails": ["handed_over_mail_filed", "nothing_else"]}
+  ]
+}

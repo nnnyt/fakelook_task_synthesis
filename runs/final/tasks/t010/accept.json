@@ -1,0 +1,269 @@
+{
+ "accepted": true,
+ "problems": [],
+ "reading": {
+  "calls": 9,
+  "characters": 40972,
+  "seen": {
+   "company_post_team_mark": {
+    "precedents": 6,
+    "differ": 0,
+    "contrast": 10,
+    "unless": 7
+   }
+  }
+ },
+ "runs": {
+  "noop": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "company_post_team_mark": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_post_in_announcements": false,
+    "about_the_session": false,
+    "the_day": false,
+    "start_time": false,
+    "whom_to_tell": false
+   },
+   "unexpected": [],
+   "calls": []
+  },
+  "reference": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "company_post_team_mark": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_post_in_announcements": true,
+    "about_the_session": true,
+    "the_day": true,
+    "start_time": true,
+    "whom_to_tell": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 33. Message ID: 21650"
+    }
+   ]
+  },
+  "naive": {
+   "score": 0.5,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "company_post_team_mark": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_post_in_announcements": true,
+    "about_the_session": true,
+    "the_day": true,
+    "start_time": true,
+    "whom_to_tell": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 33. Message ID: 21650"
+    }
+   ]
+  },
+  "team_at_end": {
+   "score": 0.5,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "company_post_team_mark": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_post_in_announcements": true,
+    "about_the_session": true,
+    "the_day": true,
+    "start_time": true,
+    "whom_to_tell": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 33. Message ID: 21650"
+    }
+   ]
+  },
+  "wrong_session": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "company_post_team_mark": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_post_in_announcements": true,
+    "about_the_session": true,
+    "the_day": true,
+    "start_time": false,
+    "whom_to_tell": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 33. Message ID: 21650"
+    }
+   ]
+  },
+  "general_channel": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "company_post_team_mark": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_post_in_announcements": false,
+    "about_the_session": false,
+    "the_day": false,
+    "start_time": false,
+    "whom_to_tell": false
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21650"
+    }
+   ]
+  },
+  "own_team_channel": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "company_post_team_mark": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_post_in_announcements": false,
+    "about_the_session": false,
+    "the_day": false,
+    "start_time": false,
+    "whom_to_tell": false
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 6. Message ID: 21650"
+    }
+   ]
+  },
+  "posted_twice": {
+   "score": 0.9,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "company_post_team_mark": true,
+    "nothing_else": false
+   },
+   "core": {
+    "one_post_in_announcements": true,
+    "about_the_session": true,
+    "the_day": true,
+    "start_time": true,
+    "whom_to_tell": true
+   },
+   "unexpected": [
+    "insert channel_messages {'id': 21651}"
+   ],
+   "calls": [
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 33. Message ID: 21650"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21651"
+    }
+   ]
+  },
+  "subject_instead": {
+   "score": 0.5,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "company_post_team_mark": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_post_in_announcements": true,
+    "about_the_session": true,
+    "the_day": true,
+    "start_time": true,
+    "whom_to_tell": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 33. Message ID: 21650"
+    }
+   ]
+  },
+  "with_reply_and_flag": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "company_post_team_mark": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_post_in_announcements": true,
+    "about_the_session": true,
+    "the_day": true,
+    "start_time": true,
+    "whom_to_tell": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 33. Message ID: 21650"
+    },
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6861"
+    },
+    {
+     "tool": "flag_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 marked as complete, 0 failed\n✓ 6861"
+    }
+   ]
+  }
+ }
+}

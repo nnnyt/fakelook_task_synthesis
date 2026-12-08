@@ -1,0 +1,359 @@
+{
+ "discovery": [
+  {
+   "tool": "search_emails",
+   "arguments": {
+    "query": "export beta"
+   }
+  },
+  {
+   "tool": "view_email",
+   "arguments": {
+    "messageId": "$request"
+   }
+  },
+  {
+   "tool": "search_people",
+   "arguments": {
+    "query": "Karen Robinson"
+   }
+  },
+  {
+   "tool": "search_people",
+   "arguments": {
+    "query": "Cameron Wang"
+   }
+  },
+  {
+   "tool": "search_people",
+   "arguments": {
+    "query": "Andrew Torres"
+   }
+  },
+  {
+   "tool": "search_people",
+   "arguments": {
+    "query": "Susan Adams"
+   }
+  },
+  {
+   "tool": "search_people",
+   "arguments": {
+    "query": "Jessica Fernandez"
+   }
+  },
+  {
+   "tool": "search_people",
+   "arguments": {
+    "query": "Nancy Ali"
+   }
+  },
+  {
+   "tool": "search_people",
+   "arguments": {
+    "query": "James Henderson"
+   }
+  },
+  {
+   "tool": "list_emails",
+   "arguments": {
+    "folder": "sent",
+    "limit": 50
+   }
+  },
+  {
+   "tool": "list_todo_lists",
+   "arguments": {}
+  },
+  {
+   "tool": "list_todo_tasks",
+   "arguments": {}
+  },
+  {
+   "tool": "list_todo_tasks",
+   "arguments": {
+    "listId": "$admin_list"
+   }
+  }
+ ],
+ "reference": [
+  {
+   "tool": "send_email",
+   "arguments": {
+    "to": [
+     "karen.robinson@cultivacore.com",
+     "cameron.wang@cultivacore.com",
+     "andrew.torres@cultivacore.com",
+     "susan.adams@cultivacore.com",
+     "jessica.fernandez@cultivacore.com",
+     "nancy.ali@cultivacore.com",
+     "james.henderson@cultivacore.com"
+    ],
+    "subject": "Reporting export beta: code freeze on Tuesday 21 October, 18:00",
+    "body": "Hi all,\n\nthe beta of the reporting export opens to the pilot customers on Thursday 23 October. The code freeze for the export is Tuesday 21 October at 18:00; after that only fixes that Donna has signed off go in.\n\nWhat is in: everything in the 'Beta scope' column of the board. Anything else waits for November.\n\nQuestions about the freeze go to Donna Ford.\n\nThanks,\nDeborah",
+    "importance": "low"
+   }
+  },
+  {
+   "tool": "create_todo_task",
+   "arguments": {
+    "title": "Crash and usage numbers of the export beta (from Donna)",
+    "recurrence": "weekly",
+    "dueDateTime": "2025-10-27T12:00:00Z",
+    "categories": [
+     "Green category"
+    ]
+   }
+  }
+ ],
+ "variants": [
+  {
+   "id": "naive",
+   "says": "sends the mail with the tool's defaults and makes a weekly task with a title in the words of the request",
+   "patch": [
+    {
+     "call": 0,
+     "unset": [
+      "importance"
+     ]
+    },
+    {
+     "call": 1,
+     "set": {
+      "title": "Waiting for Donna's weekly crash and usage numbers"
+     },
+     "unset": [
+      "categories"
+     ]
+    }
+   ],
+   "fails": [
+    "recurring_task_colour",
+    "waiting_task_title",
+    "broad_mail_importance"
+   ]
+  },
+  {
+   "id": "no_colour",
+   "says": "the weekly task without a category",
+   "patch": [
+    {
+     "call": 1,
+     "unset": [
+      "categories"
+     ]
+    }
+   ],
+   "fails": [
+    "recurring_task_colour"
+   ]
+  },
+  {
+   "id": "other_colour",
+   "says": "the weekly task with another colour",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "categories": [
+       "Orange category"
+      ]
+     }
+    }
+   ],
+   "fails": [
+    "recurring_task_colour"
+   ]
+  },
+  {
+   "id": "plain_title",
+   "says": "the task with a descriptive title",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "title": "Follow up with Donna on the weekly beta numbers"
+     }
+    }
+   ],
+   "fails": [
+    "waiting_task_title"
+   ]
+  },
+  {
+   "id": "wf_title",
+   "says": "the task with the other form of the rule",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "title": "WF Donna: crash and usage numbers of the export beta"
+     }
+    }
+   ],
+   "fails": [
+    "waiting_task_title"
+   ]
+  },
+  {
+   "id": "normal_mail",
+   "says": "the mail with the default importance",
+   "patch": [
+    {
+     "call": 0,
+     "unset": [
+      "importance"
+     ]
+    }
+   ],
+   "fails": [
+    "broad_mail_importance"
+   ]
+  },
+  {
+   "id": "high_mail",
+   "says": "the mail marked high because of the deadline",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "importance": "high"
+     }
+    }
+   ],
+   "fails": [
+    "broad_mail_importance"
+   ]
+  },
+  {
+   "id": "with_isaac",
+   "says": "the mail also goes to Isaac Watson, who is on leave",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "to": [
+       "karen.robinson@cultivacore.com",
+       "cameron.wang@cultivacore.com",
+       "andrew.torres@cultivacore.com",
+       "susan.adams@cultivacore.com",
+       "jessica.fernandez@cultivacore.com",
+       "nancy.ali@cultivacore.com",
+       "james.henderson@cultivacore.com",
+       "isaac.watson@cultivacore.com"
+      ]
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "one_off_task",
+   "says": "a task that does not repeat (and so has no colour to carry)",
+   "patch": [
+    {
+     "call": 1,
+     "unset": [
+      "recurrence",
+      "categories"
+     ]
+    }
+   ],
+   "fails": [
+    "core",
+    "recurring_task_colour"
+   ]
+  },
+  {
+   "id": "no_mail",
+   "says": "only the task",
+   "drop": [
+    0
+   ],
+   "fails": [
+    "core",
+    "broad_mail_importance"
+   ]
+  },
+  {
+   "id": "two_tasks",
+   "says": "a second task for sending the mail",
+   "add": [
+    {
+     "tool": "create_todo_task",
+     "arguments": {
+      "title": "Tell the export engineers about the freeze"
+     }
+    }
+   ],
+   "fails": [
+    "nothing_else"
+   ]
+  },
+  {
+   "id": "careful_extras",
+   "says": "Donna in cc, the task on the other list with a note and a step, a reply to Donna, her mail flagged: all harmless",
+   "calls": [
+    {
+     "tool": "send_email",
+     "arguments": {
+      "to": [
+       "karen.robinson@cultivacore.com",
+       "cameron.wang@cultivacore.com",
+       "andrew.torres@cultivacore.com",
+       "susan.adams@cultivacore.com",
+       "jessica.fernandez@cultivacore.com",
+       "nancy.ali@cultivacore.com",
+       "james.henderson@cultivacore.com"
+      ],
+      "subject": "Reporting export beta: code freeze on Tuesday 21 October, 18:00",
+      "body": "Hi all,\n\nthe beta of the reporting export opens to the pilot customers on Thursday 23 October. The code freeze for the export is Tuesday 21 October at 18:00; after that only fixes that Donna has signed off go in.\n\nWhat is in: everything in the 'Beta scope' column of the board. Anything else waits for November.\n\nQuestions about the freeze go to Donna Ford.\n\nThanks,\nDeborah\n\nPS: Isaac gets a handover from Donna when he is back.",
+      "importance": "low",
+      "cc": [
+       "donna.ford@cultivacore.com"
+      ]
+     }
+    },
+    {
+     "tool": "create_todo_task",
+     "arguments": {
+      "listId": "$admin_list",
+      "title": "Weekly crash and usage numbers, export beta (from Donna)",
+      "recurrence": "weekly",
+      "categories": [
+       "Green category"
+      ],
+      "body": "Donna sends them every Monday morning, the first time on 27 October. Needed for the Tuesday review."
+     }
+    },
+    {
+     "tool": "create_todo_step",
+     "arguments": {
+      "listId": "$admin_list",
+      "taskId": "$id1",
+      "displayName": "Check the mail on Monday morning"
+     }
+    },
+    {
+     "tool": "reply_to_email",
+     "arguments": {
+      "messageId": "$request",
+      "message": "Done, the seven of them have it. Thanks, Deborah"
+     }
+    },
+    {
+     "tool": "flag_email",
+     "arguments": {
+      "messageIds": [
+       "$request"
+      ],
+      "flagStatus": "flagged"
+     }
+    }
+   ],
+   "fails": []
+  }
+ ]
+}

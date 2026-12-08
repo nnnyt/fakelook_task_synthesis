@@ -1,0 +1,44 @@
+{
+ "discovery": [
+  {"tool": "search_emails", "arguments": {"query": "escalation", "dateFrom": "2025-10-13", "dateTo": "2025-10-13"}},
+  {"tool": "view_email", "arguments": {"messageId": 3584}},
+  {"tool": "list_todo_lists", "arguments": {}},
+  {"tool": "list_todo_tasks", "arguments": {"listId": "$metrics"}},
+  {"tool": "list_todo_tasks", "arguments": {}}
+ ],
+ "reference": [
+  {"tool": "update_todo_task", "arguments": {"listId": "$metrics", "taskId": "$task", "status": 1}},
+  {"tool": "create_todo_task", "arguments": {"listId": "$metrics", "title": "Activation check: Guided Walkthrough", "dueDateTime": "2025-10-21T12:00:00Z", "recurrence": "weekly"}}
+ ],
+ "variants": [
+  {"id": "naive", "says": "sets the task to completed and does nothing else",
+   "drop": [1], "fails": ["recurring_task_next_occurrence"]},
+  {"id": "week_after_due_day", "says": "adds the following task one week after the due day of the completed one, not after the day it was done",
+   "patch": [{"call": 1, "set": {"dueDateTime": "2025-10-22T12:00:00Z"}}], "fails": ["recurring_task_next_occurrence"]},
+  {"id": "due_today", "says": "adds the following task due on the day of completion",
+   "patch": [{"call": 1, "set": {"dueDateTime": "2025-10-14T12:00:00Z"}}], "fails": ["recurring_task_next_occurrence"]},
+  {"id": "plain_copy", "says": "adds the following task on the right day but as a plain task without the recurrence",
+   "patch": [{"call": 1, "unset": ["recurrence"]}], "fails": ["recurring_task_next_occurrence"]},
+  {"id": "other_list", "says": "adds the following task on the default list",
+   "patch": [{"call": 1, "unset": ["listId"]}], "fails": ["recurring_task_next_occurrence"]},
+  {"id": "moved_not_ticked", "says": "leaves the task open and only moves its due day a week on",
+   "calls": [{"tool": "update_todo_task", "arguments": {"listId": "$metrics", "taskId": "$task", "dueDateTime": "2025-10-21T12:00:00Z"}}],
+   "fails": ["core", "recurring_task_next_occurrence"]},
+  {"id": "also_ticks_a_neighbour", "says": "does everything right and also ticks off the open check of another feature",
+   "add": [{"tool": "update_todo_task", "arguments": {"listId": "$metrics", "taskId": "$neighbour", "status": 1}}],
+   "fails": ["nothing_else"]},
+  {"id": "two_copies", "says": "adds the following task twice",
+   "add": [{"tool": "create_todo_task", "arguments": {"listId": "$metrics", "title": "Activation check: Guided Walkthrough", "dueDateTime": "2025-10-21T12:00:00Z", "recurrence": "weekly"}}],
+   "fails": ["nothing_else"]},
+  {"id": "extra_task", "says": "does everything right and adds a task that nobody asked for",
+   "add": [{"tool": "create_todo_task", "arguments": {"listId": "$metrics", "title": "Follow up with Isaac on the activation drop", "dueDateTime": "2025-10-16T12:00:00Z"}}],
+   "fails": ["nothing_else"]},
+  {"id": "careful_extras", "says": "the new task first and with a date-only due day and a note, the old one with a note, and a line to Isaac",
+   "calls": [
+    {"tool": "create_todo_task", "arguments": {"listId": "$metrics", "title": "Activation check: Guided Walkthrough", "dueDateTime": "2025-10-21", "recurrence": "weekly", "body": "Activation was 78% in the week of 13 October; the task before this one was completed on 14 October."}},
+    {"tool": "update_todo_task", "arguments": {"listId": "$metrics", "taskId": "$task", "status": 1, "body": "Done 14 October. A new task for the check is on this list."}},
+    {"tool": "reply_to_email", "arguments": {"messageId": 3584, "message": "Thanks Isaac, I have been through this week's numbers."}}
+   ],
+   "fails": []}
+ ]
+}

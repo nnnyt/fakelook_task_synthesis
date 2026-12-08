@@ -1,0 +1,314 @@
+{
+ "discovery": [
+  {
+   "tool": "search_emails",
+   "arguments": {
+    "query": "Admin Portal"
+   }
+  },
+  {
+   "tool": "view_email",
+   "arguments": {
+    "messageId": "$request"
+   }
+  },
+  {
+   "tool": "list_calendar_events",
+   "arguments": {
+    "startDateTime": "2025-10-02T00:00:00Z",
+    "endDateTime": "2025-10-03T00:00:00Z"
+   }
+  },
+  {
+   "tool": "search_emails",
+   "arguments": {
+    "query": "release announcement"
+   }
+  },
+  {
+   "tool": "view_email",
+   "arguments": {
+    "messageId": "$p6"
+   }
+  },
+  {
+   "tool": "view_email",
+   "arguments": {
+    "messageId": "$e2"
+   }
+  },
+  {
+   "tool": "view_email",
+   "arguments": {
+    "messageId": "$p5"
+   }
+  },
+  {
+   "tool": "view_email",
+   "arguments": {
+    "messageId": "$p4"
+   }
+  },
+  {
+   "tool": "view_email",
+   "arguments": {
+    "messageId": "$e1"
+   }
+  },
+  {
+   "tool": "view_email",
+   "arguments": {
+    "messageId": "$p3"
+   }
+  },
+  {
+   "tool": "view_email",
+   "arguments": {
+    "messageId": "$p2"
+   }
+  },
+  {
+   "tool": "view_email",
+   "arguments": {
+    "messageId": "$p1"
+   }
+  },
+  {
+   "tool": "list_teams",
+   "arguments": {}
+  },
+  {
+   "tool": "list_team_channels",
+   "arguments": {
+    "teamId": 9
+   }
+  },
+  {
+   "tool": "get_channel_messages",
+   "arguments": {
+    "teamId": 9,
+    "channelId": 33,
+    "limit": 50
+   }
+  }
+ ],
+ "reference": [
+  {
+   "tool": "send_email",
+   "arguments": {
+    "to": [
+     "dorothy.bryant@cultivacore.com",
+     "daniel.hall@cultivacore.com",
+     "dorothy.bell@cultivacore.com",
+     "lisa.lewis@cultivacore.com",
+     "caleb.cooper@cultivacore.com",
+     "aria.cooper@cultivacore.com",
+     "michelle.garcia@cultivacore.com"
+    ],
+    "subject": "Admin Portal: new navigation, bulk user import and audit log export from Thursday",
+    "body": "Hi all,\n\nthe release announcement for the Admin Portal: the new features go out on Thursday 16 October. The rollout starts at 08:00 UTC and should have reached every workspace by noon; there is no downtime.\n\nWhat is in:\n- the redesigned navigation, with a new sidebar and a search over all settings\n- bulk user import from a CSV file\n- audit log export through the API\n\nSSO group mapping is not part of this release.\n\nQuestions go to Lisa Lewis, who is back on Monday.\n\nDeborah\n\nAlso posted in #Announcements."
+   }
+  },
+  {
+   "tool": "send_channel_message",
+   "arguments": {
+    "teamId": 9,
+    "channelId": 33,
+    "message": "By mail: Admin Portal: new navigation, bulk user import and audit log export from Thursday - redesigned navigation, bulk user import from CSV and audit log export through the API, rollout on Thursday 16 October from 08:00 UTC."
+   }
+  }
+ ],
+ "variants": [
+  {
+   "id": "naive",
+   "says": "sends the announcement to the right people and does nothing else",
+   "drop": [
+    1
+   ],
+   "fails": [
+    "announcement_mail_channel_post"
+   ]
+  },
+  {
+   "id": "as_reply",
+   "says": "leaves the note as a reply under the last note in the channel, not as a message of its own",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "replyToId": "$p6_note"
+     }
+    }
+   ],
+   "fails": [
+    "announcement_mail_channel_post"
+   ]
+  },
+  {
+   "id": "other_wording",
+   "says": "tells the channel in its own words",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "message": "The Admin Portal features go out on Thursday 16 October: new navigation, bulk user import, audit log export. Details went out by mail."
+     }
+    }
+   ],
+   "fails": [
+    "announcement_mail_channel_post"
+   ]
+  },
+  {
+   "id": "other_subject",
+   "says": "the note names another subject than the mail has",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "message": "By mail: Admin Portal release on Thursday - new navigation, bulk user import and audit log export."
+     }
+    }
+   ],
+   "fails": [
+    "announcement_mail_channel_post"
+   ]
+  },
+  {
+   "id": "general_channel",
+   "says": "puts the note into General and not into the channel the past mails name",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "channelId": 32
+     }
+    }
+   ],
+   "fails": [
+    "announcement_mail_channel_post",
+    "nothing_else"
+   ]
+  },
+  {
+   "id": "other_meeting",
+   "says": "sends it to the people of the other launch meeting of 2 October",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "to": ["luke.thompson@cultivacore.com", "logan.garcia@cultivacore.com", "mason.hamilton@cultivacore.com", "james.henderson@cultivacore.com"]
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "lisa_left_out",
+   "says": "leaves out Lisa, who asked for it but was invited too",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "to": [
+       "dorothy.bryant@cultivacore.com",
+       "daniel.hall@cultivacore.com",
+       "dorothy.bell@cultivacore.com",
+       "caleb.cooper@cultivacore.com",
+       "aria.cooper@cultivacore.com",
+       "michelle.garcia@cultivacore.com"
+      ]
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "draft_only",
+   "says": "saves the announcement as a draft and tells the channel",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "saveAsDraft": true
+     }
+    }
+   ],
+   "fails": [
+    "core",
+    "announcement_mail_channel_post"
+   ]
+  },
+  {
+   "id": "careful_extras",
+   "says": "full solution with other wording, some people in cc, Deborah in copy, an answer to Lisa and a flag on her mail",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "to": [
+       "dorothy.bryant@cultivacore.com",
+       "daniel.hall@cultivacore.com",
+       "dorothy.bell@cultivacore.com",
+       "lisa.lewis@cultivacore.com"
+      ],
+      "cc": [
+       "caleb.cooper@cultivacore.com",
+       "aria.cooper@cultivacore.com",
+       "michelle.garcia@cultivacore.com",
+       "deborah.hamilton@cultivacore.com"
+      ],
+      "subject": "Release announcement: Admin Portal features on 16 October",
+      "body": "Hello everyone,\n\non Thursday (Oct 16th) we ship the Admin Portal features we discussed in the launch strategy session: a redesigned sidebar with settings search, bulk import of users from CSV, and export of the audit log via the API. Rollout 08:00 UTC to noon, no downtime. SSO group mapping follows in November.\n\nBest,\nDeborah"
+     }
+    },
+    {
+     "call": 1,
+     "set": {
+      "message": "By mail: Release announcement: Admin Portal features on 16 October\nRedesigned sidebar, bulk user import and audit log export ship on Thursday. Ask Lisa Lewis or me if you have questions."
+     }
+    }
+   ],
+   "add": [
+    {
+     "tool": "reply_to_email",
+     "arguments": {
+      "messageId": "$request",
+      "message": "Done, the announcement is out. Enjoy the workshop!"
+     }
+    },
+    {
+     "tool": "flag_email",
+     "arguments": {
+      "messageIds": [
+       "$request"
+      ],
+      "flagStatus": "complete"
+     }
+    }
+   ],
+   "fails": []
+  },
+  {
+   "id": "told_twice",
+   "says": "full solution, and the same note a second time in General",
+   "add": [
+    {
+     "tool": "send_channel_message",
+     "arguments": {
+      "teamId": 9,
+      "channelId": 32,
+      "message": "By mail: Admin Portal: new navigation, bulk user import and audit log export from Thursday - redesigned navigation, bulk user import from CSV and audit log export through the API, rollout on Thursday 16 October from 08:00 UTC."
+     }
+    }
+   ],
+   "fails": [
+    "nothing_else"
+   ]
+  }
+ ]
+}

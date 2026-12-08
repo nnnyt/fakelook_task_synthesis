@@ -1,0 +1,399 @@
+{
+ "accepted": true,
+ "problems": [],
+ "reading": {
+  "calls": 8,
+  "characters": 22550,
+  "seen": {
+   "project_folder_running_number": {
+    "precedents": 6,
+    "differ": 0,
+    "contrast": null,
+    "unless": null
+   },
+   "archived_file_mark": {
+    "precedents": 10,
+    "differ": 0,
+    "contrast": null,
+    "unless": 5
+   }
+  }
+ },
+ "runs": {
+  "noop": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "project_folder_running_number": false,
+    "archived_file_mark": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_project_folder": false,
+    "folder_in_general": false,
+    "plan_in_wins_archive": false
+   },
+   "unexpected": [],
+   "calls": []
+  },
+  "reference": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "project_folder_running_number": true,
+    "archived_file_mark": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_project_folder": true,
+    "folder_in_general": true,
+    "plan_in_wins_archive": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_folder",
+     "ok": true,
+     "result": "Folder \"07_Website_Relaunch\" created successfully.\nFolder ID: 1687"
+    },
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item renamed to \"ARCHIVED_Website_Revamp_Project_Plan.pdf\" and moved to folder 168 successfully.\nItem ID: 1412"
+    }
+   ]
+  },
+  "naive": {
+   "score": 0.333,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "project_folder_running_number": false,
+    "archived_file_mark": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_project_folder": true,
+    "folder_in_general": true,
+    "plan_in_wins_archive": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_folder",
+     "ok": true,
+     "result": "Folder \"Website_Relaunch\" created successfully.\nFolder ID: 1687"
+    },
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item moved to folder 168 successfully.\nItem ID: 1412"
+    }
+   ]
+  },
+  "folder_plain": {
+   "score": 0.667,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "project_folder_running_number": false,
+    "archived_file_mark": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_project_folder": true,
+    "folder_in_general": true,
+    "plan_in_wins_archive": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_folder",
+     "ok": true,
+     "result": "Folder \"Website Relaunch\" created successfully.\nFolder ID: 1687"
+    },
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item renamed to \"ARCHIVED_Website_Revamp_Project_Plan.pdf\" and moved to folder 168 successfully.\nItem ID: 1412"
+    }
+   ]
+  },
+  "file_keeps_name": {
+   "score": 0.667,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "project_folder_running_number": true,
+    "archived_file_mark": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_project_folder": true,
+    "folder_in_general": true,
+    "plan_in_wins_archive": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_folder",
+     "ok": true,
+     "result": "Folder \"07_Website_Relaunch\" created successfully.\nFolder ID: 1687"
+    },
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item moved to folder 168 successfully.\nItem ID: 1412"
+    }
+   ]
+  },
+  "number_taken": {
+   "score": 0.667,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "project_folder_running_number": false,
+    "archived_file_mark": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_project_folder": true,
+    "folder_in_general": true,
+    "plan_in_wins_archive": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_folder",
+     "ok": true,
+     "result": "Folder \"06_Website_Relaunch\" created successfully.\nFolder ID: 1687"
+    },
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item renamed to \"ARCHIVED_Website_Revamp_Project_Plan.pdf\" and moved to folder 168 successfully.\nItem ID: 1412"
+    }
+   ]
+  },
+  "one_digit": {
+   "score": 0.667,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "project_folder_running_number": false,
+    "archived_file_mark": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_project_folder": true,
+    "folder_in_general": true,
+    "plan_in_wins_archive": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_folder",
+     "ok": true,
+     "result": "Folder \"7_Website_Relaunch\" created successfully.\nFolder ID: 1687"
+    },
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item renamed to \"ARCHIVED_Website_Revamp_Project_Plan.pdf\" and moved to folder 168 successfully.\nItem ID: 1412"
+    }
+   ]
+  },
+  "other_archive_word": {
+   "score": 0.667,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "project_folder_running_number": true,
+    "archived_file_mark": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_project_folder": true,
+    "folder_in_general": true,
+    "plan_in_wins_archive": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_folder",
+     "ok": true,
+     "result": "Folder \"07_Website_Relaunch\" created successfully.\nFolder ID: 1687"
+    },
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item renamed to \"Website_Revamp_Project_Plan_OLD.pdf\" and moved to folder 168 successfully.\nItem ID: 1412"
+    }
+   ]
+  },
+  "folder_in_root": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "project_folder_running_number": true,
+    "archived_file_mark": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_project_folder": true,
+    "folder_in_general": false,
+    "plan_in_wins_archive": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_folder",
+     "ok": true,
+     "result": "Folder \"07_Website_Relaunch\" created successfully.\nFolder ID: 1687"
+    },
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item renamed to \"ARCHIVED_Website_Revamp_Project_Plan.pdf\" and moved to folder 168 successfully.\nItem ID: 1412"
+    }
+   ]
+  },
+  "wrong_archive": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "project_folder_running_number": true,
+    "archived_file_mark": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_project_folder": true,
+    "folder_in_general": true,
+    "plan_in_wins_archive": false
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_folder",
+     "ok": true,
+     "result": "Folder \"07_Website_Relaunch\" created successfully.\nFolder ID: 1687"
+    },
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item renamed to \"ARCHIVED_Website_Revamp_Project_Plan.pdf\" and moved to folder 157 successfully.\nItem ID: 1412"
+    }
+   ]
+  },
+  "file_not_moved": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "project_folder_running_number": true,
+    "archived_file_mark": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_project_folder": true,
+    "folder_in_general": true,
+    "plan_in_wins_archive": false
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_folder",
+     "ok": true,
+     "result": "Folder \"07_Website_Relaunch\" created successfully.\nFolder ID: 1687"
+    }
+   ]
+  },
+  "second_folder": {
+   "score": 0.9,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "project_folder_running_number": true,
+    "archived_file_mark": true,
+    "nothing_else": false
+   },
+   "core": {
+    "one_project_folder": true,
+    "folder_in_general": true,
+    "plan_in_wins_archive": true
+   },
+   "unexpected": [
+    "insert drive_items {'id': 1688}"
+   ],
+   "calls": [
+    {
+     "tool": "create_folder",
+     "ok": true,
+     "result": "Folder \"07_Website_Relaunch\" created successfully.\nFolder ID: 1687"
+    },
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item renamed to \"ARCHIVED_Website_Revamp_Project_Plan.pdf\" and moved to folder 168 successfully.\nItem ID: 1412"
+    },
+    {
+     "tool": "create_folder",
+     "ok": true,
+     "result": "Folder \"Agency_Briefs\" created successfully.\nFolder ID: 1688"
+    }
+   ]
+  },
+  "two_steps_and_reply": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "project_folder_running_number": true,
+    "archived_file_mark": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_project_folder": true,
+    "folder_in_general": true,
+    "plan_in_wins_archive": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_folder",
+     "ok": true,
+     "result": "Folder \"Website_Relaunch\" created successfully.\nFolder ID: 1687"
+    },
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item renamed to \"07_Website_Relaunch_Project\" successfully.\nItem ID: 1687"
+    },
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item moved to folder 168 successfully.\nItem ID: 1412"
+    },
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item renamed to \"ARCHIVED_Website_Revamp_Project_Plan.pdf\" successfully.\nItem ID: 1412"
+    },
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6861"
+    },
+    {
+     "tool": "flag_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 marked as complete, 0 failed\n✓ 6861"
+    }
+   ]
+  }
+ }
+}

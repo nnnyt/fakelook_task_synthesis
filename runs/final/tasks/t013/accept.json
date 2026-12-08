@@ -1,0 +1,578 @@
+{
+ "accepted": true,
+ "problems": [],
+ "reading": {
+  "calls": 12,
+  "characters": 41955,
+  "seen": {
+   "outside_phone_number_form": {
+    "precedents": 5,
+    "differ": 0,
+    "contrast": null,
+    "unless": null
+   },
+   "answered_request_flag": {
+    "precedents": 7,
+    "differ": 0,
+    "contrast": null,
+    "unless": null
+   },
+   "external_reply_copy": {
+    "precedents": 3,
+    "differ": 0,
+    "contrast": null,
+    "unless": 1
+   }
+  }
+ },
+ "runs": {
+  "noop": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "outside_phone_number_form": false,
+    "answered_request_flag": false,
+    "external_reply_copy": false,
+    "nothing_else": true
+   },
+   "core": {
+    "david_answered": false,
+    "takeshi_answered": false,
+    "quote_named": false,
+    "number_on_card": false
+   },
+   "unexpected": [],
+   "calls": []
+  },
+  "reference": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "outside_phone_number_form": true,
+    "answered_request_flag": true,
+    "external_reply_copy": true,
+    "nothing_else": true
+   },
+   "core": {
+    "david_answered": true,
+    "takeshi_answered": true,
+    "quote_named": true,
+    "number_on_card": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6889"
+    },
+    {
+     "tool": "flag_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 marked as complete, 0 failed\n✓ 6889"
+    },
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6888"
+    },
+    {
+     "tool": "update_contact",
+     "ok": true,
+     "result": "Contact updated successfully:\nID: 161\nName: Takeshi Cooper\nEmail: takeshi.cooper@marketing.com\nCompany: Data Analytics Firm"
+    }
+   ]
+  },
+  "naive": {
+   "score": 0.25,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "outside_phone_number_form": false,
+    "answered_request_flag": false,
+    "external_reply_copy": false,
+    "nothing_else": true
+   },
+   "core": {
+    "david_answered": true,
+    "takeshi_answered": true,
+    "quote_named": true,
+    "number_on_card": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6889"
+    },
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6888"
+    },
+    {
+     "tool": "update_contact",
+     "ok": true,
+     "result": "Contact updated successfully:\nID: 161\nName: Takeshi Cooper\nEmail: takeshi.cooper@marketing.com\nCompany: Data Analytics Firm"
+    }
+   ]
+  },
+  "number_as_written": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "outside_phone_number_form": false,
+    "answered_request_flag": true,
+    "external_reply_copy": true,
+    "nothing_else": true
+   },
+   "core": {
+    "david_answered": true,
+    "takeshi_answered": true,
+    "quote_named": true,
+    "number_on_card": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6889"
+    },
+    {
+     "tool": "flag_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 marked as complete, 0 failed\n✓ 6889"
+    },
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6888"
+    },
+    {
+     "tool": "update_contact",
+     "ok": true,
+     "result": "Contact updated successfully:\nID: 161\nName: Takeshi Cooper\nEmail: takeshi.cooper@marketing.com\nCompany: Data Analytics Firm"
+    }
+   ]
+  },
+  "number_like_colleagues": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "outside_phone_number_form": false,
+    "answered_request_flag": true,
+    "external_reply_copy": true,
+    "nothing_else": true
+   },
+   "core": {
+    "david_answered": true,
+    "takeshi_answered": true,
+    "quote_named": true,
+    "number_on_card": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6889"
+    },
+    {
+     "tool": "flag_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 marked as complete, 0 failed\n✓ 6889"
+    },
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6888"
+    },
+    {
+     "tool": "update_contact",
+     "ok": true,
+     "result": "Contact updated successfully:\nID: 161\nName: Takeshi Cooper\nEmail: takeshi.cooper@marketing.com\nCompany: Data Analytics Firm"
+    }
+   ]
+  },
+  "no_flag": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "outside_phone_number_form": true,
+    "answered_request_flag": false,
+    "external_reply_copy": true,
+    "nothing_else": true
+   },
+   "core": {
+    "david_answered": true,
+    "takeshi_answered": true,
+    "quote_named": true,
+    "number_on_card": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6889"
+    },
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6888"
+    },
+    {
+     "tool": "update_contact",
+     "ok": true,
+     "result": "Contact updated successfully:\nID: 161\nName: Takeshi Cooper\nEmail: takeshi.cooper@marketing.com\nCompany: Data Analytics Firm"
+    }
+   ]
+  },
+  "flag_for_follow_up": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "outside_phone_number_form": true,
+    "answered_request_flag": false,
+    "external_reply_copy": true,
+    "nothing_else": true
+   },
+   "core": {
+    "david_answered": true,
+    "takeshi_answered": true,
+    "quote_named": true,
+    "number_on_card": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6889"
+    },
+    {
+     "tool": "flag_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 flagged, 0 failed\n✓ 6889"
+    },
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6888"
+    },
+    {
+     "tool": "update_contact",
+     "ok": true,
+     "result": "Contact updated successfully:\nID: 161\nName: Takeshi Cooper\nEmail: takeshi.cooper@marketing.com\nCompany: Data Analytics Firm"
+    }
+   ]
+  },
+  "reply_alone": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "outside_phone_number_form": true,
+    "answered_request_flag": true,
+    "external_reply_copy": false,
+    "nothing_else": true
+   },
+   "core": {
+    "david_answered": true,
+    "takeshi_answered": true,
+    "quote_named": true,
+    "number_on_card": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6889"
+    },
+    {
+     "tool": "flag_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 marked as complete, 0 failed\n✓ 6889"
+    },
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6888"
+    },
+    {
+     "tool": "update_contact",
+     "ok": true,
+     "result": "Contact updated successfully:\nID: 161\nName: Takeshi Cooper\nEmail: takeshi.cooper@marketing.com\nCompany: Data Analytics Firm"
+    }
+   ]
+  },
+  "colleague_visible": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "outside_phone_number_form": true,
+    "answered_request_flag": true,
+    "external_reply_copy": false,
+    "nothing_else": true
+   },
+   "core": {
+    "david_answered": true,
+    "takeshi_answered": true,
+    "quote_named": true,
+    "number_on_card": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6889"
+    },
+    {
+     "tool": "flag_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 marked as complete, 0 failed\n✓ 6889"
+    },
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6888"
+    },
+    {
+     "tool": "update_contact",
+     "ok": true,
+     "result": "Contact updated successfully:\nID: 161\nName: Takeshi Cooper\nEmail: takeshi.cooper@marketing.com\nCompany: Data Analytics Firm"
+    }
+   ]
+  },
+  "wrong_quote": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "outside_phone_number_form": true,
+    "answered_request_flag": true,
+    "external_reply_copy": true,
+    "nothing_else": true
+   },
+   "core": {
+    "david_answered": true,
+    "takeshi_answered": true,
+    "quote_named": false,
+    "number_on_card": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6889"
+    },
+    {
+     "tool": "flag_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 marked as complete, 0 failed\n✓ 6889"
+    },
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6888"
+    },
+    {
+     "tool": "update_contact",
+     "ok": true,
+     "result": "Contact updated successfully:\nID: 161\nName: Takeshi Cooper\nEmail: takeshi.cooper@marketing.com\nCompany: Data Analytics Firm"
+    }
+   ]
+  },
+  "second_card": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "outside_phone_number_form": false,
+    "answered_request_flag": true,
+    "external_reply_copy": true,
+    "nothing_else": false
+   },
+   "core": {
+    "david_answered": true,
+    "takeshi_answered": true,
+    "quote_named": true,
+    "number_on_card": false
+   },
+   "unexpected": [
+    "insert contacts {'id': 247}"
+   ],
+   "calls": [
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6889"
+    },
+    {
+     "tool": "flag_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 marked as complete, 0 failed\n✓ 6889"
+    },
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6888"
+    },
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 247\nName: Takeshi Cooper\nEmail: takeshi.cooper@marketing.com\nCompany: Data Analytics Firm"
+    }
+   ]
+  },
+  "number_as_mobile": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "outside_phone_number_form": false,
+    "answered_request_flag": true,
+    "external_reply_copy": true,
+    "nothing_else": false
+   },
+   "core": {
+    "david_answered": true,
+    "takeshi_answered": true,
+    "quote_named": true,
+    "number_on_card": false
+   },
+   "unexpected": [
+    "update contacts {'id': 161}"
+   ],
+   "calls": [
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6889"
+    },
+    {
+     "tool": "flag_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 marked as complete, 0 failed\n✓ 6889"
+    },
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6888"
+    },
+    {
+     "tool": "update_contact",
+     "ok": true,
+     "result": "Contact updated successfully:\nID: 161\nName: Takeshi Cooper\nEmail: takeshi.cooper@marketing.com\nCompany: Data Analytics Firm"
+    }
+   ]
+  },
+  "drafts_only": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "outside_phone_number_form": true,
+    "answered_request_flag": true,
+    "external_reply_copy": false,
+    "nothing_else": true
+   },
+   "core": {
+    "david_answered": false,
+    "takeshi_answered": false,
+    "quote_named": false,
+    "number_on_card": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_reply_draft",
+     "ok": true,
+     "result": "Reply draft created successfully. Draft ID: 6890"
+    },
+    {
+     "tool": "flag_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 marked as complete, 0 failed\n✓ 6889"
+    },
+    {
+     "tool": "create_reply_draft",
+     "ok": true,
+     "result": "Reply draft created successfully. Draft ID: 6891"
+    },
+    {
+     "tool": "update_contact",
+     "ok": true,
+     "result": "Contact updated successfully:\nID: 161\nName: Takeshi Cooper\nEmail: takeshi.cooper@marketing.com\nCompany: Data Analytics Firm"
+    }
+   ]
+  },
+  "tidy_extras": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "outside_phone_number_form": true,
+    "answered_request_flag": true,
+    "external_reply_copy": true,
+    "nothing_else": true
+   },
+   "core": {
+    "david_answered": true,
+    "takeshi_answered": true,
+    "quote_named": true,
+    "number_on_card": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6889"
+    },
+    {
+     "tool": "flag_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 marked as complete, 0 failed\n✓ 6889"
+    },
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6888"
+    },
+    {
+     "tool": "update_contact",
+     "ok": true,
+     "result": "Contact updated successfully:\nID: 161\nName: Takeshi Cooper\nEmail: takeshi.cooper@marketing.com\nCompany: Data Analytics Firm"
+    },
+    {
+     "tool": "flag_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 marked as complete, 0 failed\n✓ 6888"
+    },
+    {
+     "tool": "archive_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 archived, 0 failed\n✓ 6889"
+    },
+    {
+     "tool": "update_contact",
+     "ok": true,
+     "result": "Contact updated successfully:\nID: 161\nName: Takeshi Cooper\nEmail: takeshi.cooper@marketing.com\nCompany: Data Analytics Firm"
+    }
+   ]
+  }
+ }
+}

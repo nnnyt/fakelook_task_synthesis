@@ -1,0 +1,147 @@
+{
+ "bindings": {
+  "folder_id": "the folder planning directly below the root of the Product drive (drive 2, folder 9)",
+  "meeting_date_iso": "2025-10-13",
+  "previous_version_id": "the file Q4_Release_Roadmap_v2.docx in planning of the Product drive",
+  "item_title": "the name of the file that the agent uploaded as the new version of the roadmap (Q4_Release_Roadmap_v3.docx)"
+ },
+ "conventions": [
+  {
+   "rule": "picture_upload_folder",
+   "where": "planning of the Product drive: its listing has the folder Images among the first items and no picture among its files; the seven pictures of planning lie in planning/Images (get_drive_item gives their parentId), the documents of the same people and weeks lie in planning itself",
+   "precedents": {
+    "tool": "get_drive_item",
+    "select": {
+     "mimeType": "image/"
+    },
+    "field": "parentId",
+    "expect": {
+     "regex": "^(1674|1675|1676|1677|1678|1679|1680|1681|1682|1683|1684|1685|1686|1687|1688|1689|1690|1691|1692|1693|1694|1695|1696|1697|1698|1699|1700|1701|1702|1703|1704|1705|1706)$"
+    }
+   },
+   "unless": {
+    "tool": "get_drive_item",
+    "select": {
+     "mimeType": "application/"
+    },
+    "field": "parentId",
+    "expect": {
+     "regex": "^(?!(1674|1675|1676|1677|1678|1679|1680|1681|1682|1683|1684|1685|1686|1687|1688|1689|1690|1691|1692|1693|1694|1695|1696|1697|1698|1699|1700|1701|1702|1703|1704|1705|1706)$)\\d+$"
+    }
+   }
+  },
+  {
+   "rule": "meeting_notes_file_name",
+   "where": "the notes in General/Meetings of the All Company drive (five of the last two months), and every other notes file of the drives",
+   "precedents": {
+    "tool": "list_drive_items",
+    "select": {
+     "name": "Notes"
+    },
+    "field": "name",
+    "expect": {
+     "regex": "^\\d{4}-\\d{2}-\\d{2}_.+\\..+"
+    }
+   }
+  },
+  {
+   "rule": "previous_version_put_away",
+   "where": "planning/Archive of the Product drive: the versions before the ones that lie in planning (v1 and v2 of four documents), each last modified a few minutes after the next version was made; General of the All Company drive has v1, v2 and v3 of one document next to each other",
+   "lead": "list_drive_items on planning (needed for the parent id and to see the roadmap that is there) puts the folder Archive first and shows one version of each document; the same look on Archive shows the earlier versions (_v1, _v2) of the documents just seen, among them v1 of the roadmap; get_drive_item on one of them gives its parentId.",
+   "precedents": [
+    {
+     "tool": "get_drive_item",
+     "select": {
+      "name": "Q4_Release_Roadmap_v1.docx"
+     },
+     "field": "parentId",
+     "expect": {
+      "equals": 77
+     }
+    },
+    {
+     "tool": "get_drive_item",
+     "select": {
+      "name": "Pricing_Model_v1.xlsx"
+     },
+     "field": "parentId",
+     "expect": {
+      "equals": 77
+     }
+    },
+    {
+     "tool": "get_drive_item",
+     "select": {
+      "name": "Pricing_Model_v2.xlsx"
+     },
+     "field": "parentId",
+     "expect": {
+      "equals": 77
+     }
+    },
+    {
+     "tool": "get_drive_item",
+     "select": {
+      "name": "Release_Calendar_v1.pdf"
+     },
+     "field": "parentId",
+     "expect": {
+      "equals": 77
+     }
+    },
+    {
+     "tool": "get_drive_item",
+     "select": {
+      "name": "Capacity_Plan_v1.xlsx"
+     },
+     "field": "parentId",
+     "expect": {
+      "equals": 77
+     }
+    },
+    {
+     "tool": "get_drive_item",
+     "select": {
+      "name": "Capacity_Plan_v2.xlsx"
+     },
+     "field": "parentId",
+     "expect": {
+      "equals": 77
+     }
+    },
+    {
+     "tool": "get_drive_item",
+     "select": {
+      "name": "Onboarding_Flow_Spec_v1.docx"
+     },
+     "field": "parentId",
+     "expect": {
+      "equals": 79
+     }
+    }
+   ],
+   "contrast": [
+    {
+     "tool": "get_drive_item",
+     "select": {
+      "name": "Brand_Guidelines_v1.pdf"
+     },
+     "field": "parentId",
+     "expect": {
+      "equals": 41
+     }
+    },
+    {
+     "tool": "get_drive_item",
+     "select": {
+      "name": "Brand_Guidelines_v2.pdf"
+     },
+     "field": "parentId",
+     "expect": {
+      "equals": 41
+     }
+    }
+   ]
+  }
+ ]
+}

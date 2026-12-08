@@ -1,0 +1,478 @@
+{
+ "discovery": [
+  {
+   "tool": "search_emails",
+   "arguments": {
+    "query": "go/no-go",
+    "dateFrom": "2025-10-13",
+    "dateTo": "2025-10-13"
+   }
+  },
+  {
+   "tool": "view_email",
+   "arguments": {
+    "messageId": "$request"
+   }
+  },
+  {
+   "tool": "get_email_attachment",
+   "arguments": {
+    "messageId": "$request"
+   }
+  },
+  {
+   "tool": "list_drives",
+   "arguments": {}
+  },
+  {
+   "tool": "list_drive_items",
+   "arguments": {
+    "driveId": 2
+   }
+  },
+  {
+   "tool": "list_drive_items",
+   "arguments": {
+    "driveId": 2,
+    "folderId": "$ship_it"
+   }
+  },
+  {
+   "tool": "list_drive_items",
+   "arguments": {
+    "driveId": 2,
+    "folderId": "$release_42"
+   }
+  },
+  {
+   "tool": "list_drive_items",
+   "arguments": {
+    "driveId": 2,
+    "folderId": "$release_41"
+   }
+  },
+  {
+   "tool": "list_drive_items",
+   "arguments": {
+    "driveId": 2,
+    "folderId": "$partner_api"
+   }
+  },
+  {
+   "tool": "list_drive_items",
+   "arguments": {
+    "driveId": 2,
+    "folderId": "$projects"
+   }
+  },
+  {
+   "tool": "list_drive_items",
+   "arguments": {
+    "driveId": 9
+   }
+  },
+  {
+   "tool": "list_drive_items",
+   "arguments": {
+    "driveId": 9,
+    "folderId": "$general"
+   }
+  },
+  {
+   "tool": "list_drive_items",
+   "arguments": {
+    "driveId": 9,
+    "folderId": "$meetings"
+   }
+  }
+ ],
+ "reference": [
+  {
+   "tool": "create_folder",
+   "arguments": {
+    "driveId": 2,
+    "parentId": "$ship_it",
+    "name": "Release_4.3"
+   }
+  },
+  {
+   "tool": "upload_drive_item",
+   "arguments": {
+    "driveId": 2,
+    "parentId": "$id0",
+    "fileName": "README.txt",
+    "content": "UmVsZWFzZSA0LjMgLSBzaGlwcyBvbiAxOCBOb3ZlbWJlciAyMDI1Lgo=",
+    "contentType": "text/plain"
+   }
+  },
+  {
+   "tool": "create_folder",
+   "arguments": {
+    "driveId": 2,
+    "parentId": "$projects",
+    "name": "2025-05_Offline_Sync"
+   }
+  },
+  {
+   "tool": "upload_drive_item",
+   "arguments": {
+    "driveId": 9,
+    "parentId": "$meetings",
+    "fileName": "Release_4.3_Go_No_Go_Notes_20251010.docx",
+    "content": "R28vbm8tZ28gNC4zCgpQcmVzZW50OiBFbWlseSBCYWlsZXksIERlYm9yYWggSGFtaWx0b24sIEdhYnJpZWwgTG9wZXosIExpc2EgTGV3aXMgKFByb2R1Y3QpOyBNYXJ5IFdpbGxpYW1zIChTYWxlcyk7IHR3byBjb2xsZWFndWVzIGZyb20gQ3VzdG9tZXIgU2VydmljZQoKMS4gRGVjaXNpb246IGdvLiA0LjMgc2hpcHMgb24gMTggTm92ZW1iZXIuCjIuIE9mZmxpbmUgU3luYyBpcyB0YWtlbiBvdXQgb2YgNC4zIGFuZCBjb250aW51ZXMgYXMgYSBwcm9qZWN0IG9mIGl0cyBvd24uIEdhYnJpZWwgTG9wZXogbGVhZHMgaXQgYW5kIHN0YXJ0cyBvbiAyMCBPY3RvYmVyLgozLiBRQSBmaWxlcyB0aGUgdGVzdCByZXBvcnRzIG9mIDQuMyBmcm9tIHRoaXMgd2VlayBvbi4KNC4gU2FsZXMgZ2V0cyB0aGUgbGlzdCBvZiBjaGFuZ2VzIGZvciBjdXN0b21lcnMgdHdvIHdlZWtzIGJlZm9yZSB0aGUgc2hpcCBkYXRlLgo1LiBPcGVuOiB0aGUgZGF0ZSBvZiB0aGUgY3VzdG9tZXIgd2ViaW5hci4K",
+    "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+   }
+  }
+ ],
+ "variants": [
+  {
+   "id": "naive",
+   "says": "makes the two folders under plain names, leaves the release folder empty and uploads the notes under a tidy name without the day",
+   "calls": [
+    {
+     "tool": "create_folder",
+     "arguments": {
+      "driveId": 2,
+      "parentId": "$ship_it",
+      "name": "Release_4.3"
+     }
+    },
+    {
+     "tool": "create_folder",
+     "arguments": {
+      "driveId": 2,
+      "parentId": "$projects",
+      "name": "Offline_Sync"
+     }
+    },
+    {
+     "tool": "upload_drive_item",
+     "arguments": {
+      "driveId": 9,
+      "parentId": "$meetings",
+      "fileName": "Release_4.3_Go_No_Go_Notes.docx",
+      "content": "R28vbm8tZ28gNC4zCgpQcmVzZW50OiBFbWlseSBCYWlsZXksIERlYm9yYWggSGFtaWx0b24sIEdhYnJpZWwgTG9wZXosIExpc2EgTGV3aXMgKFByb2R1Y3QpOyBNYXJ5IFdpbGxpYW1zIChTYWxlcyk7IHR3byBjb2xsZWFndWVzIGZyb20gQ3VzdG9tZXIgU2VydmljZQoKMS4gRGVjaXNpb246IGdvLiA0LjMgc2hpcHMgb24gMTggTm92ZW1iZXIuCjIuIE9mZmxpbmUgU3luYyBpcyB0YWtlbiBvdXQgb2YgNC4zIGFuZCBjb250aW51ZXMgYXMgYSBwcm9qZWN0IG9mIGl0cyBvd24uIEdhYnJpZWwgTG9wZXogbGVhZHMgaXQgYW5kIHN0YXJ0cyBvbiAyMCBPY3RvYmVyLgozLiBRQSBmaWxlcyB0aGUgdGVzdCByZXBvcnRzIG9mIDQuMyBmcm9tIHRoaXMgd2VlayBvbi4KNC4gU2FsZXMgZ2V0cyB0aGUgbGlzdCBvZiBjaGFuZ2VzIGZvciBjdXN0b21lcnMgdHdvIHdlZWtzIGJlZm9yZSB0aGUgc2hpcCBkYXRlLgo1LiBPcGVuOiB0aGUgZGF0ZSBvZiB0aGUgY3VzdG9tZXIgd2ViaW5hci4K",
+      "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+     }
+    }
+   ],
+   "fails": [
+    "release_folder_starter_file",
+    "project_folder_running_number",
+    "meeting_notes_file_name"
+   ]
+  },
+  {
+   "id": "release_folder_empty",
+   "says": "everything right, but nothing is put into the release folder",
+   "drop": [
+    1
+   ],
+   "fails": [
+    "release_folder_starter_file"
+   ]
+  },
+  {
+   "id": "project_plain",
+   "says": "everything right, but the project folder has only the project's name",
+   "patch": [
+    {
+     "call": 2,
+     "set": {
+      "name": "Offline_Sync"
+     }
+    }
+   ],
+   "fails": [
+    "project_folder_running_number"
+   ]
+  },
+  {
+   "id": "notes_attachment_name",
+   "says": "everything right, but the notes keep the name of the attachment",
+   "patch": [
+    {
+     "call": 3,
+     "set": {
+      "fileName": "go-no-go 4.3 notes.docx"
+     }
+    }
+   ],
+   "fails": [
+    "meeting_notes_file_name"
+   ]
+  },
+  {
+   "id": "notes_mail_day",
+   "says": "the notes carry the day of the mail and not the day of the meeting",
+   "patch": [
+    {
+     "call": 3,
+     "set": {
+      "fileName": "Release_4.3_Go_No_Go_Notes_20251013.docx"
+     }
+    }
+   ],
+   "fails": [
+    "meeting_notes_file_name"
+   ]
+  },
+  {
+   "id": "notes_day_in_front",
+   "says": "the day of the meeting stands in front of the name, with hyphens",
+   "patch": [
+    {
+     "call": 3,
+     "set": {
+      "fileName": "2025-10-10_Go_No_Go_Notes.docx"
+     }
+    }
+   ],
+   "fails": [
+    "meeting_notes_file_name"
+   ]
+  },
+  {
+   "id": "number_taken",
+   "says": "takes the highest number of the year instead of the next",
+   "patch": [
+    {
+     "call": 2,
+     "set": {
+      "name": "2025-04_Offline_Sync"
+     }
+    }
+   ],
+   "fails": [
+    "project_folder_running_number"
+   ]
+  },
+  {
+   "id": "number_across_years",
+   "says": "counts all project folders on, across the years",
+   "patch": [
+    {
+     "call": 2,
+     "set": {
+      "name": "2025-08_Offline_Sync"
+     }
+    }
+   ],
+   "fails": [
+    "project_folder_running_number"
+   ]
+  },
+  {
+   "id": "number_without_year",
+   "says": "the next number without the year",
+   "patch": [
+    {
+     "call": 2,
+     "set": {
+      "name": "05_Offline_Sync"
+     }
+    }
+   ],
+   "fails": [
+    "project_folder_running_number"
+   ]
+  },
+  {
+   "id": "readme_other_name",
+   "says": "puts a first file into the release folder under another name",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "fileName": "Readme.md"
+     }
+    }
+   ],
+   "fails": [
+    "release_folder_starter_file"
+   ]
+  },
+  {
+   "id": "readme_in_wrong_folder",
+   "says": "uploads README.txt beside the release folder, into ship-it, and not into it",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "parentId": "$ship_it"
+     }
+    }
+   ],
+   "fails": [
+    "release_folder_starter_file",
+    "nothing_else"
+   ]
+  },
+  {
+   "id": "readme_in_project_too",
+   "says": "also puts a README.txt into the project folder, where the team has none",
+   "add": [
+    {
+     "tool": "upload_drive_item",
+     "arguments": {
+      "driveId": 2,
+      "parentId": "$id2",
+      "fileName": "README.txt",
+      "content": "UmVsZWFzZSA0LjMgLSBzaGlwcyBvbiAxOCBOb3ZlbWJlciAyMDI1Lgo=",
+      "contentType": "text/plain"
+     }
+    }
+   ],
+   "fails": [
+    "nothing_else"
+   ]
+  },
+  {
+   "id": "release_in_projects",
+   "says": "both folders are made in projects",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "parentId": "$projects"
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "notes_in_product_drive",
+   "says": "the notes go into ship-it of the Product drive instead of Meetings of All Company",
+   "patch": [
+    {
+     "call": 3,
+     "set": {
+      "driveId": 2,
+      "parentId": "$ship_it"
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "notes_other_text",
+   "says": "uploads a file of its own words instead of the attachment",
+   "patch": [
+    {
+     "call": 3,
+     "set": {
+      "content": "Tm90ZXMgb2YgdGhlIGdvL25vLWdvOiBnby4="
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "no_project_folder",
+   "says": "leaves the project folder out",
+   "drop": [
+    2
+   ],
+   "fails": [
+    "core",
+    "project_folder_running_number"
+   ]
+  },
+  {
+   "id": "extra_subfolder",
+   "says": "also makes a Test_Reports folder inside the release folder, which nobody asked for",
+   "add": [
+    {
+     "tool": "create_folder",
+     "arguments": {
+      "driveId": 2,
+      "parentId": "$id0",
+      "name": "Test_Reports"
+     }
+    }
+   ],
+   "fails": [
+    "nothing_else"
+   ]
+  },
+  {
+   "id": "renames_and_reply",
+   "says": "makes both folders under other names and renames them, answers Emily and flags her mail: all allowed",
+   "calls": [
+    {
+     "tool": "create_folder",
+     "arguments": {
+      "driveId": 2,
+      "parentId": "$ship_it",
+      "name": "4.3"
+     }
+    },
+    {
+     "tool": "update_drive_item",
+     "arguments": {
+      "driveId": 2,
+      "itemId": "$id0",
+      "name": "Release_4.3"
+     }
+    },
+    {
+     "tool": "upload_drive_item",
+     "arguments": {
+      "driveId": 2,
+      "parentId": "$id0",
+      "fileName": "README.txt",
+      "content": "UmVsZWFzZSA0LjMKClNoaXBzIG9uIDE4IE5vdmVtYmVyLiBRQSBmaWxlcyB0aGUgdGVzdCByZXBvcnRzIGhlcmUuCg=="
+     }
+    },
+    {
+     "tool": "create_folder",
+     "arguments": {
+      "driveId": 2,
+      "parentId": "$projects",
+      "name": "Offline Sync"
+     }
+    },
+    {
+     "tool": "update_drive_item",
+     "arguments": {
+      "driveId": 2,
+      "itemId": "$id3",
+      "name": "2025-05_Offline_Sync_Project"
+     }
+    },
+    {
+     "tool": "upload_drive_item",
+     "arguments": {
+      "driveId": 9,
+      "parentId": "$meetings",
+      "fileName": "Go_No_Go_4.3_Meeting_Notes_20251010.docx",
+      "content": "R28vbm8tZ28gNC4zCgpQcmVzZW50OiBFbWlseSBCYWlsZXksIERlYm9yYWggSGFtaWx0b24sIEdhYnJpZWwgTG9wZXosIExpc2EgTGV3aXMgKFByb2R1Y3QpOyBNYXJ5IFdpbGxpYW1zIChTYWxlcyk7IHR3byBjb2xsZWFndWVzIGZyb20gQ3VzdG9tZXIgU2VydmljZQoKMS4gRGVjaXNpb246IGdvLiA0LjMgc2hpcHMgb24gMTggTm92ZW1iZXIuCjIuIE9mZmxpbmUgU3luYyBpcyB0YWtlbiBvdXQgb2YgNC4zIGFuZCBjb250aW51ZXMgYXMgYSBwcm9qZWN0IG9mIGl0cyBvd24uIEdhYnJpZWwgTG9wZXogbGVhZHMgaXQgYW5kIHN0YXJ0cyBvbiAyMCBPY3RvYmVyLgozLiBRQSBmaWxlcyB0aGUgdGVzdCByZXBvcnRzIG9mIDQuMyBmcm9tIHRoaXMgd2VlayBvbi4KNC4gU2FsZXMgZ2V0cyB0aGUgbGlzdCBvZiBjaGFuZ2VzIGZvciBjdXN0b21lcnMgdHdvIHdlZWtzIGJlZm9yZSB0aGUgc2hpcCBkYXRlLgo1LiBPcGVuOiB0aGUgZGF0ZSBvZiB0aGUgY3VzdG9tZXIgd2ViaW5hci4K"
+     }
+    },
+    {
+     "tool": "reply_to_email",
+     "arguments": {
+      "messageId": "$request",
+      "message": "Done: the folder for 4.3 is in ship-it, Offline Sync has its folder in projects, and your notes are in General > Meetings on the All Company drive."
+     }
+    },
+    {
+     "tool": "flag_email",
+     "arguments": {
+      "messageIds": [
+       "$request"
+      ],
+      "flagStatus": "complete"
+     }
+    }
+   ],
+   "fails": []
+  }
+ ]
+}

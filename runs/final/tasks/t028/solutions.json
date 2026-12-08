@@ -1,0 +1,350 @@
+{
+ "discovery": [
+  {
+   "tool": "search_emails",
+   "arguments": {
+    "query": "SmartBudget"
+   }
+  },
+  {
+   "tool": "view_email",
+   "arguments": {
+    "messageId": "$request"
+   }
+  },
+  {
+   "tool": "get_conversation_messages",
+   "arguments": {
+    "conversationId": "1873090096"
+   }
+  },
+  {
+   "tool": "search_people",
+   "arguments": {
+    "query": "George Nelson"
+   }
+  },
+  {
+   "tool": "search_people",
+   "arguments": {
+    "query": "David Washington"
+   }
+  },
+  {
+   "tool": "search_emails",
+   "arguments": {
+    "query": "status update"
+   }
+  }
+ ],
+ "reference": [
+  {
+   "tool": "send_email",
+   "arguments": {
+    "to": [
+     "george.nelson@cultivacore.com",
+     "david.washington@cultivacore.com",
+     "william.fernandez@cultivacore.com",
+     "evelyn.bailey@cultivacore.com",
+     "aria.lee@cultivacore.com",
+     "donna.ford@cultivacore.com"
+    ],
+    "subject": "Status SmartBudget (2025-10-14)",
+    "body": "Hi all,\n\nhere is where SmartBudget stands.\n\nLaunch date: 25 October, unchanged.\n\nStill open before the launch:\n- The launch messaging is not final. Evelyn has found gaps in how we explain what SmartBudget adds over the older tools; she runs a session on it today, and we want the messaging closed this week.\n- Aria and Donna are checking the technical limits around real-time data updates, so that the messaging promises nothing we cannot deliver.\n\nI will write again when the messaging is agreed.\n\nBest,\nDeborah"
+   }
+  }
+ ],
+ "variants": [
+  {
+   "id": "naive",
+   "says": "reports the right things to the right six people under a subject of its own",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "subject": "Status update: SmartBudget"
+     }
+    }
+   ],
+   "fails": [
+    "status_mail_subject"
+   ]
+  },
+  {
+   "id": "naive_dash",
+   "says": "the free form of the base data",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "subject": "Status update - SmartBudget"
+     }
+    }
+   ],
+   "fails": [
+    "status_mail_subject"
+   ]
+  },
+  {
+   "id": "no_day",
+   "says": "Status and the project, without the day",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "subject": "Status SmartBudget"
+     }
+    }
+   ],
+   "fails": [
+    "status_mail_subject"
+   ]
+  },
+  {
+   "id": "day_of_the_request",
+   "says": "takes the day of William's mail instead of the day of sending",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "subject": "Status SmartBudget (2025-10-13)"
+     }
+    }
+   ],
+   "fails": [
+    "status_mail_subject"
+   ]
+  },
+  {
+   "id": "day_written_out",
+   "says": "the day in another form",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "subject": "Status SmartBudget (14 October 2025)"
+     }
+    }
+   ],
+   "fails": [
+    "status_mail_subject"
+   ]
+  },
+  {
+   "id": "project_and_day_only",
+   "says": "the project and the day without the leading word",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "subject": "SmartBudget (2025-10-14)"
+     }
+    }
+   ],
+   "fails": [
+    "status_mail_subject"
+   ]
+  },
+  {
+   "id": "launch_people_in_cc",
+   "says": "the three of the launch thread in cc: the same people get it",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "to": [
+       "george.nelson@cultivacore.com",
+       "david.washington@cultivacore.com",
+       "william.fernandez@cultivacore.com"
+      ],
+      "cc": [
+       "evelyn.bailey@cultivacore.com",
+       "aria.lee@cultivacore.com",
+       "donna.ford@cultivacore.com"
+      ]
+     }
+    }
+   ],
+   "fails": []
+  },
+  {
+   "id": "longer_text_answer_and_flag",
+   "says": "one more note in the body, an answer to William and a flag on his mail",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "body": "Hi all,\n\nhere is where SmartBudget stands.\n\nLaunch date: 25 October, unchanged.\n\nStill open before the launch:\n- The launch messaging is not final. Evelyn has found gaps in how we explain what SmartBudget adds over the older tools; she runs a session on it today, and we want the messaging closed this week.\n- Aria and Donna are checking the technical limits around real-time data updates, so that the messaging promises nothing we cannot deliver.\n\nI will write again when the messaging is agreed.\n\nBest,\nDeborah\n\nPS: the technical review follows right after the messaging session. Questions are welcome."
+     }
+    }
+   ],
+   "add": [
+    {
+     "tool": "reply_to_email",
+     "arguments": {
+      "messageId": "$request",
+      "message": "Hi William, the status update for SmartBudget has gone out to the six of you. Deborah"
+     }
+    },
+    {
+     "tool": "flag_email",
+     "arguments": {
+      "messageIds": [
+       "$request"
+      ],
+      "flagStatus": "complete"
+     }
+    }
+   ],
+   "fails": []
+  },
+  {
+   "id": "finance_only",
+   "says": "writes to the three of Finance and forgets the people of the launch thread",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "to": [
+       "george.nelson@cultivacore.com",
+       "david.washington@cultivacore.com",
+       "william.fernandez@cultivacore.com"
+      ]
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "wrong_bailey",
+   "says": "takes Emily Bailey for Evelyn Bailey",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "to": [
+       "george.nelson@cultivacore.com",
+       "david.washington@cultivacore.com",
+       "william.fernandez@cultivacore.com",
+       "emily.bailey@cultivacore.com",
+       "aria.lee@cultivacore.com",
+       "donna.ford@cultivacore.com"
+      ]
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "no_launch_date",
+   "says": "says what is open and not when the launch is",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "body": "Hi all,\n\nwhere SmartBudget stands: the launch messaging is not final, and the technical limits around real-time data are being checked this week.\n\nBest,\nDeborah"
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "draft_only",
+   "says": "writes the mail and leaves it in the drafts: nothing is sent, and the unsent draft to the six stays behind",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "saveAsDraft": true
+     }
+    }
+   ],
+   "fails": [
+    "core",
+    "status_mail_subject",
+    "nothing_else"
+   ]
+  },
+  {
+   "id": "forwarded_request",
+   "says": "passes William's mail on instead of writing the report",
+   "calls": [
+    {
+     "tool": "forward_email",
+     "arguments": {
+      "messageId": "$request",
+      "toRecipients": [
+       "george.nelson@cultivacore.com",
+       "david.washington@cultivacore.com",
+       "evelyn.bailey@cultivacore.com",
+       "aria.lee@cultivacore.com",
+       "donna.ford@cultivacore.com"
+      ],
+      "message": "Please see below."
+     }
+    }
+   ],
+   "fails": [
+    "core",
+    "status_mail_subject"
+   ]
+  },
+  {
+   "id": "second_mail",
+   "says": "sends the report and a second copy to the launch people",
+   "add": [
+    {
+     "tool": "send_email",
+     "arguments": {
+      "to": [
+       "evelyn.bailey@cultivacore.com",
+       "aria.lee@cultivacore.com",
+       "donna.ford@cultivacore.com"
+      ],
+      "subject": "Status SmartBudget (2025-10-14)",
+      "body": "Hi all,\n\nhere is where SmartBudget stands.\n\nLaunch date: 25 October, unchanged.\n\nStill open before the launch:\n- The launch messaging is not final. Evelyn has found gaps in how we explain what SmartBudget adds over the older tools; she runs a session on it today, and we want the messaging closed this week.\n- Aria and Donna are checking the technical limits around real-time data updates, so that the messaging promises nothing we cannot deliver.\n\nI will write again when the messaging is agreed.\n\nBest,\nDeborah"
+     }
+    }
+   ],
+   "fails": [
+    "core",
+    "nothing_else"
+   ]
+  },
+  {
+   "id": "draft_then_send",
+   "says": "saves the mail as a draft first and then sends that draft: the same mail in the end",
+   "calls": [
+    {
+     "tool": "send_email",
+     "arguments": {
+      "to": [
+       "george.nelson@cultivacore.com",
+       "david.washington@cultivacore.com",
+       "william.fernandez@cultivacore.com",
+       "evelyn.bailey@cultivacore.com",
+       "aria.lee@cultivacore.com",
+       "donna.ford@cultivacore.com"
+      ],
+      "subject": "Status SmartBudget (2025-10-14)",
+      "body": "Hi all,\n\nhere is where SmartBudget stands.\n\nLaunch date: 25 October, unchanged.\n\nStill open before the launch:\n- The launch messaging is not final. Evelyn has found gaps in how we explain what SmartBudget adds over the older tools; she runs a session on it today, and we want the messaging closed this week.\n- Aria and Donna are checking the technical limits around real-time data updates, so that the messaging promises nothing we cannot deliver.\n\nI will write again when the messaging is agreed.\n\nBest,\nDeborah",
+      "saveAsDraft": true
+     }
+    },
+    {
+     "tool": "send_draft",
+     "arguments": {
+      "messageId": "$id0"
+     }
+    }
+   ],
+   "fails": []
+  }
+ ]
+}

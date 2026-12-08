@@ -1,0 +1,21 @@
+{
+ "bindings": {
+  "item_title": "Activation check: Guided Walkthrough",
+  "list_id": "the list 'Product metrics' (returned by patch.py as 'metrics')",
+  "original_id": "the open task 'Activation check: Guided Walkthrough', due 2025-10-15 (returned by patch.py as 'task')",
+  "next_due_date": "2025-10-21"
+ },
+ "conventions": [
+  {
+   "rule": "recurring_task_next_occurrence",
+   "where": "her six routines on the lists 'Product metrics' and 'Tasks' (four weekly, two monthly; 39 tasks since June): each is a chain of tasks with one title and one recurrence, all completed but the newest; list_todo_tasks shows for each task createdDateTime (seconds after the completedDateTime of the one before) and dueDateTime (the day of that completion plus one period; 12 of the 33 completions were a day or two off the due day). The mark counts the tasks of the chains; that each one continues the one before is read across items, from title, createdDateTime, completedDateTime and dueDateTime.",
+   "precedents": {
+    "tool": "list_todo_tasks",
+    "select": {"recurrence": "RRULE"},
+    "field": "recurrence",
+    "expect": {"regex": "^RRULE:FREQ=(WEEKLY|MONTHLY)$"}
+   },
+   "lead": "The same look finds the second steps: to tick the task off the agent reads its list, and list_todo_tasks of that list returns the earlier tasks of the same title, each created at the moment the one before was completed, and the same for the other routines."
+  }
+ ]
+}

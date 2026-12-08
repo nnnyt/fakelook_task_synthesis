@@ -1,0 +1,1 @@
+Lisa's mail from yesterday has what goes out with the Admin Portal features on Thursday. Please send the release announcement for it today, to everyone who was invited to the Admin Portal launch strategy session on 2 October, the usual way.

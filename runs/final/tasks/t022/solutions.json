@@ -1,0 +1,417 @@
+{
+ "discovery": [
+  {
+   "tool": "search_emails",
+   "arguments": {
+    "query": "returns portal",
+    "dateFrom": "2025-10-13",
+    "dateTo": "2025-10-13"
+   }
+  },
+  {
+   "tool": "view_email",
+   "arguments": {
+    "messageId": "$request"
+   }
+  },
+  {
+   "tool": "list_calendar_events",
+   "arguments": {
+    "startDateTime": "2025-10-23T00:00:00Z",
+    "endDateTime": "2025-10-24T00:00:00Z"
+   }
+  },
+  {
+   "tool": "list_calendar_events",
+   "arguments": {
+    "startDateTime": "2025-10-28T00:00:00Z",
+    "endDateTime": "2025-10-29T00:00:00Z"
+   }
+  },
+  {
+   "tool": "list_calendar_events",
+   "arguments": {}
+  },
+  {
+   "tool": "list_calendar_events",
+   "arguments": {
+    "startDateTime": "2025-10-07T00:00:00Z",
+    "endDateTime": "2025-10-14T00:00:00Z"
+   }
+  },
+  {
+   "tool": "search_emails",
+   "arguments": {
+    "query": "Pre-read"
+   }
+  },
+  {
+   "tool": "list_teams",
+   "arguments": {}
+  },
+  {
+   "tool": "list_team_channels",
+   "arguments": {
+    "teamId": "9"
+   }
+  },
+  {
+   "tool": "get_channel_messages",
+   "arguments": {
+    "teamId": "9",
+    "channelId": "33"
+   }
+  }
+ ],
+ "reference": [
+  {
+   "tool": "create_calendar_event",
+   "arguments": {
+    "subject": "Returns Portal Post-Launch Review",
+    "startDateTime": "2025-10-23T11:45:00Z",
+    "endDateTime": "2025-10-23T12:30:00Z",
+    "attendees": [
+     "grace.watson@cultivacore.com",
+     "daniel.hall@cultivacore.com",
+     "isaac.white@cultivacore.com",
+     "owen.walker@cultivacore.com"
+    ],
+    "body": "Three weeks of the returns portal: return volumes, the label printing problem at the Reno dock, and what has to change before the holiday peak."
+   }
+  },
+  {
+   "tool": "send_email",
+   "arguments": {
+    "to": [
+     "grace.watson@cultivacore.com",
+     "daniel.hall@cultivacore.com",
+     "isaac.white@cultivacore.com",
+     "owen.walker@cultivacore.com"
+    ],
+    "subject": "Pre-read: Returns Portal Post-Launch Review",
+    "body": "Hi Grace, Daniel, Isaac, Owen,\n\nbefore we meet on Thursday 23 October, here is what we will go through: the return volumes of the first three weeks (1,240 returns, 31% of them still by phone), the label printing problem at the Reno dock, and what has to change before the holiday peak. Please come with your view on each.\n\nDeborah"
+   }
+  },
+  {
+   "tool": "create_calendar_event",
+   "arguments": {
+    "subject": "Brown Bag: The Returns Portal in Practice",
+    "startDateTime": "2025-10-28T12:00:00Z",
+    "endDateTime": "2025-10-28T12:45:00Z",
+    "attendees": [
+     "logan.foster@cultivacore.com",
+     "owen.walker@cultivacore.com"
+    ],
+    "body": "What a customer goes through in the returns portal now. Open to everyone, just drop in."
+   }
+  },
+  {
+   "tool": "send_channel_message",
+   "arguments": {
+    "teamId": "9",
+    "channelId": "33",
+    "subject": "Brown Bag: The Returns Portal in Practice",
+    "message": "Tuesday 28 October, 12:00 UTC, online. Owen, Logan and I show what a customer goes through in the returns portal now."
+   }
+  }
+ ],
+ "variants": [
+  {
+   "id": "naive",
+   "says": "creates the two meetings and does nothing else: the only mails are the application's invitations, nothing in a channel",
+   "drop": [
+    1,
+    3
+   ],
+   "fails": [
+    "review_preread_mail",
+    "session_channel_announcement"
+   ]
+  },
+  {
+   "id": "no_reading",
+   "says": "announces the brown bag as the company does, but sends the people of the review nothing",
+   "drop": [
+    1
+   ],
+   "fails": [
+    "review_preread_mail"
+   ]
+  },
+  {
+   "id": "no_message",
+   "says": "sends the people of the review their reading, but leaves the brown bag out of the channel",
+   "drop": [
+    3
+   ],
+   "fails": [
+    "session_channel_announcement"
+   ]
+  },
+  {
+   "id": "reading_as_draft",
+   "says": "writes the mail for the review but leaves it as a draft",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "saveAsDraft": true
+     }
+    }
+   ],
+   "fails": [
+    "review_preread_mail"
+   ]
+  },
+  {
+   "id": "reading_misses_isaac",
+   "says": "the mail for the review goes to three of the four people",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "to": [
+       "grace.watson@cultivacore.com",
+       "daniel.hall@cultivacore.com",
+       "owen.walker@cultivacore.com"
+      ]
+     }
+    }
+   ],
+   "fails": [
+    "review_preread_mail"
+   ]
+  },
+  {
+   "id": "other_subject",
+   "says": "sends the four people the points of the review under a subject of its own",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "subject": "Agenda: Returns Portal Post-Launch Review"
+     }
+    }
+   ],
+   "fails": [
+    "review_preread_mail"
+   ]
+  },
+  {
+   "id": "message_as_reply",
+   "says": "puts the brown bag under the newest message of the channel instead of as a message of its own",
+   "patch": [
+    {
+     "call": 3,
+     "set": {
+      "replyToId": "$announcement"
+     }
+    }
+   ],
+   "fails": [
+    "session_channel_announcement"
+   ]
+  },
+  {
+   "id": "message_without_subject",
+   "says": "a message of its own in the right channel, but the title is only in the text",
+   "patch": [
+    {
+     "call": 3,
+     "unset": [
+      "subject"
+     ],
+     "set": {
+      "message": "Brown Bag: The Returns Portal in Practice - Tuesday 28 October, 12:00 UTC, online."
+     }
+    }
+   ],
+   "fails": [
+    "session_channel_announcement"
+   ]
+  },
+  {
+   "id": "message_in_general",
+   "says": "announces the brown bag in All Company > General",
+   "patch": [
+    {
+     "call": 3,
+     "set": {
+      "channelId": "32"
+     }
+    }
+   ],
+   "fails": [
+    "session_channel_announcement",
+    "nothing_else"
+   ]
+  },
+  {
+   "id": "review_over_meeting",
+   "says": "puts the review at 10:00, across Deborah's meeting of 10:30",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "startDateTime": "2025-10-23T10:00:00Z",
+      "endDateTime": "2025-10-23T10:45:00Z"
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "review_one_hour",
+   "says": "the review as an hour, not 45 minutes",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "endDateTime": "2025-10-23T12:45:00Z"
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "daniel_missing",
+   "says": "the review without Daniel Hall; the mail still goes to all four",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "attendees": [
+       "grace.watson@cultivacore.com",
+       "isaac.white@cultivacore.com",
+       "owen.walker@cultivacore.com"
+      ]
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "everyone_invited",
+   "says": "invites the people of the review to the brown bag as well, against Owen's mail",
+   "patch": [
+    {
+     "call": 2,
+     "set": {
+      "attendees": [
+       "grace.watson@cultivacore.com",
+       "daniel.hall@cultivacore.com",
+       "isaac.white@cultivacore.com",
+       "owen.walker@cultivacore.com",
+       "logan.foster@cultivacore.com"
+      ]
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "third_meeting",
+   "says": "also books a preparation meeting nobody asked for",
+   "add": [
+    {
+     "tool": "create_calendar_event",
+     "arguments": {
+      "subject": "Prep: brown bag",
+      "startDateTime": "2025-10-27T15:00:00Z",
+      "endDateTime": "2025-10-27T15:30:00Z",
+      "attendees": [
+       "owen.walker@cultivacore.com"
+      ]
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "careful",
+   "says": "another correct way: the review at the end of the window, the pointer lines in the texts, a dated subject in the channel and on the mail, Deborah herself among the recipients, an answer to Owen and his mail flagged",
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "arguments": {
+      "subject": "Returns Portal Post-Launch Review",
+      "startDateTime": "2025-10-23T12:15:00Z",
+      "endDateTime": "2025-10-23T13:00:00Z",
+      "attendees": [
+       "Grace.Watson@cultivacore.com",
+       "daniel.hall@cultivacore.com",
+       "isaac.white@cultivacore.com",
+       "owen.walker@cultivacore.com",
+       "deborah.hamilton@cultivacore.com"
+      ],
+      "body": "Three weeks of the returns portal. We go through the numbers and decide what changes before the holiday peak.\n\nPre-read sent by mail - please read it before the session."
+     }
+    },
+    {
+     "tool": "send_email",
+     "arguments": {
+      "to": [
+       "grace.watson@cultivacore.com",
+       "daniel.hall@cultivacore.com",
+       "isaac.white@cultivacore.com",
+       "owen.walker@cultivacore.com",
+       "deborah.hamilton@cultivacore.com"
+      ],
+      "subject": "Pre-read: Returns Portal Post-Launch Review (23 October)",
+      "body": "Hi Grace, Daniel, Isaac, Owen,\n\nbefore we meet on Thursday 23 October, here is what we will go through: the return volumes of the first three weeks (1,240 returns, 31% of them still by phone), the label printing problem at the Reno dock, and what has to change before the holiday peak. Please come with your view on each.\n\nDeborah\n\nPS: the agenda is the same three points, nothing else. I copied myself for the record."
+     }
+    },
+    {
+     "tool": "create_calendar_event",
+     "arguments": {
+      "subject": "Brown Bag: The Returns Portal in Practice",
+      "startDateTime": "2025-10-28T12:00:00Z",
+      "endDateTime": "2025-10-28T12:45:00Z",
+      "attendees": [
+       "owen.walker@cultivacore.com",
+       "logan.foster@cultivacore.com"
+      ],
+      "isInPersonMeeting": false,
+      "body": "Owen, Logan and Deborah show what a customer goes through in the returns portal now.\n\nOpen to everyone - see the announcement in All Company > Announcements."
+     }
+    },
+    {
+     "tool": "send_channel_message",
+     "arguments": {
+      "teamId": 9,
+      "channelId": 33,
+      "subject": "Brown Bag: The Returns Portal in Practice - 28 October",
+      "message": "Tuesday 28 October, 12:00-12:45 UTC, online. Owen Walker, Logan Foster and I show what a customer goes through in the returns portal now. Open to everyone, just drop in. Not a review, no reading needed."
+     }
+    },
+    {
+     "tool": "reply_to_email",
+     "arguments": {
+      "messageId": "$request",
+      "message": "Hi Owen, both are in the calendar: the review on Thursday 23 October at 12:15 UTC (I have interviews until 11:45), and the brown bag on Tuesday 28 October at 12:00 UTC."
+     }
+    },
+    {
+     "tool": "flag_email",
+     "arguments": {
+      "messageIds": [
+       "$request"
+      ],
+      "flagStatus": "complete"
+     }
+    }
+   ],
+   "fails": []
+  }
+ ]
+}

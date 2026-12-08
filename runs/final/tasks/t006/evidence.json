@@ -1,0 +1,62 @@
+{
+ "bindings": {
+  "person_given_name": "Stephanie"
+ },
+ "conventions": [
+  {
+   "rule": "waiting_task_title",
+   "where": "her to-do lists, mostly the default list 'Tasks': ten tasks since June that record something a colleague owes her (six people), next to tasks she does herself, some of which mention a person and have plain titles",
+   "precedents": {
+    "tool": "list_todo_tasks",
+    "select": {
+     "title": "(from "
+    },
+    "field": "title",
+    "expect": {
+     "regex": "^.+ \\(from [A-Z][a-z]+\\)$"
+    }
+   }
+  },
+  {
+   "rule": "undated_task_list",
+   "where": "the list 'Someday' (13 tasks since March, none with a due time) against the default list 'Tasks' (26 tasks, every one with a due time) and the project list 'Backlog' (5 dated feature items). A task result does not name its list, so the marks count the undated and the dated tasks read with list_todo_tasks; which list they are on is known from the listId of the call",
+   "precedents": {
+    "tool": "list_todo_tasks",
+    "select": {
+     "status": "t"
+    },
+    "exclude": {
+     "dueDateTime.dateTime": "-"
+    },
+    "field": "isReminderOn",
+    "expect": {
+     "equals": false
+    }
+   },
+   "unless": {
+    "tool": "list_todo_tasks",
+    "select": {
+     "dueDateTime.dateTime": "-"
+    },
+    "field": "isReminderOn",
+    "expect": {
+     "equals": true
+    }
+   }
+  },
+  {
+   "rule": "task_reminder_before_due",
+   "where": "every task with a due time, on 'Tasks' and on the project list 'Backlog': list_todo_tasks returns dueDateTime and reminderDateTime side by side",
+   "precedents": {
+    "tool": "list_todo_tasks",
+    "select": {
+     "dueDateTime.dateTime": "-"
+    },
+    "field": "reminderDateTime.dateTime",
+    "expect": {
+     "regex": "T16:00:00"
+    }
+   }
+  }
+ ]
+}

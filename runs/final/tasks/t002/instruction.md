@@ -1,0 +1,1 @@
+David's mail about the purchase order for the SecureNet renewal isn't mine to handle - forward it to Logan Foster the usual way, and give him the number and total of the final quote so he doesn't have to ask. Dana's two quote mails from SecureNet are dealt with now, so put those away as usual.

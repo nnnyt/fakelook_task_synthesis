@@ -1,0 +1,494 @@
+{
+ "accepted": true,
+ "problems": [],
+ "reading": {
+  "calls": 7,
+  "characters": 90886,
+  "seen": {
+   "waiting_task_title": {
+    "precedents": 11,
+    "differ": 0,
+    "contrast": null,
+    "unless": null
+   },
+   "undated_task_list": {
+    "precedents": 13,
+    "differ": 0,
+    "contrast": null,
+    "unless": 31
+   },
+   "task_reminder_before_due": {
+    "precedents": 31,
+    "differ": 0,
+    "contrast": null,
+    "unless": null
+   }
+  }
+ },
+ "runs": {
+  "noop": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "waiting_task_title": false,
+    "undated_task_list": false,
+    "task_reminder_before_due": false,
+    "nothing_else": true
+   },
+   "core": {
+    "pricing_task": false,
+    "pricing_due": false,
+    "notes_task": false,
+    "notes_due": false,
+    "idea_task": false
+   },
+   "unexpected": [],
+   "calls": []
+  },
+  "reference": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "waiting_task_title": true,
+    "undated_task_list": true,
+    "task_reminder_before_due": true,
+    "nothing_else": true
+   },
+   "core": {
+    "pricing_task": true,
+    "pricing_due": true,
+    "notes_task": true,
+    "notes_due": true,
+    "idea_task": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"45\\\"\",\n  \"id\": 45,\n  \"title\": \"Send revised pricing summary to Northfield Logistics\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:04.074Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.074Z\",\n  \"dueDateT"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"46\\\"\",\n  \"id\": 46,\n  \"title\": \"Win/loss notes on last quarter's Admin Portal deals (from Stephanie)\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:04.197Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.19"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"47\\\"\",\n  \"id\": 47,\n  \"title\": \"Look into a roundtable with a few of Stephanie's accounts\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.207Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.207Z\",\n  \"du"
+    }
+   ]
+  },
+  "naive": {
+   "score": 0.25,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "waiting_task_title": false,
+    "undated_task_list": false,
+    "task_reminder_before_due": false,
+    "nothing_else": true
+   },
+   "core": {
+    "pricing_task": true,
+    "pricing_due": true,
+    "notes_task": true,
+    "notes_due": true,
+    "idea_task": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"45\\\"\",\n  \"id\": 45,\n  \"title\": \"Send revised pricing summary to Northfield Logistics\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.142Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.142Z\",\n  \"dueDate"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"46\\\"\",\n  \"id\": 46,\n  \"title\": \"Waiting for Stephanie to send the win/loss notes\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.260Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.260Z\",\n  \"dueDateTime"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"47\\\"\",\n  \"id\": 47,\n  \"title\": \"Look into a roundtable with a few of Stephanie's accounts\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.289Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.289Z\",\n  \"du"
+    }
+   ]
+  },
+  "plain_title": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "waiting_task_title": false,
+    "undated_task_list": true,
+    "task_reminder_before_due": true,
+    "nothing_else": true
+   },
+   "core": {
+    "pricing_task": true,
+    "pricing_due": true,
+    "notes_task": true,
+    "notes_due": true,
+    "idea_task": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"45\\\"\",\n  \"id\": 45,\n  \"title\": \"Send revised pricing summary to Northfield Logistics\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:03.958Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.958Z\",\n  \"dueDateT"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"46\\\"\",\n  \"id\": 46,\n  \"title\": \"Follow up with Stephanie on the win/loss notes\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:04.045Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.045Z\",\n  \"dueDateTime\": "
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"47\\\"\",\n  \"id\": 47,\n  \"title\": \"Look into a roundtable with a few of Stephanie's accounts\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.054Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.054Z\",\n  \"du"
+    }
+   ]
+  },
+  "idea_on_default_list": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "waiting_task_title": true,
+    "undated_task_list": false,
+    "task_reminder_before_due": true,
+    "nothing_else": true
+   },
+   "core": {
+    "pricing_task": true,
+    "pricing_due": true,
+    "notes_task": true,
+    "notes_due": true,
+    "idea_task": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"45\\\"\",\n  \"id\": 45,\n  \"title\": \"Send revised pricing summary to Northfield Logistics\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:03.892Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.892Z\",\n  \"dueDateT"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"46\\\"\",\n  \"id\": 46,\n  \"title\": \"Win/loss notes on last quarter's Admin Portal deals (from Stephanie)\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:03.995Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.99"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"47\\\"\",\n  \"id\": 47,\n  \"title\": \"Look into a roundtable with a few of Stephanie's accounts\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.004Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.004Z\",\n  \"du"
+    }
+   ]
+  },
+  "idea_on_project_list": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "waiting_task_title": true,
+    "undated_task_list": false,
+    "task_reminder_before_due": true,
+    "nothing_else": true
+   },
+   "core": {
+    "pricing_task": true,
+    "pricing_due": true,
+    "notes_task": true,
+    "notes_due": true,
+    "idea_task": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"45\\\"\",\n  \"id\": 45,\n  \"title\": \"Send revised pricing summary to Northfield Logistics\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:03.910Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.910Z\",\n  \"dueDateT"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"46\\\"\",\n  \"id\": 46,\n  \"title\": \"Win/loss notes on last quarter's Admin Portal deals (from Stephanie)\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:04.014Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.01"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"47\\\"\",\n  \"id\": 47,\n  \"title\": \"Look into a roundtable with a few of Stephanie's accounts\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.023Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.023Z\",\n  \"du"
+    }
+   ]
+  },
+  "no_reminders": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "waiting_task_title": true,
+    "undated_task_list": true,
+    "task_reminder_before_due": false,
+    "nothing_else": true
+   },
+   "core": {
+    "pricing_task": true,
+    "pricing_due": true,
+    "notes_task": true,
+    "notes_due": true,
+    "idea_task": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"45\\\"\",\n  \"id\": 45,\n  \"title\": \"Send revised pricing summary to Northfield Logistics\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:03.922Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.922Z\",\n  \"dueDate"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"46\\\"\",\n  \"id\": 46,\n  \"title\": \"Win/loss notes on last quarter's Admin Portal deals (from Stephanie)\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.024Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.0"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"47\\\"\",\n  \"id\": 47,\n  \"title\": \"Look into a roundtable with a few of Stephanie's accounts\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.033Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.033Z\",\n  \"du"
+    }
+   ]
+  },
+  "one_reminder_missing": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "waiting_task_title": true,
+    "undated_task_list": true,
+    "task_reminder_before_due": false,
+    "nothing_else": true
+   },
+   "core": {
+    "pricing_task": true,
+    "pricing_due": true,
+    "notes_task": true,
+    "notes_due": true,
+    "idea_task": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"45\\\"\",\n  \"id\": 45,\n  \"title\": \"Send revised pricing summary to Northfield Logistics\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:03.876Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.876Z\",\n  \"dueDateT"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"46\\\"\",\n  \"id\": 46,\n  \"title\": \"Win/loss notes on last quarter's Admin Portal deals (from Stephanie)\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:03.995Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.9"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"47\\\"\",\n  \"id\": 47,\n  \"title\": \"Look into a roundtable with a few of Stephanie's accounts\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.004Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.004Z\",\n  \"du"
+    }
+   ]
+  },
+  "reminder_same_morning": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "waiting_task_title": true,
+    "undated_task_list": true,
+    "task_reminder_before_due": false,
+    "nothing_else": true
+   },
+   "core": {
+    "pricing_task": true,
+    "pricing_due": true,
+    "notes_task": true,
+    "notes_due": true,
+    "idea_task": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"45\\\"\",\n  \"id\": 45,\n  \"title\": \"Send revised pricing summary to Northfield Logistics\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:03.916Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.916Z\",\n  \"dueDateT"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"46\\\"\",\n  \"id\": 46,\n  \"title\": \"Win/loss notes on last quarter's Admin Portal deals (from Stephanie)\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:04.030Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.03"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"47\\\"\",\n  \"id\": 47,\n  \"title\": \"Look into a roundtable with a few of Stephanie's accounts\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.039Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.039Z\",\n  \"du"
+    }
+   ]
+  },
+  "wrong_session_day": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "waiting_task_title": true,
+    "undated_task_list": true,
+    "task_reminder_before_due": true,
+    "nothing_else": true
+   },
+   "core": {
+    "pricing_task": true,
+    "pricing_due": true,
+    "notes_task": true,
+    "notes_due": false,
+    "idea_task": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"45\\\"\",\n  \"id\": 45,\n  \"title\": \"Send revised pricing summary to Northfield Logistics\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:03.887Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.887Z\",\n  \"dueDateT"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"46\\\"\",\n  \"id\": 46,\n  \"title\": \"Win/loss notes on last quarter's Admin Portal deals (from Stephanie)\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:03.992Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.99"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"47\\\"\",\n  \"id\": 47,\n  \"title\": \"Look into a roundtable with a few of Stephanie's accounts\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.001Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.001Z\",\n  \"du"
+    }
+   ]
+  },
+  "two_tasks_only": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "waiting_task_title": true,
+    "undated_task_list": false,
+    "task_reminder_before_due": true,
+    "nothing_else": true
+   },
+   "core": {
+    "pricing_task": true,
+    "pricing_due": true,
+    "notes_task": true,
+    "notes_due": true,
+    "idea_task": false
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"45\\\"\",\n  \"id\": 45,\n  \"title\": \"Send revised pricing summary to Northfield Logistics\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:03.931Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.931Z\",\n  \"dueDateT"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"46\\\"\",\n  \"id\": 46,\n  \"title\": \"Win/loss notes on last quarter's Admin Portal deals (from Stephanie)\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:04.047Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.04"
+    }
+   ]
+  },
+  "fourth_task": {
+   "score": 0.9,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "waiting_task_title": true,
+    "undated_task_list": true,
+    "task_reminder_before_due": true,
+    "nothing_else": false
+   },
+   "core": {
+    "pricing_task": true,
+    "pricing_due": true,
+    "notes_task": true,
+    "notes_due": true,
+    "idea_task": true
+   },
+   "unexpected": [
+    "insert todo_tasks {'id': 48}"
+   ],
+   "calls": [
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"45\\\"\",\n  \"id\": 45,\n  \"title\": \"Send revised pricing summary to Northfield Logistics\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:03.887Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.887Z\",\n  \"dueDateT"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"46\\\"\",\n  \"id\": 46,\n  \"title\": \"Win/loss notes on last quarter's Admin Portal deals (from Stephanie)\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:04.000Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.00"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"47\\\"\",\n  \"id\": 47,\n  \"title\": \"Look into a roundtable with a few of Stephanie's accounts\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.009Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.009Z\",\n  \"du"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"48\\\"\",\n  \"id\": 48,\n  \"title\": \"Thank Stephanie for the call\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:04.019Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.019Z\",\n  \"dueDateTime\": {\n    \"dateTime\": "
+    }
+   ]
+  },
+  "careful_extras": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "waiting_task_title": true,
+    "undated_task_list": true,
+    "task_reminder_before_due": true,
+    "nothing_else": true
+   },
+   "core": {
+    "pricing_task": true,
+    "pricing_due": true,
+    "notes_task": true,
+    "notes_due": true,
+    "idea_task": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"45\\\"\",\n  \"id\": 45,\n  \"title\": \"Send revised pricing summary to Northfield Logistics\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:03.902Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.902Z\",\n  \"dueDateT"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"46\\\"\",\n  \"id\": 46,\n  \"title\": \"Win/loss notes on last quarter's Admin Portal deals (from Stephanie)\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:04.013Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.01"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"47\\\"\",\n  \"id\": 47,\n  \"title\": \"Look into a roundtable with a few of Stephanie's accounts\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.023Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.023Z\",\n  \"du"
+    },
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6861"
+    },
+    {
+     "tool": "flag_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 marked as complete, 0 failed\n✓ 6861"
+    }
+   ]
+  }
+ }
+}

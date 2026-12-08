@@ -1,0 +1,180 @@
+{
+ "bindings": {
+  "next_no": "07 (General of the All Company drive has the project folders 01 to 06)",
+  "item_name": "Website_Revamp_Project_Plan.pdf"
+ },
+ "conventions": [
+  {
+   "rule": "project_folder_running_number",
+   "where": "list_drive_items on General of the All Company drive (drive 9): the six project folders stand first, before the folders by topic; the same in projects of the Product drive",
+   "precedents": [
+    {
+     "tool": "list_drive_items",
+     "select": {
+      "name": "Office_Relocation"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "^\\d{2}_[A-Za-z]"
+     }
+    },
+    {
+     "tool": "list_drive_items",
+     "select": {
+      "name": "ERP_Migration"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "^\\d{2}_[A-Za-z]"
+     }
+    },
+    {
+     "tool": "list_drive_items",
+     "select": {
+      "name": "Brand_Refresh"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "^\\d{2}_[A-Za-z]"
+     }
+    },
+    {
+     "tool": "list_drive_items",
+     "select": {
+      "name": "ISO_Certification"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "^\\d{2}_[A-Za-z]"
+     }
+    },
+    {
+     "tool": "list_drive_items",
+     "select": {
+      "name": "Customer_Portal"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "^\\d{2}_[A-Za-z]"
+     }
+    },
+    {
+     "tool": "list_drive_items",
+     "select": {
+      "name": "Hybrid_Work_Rollout"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "^\\d{2}_[A-Za-z]"
+     }
+    },
+    {
+     "tool": "list_drive_items",
+     "select": {
+      "name": "Mobile_App_V2"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "^\\d{2}_[A-Za-z]"
+     }
+    },
+    {
+     "tool": "list_drive_items",
+     "select": {
+      "name": "Search_Improvements"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "^\\d{2}_[A-Za-z]"
+     }
+    },
+    {
+     "tool": "list_drive_items",
+     "select": {
+      "name": "Onboarding_Revamp"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "^\\d{2}_[A-Za-z]"
+     }
+    },
+    {
+     "tool": "list_drive_items",
+     "select": {
+      "name": "Pricing_Page_Test"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "^\\d{2}_[A-Za-z]"
+     }
+    }
+   ]
+  },
+  {
+   "rule": "archived_file_mark",
+   "where": "list_drive_items on wins/Archive of the All Company drive (10 files), and every other Archive folder of the drives; the working folders wins and wins/Documents beside it",
+   "precedents": {
+    "tool": "list_drive_items",
+    "select": {
+     "name": "ARCHIVED_"
+    },
+    "field": "name",
+    "expect": {
+     "regex": "^ARCHIVED_[^/]+\\.[A-Za-z0-9]+$"
+    }
+   },
+   "unless": [
+    {
+     "tool": "list_drive_items",
+     "select": {
+      "name": "Q4_Meeting_Agenda.pdf"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "^(?!ARCHIVED_)"
+     }
+    },
+    {
+     "tool": "list_drive_items",
+     "select": {
+      "name": "HR_Employee_Training_Policy.pdf"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "^(?!ARCHIVED_)"
+     }
+    },
+    {
+     "tool": "list_drive_items",
+     "select": {
+      "name": "Monthly_Budget_Analysis.xlsx"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "^(?!ARCHIVED_)"
+     }
+    },
+    {
+     "tool": "list_drive_items",
+     "select": {
+      "name": "Sales_Performance_Tracker.xlsx"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "^(?!ARCHIVED_)"
+     }
+    },
+    {
+     "tool": "list_drive_items",
+     "select": {
+      "name": "Product_Feature_Specifications.docx"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "^(?!ARCHIVED_)"
+     }
+    }
+   ]
+  }
+ ]
+}

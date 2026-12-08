@@ -1,0 +1,23 @@
+{
+ "bindings": {"user_name": "Deborah Hamilton"},
+ "conventions": [
+  {
+   "rule": "channel_description_line",
+   "where": "the six topic channels of the Product team space (planning, projects, ship-it since March; customer-feedback, pricing-experiments, competitor-watch opened in May, July and September), in the one result of list_team_channels for the team; next to them General and System Announcements, and the channels of All Company",
+   "note": "list_team_channels returns id, displayName and description and no team field, so the marks pick the channels by their names.",
+   "precedents": [
+    {"tool": "list_team_channels", "select": {"displayName": "planning"}, "field": "description", "expect": {"regex": "^Contact: [A-Z][a-z]+ [A-Z][a-z]+ - \\S"}},
+    {"tool": "list_team_channels", "select": {"displayName": "projects"}, "field": "description", "expect": {"regex": "^Contact: [A-Z][a-z]+ [A-Z][a-z]+ - \\S"}},
+    {"tool": "list_team_channels", "select": {"displayName": "ship-it"}, "field": "description", "expect": {"regex": "^Contact: [A-Z][a-z]+ [A-Z][a-z]+ - \\S"}},
+    {"tool": "list_team_channels", "select": {"displayName": "customer-feedback"}, "field": "description", "expect": {"regex": "^Contact: [A-Z][a-z]+ [A-Z][a-z]+ - \\S"}},
+    {"tool": "list_team_channels", "select": {"displayName": "pricing-experiments"}, "field": "description", "expect": {"regex": "^Contact: [A-Z][a-z]+ [A-Z][a-z]+ - \\S"}},
+    {"tool": "list_team_channels", "select": {"displayName": "competitor-watch"}, "field": "description", "expect": {"regex": "^Contact: [A-Z][a-z]+ [A-Z][a-z]+ - \\S"}}
+   ],
+   "contrast": [
+    {"tool": "list_team_channels", "select": {"displayName": "Announcements"}, "exclude": {"displayName": "System"}, "field": "description", "expect": {"regex": "^(?!Contact: )\\S"}},
+    {"tool": "list_team_channels", "select": {"displayName": "wins"}, "field": "description", "expect": {"regex": "^(?!Contact: )\\S"}},
+    {"tool": "list_team_channels", "select": {"displayName": "random"}, "field": "description", "expect": {"regex": "^(?!Contact: )\\S"}}
+   ]
+  }
+ ]
+}

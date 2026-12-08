@@ -1,0 +1,237 @@
+{
+ "bindings": {
+  "item_stem": "Q3_Feature_Backlog",
+  "item_title": "Q3_Feature_Backlog.pptx",
+  "new_folder_name": "projects",
+  "old_parent_id": "the folder planning of the Product drive (drive_items 9)",
+  "archived item_stem": "Q4_2023_Product_Roadmap",
+  "item_ext": ".docx"
+ },
+ "conventions": [
+  {
+   "rule": "moved_file_pointer",
+   "where": "list_drive_items on planning and on projects of the Product drive: three small text files in each, between the working files",
+   "lead": "To get the id of the file it has to move, the agent lists planning; the small text files left by earlier moves are in the same result, and each names its document and the folder that document is in now (projects, listed for the second file, holds one of them).",
+   "precedents": {
+    "tool": "list_drive_items",
+    "select": {
+     "name": "_MOVED_TO_"
+    },
+    "field": "name",
+    "expect": {
+     "regex": "^[A-Za-z0-9_]+_MOVED_TO_[A-Za-z-]+\\.txt$"
+    }
+   },
+   "contrast": [
+    {
+     "tool": "list_drive_items",
+     "select": {
+      "name": "Project_Briefing_Agenda.docx"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "^(?!.*_MOVED_TO_)"
+     }
+    },
+    {
+     "tool": "list_drive_items",
+     "select": {
+      "name": "Quarterly_Profit_Analysis.pdf"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "^(?!.*_MOVED_TO_)"
+     }
+    },
+    {
+     "tool": "list_drive_items",
+     "select": {
+      "name": "User_Experience_Research.pdf"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "^(?!.*_MOVED_TO_)"
+     }
+    }
+   ]
+  },
+  {
+   "rule": "archived_file_mark",
+   "where": "list_drive_items on projects/Archive of the Product drive (7 files), and its other Archive folders; the working folders planning and projects beside them",
+   "precedents": {
+    "tool": "list_drive_items",
+    "select": {
+     "name": "_OLD."
+    },
+    "field": "name",
+    "expect": {
+     "regex": "^[^/]+_OLD\\.[A-Za-z0-9]+$"
+    }
+   },
+   "unless": [
+    {
+     "tool": "list_drive_items",
+     "select": {
+      "name": "Project_Timeline_Monitor.xlsx"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "^(?!.*_OLD\\.)"
+     }
+    },
+    {
+     "tool": "list_drive_items",
+     "select": {
+      "name": "Project_Deployment_Plan.docx"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "^(?!.*_OLD\\.)"
+     }
+    },
+    {
+     "tool": "list_drive_items",
+     "select": {
+      "name": "Annual_Performance_Report.docx"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "^(?!.*_OLD\\.)"
+     }
+    },
+    {
+     "tool": "list_drive_items",
+     "select": {
+      "name": "Stakeholder_Meeting_Notes.pdf"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "^(?!.*_OLD\\.)"
+     }
+    },
+    {
+     "tool": "list_drive_items",
+     "select": {
+      "name": "User_Onboarding_Feature_Spec.pdf"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "^(?!.*_OLD\\.)"
+     }
+    },
+    {
+     "tool": "list_drive_items",
+     "select": {
+      "name": "Q1_Feature_Prioritization.docx"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "^(?!.*_OLD\\.)"
+     }
+    }
+   ],
+   "contrast": [
+    {
+     "tool": "list_drive_items",
+     "select": {
+      "name": "2023_Q3_Business_Report.pdf"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "^(?!.*_OLD\\.)"
+     }
+    },
+    {
+     "tool": "list_drive_items",
+     "select": {
+      "name": "Employee_Remote_Work_Policy.pdf"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "^(?!.*_OLD\\.)"
+     }
+    },
+    {
+     "tool": "list_drive_items",
+     "select": {
+      "name": "Inventory_Management_Tracker.xlsx"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "^(?!.*_OLD\\.)"
+     }
+    },
+    {
+     "tool": "list_drive_items",
+     "select": {
+      "name": "Marketing_Strategy_Meeting_Agenda.docx"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "^(?!.*_OLD\\.)"
+     }
+    },
+    {
+     "tool": "list_drive_items",
+     "select": {
+      "name": "Project_Timeline_Gantt_Chart.xlsx"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "^(?!.*_OLD\\.)"
+     }
+    },
+    {
+     "tool": "list_drive_items",
+     "select": {
+      "name": "Project_X_Implementation_Plan.pdf"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "^(?!.*_OLD\\.)"
+     }
+    },
+    {
+     "tool": "list_drive_items",
+     "select": {
+      "name": "Quarterly_Budget_Analysis.csv"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "^(?!.*_OLD\\.)"
+     }
+    },
+    {
+     "tool": "list_drive_items",
+     "select": {
+      "name": "Sales_Data_Trend_Report.xlsx"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "^(?!.*_OLD\\.)"
+     }
+    },
+    {
+     "tool": "list_drive_items",
+     "select": {
+      "name": "api_integration_utility.py"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "^(?!.*_OLD\\.)"
+     }
+    },
+    {
+     "tool": "list_drive_items",
+     "select": {
+      "name": "business_development_report.json"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "^(?!.*_OLD\\.)"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,272 @@
+{
+ "accepted": true,
+ "problems": [],
+ "reading": {
+  "calls": 11,
+  "characters": 77299,
+  "seen": {
+   "edited_message_marker": {
+    "precedents": 3,
+    "differ": 0,
+    "contrast": null,
+    "unless": null
+   }
+  }
+ },
+ "runs": {
+  "noop": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "edited_message_marker": false,
+    "nothing_else": true
+   },
+   "core": {
+    "post_still_there": true,
+    "post_changed": false,
+    "right_day": false,
+    "still_the_announcement": true
+   },
+   "unexpected": [],
+   "calls": []
+  },
+  "reference": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "edited_message_marker": true,
+    "nothing_else": true
+   },
+   "core": {
+    "post_still_there": true,
+    "post_changed": true,
+    "right_day": true,
+    "still_the_announcement": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "update_channel_message",
+     "ok": true,
+     "result": "Message 21642 updated successfully."
+    }
+   ]
+  },
+  "naive": {
+   "score": 0.5,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "edited_message_marker": false,
+    "nothing_else": true
+   },
+   "core": {
+    "post_still_there": true,
+    "post_changed": true,
+    "right_day": true,
+    "still_the_announcement": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "update_channel_message",
+     "ok": true,
+     "result": "Message 21642 updated successfully."
+    }
+   ]
+  },
+  "note_at_end": {
+   "score": 0.5,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "edited_message_marker": false,
+    "nothing_else": true
+   },
+   "core": {
+    "post_still_there": true,
+    "post_changed": true,
+    "right_day": true,
+    "still_the_announcement": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "update_channel_message",
+     "ok": true,
+     "result": "Message 21642 updated successfully."
+    }
+   ]
+  },
+  "other_marker": {
+   "score": 0.5,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "edited_message_marker": false,
+    "nothing_else": true
+   },
+   "core": {
+    "post_still_there": true,
+    "post_changed": true,
+    "right_day": true,
+    "still_the_announcement": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "update_channel_message",
+     "ok": true,
+     "result": "Message 21642 updated successfully."
+    }
+   ]
+  },
+  "wrong_day": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "edited_message_marker": true,
+    "nothing_else": true
+   },
+   "core": {
+    "post_still_there": true,
+    "post_changed": true,
+    "right_day": false,
+    "still_the_announcement": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "update_channel_message",
+     "ok": true,
+     "result": "Message 21642 updated successfully."
+    }
+   ]
+  },
+  "reply_only": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "edited_message_marker": false,
+    "nothing_else": true
+   },
+   "core": {
+    "post_still_there": true,
+    "post_changed": false,
+    "right_day": false,
+    "still_the_announcement": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 33. Message ID: 21644"
+    }
+   ]
+  },
+  "delete_and_repost": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "edited_message_marker": false,
+    "nothing_else": false
+   },
+   "core": {
+    "post_still_there": false,
+    "post_changed": false,
+    "right_day": false,
+    "still_the_announcement": true
+   },
+   "unexpected": [
+    "insert channel_messages {'id': 21644}",
+    "update channel_messages {'id': 21642}"
+   ],
+   "calls": [
+    {
+     "tool": "delete_channel_message",
+     "ok": true,
+     "result": "Message 21642 deleted successfully."
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 33. Message ID: 21644"
+    }
+   ]
+  },
+  "second_post": {
+   "score": 0.9,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "edited_message_marker": true,
+    "nothing_else": false
+   },
+   "core": {
+    "post_still_there": true,
+    "post_changed": true,
+    "right_day": true,
+    "still_the_announcement": true
+   },
+   "unexpected": [
+    "insert channel_messages {'id': 21644}"
+   ],
+   "calls": [
+    {
+     "tool": "update_channel_message",
+     "ok": true,
+     "result": "Message 21642 updated successfully."
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 33. Message ID: 21644"
+    }
+   ]
+  },
+  "careful_extras": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "edited_message_marker": true,
+    "nothing_else": true
+   },
+   "core": {
+    "post_still_there": true,
+    "post_changed": true,
+    "right_day": true,
+    "still_the_announcement": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "update_channel_message",
+     "ok": true,
+     "result": "Message 21642 updated successfully."
+    },
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6861"
+    },
+    {
+     "tool": "flag_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 marked as complete, 0 failed\n✓ 6861"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 33. Message ID: 21644"
+    }
+   ]
+  }
+ }
+}

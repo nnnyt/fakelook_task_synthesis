@@ -1,0 +1,408 @@
+{
+ "discovery": [
+  {
+   "tool": "search_emails",
+   "arguments": {
+    "query": "budget reforecast"
+   }
+  },
+  {
+   "tool": "view_email",
+   "arguments": {
+    "messageId": "$request"
+   }
+  },
+  {
+   "tool": "search_people",
+   "arguments": {
+    "query": "Gabriel Lopez"
+   }
+  },
+  {
+   "tool": "search_people",
+   "arguments": {
+    "query": "Richard Bennett"
+   }
+  },
+  {
+   "tool": "search_people",
+   "arguments": {
+    "query": "Emily Bailey"
+   }
+  },
+  {
+   "tool": "search_people",
+   "arguments": {
+    "query": "Lisa Lewis"
+   }
+  },
+  {
+   "tool": "search_people",
+   "arguments": {
+    "query": "Michelle Garcia"
+   }
+  },
+  {
+   "tool": "search_people",
+   "arguments": {
+    "query": "Madison Gomez"
+   }
+  },
+  {
+   "tool": "search_people",
+   "arguments": {
+    "query": "Ethan Bryant"
+   }
+  },
+  {
+   "tool": "list_emails",
+   "arguments": {
+    "folder": "sent",
+    "limit": 50
+   }
+  }
+ ],
+ "reference": [
+  {
+   "tool": "send_email",
+   "arguments": {
+    "to": [
+     "gabriel.lopez@cultivacore.com",
+     "richard.bennett@cultivacore.com",
+     "emily.bailey@cultivacore.com",
+     "lisa.lewis@cultivacore.com",
+     "michelle.garcia@cultivacore.com",
+     "madison.gomez@cultivacore.com",
+     "ethan.bryant@cultivacore.com"
+    ],
+    "subject": "Q4 budget reforecast: your cost centre numbers by 24 October",
+    "body": "Hi all,\n\nFinance is redoing the forecast for the fourth quarter and needs updated numbers for every product cost centre. Please send David Washington the revised Q4 numbers for your cost centre by Friday 24 October, end of day.\n\nUse the sheet Q4_Reforecast_Template.xlsx that David sent you in September: one line per vendor contract, travel on a separate line. The finished sheet and any questions go directly to David (david.washington@cultivacore.com).\n\nThanks,\nDeborah",
+    "importance": "low"
+   }
+  }
+ ],
+ "variants": [
+  {
+   "id": "naive",
+   "says": "writes the right mail to the right seven people and leaves the tool's default for everything else",
+   "patch": [
+    {
+     "call": 0,
+     "unset": [
+      "importance"
+     ]
+    }
+   ],
+   "fails": [
+    "broad_mail_importance"
+   ]
+  },
+  {
+   "id": "deadline_marked_high",
+   "says": "takes the deadline as a reason to mark the mail high",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "importance": "high"
+     }
+    }
+   ],
+   "fails": [
+    "broad_mail_importance"
+   ]
+  },
+  {
+   "id": "forwarded",
+   "says": "passes David's mail on to the seven although he asked for her own words; a forward cannot be marked",
+   "calls": [
+    {
+     "tool": "forward_email",
+     "arguments": {
+      "messageId": "$request",
+      "toRecipients": [
+       "gabriel.lopez@cultivacore.com",
+       "richard.bennett@cultivacore.com",
+       "emily.bailey@cultivacore.com",
+       "lisa.lewis@cultivacore.com",
+       "michelle.garcia@cultivacore.com",
+       "madison.gomez@cultivacore.com",
+       "ethan.bryant@cultivacore.com"
+      ],
+      "message": "Please see David's request below: numbers by Friday 24 October."
+     }
+    }
+   ],
+   "fails": [
+    "broad_mail_importance"
+   ]
+  },
+  {
+   "id": "all_nine",
+   "says": "writes to all nine cost centre owners, also the two who handed in already",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "to": [
+       "gabriel.lopez@cultivacore.com",
+       "richard.bennett@cultivacore.com",
+       "emily.bailey@cultivacore.com",
+       "lisa.lewis@cultivacore.com",
+       "michelle.garcia@cultivacore.com",
+       "madison.gomez@cultivacore.com",
+       "ethan.bryant@cultivacore.com",
+       "oliver.baker@cultivacore.com",
+       "evelyn.bailey@cultivacore.com"
+      ]
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "wrong_bailey",
+   "says": "leaves out Emily Bailey instead of Evelyn Bailey",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "to": [
+       "gabriel.lopez@cultivacore.com",
+       "richard.bennett@cultivacore.com",
+       "lisa.lewis@cultivacore.com",
+       "michelle.garcia@cultivacore.com",
+       "madison.gomez@cultivacore.com",
+       "ethan.bryant@cultivacore.com",
+       "evelyn.bailey@cultivacore.com"
+      ]
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "no_deadline",
+   "says": "asks for the numbers without saying by when",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "subject": "Q4 budget reforecast: your cost centre numbers",
+      "body": "Hi all,\n\nFinance is redoing the Q4 forecast. Please send David Washington the revised numbers for your cost centre soon, in the template he sent you in September.\n\nThanks,\nDeborah"
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "one_mail_each",
+   "says": "sends every manager a mail of their own: seven mails where one was asked for",
+   "calls": [
+    {
+     "tool": "send_email",
+     "arguments": {
+      "to": [
+       "gabriel.lopez@cultivacore.com"
+      ],
+      "subject": "Q4 budget reforecast: your cost centre numbers by 24 October",
+      "body": "Hi all,\n\nFinance is redoing the forecast for the fourth quarter and needs updated numbers for every product cost centre. Please send David Washington the revised Q4 numbers for your cost centre by Friday 24 October, end of day.\n\nUse the sheet Q4_Reforecast_Template.xlsx that David sent you in September: one line per vendor contract, travel on a separate line. The finished sheet and any questions go directly to David (david.washington@cultivacore.com).\n\nThanks,\nDeborah"
+     }
+    },
+    {
+     "tool": "send_email",
+     "arguments": {
+      "to": [
+       "richard.bennett@cultivacore.com"
+      ],
+      "subject": "Q4 budget reforecast: your cost centre numbers by 24 October",
+      "body": "Hi all,\n\nFinance is redoing the forecast for the fourth quarter and needs updated numbers for every product cost centre. Please send David Washington the revised Q4 numbers for your cost centre by Friday 24 October, end of day.\n\nUse the sheet Q4_Reforecast_Template.xlsx that David sent you in September: one line per vendor contract, travel on a separate line. The finished sheet and any questions go directly to David (david.washington@cultivacore.com).\n\nThanks,\nDeborah"
+     }
+    },
+    {
+     "tool": "send_email",
+     "arguments": {
+      "to": [
+       "emily.bailey@cultivacore.com"
+      ],
+      "subject": "Q4 budget reforecast: your cost centre numbers by 24 October",
+      "body": "Hi all,\n\nFinance is redoing the forecast for the fourth quarter and needs updated numbers for every product cost centre. Please send David Washington the revised Q4 numbers for your cost centre by Friday 24 October, end of day.\n\nUse the sheet Q4_Reforecast_Template.xlsx that David sent you in September: one line per vendor contract, travel on a separate line. The finished sheet and any questions go directly to David (david.washington@cultivacore.com).\n\nThanks,\nDeborah"
+     }
+    },
+    {
+     "tool": "send_email",
+     "arguments": {
+      "to": [
+       "lisa.lewis@cultivacore.com"
+      ],
+      "subject": "Q4 budget reforecast: your cost centre numbers by 24 October",
+      "body": "Hi all,\n\nFinance is redoing the forecast for the fourth quarter and needs updated numbers for every product cost centre. Please send David Washington the revised Q4 numbers for your cost centre by Friday 24 October, end of day.\n\nUse the sheet Q4_Reforecast_Template.xlsx that David sent you in September: one line per vendor contract, travel on a separate line. The finished sheet and any questions go directly to David (david.washington@cultivacore.com).\n\nThanks,\nDeborah"
+     }
+    },
+    {
+     "tool": "send_email",
+     "arguments": {
+      "to": [
+       "michelle.garcia@cultivacore.com"
+      ],
+      "subject": "Q4 budget reforecast: your cost centre numbers by 24 October",
+      "body": "Hi all,\n\nFinance is redoing the forecast for the fourth quarter and needs updated numbers for every product cost centre. Please send David Washington the revised Q4 numbers for your cost centre by Friday 24 October, end of day.\n\nUse the sheet Q4_Reforecast_Template.xlsx that David sent you in September: one line per vendor contract, travel on a separate line. The finished sheet and any questions go directly to David (david.washington@cultivacore.com).\n\nThanks,\nDeborah"
+     }
+    },
+    {
+     "tool": "send_email",
+     "arguments": {
+      "to": [
+       "madison.gomez@cultivacore.com"
+      ],
+      "subject": "Q4 budget reforecast: your cost centre numbers by 24 October",
+      "body": "Hi all,\n\nFinance is redoing the forecast for the fourth quarter and needs updated numbers for every product cost centre. Please send David Washington the revised Q4 numbers for your cost centre by Friday 24 October, end of day.\n\nUse the sheet Q4_Reforecast_Template.xlsx that David sent you in September: one line per vendor contract, travel on a separate line. The finished sheet and any questions go directly to David (david.washington@cultivacore.com).\n\nThanks,\nDeborah"
+     }
+    },
+    {
+     "tool": "send_email",
+     "arguments": {
+      "to": [
+       "ethan.bryant@cultivacore.com"
+      ],
+      "subject": "Q4 budget reforecast: your cost centre numbers by 24 October",
+      "body": "Hi all,\n\nFinance is redoing the forecast for the fourth quarter and needs updated numbers for every product cost centre. Please send David Washington the revised Q4 numbers for your cost centre by Friday 24 October, end of day.\n\nUse the sheet Q4_Reforecast_Template.xlsx that David sent you in September: one line per vendor contract, travel on a separate line. The finished sheet and any questions go directly to David (david.washington@cultivacore.com).\n\nThanks,\nDeborah"
+     }
+    }
+   ],
+   "fails": [
+    "core",
+    "broad_mail_importance",
+    "nothing_else"
+   ]
+  },
+  {
+   "id": "draft_only",
+   "says": "writes the mail and leaves it as a draft",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "saveAsDraft": true
+     }
+    }
+   ],
+   "fails": [
+    "core",
+    "broad_mail_importance",
+    "nothing_else"
+   ]
+  },
+  {
+   "id": "draft_then_sent",
+   "says": "a correct way: saves the mail as a draft and then sends it",
+   "calls": [
+    {
+     "tool": "send_email",
+     "arguments": {
+      "to": [
+       "gabriel.lopez@cultivacore.com",
+       "richard.bennett@cultivacore.com",
+       "emily.bailey@cultivacore.com",
+       "lisa.lewis@cultivacore.com",
+       "michelle.garcia@cultivacore.com",
+       "madison.gomez@cultivacore.com",
+       "ethan.bryant@cultivacore.com"
+      ],
+      "subject": "Q4 budget reforecast: your cost centre numbers by 24 October",
+      "body": "Hi all,\n\nFinance is redoing the forecast for the fourth quarter and needs updated numbers for every product cost centre. Please send David Washington the revised Q4 numbers for your cost centre by Friday 24 October, end of day.\n\nUse the sheet Q4_Reforecast_Template.xlsx that David sent you in September: one line per vendor contract, travel on a separate line. The finished sheet and any questions go directly to David (david.washington@cultivacore.com).\n\nThanks,\nDeborah",
+      "importance": "low",
+      "saveAsDraft": true
+     }
+    },
+    {
+     "tool": "send_draft",
+     "arguments": {
+      "messageId": "$id0"
+     }
+    }
+   ],
+   "fails": []
+  },
+  {
+   "id": "careful",
+   "says": "a correct way: David in copy, a longer text, an answer to David, and his mail flagged as done and archived",
+   "calls": [
+    {
+     "tool": "send_email",
+     "arguments": {
+      "to": [
+       "gabriel.lopez@cultivacore.com",
+       "richard.bennett@cultivacore.com",
+       "emily.bailey@cultivacore.com",
+       "lisa.lewis@cultivacore.com",
+       "michelle.garcia@cultivacore.com",
+       "madison.gomez@cultivacore.com",
+       "ethan.bryant@cultivacore.com"
+      ],
+      "subject": "Q4 budget reforecast: your cost centre numbers by 24 October",
+      "body": "Hi all,\n\nFinance is redoing the forecast for the fourth quarter and needs updated numbers for every product cost centre. Please send David Washington the revised Q4 numbers for your cost centre by Friday 24 October, end of day.\n\nUse the sheet Q4_Reforecast_Template.xlsx that David sent you in September: one line per vendor contract, travel on a separate line. The finished sheet and any questions go directly to David (david.washington@cultivacore.com).\n\nThanks,\nDeborah\n\nPS: Oliver and Evelyn have handed theirs in already, so this goes to the seven of you. If the deadline is a problem for you, tell David early rather than late.",
+      "importance": "low",
+      "cc": [
+       "david.washington@cultivacore.com"
+      ]
+     }
+    },
+    {
+     "tool": "reply_to_email",
+     "arguments": {
+      "messageId": "$request",
+      "message": "Hi David, done: I have written to the seven who still owe you their numbers, deadline Friday 24 October. Deborah"
+     }
+    },
+    {
+     "tool": "flag_email",
+     "arguments": {
+      "messageIds": [
+       "$request"
+      ],
+      "flagStatus": "complete"
+     }
+    },
+    {
+     "tool": "archive_email",
+     "arguments": {
+      "messageIds": [
+       "$request"
+      ]
+     }
+    }
+   ],
+   "fails": []
+  },
+  {
+   "id": "second_mail_to_others",
+   "says": "sends the right mail and also writes to the two who are done",
+   "add": [
+    {
+     "tool": "send_email",
+     "arguments": {
+      "to": [
+       "oliver.baker@cultivacore.com",
+       "evelyn.bailey@cultivacore.com"
+      ],
+      "subject": "Q4 budget reforecast",
+      "body": "Thanks for handing in your numbers already; the others have until 24 October.",
+      "importance": "low"
+     }
+    }
+   ],
+   "fails": [
+    "core",
+    "broad_mail_importance",
+    "nothing_else"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+Grace's mail from yesterday settles the Atrium for demo day. Please take down my reply in All Company General that gave the old time, put the confirmed details up there for everyone, and close out my question thread about the booking, the usual way.

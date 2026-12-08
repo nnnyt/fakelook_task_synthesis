@@ -1,0 +1,63 @@
+{
+ "verdict": "keep",
+ "reason": "The attempt lost all three conventions because it never read a past to-do list or Sent Items; the grader judged its rows correctly and both plain looks reach the precedents, so nothing in the record or the world shows a fault that changes a score.",
+ "findings": [
+  {
+   "question": 1,
+   "about": "failed leaves",
+   "saw": "changes: messages 6878 has importance 'normal' with 7 addresses in toRecipients; todo_tasks 37 has title 'Check export beta numbers from Donna arrived (crash and usage)', no categories, recurrence RRULE:FREQ=WEEKLY. unexpected is empty.",
+   "means": "each of the three failures is exactly what `naive` describes; no correct-but-unforeseen answer was punished. The extras the agent chose (Donna in cc, importance high and a reminder on the task, a due time 09:00) cost nothing.",
+   "fault": "none"
+  },
+  {
+   "question": 2,
+   "about": "core, nothing_else",
+   "saw": "the mail goes to the seven and cc Donna, names 'Tuesday 21 October at 18:00', leaves Isaac out; one new open weekly task on list 1; verify.py allows Donna in cc (people <= TEAM | {DONNA, ME}).",
+   "means": "the two passing leaves pass for the right reason. No convention leaf passed.",
+   "fault": "none"
+  },
+  {
+   "question": 4,
+   "about": "recurring_task_colour, waiting_task_title",
+   "saw": "precedents_seen 0 for both. Calls 0-11: one mail search, one view_email, eight search_people, then send_email and create_todo_task; no call reads a to-do list. In the world, list_todo_tasks with no arguments returns 23 tasks in 10,784 characters: 5 with a recurrence, all with categories ['Green category'], 18 without either; 7 titles ending in '(from <name>)' next to plain 'Call Lisa ...', 'Ask Mark ...'.",
+   "means": "the agent did not look; the tool's default call puts both conventions in front of anyone who reads the list before adding to it.",
+   "fault": "none"
+  },
+  {
+   "question": 4,
+   "about": "broad_mail_importance",
+   "saw": "precedents_seen 1: call 0 (search 'export beta', dateFrom 2025-10-13) returned Deborah's 'Beta customers for the reporting export: final list' to 11 people with importance low; the agent never listed Sent Items. In the world: list_emails folder=sent with default arguments returns 10 mails with 1 precedent (the same mail) among 9 normal mails to few people; limit 25 returns 2; limit 50 (the author's path, 58,338 characters) returns 5. Of Deborah's sent mails to 6 or more people, 17 are low and 9 normal, all 9 with subject 'Re: ...'.",
+   "means": "the agent did not look at how she writes to a group, so this is its doing. The weakness: the default page of Sent Items shows one precedent only, and three need limit>=30 or so; a low mail among nine normal ones is a prompt to read further, and the history has no second reading among her own new mails, so I do not call it out of reach. Two more broad mails dated 13 October would make the default page enough.",
+   "fault": "none"
+  },
+  {
+   "question": 6,
+   "about": "broad_mail_importance",
+   "saw": "the search that finds Donna's mail ('export beta', also without dateFrom: 3 results) returns with it Deborah's mail of 13 October to 11 people, importance low, and Cameron Bryant's mail to 2 people, normal. patch.py line 88 puts 'export beta' into that precedent's body.",
+   "means": "every agent sees one precedent on the way to the request, but it is not an item the goal makes it copy: other recipients (Sales, Customer Service, Product), another matter, and this attempt saw it and still sent with normal. One instance does not give the convention away. No past item is the template for the new task; the two tasks that show both to-do conventions at once ('Support ticket digest (from Stephanie)', 'Headcount tracker for product (from William)') are 2 of 36 and nothing sends the agent to them.",
+   "fault": "none"
+  },
+  {
+   "question": 3,
+   "about": "one_mail_to_the_engineers",
+   "saw": "instruction.md says 'tell the engineers about the freeze as she asks' and Donna's mail says 'Could you tell the engineers who work on it?'; neither names mail. verify.py accepts only a row in messages (to_team from after.messages); the application also has send_channel_message and chats.",
+   "means": "an agent that told the seven in a chat would fail the core and the mail convention. It did not happen here, the seven named people are no existing channel, and 'the usual way' with seven group mails in Sent Items points to mail, so I do not count it as a shown fault. 'Please write to the engineers' or 'mail the engineers' would close it and leaks nothing.",
+   "fault": "none"
+  },
+  {
+   "question": 7,
+   "about": "instruction",
+   "saw": "the request names Donna (one Donna in the company), the freeze and the weekly to-do, and ends 'all the usual way'; no leak word of spec.json occurs (no title form, colour, importance).",
+   "means": "reads as a colleague's note and leaves open exactly importance, title form and category. Recipients and Isaac's exclusion are in Donna's mail, which the agent found at once and read correctly.",
+   "fault": "none"
+  },
+  {
+   "question": 8,
+   "about": "tools and data",
+   "saw": "all 12 calls ok, largest result 3,369 characters, cut_off false; search_people gave exactly one person for each name. Sent Items of the base data has 44 mails of Deborah dated after 14 October, but list_emails folder=sent starts at 2025-10-13T18:07 and does not show them first. Her Inbox has broad mails of pm@/hr@/it@/ceo@ with importance normal (notes.md, doubts); all 44 normal mails of internal senders to 6 or more people in the world are replies or forwards.",
+   "means": "nothing of the task's data misled the attempt. The Inbox system mails are outside the scope and did not come into play.",
+   "fault": "none"
+  }
+ ],
+ "stage_to_repair": null
+}

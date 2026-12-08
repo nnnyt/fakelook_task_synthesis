@@ -1,0 +1,457 @@
+{
+ "bindings": {
+  "team_name": "Product",
+  "company_team_id": 9
+ },
+ "conventions": [
+  {
+   "rule": "company_post_team_mark",
+   "where": "the first-level posts of Product people in the All Company channels (Announcements: six between June and the end of September; General: one of 25 September), next to the other departments' posts there and to the same people's posts in the Product channels",
+   "note": "A listed channel message carries no channel or team field. The marks tell the two sorts apart by the writer and the month: the Product channels list only their newest 50 messages, which reach back to 9 or 10 October, so a first-level post of a Product member from before October that the tool lists is a post in an All Company channel. exclude replyToId '' leaves out every reply (the empty text is contained in every reply id and in no null).",
+   "precedents": [
+    {
+     "tool": "get_channel_messages",
+     "select": {
+      "from": "Deborah Hamilton",
+      "createdDateTime": "2025-0"
+     },
+     "exclude": {
+      "replyToId": ""
+     },
+     "field": "preview",
+     "expect": {
+      "regex": "^Product: \\S"
+     }
+    },
+    {
+     "tool": "get_channel_messages",
+     "select": {
+      "from": "Gabriel Lopez",
+      "createdDateTime": "2025-0"
+     },
+     "exclude": {
+      "replyToId": ""
+     },
+     "field": "preview",
+     "expect": {
+      "regex": "^Product: \\S"
+     }
+    },
+    {
+     "tool": "get_channel_messages",
+     "select": {
+      "from": "Richard Bennett",
+      "createdDateTime": "2025-0"
+     },
+     "exclude": {
+      "replyToId": ""
+     },
+     "field": "preview",
+     "expect": {
+      "regex": "^Product: \\S"
+     }
+    },
+    {
+     "tool": "get_channel_messages",
+     "select": {
+      "from": "Emily Bailey",
+      "createdDateTime": "2025-0"
+     },
+     "exclude": {
+      "replyToId": ""
+     },
+     "field": "preview",
+     "expect": {
+      "regex": "^Product: \\S"
+     }
+    },
+    {
+     "tool": "get_channel_messages",
+     "select": {
+      "from": "Lisa Lewis",
+      "createdDateTime": "2025-0"
+     },
+     "exclude": {
+      "replyToId": ""
+     },
+     "field": "preview",
+     "expect": {
+      "regex": "^Product: \\S"
+     }
+    },
+    {
+     "tool": "get_channel_messages",
+     "select": {
+      "from": "Oliver Baker",
+      "createdDateTime": "2025-0"
+     },
+     "exclude": {
+      "replyToId": ""
+     },
+     "field": "preview",
+     "expect": {
+      "regex": "^Product: \\S"
+     }
+    },
+    {
+     "tool": "get_channel_messages",
+     "select": {
+      "from": "Michelle Garcia",
+      "createdDateTime": "2025-0"
+     },
+     "exclude": {
+      "replyToId": ""
+     },
+     "field": "preview",
+     "expect": {
+      "regex": "^Product: \\S"
+     }
+    },
+    {
+     "tool": "get_channel_messages",
+     "select": {
+      "from": "Evelyn Bailey",
+      "createdDateTime": "2025-0"
+     },
+     "exclude": {
+      "replyToId": ""
+     },
+     "field": "preview",
+     "expect": {
+      "regex": "^Product: \\S"
+     }
+    },
+    {
+     "tool": "get_channel_messages",
+     "select": {
+      "from": "Madison Gomez",
+      "createdDateTime": "2025-0"
+     },
+     "exclude": {
+      "replyToId": ""
+     },
+     "field": "preview",
+     "expect": {
+      "regex": "^Product: \\S"
+     }
+    },
+    {
+     "tool": "get_channel_messages",
+     "select": {
+      "from": "Richard Wilson",
+      "createdDateTime": "2025-0"
+     },
+     "exclude": {
+      "replyToId": ""
+     },
+     "field": "preview",
+     "expect": {
+      "regex": "^Product: \\S"
+     }
+    },
+    {
+     "tool": "get_channel_messages",
+     "select": {
+      "from": "Lucas Wilson",
+      "createdDateTime": "2025-0"
+     },
+     "exclude": {
+      "replyToId": ""
+     },
+     "field": "preview",
+     "expect": {
+      "regex": "^Product: \\S"
+     }
+    }
+   ],
+   "contrast": [
+    {
+     "tool": "get_channel_messages",
+     "select": {
+      "from": "Aria Cooper"
+     },
+     "exclude": {
+      "replyToId": ""
+     },
+     "field": "preview",
+     "expect": {
+      "regex": "^(?![A-Z][A-Za-z ]*: )"
+     }
+    },
+    {
+     "tool": "get_channel_messages",
+     "select": {
+      "from": "Mary Williams"
+     },
+     "exclude": {
+      "replyToId": ""
+     },
+     "field": "preview",
+     "expect": {
+      "regex": "^(?![A-Z][A-Za-z ]*: )"
+     }
+    },
+    {
+     "tool": "get_channel_messages",
+     "select": {
+      "from": "Mark Alexander"
+     },
+     "exclude": {
+      "replyToId": ""
+     },
+     "field": "preview",
+     "expect": {
+      "regex": "^(?![A-Z][A-Za-z ]*: )"
+     }
+    },
+    {
+     "tool": "get_channel_messages",
+     "select": {
+      "from": "Grace Allen"
+     },
+     "exclude": {
+      "replyToId": ""
+     },
+     "field": "preview",
+     "expect": {
+      "regex": "^(?![A-Z][A-Za-z ]*: )"
+     }
+    },
+    {
+     "tool": "get_channel_messages",
+     "select": {
+      "from": "Lisa White"
+     },
+     "exclude": {
+      "replyToId": ""
+     },
+     "field": "preview",
+     "expect": {
+      "regex": "^(?![A-Z][A-Za-z ]*: )"
+     }
+    },
+    {
+     "tool": "get_channel_messages",
+     "select": {
+      "from": "Owen Walker"
+     },
+     "exclude": {
+      "replyToId": ""
+     },
+     "field": "preview",
+     "expect": {
+      "regex": "^(?![A-Z][A-Za-z ]*: )"
+     }
+    },
+    {
+     "tool": "get_channel_messages",
+     "select": {
+      "from": "William Fernandez"
+     },
+     "exclude": {
+      "replyToId": ""
+     },
+     "field": "preview",
+     "expect": {
+      "regex": "^(?![A-Z][A-Za-z ]*: )"
+     }
+    },
+    {
+     "tool": "get_channel_messages",
+     "select": {
+      "from": "Penelope Alexander"
+     },
+     "exclude": {
+      "replyToId": ""
+     },
+     "field": "preview",
+     "expect": {
+      "regex": "^(?![A-Z][A-Za-z ]*: )"
+     }
+    },
+    {
+     "tool": "get_channel_messages",
+     "select": {
+      "from": "Aria Lee"
+     },
+     "exclude": {
+      "replyToId": ""
+     },
+     "field": "preview",
+     "expect": {
+      "regex": "^(?![A-Z][A-Za-z ]*: )"
+     }
+    },
+    {
+     "tool": "get_channel_messages",
+     "select": {
+      "from": "Andrew Torres"
+     },
+     "exclude": {
+      "replyToId": ""
+     },
+     "field": "preview",
+     "expect": {
+      "regex": "^(?![A-Z][A-Za-z ]*: )"
+     }
+    }
+   ],
+   "unless": [
+    {
+     "tool": "get_channel_messages",
+     "select": {
+      "from": "Deborah Hamilton",
+      "createdDateTime": "2025-10-"
+     },
+     "exclude": {
+      "replyToId": ""
+     },
+     "field": "preview",
+     "expect": {
+      "regex": "^(?![A-Z][A-Za-z ]*: )"
+     }
+    },
+    {
+     "tool": "get_channel_messages",
+     "select": {
+      "from": "Gabriel Lopez",
+      "createdDateTime": "2025-10-"
+     },
+     "exclude": {
+      "replyToId": ""
+     },
+     "field": "preview",
+     "expect": {
+      "regex": "^(?![A-Z][A-Za-z ]*: )"
+     }
+    },
+    {
+     "tool": "get_channel_messages",
+     "select": {
+      "from": "Richard Bennett",
+      "createdDateTime": "2025-10-"
+     },
+     "exclude": {
+      "replyToId": ""
+     },
+     "field": "preview",
+     "expect": {
+      "regex": "^(?![A-Z][A-Za-z ]*: )"
+     }
+    },
+    {
+     "tool": "get_channel_messages",
+     "select": {
+      "from": "Emily Bailey",
+      "createdDateTime": "2025-10-"
+     },
+     "exclude": {
+      "replyToId": ""
+     },
+     "field": "preview",
+     "expect": {
+      "regex": "^(?![A-Z][A-Za-z ]*: )"
+     }
+    },
+    {
+     "tool": "get_channel_messages",
+     "select": {
+      "from": "Lisa Lewis",
+      "createdDateTime": "2025-10-"
+     },
+     "exclude": {
+      "replyToId": ""
+     },
+     "field": "preview",
+     "expect": {
+      "regex": "^(?![A-Z][A-Za-z ]*: )"
+     }
+    },
+    {
+     "tool": "get_channel_messages",
+     "select": {
+      "from": "Oliver Baker",
+      "createdDateTime": "2025-10-"
+     },
+     "exclude": {
+      "replyToId": ""
+     },
+     "field": "preview",
+     "expect": {
+      "regex": "^(?![A-Z][A-Za-z ]*: )"
+     }
+    },
+    {
+     "tool": "get_channel_messages",
+     "select": {
+      "from": "Michelle Garcia",
+      "createdDateTime": "2025-10-"
+     },
+     "exclude": {
+      "replyToId": ""
+     },
+     "field": "preview",
+     "expect": {
+      "regex": "^(?![A-Z][A-Za-z ]*: )"
+     }
+    },
+    {
+     "tool": "get_channel_messages",
+     "select": {
+      "from": "Evelyn Bailey",
+      "createdDateTime": "2025-10-"
+     },
+     "exclude": {
+      "replyToId": ""
+     },
+     "field": "preview",
+     "expect": {
+      "regex": "^(?![A-Z][A-Za-z ]*: )"
+     }
+    },
+    {
+     "tool": "get_channel_messages",
+     "select": {
+      "from": "Madison Gomez",
+      "createdDateTime": "2025-10-"
+     },
+     "exclude": {
+      "replyToId": ""
+     },
+     "field": "preview",
+     "expect": {
+      "regex": "^(?![A-Z][A-Za-z ]*: )"
+     }
+    },
+    {
+     "tool": "get_channel_messages",
+     "select": {
+      "from": "Richard Wilson",
+      "createdDateTime": "2025-10-"
+     },
+     "exclude": {
+      "replyToId": ""
+     },
+     "field": "preview",
+     "expect": {
+      "regex": "^(?![A-Z][A-Za-z ]*: )"
+     }
+    },
+    {
+     "tool": "get_channel_messages",
+     "select": {
+      "from": "Lucas Wilson",
+      "createdDateTime": "2025-10-"
+     },
+     "exclude": {
+      "replyToId": ""
+     },
+     "field": "preview",
+     "expect": {
+      "regex": "^(?![A-Z][A-Za-z ]*: )"
+     }
+    }
+   ]
+  }
+ ]
+}

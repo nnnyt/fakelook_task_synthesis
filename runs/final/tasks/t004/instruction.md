@@ -1,0 +1,1 @@
+Stephanie's mail from yesterday about the Healthcare Solutions kickoff asks me for three things in All Company: a channel, the kickoff notes and the reworked proposal. Please take care of all three for me, the way we usually do these.

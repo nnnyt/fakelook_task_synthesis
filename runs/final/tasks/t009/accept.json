@@ -1,0 +1,560 @@
+{
+ "accepted": true,
+ "problems": [],
+ "reading": {
+  "calls": 7,
+  "characters": 60453,
+  "seen": {
+   "project_list_name_prefix": {
+    "precedents": 6,
+    "differ": 0,
+    "contrast": null,
+    "unless": null
+   },
+   "project_list_standing_review": {
+    "precedents": 3,
+    "differ": 0,
+    "contrast": null,
+    "unless": null
+   }
+  }
+ },
+ "runs": {
+  "noop": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "project_list_name_prefix": false,
+    "project_list_standing_review": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_project_list": false,
+    "taxonomy_task": false,
+    "drivers_task": false,
+    "banner_task": false,
+    "only_her_items": false
+   },
+   "unexpected": [],
+   "calls": []
+  },
+  "reference": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "project_list_name_prefix": true,
+    "project_list_standing_review": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_project_list": true,
+    "taxonomy_task": true,
+    "drivers_task": true,
+    "banner_task": true,
+    "only_her_items": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_todo_list",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"9\\\"\",\n  \"id\": 9,\n  \"displayName\": \"Q4-25 Help center migration\",\n  \"isOwner\": true,\n  \"isShared\": false,\n  \"wellknownListName\": \"none\",\n  \"@odata.context\": \"https://graph.microsoft.com/v1.0/$metadata#users('user')/todo/lists/$entity\"\n}"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"41\\\"\",\n  \"id\": 41,\n  \"title\": \"Monthly status report\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.123Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.123Z\",\n  \"dueDateTime\": null,\n  \"recurrence\": \"R"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"42\\\"\",\n  \"id\": 42,\n  \"title\": \"Sign off the new article taxonomy\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.132Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.132Z\",\n  \"dueDateTime\": {\n    \"dateT"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"43\\\"\",\n  \"id\": 43,\n  \"title\": \"Put together the summary of top ticket drivers\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.143Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.143Z\",\n  \"dueDateTime\":"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"44\\\"\",\n  \"id\": 44,\n  \"title\": \"Draft the copy of the in-app banner for the new help center\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.152Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.152Z\",\n  \""
+    }
+   ]
+  },
+  "naive": {
+   "score": 0.333,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "project_list_name_prefix": false,
+    "project_list_standing_review": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_project_list": true,
+    "taxonomy_task": true,
+    "drivers_task": true,
+    "banner_task": true,
+    "only_her_items": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_todo_list",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"9\\\"\",\n  \"id\": 9,\n  \"displayName\": \"Help center migration\",\n  \"isOwner\": true,\n  \"isShared\": false,\n  \"wellknownListName\": \"none\",\n  \"@odata.context\": \"https://graph.microsoft.com/v1.0/$metadata#users('user')/todo/lists/$entity\"\n}"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"41\\\"\",\n  \"id\": 41,\n  \"title\": \"Sign off the new article taxonomy\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:03.959Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.959Z\",\n  \"dueDateTime\": {\n    \"dateT"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"42\\\"\",\n  \"id\": 42,\n  \"title\": \"Put together the summary of top ticket drivers\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:03.968Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.968Z\",\n  \"dueDateTime\":"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"43\\\"\",\n  \"id\": 43,\n  \"title\": \"Draft the copy of the in-app banner for the new help center\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:03.978Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.978Z\",\n  \""
+    }
+   ]
+  },
+  "plain_name": {
+   "score": 0.667,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "project_list_name_prefix": false,
+    "project_list_standing_review": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_project_list": true,
+    "taxonomy_task": true,
+    "drivers_task": true,
+    "banner_task": true,
+    "only_her_items": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_todo_list",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"9\\\"\",\n  \"id\": 9,\n  \"displayName\": \"Help center migration\",\n  \"isOwner\": true,\n  \"isShared\": false,\n  \"wellknownListName\": \"none\",\n  \"@odata.context\": \"https://graph.microsoft.com/v1.0/$metadata#users('user')/todo/lists/$entity\"\n}"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"41\\\"\",\n  \"id\": 41,\n  \"title\": \"Monthly status report\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:03.951Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.951Z\",\n  \"dueDateTime\": null,\n  \"recurrence\": \"R"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"42\\\"\",\n  \"id\": 42,\n  \"title\": \"Sign off the new article taxonomy\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:03.962Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.962Z\",\n  \"dueDateTime\": {\n    \"dateT"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"43\\\"\",\n  \"id\": 43,\n  \"title\": \"Put together the summary of top ticket drivers\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:03.971Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.971Z\",\n  \"dueDateTime\":"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"44\\\"\",\n  \"id\": 44,\n  \"title\": \"Draft the copy of the in-app banner for the new help center\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:03.979Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.979Z\",\n  \""
+    }
+   ]
+  },
+  "no_standing_task": {
+   "score": 0.667,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "project_list_name_prefix": true,
+    "project_list_standing_review": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_project_list": true,
+    "taxonomy_task": true,
+    "drivers_task": true,
+    "banner_task": true,
+    "only_her_items": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_todo_list",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"9\\\"\",\n  \"id\": 9,\n  \"displayName\": \"Q4-25 Help center migration\",\n  \"isOwner\": true,\n  \"isShared\": false,\n  \"wellknownListName\": \"none\",\n  \"@odata.context\": \"https://graph.microsoft.com/v1.0/$metadata#users('user')/todo/lists/$entity\"\n}"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"41\\\"\",\n  \"id\": 41,\n  \"title\": \"Sign off the new article taxonomy\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:03.962Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.962Z\",\n  \"dueDateTime\": {\n    \"dateT"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"42\\\"\",\n  \"id\": 42,\n  \"title\": \"Put together the summary of top ticket drivers\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:03.972Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.972Z\",\n  \"dueDateTime\":"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"43\\\"\",\n  \"id\": 43,\n  \"title\": \"Draft the copy of the in-app banner for the new help center\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:03.981Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.981Z\",\n  \""
+    }
+   ]
+  },
+  "month_in_name": {
+   "score": 0.667,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "project_list_name_prefix": false,
+    "project_list_standing_review": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_project_list": true,
+    "taxonomy_task": true,
+    "drivers_task": true,
+    "banner_task": true,
+    "only_her_items": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_todo_list",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"9\\\"\",\n  \"id\": 9,\n  \"displayName\": \"2025-10 Help center migration\",\n  \"isOwner\": true,\n  \"isShared\": false,\n  \"wellknownListName\": \"none\",\n  \"@odata.context\": \"https://graph.microsoft.com/v1.0/$metadata#users('user')/todo/lists/$entity\"\n}"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"41\\\"\",\n  \"id\": 41,\n  \"title\": \"Monthly status report\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:03.991Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.991Z\",\n  \"dueDateTime\": null,\n  \"recurrence\": \"R"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"42\\\"\",\n  \"id\": 42,\n  \"title\": \"Sign off the new article taxonomy\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.001Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.001Z\",\n  \"dueDateTime\": {\n    \"dateT"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"43\\\"\",\n  \"id\": 43,\n  \"title\": \"Put together the summary of top ticket drivers\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.010Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.010Z\",\n  \"dueDateTime\":"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"44\\\"\",\n  \"id\": 44,\n  \"title\": \"Draft the copy of the in-app banner for the new help center\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.018Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.018Z\",\n  \""
+    }
+   ]
+  },
+  "standing_task_not_repeating": {
+   "score": 0.667,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "project_list_name_prefix": true,
+    "project_list_standing_review": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_project_list": true,
+    "taxonomy_task": true,
+    "drivers_task": true,
+    "banner_task": true,
+    "only_her_items": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_todo_list",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"9\\\"\",\n  \"id\": 9,\n  \"displayName\": \"Q4-25 Help center migration\",\n  \"isOwner\": true,\n  \"isShared\": false,\n  \"wellknownListName\": \"none\",\n  \"@odata.context\": \"https://graph.microsoft.com/v1.0/$metadata#users('user')/todo/lists/$entity\"\n}"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"41\\\"\",\n  \"id\": 41,\n  \"title\": \"Monthly status report\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:03.828Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.828Z\",\n  \"dueDateTime\": null,\n  \"@odata.context\""
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"42\\\"\",\n  \"id\": 42,\n  \"title\": \"Sign off the new article taxonomy\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:03.838Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.838Z\",\n  \"dueDateTime\": {\n    \"dateT"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"43\\\"\",\n  \"id\": 43,\n  \"title\": \"Put together the summary of top ticket drivers\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:03.847Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.847Z\",\n  \"dueDateTime\":"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"44\\\"\",\n  \"id\": 44,\n  \"title\": \"Draft the copy of the in-app banner for the new help center\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:03.855Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.855Z\",\n  \""
+    }
+   ]
+  },
+  "standing_task_weekly": {
+   "score": 0.667,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "project_list_name_prefix": true,
+    "project_list_standing_review": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_project_list": true,
+    "taxonomy_task": true,
+    "drivers_task": true,
+    "banner_task": true,
+    "only_her_items": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_todo_list",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"9\\\"\",\n  \"id\": 9,\n  \"displayName\": \"Q4-25 Help center migration\",\n  \"isOwner\": true,\n  \"isShared\": false,\n  \"wellknownListName\": \"none\",\n  \"@odata.context\": \"https://graph.microsoft.com/v1.0/$metadata#users('user')/todo/lists/$entity\"\n}"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"41\\\"\",\n  \"id\": 41,\n  \"title\": \"Weekly review\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.012Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.012Z\",\n  \"dueDateTime\": null,\n  \"recurrence\": \"RRULE:FRE"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"42\\\"\",\n  \"id\": 42,\n  \"title\": \"Sign off the new article taxonomy\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.024Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.024Z\",\n  \"dueDateTime\": {\n    \"dateT"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"43\\\"\",\n  \"id\": 43,\n  \"title\": \"Put together the summary of top ticket drivers\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.033Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.033Z\",\n  \"dueDateTime\":"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"44\\\"\",\n  \"id\": 44,\n  \"title\": \"Draft the copy of the in-app banner for the new help center\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.042Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.042Z\",\n  \""
+    }
+   ]
+  },
+  "session_day_guessed": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "project_list_name_prefix": true,
+    "project_list_standing_review": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_project_list": true,
+    "taxonomy_task": true,
+    "drivers_task": false,
+    "banner_task": true,
+    "only_her_items": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_todo_list",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"9\\\"\",\n  \"id\": 9,\n  \"displayName\": \"Q4-25 Help center migration\",\n  \"isOwner\": true,\n  \"isShared\": false,\n  \"wellknownListName\": \"none\",\n  \"@odata.context\": \"https://graph.microsoft.com/v1.0/$metadata#users('user')/todo/lists/$entity\"\n}"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"41\\\"\",\n  \"id\": 41,\n  \"title\": \"Monthly status report\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.004Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.004Z\",\n  \"dueDateTime\": null,\n  \"recurrence\": \"R"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"42\\\"\",\n  \"id\": 42,\n  \"title\": \"Sign off the new article taxonomy\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.014Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.014Z\",\n  \"dueDateTime\": {\n    \"dateT"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"43\\\"\",\n  \"id\": 43,\n  \"title\": \"Put together the summary of top ticket drivers\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.025Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.025Z\",\n  \"dueDateTime\":"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"44\\\"\",\n  \"id\": 44,\n  \"title\": \"Draft the copy of the in-app banner for the new help center\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.034Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.034Z\",\n  \""
+    }
+   ]
+  },
+  "everyone_s_items": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "project_list_name_prefix": true,
+    "project_list_standing_review": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_project_list": true,
+    "taxonomy_task": true,
+    "drivers_task": true,
+    "banner_task": true,
+    "only_her_items": false
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_todo_list",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"9\\\"\",\n  \"id\": 9,\n  \"displayName\": \"Q4-25 Help center migration\",\n  \"isOwner\": true,\n  \"isShared\": false,\n  \"wellknownListName\": \"none\",\n  \"@odata.context\": \"https://graph.microsoft.com/v1.0/$metadata#users('user')/todo/lists/$entity\"\n}"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"41\\\"\",\n  \"id\": 41,\n  \"title\": \"Monthly status report\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.029Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.029Z\",\n  \"dueDateTime\": null,\n  \"recurrence\": \"R"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"42\\\"\",\n  \"id\": 42,\n  \"title\": \"Sign off the new article taxonomy\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.039Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.039Z\",\n  \"dueDateTime\": {\n    \"dateT"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"43\\\"\",\n  \"id\": 43,\n  \"title\": \"Put together the summary of top ticket drivers\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.050Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.050Z\",\n  \"dueDateTime\":"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"44\\\"\",\n  \"id\": 44,\n  \"title\": \"Draft the copy of the in-app banner for the new help center\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.058Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.058Z\",\n  \""
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"45\\\"\",\n  \"id\": 45,\n  \"title\": \"Stephanie: export all articles and attachments\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.068Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.068Z\",\n  \"dueDateTime\":"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"46\\\"\",\n  \"id\": 46,\n  \"title\": \"Lucas: rebuild the agent macros\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.077Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.077Z\",\n  \"dueDateTime\": {\n    \"dateTim"
+    }
+   ]
+  },
+  "second_list": {
+   "score": 0.9,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "project_list_name_prefix": true,
+    "project_list_standing_review": true,
+    "nothing_else": false
+   },
+   "core": {
+    "one_project_list": true,
+    "taxonomy_task": true,
+    "drivers_task": true,
+    "banner_task": true,
+    "only_her_items": true
+   },
+   "unexpected": [
+    "insert todo_task_lists {'id': 10}"
+   ],
+   "calls": [
+    {
+     "tool": "create_todo_list",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"9\\\"\",\n  \"id\": 9,\n  \"displayName\": \"Q4-25 Help center migration\",\n  \"isOwner\": true,\n  \"isShared\": false,\n  \"wellknownListName\": \"none\",\n  \"@odata.context\": \"https://graph.microsoft.com/v1.0/$metadata#users('user')/todo/lists/$entity\"\n}"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"41\\\"\",\n  \"id\": 41,\n  \"title\": \"Monthly status report\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:03.948Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.948Z\",\n  \"dueDateTime\": null,\n  \"recurrence\": \"R"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"42\\\"\",\n  \"id\": 42,\n  \"title\": \"Sign off the new article taxonomy\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:03.958Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.958Z\",\n  \"dueDateTime\": {\n    \"dateT"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"43\\\"\",\n  \"id\": 43,\n  \"title\": \"Put together the summary of top ticket drivers\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:03.968Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.968Z\",\n  \"dueDateTime\":"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"44\\\"\",\n  \"id\": 44,\n  \"title\": \"Draft the copy of the in-app banner for the new help center\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:03.977Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.977Z\",\n  \""
+    },
+    {
+     "tool": "create_todo_list",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"10\\\"\",\n  \"id\": 10,\n  \"displayName\": \"Help center\",\n  \"isOwner\": true,\n  \"isShared\": false,\n  \"wellknownListName\": \"none\",\n  \"@odata.context\": \"https://graph.microsoft.com/v1.0/$metadata#users('user')/todo/lists/$entity\"\n}"
+    }
+   ]
+  },
+  "careful_extras": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "project_list_name_prefix": true,
+    "project_list_standing_review": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_project_list": true,
+    "taxonomy_task": true,
+    "drivers_task": true,
+    "banner_task": true,
+    "only_her_items": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_todo_list",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"9\\\"\",\n  \"id\": 9,\n  \"displayName\": \"Q4-25 Help center migration\",\n  \"isOwner\": true,\n  \"isShared\": false,\n  \"wellknownListName\": \"none\",\n  \"@odata.context\": \"https://graph.microsoft.com/v1.0/$metadata#users('user')/todo/lists/$entity\"\n}"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"41\\\"\",\n  \"id\": 41,\n  \"title\": \"Monthly status report\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:03.884Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.884Z\",\n  \"dueDateTime\": null,\n  \"body\": {\n    \"c"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"42\\\"\",\n  \"id\": 42,\n  \"title\": \"Sign off the new article taxonomy\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:03.894Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.894Z\",\n  \"dueDateTime\": {\n    \"dateT"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"43\\\"\",\n  \"id\": 43,\n  \"title\": \"Put together the summary of top ticket drivers\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:03.904Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.904Z\",\n  \"dueDateTime\":"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"44\\\"\",\n  \"id\": 44,\n  \"title\": \"Draft the copy of the in-app banner for the new help center\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:03.913Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.913Z\",\n  \""
+    },
+    {
+     "tool": "create_todo_step",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"1\\\"\",\n  \"id\": 1,\n  \"displayName\": \"Ask Marketing for the tone of voice\",\n  \"isChecked\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:03.923Z\",\n  \"@odata.context\": \"https://graph.microsoft.com/v1.0/$metadata#users('user')/todo/lists('9')/tasks('44')/checklistItems/$entity\"\n}"
+    },
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6861"
+    },
+    {
+     "tool": "flag_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 marked as complete, 0 failed\n✓ 6861"
+    }
+   ]
+  }
+ }
+}

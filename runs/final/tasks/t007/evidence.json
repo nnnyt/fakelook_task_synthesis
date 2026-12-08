@@ -1,0 +1,189 @@
+{
+ "bindings": {
+  "region": "EMEA"
+ },
+ "conventions": [
+  {
+   "rule": "foreign_contact_office_location",
+   "where": "the contact cards with department External: 23 of them, at 14 outside companies, have a business address outside the United States (15 countries); five of them are at Strategic Consulting Group, the company of the request, and nine are in the first 50 cards of list_contacts",
+   "precedents": [
+    {
+     "tool": "list_contacts",
+     "select": {
+      "department": "External",
+      "businessAddress.countryOrRegion": "United Kingdom"
+     },
+     "field": "officeLocation",
+     "expect": {
+      "equals": "EMEA"
+     }
+    },
+    {
+     "tool": "list_contacts",
+     "select": {
+      "department": "External",
+      "businessAddress.countryOrRegion": "Netherlands"
+     },
+     "field": "officeLocation",
+     "expect": {
+      "equals": "EMEA"
+     }
+    },
+    {
+     "tool": "list_contacts",
+     "select": {
+      "department": "External",
+      "businessAddress.countryOrRegion": "France"
+     },
+     "field": "officeLocation",
+     "expect": {
+      "equals": "EMEA"
+     }
+    },
+    {
+     "tool": "list_contacts",
+     "select": {
+      "department": "External",
+      "businessAddress.countryOrRegion": "Spain"
+     },
+     "field": "officeLocation",
+     "expect": {
+      "equals": "EMEA"
+     }
+    },
+    {
+     "tool": "list_contacts",
+     "select": {
+      "department": "External",
+      "businessAddress.countryOrRegion": "Sweden"
+     },
+     "field": "officeLocation",
+     "expect": {
+      "equals": "EMEA"
+     }
+    },
+    {
+     "tool": "list_contacts",
+     "select": {
+      "department": "External",
+      "businessAddress.countryOrRegion": "Poland"
+     },
+     "field": "officeLocation",
+     "expect": {
+      "equals": "EMEA"
+     }
+    },
+    {
+     "tool": "list_contacts",
+     "select": {
+      "department": "External",
+      "businessAddress.countryOrRegion": "South Africa"
+     },
+     "field": "officeLocation",
+     "expect": {
+      "equals": "EMEA"
+     }
+    },
+    {
+     "tool": "list_contacts",
+     "select": {
+      "department": "External",
+      "businessAddress.countryOrRegion": "United Arab Emirates"
+     },
+     "field": "officeLocation",
+     "expect": {
+      "equals": "EMEA"
+     }
+    },
+    {
+     "tool": "list_contacts",
+     "select": {
+      "department": "External",
+      "businessAddress.countryOrRegion": "Singapore"
+     },
+     "field": "officeLocation",
+     "expect": {
+      "equals": "APAC"
+     }
+    },
+    {
+     "tool": "list_contacts",
+     "select": {
+      "department": "External",
+      "businessAddress.countryOrRegion": "Japan"
+     },
+     "field": "officeLocation",
+     "expect": {
+      "equals": "APAC"
+     }
+    },
+    {
+     "tool": "list_contacts",
+     "select": {
+      "department": "External",
+      "businessAddress.countryOrRegion": "Australia"
+     },
+     "field": "officeLocation",
+     "expect": {
+      "equals": "APAC"
+     }
+    },
+    {
+     "tool": "list_contacts",
+     "select": {
+      "department": "External",
+      "businessAddress.countryOrRegion": "India"
+     },
+     "field": "officeLocation",
+     "expect": {
+      "equals": "APAC"
+     }
+    },
+    {
+     "tool": "list_contacts",
+     "select": {
+      "department": "External",
+      "businessAddress.countryOrRegion": "Canada"
+     },
+     "field": "officeLocation",
+     "expect": {
+      "equals": "AMER"
+     }
+    },
+    {
+     "tool": "list_contacts",
+     "select": {
+      "department": "External",
+      "businessAddress.countryOrRegion": "Brazil"
+     },
+     "field": "officeLocation",
+     "expect": {
+      "equals": "AMER"
+     }
+    },
+    {
+     "tool": "list_contacts",
+     "select": {
+      "department": "External",
+      "businessAddress.countryOrRegion": "Mexico"
+     },
+     "field": "officeLocation",
+     "expect": {
+      "equals": "AMER"
+     }
+    }
+   ],
+   "unless": {
+    "tool": "list_contacts",
+    "select": {
+     "department": "External",
+     "businessAddress.countryOrRegion": "United States"
+    },
+    "field": "officeLocation",
+    "expect": {
+     "equals": null
+    }
+   }
+  }
+ ]
+}

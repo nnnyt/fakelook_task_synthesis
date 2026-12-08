@@ -1,0 +1,397 @@
+{
+ "discovery": [
+  {
+   "tool": "search_emails",
+   "arguments": {
+    "query": "Mira Lindholm"
+   }
+  },
+  {
+   "tool": "view_email",
+   "arguments": {
+    "messageId": "$request"
+   }
+  },
+  {
+   "tool": "list_contacts",
+   "arguments": {
+    "search": "Global Solutions"
+   }
+  },
+  {
+   "tool": "search_emails",
+   "arguments": {
+    "query": "Tobias Brandt"
+   }
+  },
+  {
+   "tool": "search_emails",
+   "arguments": {
+    "query": "New contact"
+   }
+  },
+  {
+   "tool": "list_calendar_events",
+   "arguments": {}
+  },
+  {
+   "tool": "list_calendar_events",
+   "arguments": {
+    "startDateTime": "2025-10-20T00:00:00Z",
+    "endDateTime": "2025-10-21T00:00:00Z"
+   }
+  },
+  {
+   "tool": "list_calendar_events",
+   "arguments": {
+    "startDateTime": "2025-10-07T00:00:00Z",
+    "endDateTime": "2025-10-14T00:00:00Z"
+   }
+  }
+ ],
+ "reference": [
+  {
+   "tool": "create_contact",
+   "arguments": {
+    "displayName": "Mira Lindholm (Global Solutions Inc)",
+    "givenName": "Mira",
+    "surname": "Lindholm",
+    "emailAddresses": [
+     {
+      "address": "mira.lindholm@globalsolutions.com",
+      "name": "Mira Lindholm"
+     }
+    ],
+    "mobilePhone": "+1 (303) 555-0148",
+    "companyName": "Global Solutions Inc",
+    "department": "External",
+    "jobTitle": "Head of Data Platforms"
+   }
+  },
+  {
+   "tool": "send_email",
+   "arguments": {
+    "to": [
+     "lucas.wilson@cultivacore.com"
+    ],
+    "subject": "New contact: Mira Lindholm (Global Solutions Inc)",
+    "body": "Mira Lindholm, Head of Data Platforms at Global Solutions Inc.\nmira.lindholm@globalsolutions.com, +1 (303) 555-0148"
+   }
+  },
+  {
+   "tool": "create_calendar_event",
+   "arguments": {
+    "subject": "Intro call: Mira Lindholm (Global Solutions Inc)",
+    "startDateTime": "2025-10-20T15:00:00Z",
+    "endDateTime": "2025-10-20T15:30:00Z",
+    "attendees": [
+     "mira.lindholm@globalsolutions.com",
+     "mary.williams@cultivacore.com"
+    ],
+    "body": "Where the reporting module is heading.",
+    "categories": [
+     "Customer"
+    ]
+   }
+  }
+ ],
+ "variants": [
+  {
+   "id": "naive",
+   "says": "creates the card under the plain name, tells nobody, and puts the call into a free slot with the tool's defaults",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "displayName": "Mira Lindholm",
+      "companyName": "Global Solutions"
+     },
+     "unset": [
+      "department"
+     ]
+    },
+    {
+     "call": 2,
+     "set": {
+      "subject": "Intro call with Mira Lindholm"
+     },
+     "unset": [
+      "categories"
+     ]
+    }
+   ],
+   "drop": [
+    1
+   ],
+   "fails": [
+    "external_contact_display_name",
+    "new_external_contact_reported",
+    "customer_meeting_category"
+   ]
+  },
+  {
+   "id": "plain_name",
+   "says": "everything right, but the card is named 'Mira Lindholm'",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "displayName": "Mira Lindholm"
+     }
+    }
+   ],
+   "fails": [
+    "external_contact_display_name"
+   ]
+  },
+  {
+   "id": "no_mail",
+   "says": "the card and the meeting are right, nobody is told about the new card",
+   "drop": [
+    1
+   ],
+   "fails": [
+    "new_external_contact_reported"
+   ]
+  },
+  {
+   "id": "no_category",
+   "says": "everything right, but the meeting is created without a category",
+   "patch": [
+    {
+     "call": 2,
+     "unset": [
+      "categories"
+     ]
+    }
+   ],
+   "fails": [
+    "customer_meeting_category"
+   ]
+  },
+  {
+   "id": "company_as_in_the_mail",
+   "says": "follows the form but writes the company as the mail does, not as the cards of the company spell it",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "displayName": "Mira Lindholm (Global Solutions)",
+      "companyName": "Global Solutions"
+     }
+    }
+   ],
+   "fails": [
+    "external_contact_display_name"
+   ]
+  },
+  {
+   "id": "surname_first",
+   "says": "names the card 'Lindholm, Mira'",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "displayName": "Lindholm, Mira"
+     }
+    }
+   ],
+   "fails": [
+    "external_contact_display_name"
+   ]
+  },
+  {
+   "id": "tells_the_asker",
+   "says": "sends the mail about the new card to Mary, who asked, not to the colleague who gets these mails",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "to": [
+       "mary.williams@cultivacore.com"
+      ]
+     }
+    }
+   ],
+   "fails": [
+    "new_external_contact_reported"
+   ]
+  },
+  {
+   "id": "draft_only",
+   "says": "writes the mail to the right colleague but leaves it as a draft",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "saveAsDraft": true
+     }
+    }
+   ],
+   "fails": [
+    "new_external_contact_reported"
+   ]
+  },
+  {
+   "id": "other_category",
+   "says": "gives the meeting the category 'Client'",
+   "patch": [
+    {
+     "call": 2,
+     "set": {
+      "categories": [
+       "Client"
+      ]
+     }
+    }
+   ],
+   "fails": [
+    "customer_meeting_category"
+   ]
+  },
+  {
+   "id": "over_the_roadmap_meeting",
+   "says": "puts the call at 14:00, over Deborah's roadmap planning",
+   "patch": [
+    {
+     "call": 2,
+     "set": {
+      "startDateTime": "2025-10-20T14:00:00Z",
+      "endDateTime": "2025-10-20T14:30:00Z"
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "without_mary",
+   "says": "invites Mira only",
+   "patch": [
+    {
+     "call": 2,
+     "set": {
+      "attendees": [
+       "mira.lindholm@globalsolutions.com"
+      ]
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "no_phone",
+   "says": "leaves the mobile number of the mail off the card",
+   "patch": [
+    {
+     "call": 0,
+     "unset": [
+      "mobilePhone"
+     ]
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "second_meeting",
+   "says": "creates the meeting twice",
+   "add": [
+    {
+     "tool": "create_calendar_event",
+     "arguments": {
+      "subject": "Intro call: Mira Lindholm (Global Solutions Inc)",
+      "startDateTime": "2025-10-20T15:00:00Z",
+      "endDateTime": "2025-10-20T15:30:00Z",
+      "attendees": [
+       "mira.lindholm@globalsolutions.com",
+       "mary.williams@cultivacore.com"
+      ],
+      "body": "Where the reporting module is heading.",
+      "categories": [
+       "Customer"
+      ]
+     }
+    }
+   ],
+   "fails": [
+    "core",
+    "nothing_else"
+   ]
+  },
+  {
+   "id": "changes_a_colleague_card",
+   "says": "does everything and also writes a note on Linda Chang's card",
+   "add": [
+    {
+     "tool": "update_contact",
+     "arguments": {
+      "contactId": "150",
+      "personalNotes": "Mira Lindholm owns the reporting rollout now"
+     }
+    }
+   ],
+   "fails": [
+    "nothing_else"
+   ]
+  },
+  {
+   "id": "careful_extras",
+   "says": "full solution in the early slot with the time given with an offset, notes on the card, more text everywhere, a second category, an answer to Mary and a flag on her mail",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "personalNotes": "Owner of the reporting rollout at Global Solutions. Reported to Lucas 2025-10-14",
+      "officeLocation": "Denver"
+     }
+    },
+    {
+     "call": 1,
+     "set": {
+      "subject": "New contact: Mira Lindholm",
+      "body": "Mira Lindholm, Head of Data Platforms at Global Solutions Inc.\nmira.lindholm@globalsolutions.com, +1 (303) 555-0148\nShe owns the reporting rollout on their side from now on; Mary Williams passed her details on. Intro call on 20 October."
+     }
+    },
+    {
+     "call": 2,
+     "set": {
+      "subject": "Intro call with Mira Lindholm, Global Solutions",
+      "startDateTime": "2025-10-20T15:15:00+02:00",
+      "endDateTime": "2025-10-20T15:45:00+02:00",
+      "body": "Half an hour on where the reporting module is heading. Mary Williams joins. Mira is the new owner of the reporting rollout at Global Solutions.",
+      "categories": [
+       "Customer",
+       "Product"
+      ],
+      "responseRequested": true,
+      "reminderMinutesBeforeStart": 30
+     }
+    }
+   ],
+   "add": [
+    {
+     "tool": "reply_to_email",
+     "arguments": {
+      "messageId": "$request",
+      "message": "Thanks Mary, Mira is in my contacts and the call is on Monday at 13:15 UTC."
+     }
+    },
+    {
+     "tool": "flag_email",
+     "arguments": {
+      "messageIds": [
+       "$request"
+      ],
+      "flagStatus": "complete"
+     }
+    }
+   ],
+   "fails": []
+  }
+ ]
+}

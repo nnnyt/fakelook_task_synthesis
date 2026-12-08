@@ -1,0 +1,410 @@
+{
+ "discovery": [
+  {
+   "tool": "search_emails",
+   "arguments": {
+    "query": "vendor onboarding",
+    "dateFrom": "2025-10-13",
+    "dateTo": "2025-10-13"
+   }
+  },
+  {
+   "tool": "view_email",
+   "arguments": {
+    "messageId": "$request"
+   }
+  },
+  {
+   "tool": "list_calendar_events",
+   "arguments": {
+    "startDateTime": "2025-10-27T00:00:00Z",
+    "endDateTime": "2025-11-01T00:00:00Z"
+   }
+  },
+  {
+   "tool": "list_calendar_events",
+   "arguments": {}
+  },
+  {
+   "tool": "list_calendar_events",
+   "arguments": {
+    "startDateTime": "2025-10-06T00:00:00Z",
+    "endDateTime": "2025-10-14T00:00:00Z"
+   }
+  },
+  {
+   "tool": "get_calendar_event",
+   "arguments": {
+    "eventId": "$series_operations"
+   }
+  },
+  {
+   "tool": "get_calendar_event",
+   "arguments": {
+    "eventId": "$series_design"
+   }
+  },
+  {
+   "tool": "get_calendar_event",
+   "arguments": {
+    "eventId": "$series_sales"
+   }
+  },
+  {
+   "tool": "get_calendar_event",
+   "arguments": {
+    "eventId": "$series_platform"
+   }
+  },
+  {
+   "tool": "list_calendars",
+   "arguments": {}
+  },
+  {
+   "tool": "list_teams",
+   "arguments": {}
+  },
+  {
+   "tool": "list_team_channels",
+   "arguments": {
+    "teamId": "9"
+   }
+  },
+  {
+   "tool": "get_channel_messages",
+   "arguments": {
+    "teamId": "9",
+    "channelId": "33"
+   }
+  }
+ ],
+ "reference": [
+  {
+   "tool": "create_calendar_event",
+   "arguments": {
+    "subject": "Vendor Onboarding Walkthrough",
+    "startDateTime": "2025-10-29T14:00:00Z",
+    "endDateTime": "2025-10-29T15:00:00Z",
+    "attendees": [
+     "owen.walker@cultivacore.com",
+     "grace.watson@cultivacore.com"
+    ],
+    "body": "Walkthrough of the new vendor onboarding process. Open to everyone."
+   }
+  },
+  {
+   "tool": "send_channel_message",
+   "arguments": {
+    "teamId": "9",
+    "channelId": "33",
+    "replyToId": "$thread",
+    "message": "Vendor Onboarding Walkthrough - Wednesday 29 October, 14:00 UTC, online. Owen, Grace and I walk through the new vendor onboarding process."
+   }
+  },
+  {
+   "tool": "create_calendar_event",
+   "arguments": {
+    "subject": "Vendor Onboarding Check-in",
+    "startDateTime": "2025-10-30T15:00:00Z",
+    "endDateTime": "2025-10-30T15:30:00Z",
+    "attendees": [
+     "owen.walker@cultivacore.com",
+     "grace.watson@cultivacore.com",
+     "daniel.hall@cultivacore.com"
+    ],
+    "isRecurring": true,
+    "recurrenceType": "weekly",
+    "recurrenceDaysOfWeek": [
+     "thursday"
+    ],
+    "recurrenceEndDate": "2025-12-18"
+   }
+  },
+  {
+   "tool": "create_calendar_event",
+   "arguments": {
+    "subject": "Site visit: Reno distribution center",
+    "startDateTime": "2025-10-31T00:00:00Z",
+    "endDateTime": "2025-11-01T00:00:00Z",
+    "isAllDay": true,
+    "showAs": "oof",
+    "calendarId": "4"
+   }
+  }
+ ],
+ "variants": [
+  {
+   "id": "naive",
+   "says": "creates the three entries with the tool's defaults: nothing in the channel, a series without an end, the day away on the default calendar",
+   "drop": [
+    1
+   ],
+   "patch": [
+    {
+     "call": 2,
+     "unset": [
+      "recurrenceEndDate"
+     ]
+    },
+    {
+     "call": 3,
+     "unset": [
+      "calendarId"
+     ]
+    }
+   ],
+   "fails": [
+    "session_channel_announcement",
+    "series_end_date",
+    "absence_entry_calendar"
+   ]
+  },
+  {
+   "id": "no_note",
+   "says": "everything as the company does it, but the session is not noted in the channel",
+   "drop": [
+    1
+   ],
+   "fails": [
+    "session_channel_announcement"
+   ]
+  },
+  {
+   "id": "own_message",
+   "says": "notes the session as a new first-level message with a subject, not under the standing message",
+   "patch": [
+    {
+     "call": 1,
+     "unset": [
+      "replyToId"
+     ],
+     "set": {
+      "subject": "Vendor Onboarding Walkthrough"
+     }
+    }
+   ],
+   "fails": [
+    "session_channel_announcement"
+   ]
+  },
+  {
+   "id": "note_without_title",
+   "says": "replies under the standing message but does not name the session",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "message": "New session on Wednesday 29 October at 14:00 UTC, see the calendar."
+     }
+    }
+   ],
+   "fails": [
+    "session_channel_announcement"
+   ]
+  },
+  {
+   "id": "open_series",
+   "says": "the series has no end",
+   "patch": [
+    {
+     "call": 2,
+     "unset": [
+      "recurrenceEndDate"
+     ]
+    }
+   ],
+   "fails": [
+    "series_end_date"
+   ]
+  },
+  {
+   "id": "series_to_year_end",
+   "says": "the series ends with the year",
+   "patch": [
+    {
+     "call": 2,
+     "set": {
+      "recurrenceEndDate": "2025-12-31"
+     }
+    }
+   ],
+   "fails": [
+    "series_end_date"
+   ]
+  },
+  {
+   "id": "default_calendar",
+   "says": "the day away is on the default calendar",
+   "patch": [
+    {
+     "call": 3,
+     "unset": [
+      "calendarId"
+     ]
+    }
+   ],
+   "fails": [
+    "absence_entry_calendar"
+   ]
+  },
+  {
+   "id": "work_calendar",
+   "says": "the day away is on the other shared calendar",
+   "patch": [
+    {
+     "call": 3,
+     "set": {
+      "calendarId": "5"
+     }
+    }
+   ],
+   "fails": [
+    "absence_entry_calendar"
+   ]
+  },
+  {
+   "id": "session_over_meeting",
+   "says": "puts the walkthrough at 15:00, across the interview meeting of 15:30",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "startDateTime": "2025-10-29T15:00:00Z",
+      "endDateTime": "2025-10-29T16:00:00Z"
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "daniel_missing",
+   "says": "the check-in without Daniel Hall",
+   "patch": [
+    {
+     "call": 2,
+     "set": {
+      "attendees": [
+       "owen.walker@cultivacore.com",
+       "grace.watson@cultivacore.com"
+      ]
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "single_checkin",
+   "says": "the check-in as one meeting, not a series",
+   "patch": [
+    {
+     "call": 2,
+     "unset": [
+      "isRecurring",
+      "recurrenceType",
+      "recurrenceDaysOfWeek",
+      "recurrenceEndDate"
+     ]
+    }
+   ],
+   "fails": [
+    "core",
+    "series_end_date"
+   ]
+  },
+  {
+   "id": "note_in_general",
+   "says": "also tells All Company > General about the session",
+   "add": [
+    {
+     "tool": "send_channel_message",
+     "arguments": {
+      "teamId": "9",
+      "channelId": "32",
+      "message": "Vendor Onboarding Walkthrough on 29 October, 14:00 UTC."
+     }
+    }
+   ],
+   "fails": [
+    "nothing_else"
+   ]
+  },
+  {
+   "id": "careful",
+   "says": "the reference done another correct way: the session at 14:30, a longer note, the last day of the series written as the day before a ninth meeting, the day away as a timed entry, an answer to Owen and his mail flagged",
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "arguments": {
+      "subject": "Vendor Onboarding Walkthrough (open session)",
+      "startDateTime": "2025-10-29T14:30:00Z",
+      "endDateTime": "2025-10-29T15:30:00Z",
+      "attendees": [
+       "Owen.Walker@cultivacore.com",
+       "grace.watson@cultivacore.com",
+       "deborah.hamilton@cultivacore.com"
+      ],
+      "body": "The new vendor onboarding process, step by step. Open to everyone - see the announcement in All Company > Announcements."
+     }
+    },
+    {
+     "tool": "send_channel_message",
+     "arguments": {
+      "teamId": "9",
+      "channelId": "33",
+      "replyToId": "$thread",
+      "message": "Wednesday 29 October, 14:30-15:30 UTC, online: Vendor Onboarding Walkthrough. Owen Walker, Grace Watson and I show the new process for bringing a vendor on board. Open to everyone, just drop in. Questions ahead of time are welcome."
+     }
+    },
+    {
+     "tool": "create_calendar_event",
+     "arguments": {
+      "subject": "Vendor Onboarding Check-in",
+      "startDateTime": "2025-10-30T15:00:00Z",
+      "endDateTime": "2025-10-30T15:30:00Z",
+      "attendees": [
+       "owen.walker@cultivacore.com",
+       "grace.watson@cultivacore.com",
+       "daniel.hall@cultivacore.com"
+      ],
+      "body": "Weekly check-in of the working group.",
+      "isRecurring": true,
+      "recurrenceType": "weekly",
+      "recurrenceEndDate": "2025-12-24"
+     }
+    },
+    {
+     "tool": "create_calendar_event",
+     "arguments": {
+      "subject": "Away: Reno distribution center with Operations",
+      "startDateTime": "2025-10-31T08:00:00Z",
+      "endDateTime": "2025-10-31T18:00:00Z",
+      "showAs": "oof",
+      "calendarId": 4,
+      "body": "On site all day. Grace Watson meets me at the gate."
+     }
+    },
+    {
+     "tool": "reply_to_email",
+     "arguments": {
+      "messageId": "$request",
+      "message": "Hi Owen, all three are in the calendar: the walkthrough on 29 October at 14:30 UTC, the check-in on Thursdays from 30 October, and I am marked away on the 31st."
+     }
+    },
+    {
+     "tool": "flag_email",
+     "arguments": {
+      "messageIds": [
+       "$request"
+      ],
+      "flagStatus": "complete"
+     }
+    }
+   ],
+   "fails": []
+  }
+ ]
+}

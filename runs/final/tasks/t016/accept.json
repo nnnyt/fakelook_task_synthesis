@@ -1,0 +1,335 @@
+{
+ "accepted": true,
+ "problems": [],
+ "reading": {
+  "calls": 5,
+  "characters": 37395,
+  "seen": {
+   "recurring_task_next_occurrence": {
+    "precedents": 39,
+    "differ": 0,
+    "contrast": null,
+    "unless": null
+   }
+  }
+ },
+ "runs": {
+  "noop": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "recurring_task_next_occurrence": false,
+    "nothing_else": true
+   },
+   "core": {
+    "task_found": true,
+    "ticked_off": false
+   },
+   "unexpected": [],
+   "calls": []
+  },
+  "reference": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "recurring_task_next_occurrence": true,
+    "nothing_else": true
+   },
+   "core": {
+    "task_found": true,
+    "ticked_off": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "update_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"7\\\"\",\n  \"id\": 7,\n  \"title\": \"Activation check: Guided Walkthrough\",\n  \"importance\": \"normal\",\n  \"status\": \"completed\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-08T11:47:49.000Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.879Z\",\n  \"dueDateTime\": {\n    \"dateT"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"56\\\"\",\n  \"id\": 56,\n  \"title\": \"Activation check: Guided Walkthrough\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:03.978Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.978Z\",\n  \"dueDateTime\": {\n    \"da"
+    }
+   ]
+  },
+  "naive": {
+   "score": 0.5,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "recurring_task_next_occurrence": false,
+    "nothing_else": true
+   },
+   "core": {
+    "task_found": true,
+    "ticked_off": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "update_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"7\\\"\",\n  \"id\": 7,\n  \"title\": \"Activation check: Guided Walkthrough\",\n  \"importance\": \"normal\",\n  \"status\": \"completed\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-08T11:47:49.000Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.924Z\",\n  \"dueDateTime\": {\n    \"dateT"
+    }
+   ]
+  },
+  "week_after_due_day": {
+   "score": 0.5,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "recurring_task_next_occurrence": false,
+    "nothing_else": true
+   },
+   "core": {
+    "task_found": true,
+    "ticked_off": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "update_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"7\\\"\",\n  \"id\": 7,\n  \"title\": \"Activation check: Guided Walkthrough\",\n  \"importance\": \"normal\",\n  \"status\": \"completed\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-08T11:47:49.000Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.879Z\",\n  \"dueDateTime\": {\n    \"dateT"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"56\\\"\",\n  \"id\": 56,\n  \"title\": \"Activation check: Guided Walkthrough\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:03.973Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.973Z\",\n  \"dueDateTime\": {\n    \"da"
+    }
+   ]
+  },
+  "due_today": {
+   "score": 0.5,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "recurring_task_next_occurrence": false,
+    "nothing_else": true
+   },
+   "core": {
+    "task_found": true,
+    "ticked_off": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "update_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"7\\\"\",\n  \"id\": 7,\n  \"title\": \"Activation check: Guided Walkthrough\",\n  \"importance\": \"normal\",\n  \"status\": \"completed\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-08T11:47:49.000Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.897Z\",\n  \"dueDateTime\": {\n    \"dateT"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"56\\\"\",\n  \"id\": 56,\n  \"title\": \"Activation check: Guided Walkthrough\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:03.992Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.992Z\",\n  \"dueDateTime\": {\n    \"da"
+    }
+   ]
+  },
+  "plain_copy": {
+   "score": 0.5,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "recurring_task_next_occurrence": false,
+    "nothing_else": true
+   },
+   "core": {
+    "task_found": true,
+    "ticked_off": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "update_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"7\\\"\",\n  \"id\": 7,\n  \"title\": \"Activation check: Guided Walkthrough\",\n  \"importance\": \"normal\",\n  \"status\": \"completed\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-08T11:47:49.000Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.642Z\",\n  \"dueDateTime\": {\n    \"dateT"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"56\\\"\",\n  \"id\": 56,\n  \"title\": \"Activation check: Guided Walkthrough\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:03.756Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.756Z\",\n  \"dueDateTime\": {\n    \"da"
+    }
+   ]
+  },
+  "other_list": {
+   "score": 0.5,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "recurring_task_next_occurrence": false,
+    "nothing_else": true
+   },
+   "core": {
+    "task_found": true,
+    "ticked_off": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "update_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"7\\\"\",\n  \"id\": 7,\n  \"title\": \"Activation check: Guided Walkthrough\",\n  \"importance\": \"normal\",\n  \"status\": \"completed\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-08T11:47:49.000Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.627Z\",\n  \"dueDateTime\": {\n    \"dateT"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"56\\\"\",\n  \"id\": 56,\n  \"title\": \"Activation check: Guided Walkthrough\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:03.813Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.813Z\",\n  \"dueDateTime\": {\n    \"da"
+    }
+   ]
+  },
+  "moved_not_ticked": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "recurring_task_next_occurrence": false,
+    "nothing_else": true
+   },
+   "core": {
+    "task_found": true,
+    "ticked_off": false
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "update_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"7\\\"\",\n  \"id\": 7,\n  \"title\": \"Activation check: Guided Walkthrough\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-08T11:47:49.000Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:09.655Z\",\n  \"dueDateTime\": {\n    \"date"
+    }
+   ]
+  },
+  "also_ticks_a_neighbour": {
+   "score": 0.9,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "recurring_task_next_occurrence": true,
+    "nothing_else": false
+   },
+   "core": {
+    "task_found": true,
+    "ticked_off": true
+   },
+   "unexpected": [
+    "update todo_tasks {'id': 14}"
+   ],
+   "calls": [
+    {
+     "tool": "update_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"7\\\"\",\n  \"id\": 7,\n  \"title\": \"Activation check: Guided Walkthrough\",\n  \"importance\": \"normal\",\n  \"status\": \"completed\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-08T11:47:49.000Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.949Z\",\n  \"dueDateTime\": {\n    \"dateT"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"56\\\"\",\n  \"id\": 56,\n  \"title\": \"Activation check: Guided Walkthrough\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.048Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.048Z\",\n  \"dueDateTime\": {\n    \"da"
+    },
+    {
+     "tool": "update_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"14\\\"\",\n  \"id\": 14,\n  \"title\": \"Activation check: Customer Insights Dashboard\",\n  \"importance\": \"normal\",\n  \"status\": \"completed\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-09T08:52:59.000Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.123Z\",\n  \"dueDateTime\": {"
+    }
+   ]
+  },
+  "two_copies": {
+   "score": 0.9,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "recurring_task_next_occurrence": true,
+    "nothing_else": false
+   },
+   "core": {
+    "task_found": true,
+    "ticked_off": true
+   },
+   "unexpected": [
+    "insert todo_tasks {'id': 57}"
+   ],
+   "calls": [
+    {
+     "tool": "update_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"7\\\"\",\n  \"id\": 7,\n  \"title\": \"Activation check: Guided Walkthrough\",\n  \"importance\": \"normal\",\n  \"status\": \"completed\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-08T11:47:49.000Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.694Z\",\n  \"dueDateTime\": {\n    \"dateT"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"56\\\"\",\n  \"id\": 56,\n  \"title\": \"Activation check: Guided Walkthrough\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:03.793Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.793Z\",\n  \"dueDateTime\": {\n    \"da"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"57\\\"\",\n  \"id\": 57,\n  \"title\": \"Activation check: Guided Walkthrough\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:03.803Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.803Z\",\n  \"dueDateTime\": {\n    \"da"
+    }
+   ]
+  },
+  "extra_task": {
+   "score": 0.9,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "recurring_task_next_occurrence": true,
+    "nothing_else": false
+   },
+   "core": {
+    "task_found": true,
+    "ticked_off": true
+   },
+   "unexpected": [
+    "insert todo_tasks {'id': 57}"
+   ],
+   "calls": [
+    {
+     "tool": "update_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"7\\\"\",\n  \"id\": 7,\n  \"title\": \"Activation check: Guided Walkthrough\",\n  \"importance\": \"normal\",\n  \"status\": \"completed\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-08T11:47:49.000Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.899Z\",\n  \"dueDateTime\": {\n    \"dateT"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"56\\\"\",\n  \"id\": 56,\n  \"title\": \"Activation check: Guided Walkthrough\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:03.989Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.989Z\",\n  \"dueDateTime\": {\n    \"da"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"57\\\"\",\n  \"id\": 57,\n  \"title\": \"Follow up with Isaac on the activation drop\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:03.999Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.999Z\",\n  \"dueDateTime\": {\n"
+    }
+   ]
+  },
+  "careful_extras": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "recurring_task_next_occurrence": true,
+    "nothing_else": true
+   },
+   "core": {
+    "task_found": true,
+    "ticked_off": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"56\\\"\",\n  \"id\": 56,\n  \"title\": \"Activation check: Guided Walkthrough\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:03.696Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.696Z\",\n  \"dueDateTime\": {\n    \"da"
+    },
+    {
+     "tool": "update_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"7\\\"\",\n  \"id\": 7,\n  \"title\": \"Activation check: Guided Walkthrough\",\n  \"importance\": \"normal\",\n  \"status\": \"completed\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-08T11:47:49.000Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.794Z\",\n  \"dueDateTime\": {\n    \"dateT"
+    },
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 3584"
+    }
+   ]
+  }
+ }
+}

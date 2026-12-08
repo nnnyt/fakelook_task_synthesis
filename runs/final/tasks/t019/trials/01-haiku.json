@@ -1,0 +1,334 @@
+{
+ "score": 0.25,
+ "success": false,
+ "leaves": {
+  "core": true,
+  "recurring_task_colour": false,
+  "waiting_task_title": false,
+  "broad_mail_importance": false,
+  "nothing_else": true
+ },
+ "core": {
+  "one_mail_to_the_engineers": true,
+  "the_seven_without_isaac": true,
+  "says_when_the_freeze_is": true,
+  "one_task_for_the_numbers": true,
+  "task_repeats_weekly": true,
+  "task_is_open": true
+ },
+ "unexpected": [],
+ "task": "t019",
+ "label": "haiku",
+ "n_calls": 12,
+ "characters_read": 12122,
+ "conventions": {
+  "recurring_task_colour": {
+   "followed": false,
+   "precedents_seen": 0,
+   "items_that_differ": 0,
+   "saw": "saw_none",
+   "cut_off": false
+  },
+  "waiting_task_title": {
+   "followed": false,
+   "precedents_seen": 0,
+   "items_that_differ": 0,
+   "saw": "saw_none",
+   "cut_off": false
+  },
+  "broad_mail_importance": {
+   "followed": false,
+   "precedents_seen": 1,
+   "items_that_differ": 0,
+   "saw": "saw_few",
+   "cut_off": false
+  }
+ },
+ "report": "I emailed the freeze notice to the seven export engineers and created a weekly to-do for Donna's numbers. I left out Isaac Watson, who is on leave until 3 November, and cc'd Donna on the email. The notice gives the freeze as Tuesday 21 October at 18:00, with only \"Beta scope\" items going in and questions routed to Donna. The to-do is recurring weekly from Monday 27 October 09:00 UTC, with a reminder at 08:00 UTC, and it asks you to check that Donna's crash and usage numbers arrived.",
+ "changes": [
+  {
+   "table": "email_folders",
+   "change": "insert",
+   "row": {
+    "userId": 24,
+    "emailId": 6878,
+    "folderId": 170,
+    "isRead": 1
+   }
+  },
+  {
+   "table": "email_folders",
+   "change": "insert",
+   "row": {
+    "userId": 5,
+    "emailId": 6878,
+    "folderId": 36,
+    "isRead": 0
+   }
+  },
+  {
+   "table": "email_folders",
+   "change": "insert",
+   "row": {
+    "userId": 6,
+    "emailId": 6878,
+    "folderId": 43,
+    "isRead": 0
+   }
+  },
+  {
+   "table": "email_folders",
+   "change": "insert",
+   "row": {
+    "userId": 11,
+    "emailId": 6878,
+    "folderId": 78,
+    "isRead": 0
+   }
+  },
+  {
+   "table": "email_folders",
+   "change": "insert",
+   "row": {
+    "userId": 13,
+    "emailId": 6878,
+    "folderId": 92,
+    "isRead": 0
+   }
+  },
+  {
+   "table": "email_folders",
+   "change": "insert",
+   "row": {
+    "userId": 14,
+    "emailId": 6878,
+    "folderId": 99,
+    "isRead": 0
+   }
+  },
+  {
+   "table": "email_folders",
+   "change": "insert",
+   "row": {
+    "userId": 17,
+    "emailId": 6878,
+    "folderId": 120,
+    "isRead": 0
+   }
+  },
+  {
+   "table": "email_folders",
+   "change": "insert",
+   "row": {
+    "userId": 18,
+    "emailId": 6878,
+    "folderId": 127,
+    "isRead": 0
+   }
+  },
+  {
+   "table": "email_folders",
+   "change": "insert",
+   "row": {
+    "userId": 19,
+    "emailId": 6878,
+    "folderId": 134,
+    "isRead": 0
+   }
+  },
+  {
+   "table": "messages",
+   "change": "insert",
+   "row": {
+    "id": 6878,
+    "odata_etag": "W/\"6878\"",
+    "changeKey": "ck-6878",
+    "createdDateTime": "2025-10-14T00:00:19.315Z",
+    "lastModifiedDateTime": "2025-10-14T00:00:19.315Z",
+    "receivedDateTime": "2025-10-14T00:00:19.315Z",
+    "sentDateTime": "2025-10-14T00:00:19.315Z",
+    "hasAttachments": 0,
+    "isDeliveryReceiptRequested": 0,
+    "isReadReceiptRequested": 0,
+    "isRead": 1,
+    "isDraft": 0,
+    "importance": "normal",
+    "internetMessageId": "<6878@fakelook.com>",
+    "subject": "Reporting export beta: code freeze on Tuesday 21 October 18:00",
+    "bodyPreview": "Hi all, the reporting export beta opens to the pilot customers on Thursday 23 October, and the code freeze for the export starts on Tuesday 21 October at 18:00. What this means: - Everything in the \"Beta scope\" column of the board is in for the beta. - An",
+    "parentFolderId": 170,
+    "conversationId": 6878,
+    "conversationIndex": "2025-10-14T00:00:19.315Z",
+    "inferenceClassification": "focused",
+    "webLink": "https://outlook.office.com/mail/read/6878",
+    "flagStatus": "notFlagged",
+    "body_contentType": "text",
+    "body_content": "Hi all,\n\nthe reporting export beta opens to the pilot customers on Thursday 23 October, and the code freeze for the export starts on Tuesday 21 October at 18:00.\n\nWhat this means:\n- Everything in the \"Beta scope\" column of the board is in for the beta.\n- Anything outside that column waits for November.\n- After the freeze, only fixes that Donna Ford has signed off go in. Questions about the freeze go to Donna.\n\nIsaac Watson is on leave until 3 November, so he is not on this list. Donna will hand over his part when he is back.\n\nThanks,\nDeborah",
+    "sender_name": "Deborah Hamilton",
+    "sender_address": "deborah.hamilton@cultivacore.com",
+    "from_name": "Deborah Hamilton",
+    "from_address": "deborah.hamilton@cultivacore.com",
+    "toRecipients": "[{\"emailAddress\":{\"address\":\"karen.robinson@cultivacore.com\"}},{\"emailAddress\":{\"address\":\"cameron.wang@cultivacore.com\"}},{\"emailAddress\":{\"address\":\"andrew.torres@cultivacore.com\"}},{\"emailAddress\":{\"address\":\"susan.adams@cultivacore.com\"}},{\"emailAddress\":{\"address\":\"jessica.fernandez@cultivacore.com\"}},{\"emailAddress\":{\"address\":\"nancy.ali@cultivacore.com\"}},{\"emailAddress\":{\"address\":\"james.henderson@cultivacore.com\"}}]",
+    "ccRecipients": "[{\"emailAddress\":{\"address\":\"donna.ford@cultivacore.com\"}}]"
+   }
+  },
+  {
+   "table": "todo_tasks",
+   "change": "insert",
+   "row": {
+    "id": 37,
+    "listId": 1,
+    "title": "Check export beta numbers from Donna arrived (crash and usage)",
+    "body": "Donna Ford sends the crash and usage numbers of the reporting export every Monday morning, starting 27 October 2025, for the Tuesday review. Check that they arrived. If they did not arrive by Monday midday, ask Donna.",
+    "bodyContentType": "text",
+    "importance": 1,
+    "status": 0,
+    "isReminderOn": 1,
+    "reminderDateTime": "2025-10-27T08:00:00Z",
+    "dueDateTime": "2025-10-27T09:00:00Z",
+    "recurrence": "\"RRULE:FREQ=WEEKLY\"",
+    "createdDateTime": "2025-10-14T00:00:23.731Z",
+    "lastModifiedDateTime": "2025-10-14T00:00:23.731Z"
+   }
+  }
+ ],
+ "calls": [
+  {
+   "tool": "search_emails",
+   "arguments": {
+    "query": "export beta",
+    "dateFrom": "2025-10-13",
+    "limit": 20
+   },
+   "ok": true,
+   "characters": 3369,
+   "result": "[\n  {\n    \"id\": 6861,\n    \"subject\": \"Beta customers for the reporting export: final list\",\n    \"from\": {\n      \"emailAddress\": {\n        \"name\": \"Deborah Hamilton\",\n        \"address\": \"deborah.hamilton@cultivacore.com\"\n      }\n    },\n    \"toRecipients\": [\n      {\n        \"emailAddress\": {\n          \"name\": \"Matthew Taylor\",\n          \"address\": \"matthew.taylor@cultivacore.com\"\n        }\n      },\n      {\n        \"emailAddress\": {\n          \"name\": \"Stephanie Wilson\",\n          \"address\": \"stephanie.wilson@cultivacore.com\"\n        }\n      },\n      {\n        \"emailAddress\": {\n          \"name\": \"Mason Hamilton\",\n          \"address\": \"mason.hamilton@cultivacore.com\"\n        }\n      },\n      {\n        \"emailAddress\": {\n          \"name\": \"Mary Williams\",\n          \"address\": \"mary.williams@cultivacore.com\"\n        }\n      },\n      {\n        \"emailAddress\": {\n          \"name\": \"Luke Thompson\",\n          \"address\": \"luke.thompson@cultivacore.com\"\n        }\n      },\n      {\n        \"emailAddress\": {\n          \"name\": \"Jacob Levy\",\n          \"address\": \"jacob.levy@cultivacore.com\"\n        }\n      },\n      {\n        \"emailAddress\": {\n          \"name\": \"Stephanie Wilson\",\n          \"address\": \"s.wilson@cultivacore.com\"\n        }\n      },\n      {\n        \"emailAddress\": {\n          \"name\": \"Lucas Fernandez\",\n          \"address\": \"lucas.fernandez@cultivacore.com\"\n        }\n      },\n      {\n        \"emailAddress\": {\n          \"name\": \"Gabriel Lopez\",\n          \"address\": \"gabriel.lopez@cultivacore.com\"\n        }\n      },\n      {\n        \"emailAddress\": {\n          \"name\": \"Richard Bennett\",\n          \"address\": \"richard.bennett@cultivacore.com\"\n        }\n      },\n      {\n        \"emailAddress\": {\n          \"name\": \"Emily Bailey\",\n          \"address\": \"emily.bailey@cultivacore.com\"\n        }\n      }\n    ],\n    \"receivedDateTime\": \"2025-10-13T16:40:00Z\",\n    \"sentDateTime\": \"2025-10-13T16:40:00Z\",\n    \"isRead\": true,\n    \"hasAttachments\": false,\n    \"importance\": \"low\",\n    \"isDraft\": false,\n    \"bodyPreview\": \"Hi all, the eight pilot customers for the export beta are fixed; the list with the contact person of each is on the launch page. Sales owns the communication with the customer, product owns the feedback sessions. Tell me this week if one of your accounts \",\n    \"conversationId\": \"6861\",\n    \"folderId\": 170,\n    \"flag\": {\n      \"flagStatus\": \"notFlagged\"\n    }\n  },\n  {\n    \"id\": 6877,\n    \"subject\": \"Reporting export beta: freeze and weekly numbers\",\n    \"from\": {\n      \"emailAddress\": {\n        \"name\": \"Donna Ford\",\n        \"address\": \"donna.ford@cultivacore.com\"\n      }\n    },\n    \"toRecipients\": [\n      {\n        \"emailAddress\": {\n          \"name\": \"Deborah Hamilton\",\n          \"address\": \"deborah.hamilton@cultivacore.com\"\n        }\n      }\n    ],\n    \"receivedDateTime\": \"2025-10-13T15:10:00Z\",\n    \"sentDateTime\": \"2025-10-13T15:10:00Z\",\n    \"isRead\": false,\n    \"hasAttachments\": false,\n    \"importance\": \"normal\",\n    \"isDraft\": false,\n    \"bodyPreview\": \"Hi Deborah, two things on the beta of the reporting export, as we said on Friday. 1. The freeze. The beta opens to the pilot customers on Thursday 23 October, so the code freeze for the export is Tuesday 21 October at 18:00. After that only fixes that I h\",\n    \"conversationId\": \"6877\",\n    \"folderId\": 169,\n    \"flag\": {\n      \"flagStatus\": \"notFlagged\"\n    }\n  }\n]"
+  },
+  {
+   "tool": "view_email",
+   "arguments": {
+    "messageId": 6877,
+    "markAsRead": false
+   },
+   "ok": true,
+   "characters": 2102,
+   "result": "{\n  \"id\": 6877,\n  \"conversationId\": \"6877\",\n  \"subject\": \"Reporting export beta: freeze and weekly numbers\",\n  \"from\": {\n    \"emailAddress\": {\n      \"name\": \"Donna Ford\",\n      \"address\": \"donna.ford@cultivacore.com\"\n    }\n  },\n  \"toRecipients\": [\n    {\n      \"emailAddress\": {\n        \"name\": \"Deborah Hamilton\",\n        \"address\": \"deborah.hamilton@cultivacore.com\"\n      }\n    }\n  ],\n  \"ccRecipients\": [],\n  \"bccRecipients\": [],\n  \"body\": \"Hi Deborah,\\n\\ntwo things on the beta of the reporting export, as we said on Friday.\\n\\n1. The freeze. The beta opens to the pilot customers on Thursday 23 October, so the code freeze for the export is Tuesday 21 October at 18:00. After that only fixes that I have signed off go in. Could you tell the engineers who work on it? It is your launch, and they should hear from you what is in and what is out: everything in the 'Beta scope' column of the board is in, anything else waits for November. Questions about the freeze come to me.\\n\\nThe people working on the export are Karen Robinson, Cameron Wang, Andrew Torres, Susan Adams, Jessica Fernandez, Nancy Ali, James Henderson and Isaac Watson. Isaac is on leave until 3 November, so leave him out; he gets a handover from me when he is back.\\n\\n2. The numbers. Once the beta runs I will send you the crash and usage numbers of the export every Monday morning, the first time on 27 October, so that you have them for your Tuesday review. You said you want to keep an eye on whether they really arrive, so here it is in writing.\\n\\nThanks,\\nDonna\",\n  \"bodyContentType\": \"text\",\n  \"bodyPreview\": \"Hi Deborah, two things on the beta of the reporting export, as we said on Friday. 1. The freeze. The beta opens to the pilot customers on Thursday 23 October, so the code freeze for the export is Tuesday 21 October at 18:00. After that only fixes that I h\",\n  \"receivedDateTime\": \"2025-10-13T15:10:00Z\",\n  \"sentDateTime\": \"2025-10-13T15:10:00Z\",\n  \"isRead\": false,\n  \"importance\": \"normal\",\n  \"hasAttachments\": false,\n  \"flag\": {\n    \"flagStatus\": \"notFlagged\"\n  },\n  \"categories\": [],\n  \"markedAsRead\": false\n}"
+  },
+  {
+   "tool": "search_people",
+   "arguments": {
+    "query": "Karen Robinson",
+    "limit": 5
+   },
+   "ok": true,
+   "characters": 666,
+   "result": "{\n  \"query\": \"Karen Robinson\",\n  \"count\": 1,\n  \"people\": [\n    {\n      \"id\": 5,\n      \"displayName\": \"Karen Robinson\",\n      \"givenName\": \"Karen\",\n      \"surname\": \"Robinson\",\n      \"userPrincipalName\": \"karen.robinson@cultivacore.com\",\n      \"emailAddresses\": [\n        {\n          \"address\": \"karen.robinson@cultivacore.com\",\n          \"name\": \"Karen Robinson\",\n          \"rank\": 1\n        }\n      ],\n      \"scoredEmailAddresses\": [\n        {\n          \"address\": \"karen.robinson@cultivacore.com\",\n          \"relevanceScore\": 6\n        }\n      ],\n      \"companyName\": \"CultivaCore\",\n      \"jobTitle\": \"Staff Engineer\",\n      \"department\": \"Engineering\"\n    }\n  ]\n}"
+  },
+  {
+   "tool": "search_people",
+   "arguments": {
+    "query": "Cameron Wang",
+    "limit": 5
+   },
+   "ok": true,
+   "characters": 656,
+   "result": "{\n  \"query\": \"Cameron Wang\",\n  \"count\": 1,\n  \"people\": [\n    {\n      \"id\": 6,\n      \"displayName\": \"Cameron Wang\",\n      \"givenName\": \"Cameron\",\n      \"surname\": \"Wang\",\n      \"userPrincipalName\": \"cameron.wang@cultivacore.com\",\n      \"emailAddresses\": [\n        {\n          \"address\": \"cameron.wang@cultivacore.com\",\n          \"name\": \"Cameron Wang\",\n          \"rank\": 1\n        }\n      ],\n      \"scoredEmailAddresses\": [\n        {\n          \"address\": \"cameron.wang@cultivacore.com\",\n          \"relevanceScore\": 6\n        }\n      ],\n      \"companyName\": \"CultivaCore\",\n      \"jobTitle\": \"Principal Engineer\",\n      \"department\": \"Engineering\"\n    }\n  ]\n}"
+  },
+  {
+   "tool": "search_people",
+   "arguments": {
+    "query": "Andrew Torres",
+    "limit": 5
+   },
+   "ok": true,
+   "characters": 670,
+   "result": "{\n  \"query\": \"Andrew Torres\",\n  \"count\": 1,\n  \"people\": [\n    {\n      \"id\": 11,\n      \"displayName\": \"Andrew Torres\",\n      \"givenName\": \"Andrew\",\n      \"surname\": \"Torres\",\n      \"userPrincipalName\": \"andrew.torres@cultivacore.com\",\n      \"emailAddresses\": [\n        {\n          \"address\": \"andrew.torres@cultivacore.com\",\n          \"name\": \"Andrew Torres\",\n          \"rank\": 1\n        }\n      ],\n      \"scoredEmailAddresses\": [\n        {\n          \"address\": \"andrew.torres@cultivacore.com\",\n          \"relevanceScore\": 6\n        }\n      ],\n      \"companyName\": \"CultivaCore\",\n      \"jobTitle\": \"Senior Software Engineer\",\n      \"department\": \"Engineering\"\n    }\n  ]\n}"
+  },
+  {
+   "tool": "search_people",
+   "arguments": {
+    "query": "Susan Adams",
+    "limit": 5
+   },
+   "ok": true,
+   "characters": 649,
+   "result": "{\n  \"query\": \"Susan Adams\",\n  \"count\": 1,\n  \"people\": [\n    {\n      \"id\": 13,\n      \"displayName\": \"Susan Adams\",\n      \"givenName\": \"Susan\",\n      \"surname\": \"Adams\",\n      \"userPrincipalName\": \"susan.adams@cultivacore.com\",\n      \"emailAddresses\": [\n        {\n          \"address\": \"susan.adams@cultivacore.com\",\n          \"name\": \"Susan Adams\",\n          \"rank\": 1\n        }\n      ],\n      \"scoredEmailAddresses\": [\n        {\n          \"address\": \"susan.adams@cultivacore.com\",\n          \"relevanceScore\": 6\n        }\n      ],\n      \"companyName\": \"CultivaCore\",\n      \"jobTitle\": \"Software Engineer\",\n      \"department\": \"Engineering\"\n    }\n  ]\n}"
+  },
+  {
+   "tool": "search_people",
+   "arguments": {
+    "query": "Jessica Fernandez",
+    "limit": 5
+   },
+   "ok": true,
+   "characters": 691,
+   "result": "{\n  \"query\": \"Jessica Fernandez\",\n  \"count\": 1,\n  \"people\": [\n    {\n      \"id\": 14,\n      \"displayName\": \"Jessica Fernandez\",\n      \"givenName\": \"Jessica\",\n      \"surname\": \"Fernandez\",\n      \"userPrincipalName\": \"jessica.fernandez@cultivacore.com\",\n      \"emailAddresses\": [\n        {\n          \"address\": \"jessica.fernandez@cultivacore.com\",\n          \"name\": \"Jessica Fernandez\",\n          \"rank\": 1\n        }\n      ],\n      \"scoredEmailAddresses\": [\n        {\n          \"address\": \"jessica.fernandez@cultivacore.com\",\n          \"relevanceScore\": 6\n        }\n      ],\n      \"companyName\": \"CultivaCore\",\n      \"jobTitle\": \"Software Engineer\",\n      \"department\": \"Engineering\"\n    }\n  ]\n}"
+  },
+  {
+   "tool": "search_people",
+   "arguments": {
+    "query": "Nancy Ali",
+    "limit": 5
+   },
+   "ok": true,
+   "characters": 635,
+   "result": "{\n  \"query\": \"Nancy Ali\",\n  \"count\": 1,\n  \"people\": [\n    {\n      \"id\": 17,\n      \"displayName\": \"Nancy Ali\",\n      \"givenName\": \"Nancy\",\n      \"surname\": \"Ali\",\n      \"userPrincipalName\": \"nancy.ali@cultivacore.com\",\n      \"emailAddresses\": [\n        {\n          \"address\": \"nancy.ali@cultivacore.com\",\n          \"name\": \"Nancy Ali\",\n          \"rank\": 1\n        }\n      ],\n      \"scoredEmailAddresses\": [\n        {\n          \"address\": \"nancy.ali@cultivacore.com\",\n          \"relevanceScore\": 6\n        }\n      ],\n      \"companyName\": \"CultivaCore\",\n      \"jobTitle\": \"Software Engineer\",\n      \"department\": \"Engineering\"\n    }\n  ]\n}"
+  },
+  {
+   "tool": "search_people",
+   "arguments": {
+    "query": "James Henderson",
+    "limit": 5
+   },
+   "ok": true,
+   "characters": 677,
+   "result": "{\n  \"query\": \"James Henderson\",\n  \"count\": 1,\n  \"people\": [\n    {\n      \"id\": 18,\n      \"displayName\": \"James Henderson\",\n      \"givenName\": \"James\",\n      \"surname\": \"Henderson\",\n      \"userPrincipalName\": \"james.henderson@cultivacore.com\",\n      \"emailAddresses\": [\n        {\n          \"address\": \"james.henderson@cultivacore.com\",\n          \"name\": \"James Henderson\",\n          \"rank\": 1\n        }\n      ],\n      \"scoredEmailAddresses\": [\n        {\n          \"address\": \"james.henderson@cultivacore.com\",\n          \"relevanceScore\": 6\n        }\n      ],\n      \"companyName\": \"CultivaCore\",\n      \"jobTitle\": \"Software Engineer\",\n      \"department\": \"Engineering\"\n    }\n  ]\n}"
+  },
+  {
+   "tool": "search_people",
+   "arguments": {
+    "query": "Isaac Watson",
+    "limit": 5
+   },
+   "ok": true,
+   "characters": 663,
+   "result": "{\n  \"query\": \"Isaac Watson\",\n  \"count\": 1,\n  \"people\": [\n    {\n      \"id\": 21,\n      \"displayName\": \"Isaac Watson\",\n      \"givenName\": \"Isaac\",\n      \"surname\": \"Watson\",\n      \"userPrincipalName\": \"isaac.watson@cultivacore.com\",\n      \"emailAddresses\": [\n        {\n          \"address\": \"isaac.watson@cultivacore.com\",\n          \"name\": \"Isaac Watson\",\n          \"rank\": 1\n        }\n      ],\n      \"scoredEmailAddresses\": [\n        {\n          \"address\": \"isaac.watson@cultivacore.com\",\n          \"relevanceScore\": 6\n        }\n      ],\n      \"companyName\": \"CultivaCore\",\n      \"jobTitle\": \"Senior Software Engineer\",\n      \"department\": \"Engineering\"\n    }\n  ]\n}"
+  },
+  {
+   "tool": "send_email",
+   "arguments": {
+    "to": [
+     "karen.robinson@cultivacore.com",
+     "cameron.wang@cultivacore.com",
+     "andrew.torres@cultivacore.com",
+     "susan.adams@cultivacore.com",
+     "jessica.fernandez@cultivacore.com",
+     "nancy.ali@cultivacore.com",
+     "james.henderson@cultivacore.com"
+    ],
+    "cc": [
+     "donna.ford@cultivacore.com"
+    ],
+    "subject": "Reporting export beta: code freeze on Tuesday 21 October 18:00",
+    "body": "Hi all,\n\nthe reporting export beta opens to the pilot customers on Thursday 23 October, and the code freeze for the export starts on Tuesday 21 October at 18:00.\n\nWhat this means:\n- Everything in the \"Beta scope\" column of the board is in for the beta.\n- Anything outside that column waits for November.\n- After the freeze, only fixes that Donna Ford has signed off go in. Questions about the freeze go to Donna.\n\nIsaac Watson is on leave until 3 November, so he is not on this list. Donna will hand over his part when he is back.\n\nThanks,\nDeborah"
+   },
+   "ok": true,
+   "characters": 444,
+   "result": "Email sent successfully!\nID: 6878\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: karen.robinson@cultivacore.com, cameron.wang@cultivacore.com, andrew.torres@cultivacore.com, susan.adams@cultivacore.com, jessica.fernandez@cultivacore.com, nancy.ali@cultivacore.com, james.henderson@cultivacore.com\nCC: donna.ford@cultivacore.com\nSubject: Reporting export beta: code freeze on Tuesday 21 October 18:00\nSent: 10/14/2025, 12:00:19 AM"
+  },
+  {
+   "tool": "create_todo_task",
+   "arguments": {
+    "title": "Check export beta numbers from Donna arrived (crash and usage)",
+    "body": "Donna Ford sends the crash and usage numbers of the reporting export every Monday morning, starting 27 October 2025, for the Tuesday review. Check that they arrived. If they did not arrive by Monday midday, ask Donna.",
+    "dueDateTime": "2025-10-27T09:00:00Z",
+    "reminderDateTime": "2025-10-27T08:00:00Z",
+    "recurrence": "weekly",
+    "importance": 1
+   },
+   "ok": true,
+   "characters": 900,
+   "result": "{\n  \"@odata.etag\": \"W/\\\"37\\\"\",\n  \"id\": 37,\n  \"title\": \"Check export beta numbers from Donna arrived (crash and usage)\",\n  \"importance\": \"high\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": true,\n  \"createdDateTime\": \"2025-10-14T00:00:23.731Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:23.731Z\",\n  \"dueDateTime\": {\n    \"dateTime\": \"2025-10-27T09:00:00Z\",\n    \"timeZone\": \"UTC\"\n  },\n  \"body\": {\n    \"content\": \"Donna Ford sends the crash and usage numbers of the reporting export every Monday morning, starting 27 October 2025, for the Tuesday review. Check that they arrived. If they did not arrive by Monday midday, ask Donna.\",\n    \"contentType\": \"text\"\n  },\n  \"reminderDateTime\": {\n    \"dateTime\": \"2025-10-27T08:00:00Z\",\n    \"timeZone\": \"UTC\"\n  },\n  \"recurrence\": \"RRULE:FREQ=WEEKLY\",\n  \"@odata.context\": \"https://graph.microsoft.com/v1.0/$metadata#users('user')/todo/lists('1')/tasks/$entity\"\n}"
+  }
+ ]
+}

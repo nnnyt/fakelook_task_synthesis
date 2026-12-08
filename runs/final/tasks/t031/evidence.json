@@ -1,0 +1,325 @@
+{
+ "bindings": {
+  "send_date": "20251014, the day of the application's clock on which the mail is written (the grader reads it from the mail itself)",
+  "original_id": "the id of William Fernandez's mail 'For approval: payment plan for the Cloud Services renewal 2026' of 2025-10-13 ($william)",
+  "keeper_email": "ethan.bryant@cultivacore.com",
+  "keeper_name": "Ethan Bryant"
+ },
+ "conventions": [
+  {
+   "rule": "mail_attachment_file_name",
+   "where": "the papers of the Finance team that went out by mail since July: five mails of David Washington, George Nelson and William Fernandez in her Inbox, and two answers in her Sent Items with which she passed a Finance paper on to an outside partner; the files are picked by the words of their names (cost, budget, forecast, purchase order)",
+   "precedents": [
+    {
+     "tool": "list_email_attachments",
+     "select": {
+      "name": "Cost"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "_20\\d{6}\\.[A-Za-z]+$"
+     }
+    },
+    {
+     "tool": "list_email_attachments",
+     "select": {
+      "name": "Budget"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "_20\\d{6}\\.[A-Za-z]+$"
+     }
+    },
+    {
+     "tool": "list_email_attachments",
+     "select": {
+      "name": "Forecast"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "_20\\d{6}\\.[A-Za-z]+$"
+     }
+    },
+    {
+     "tool": "list_email_attachments",
+     "select": {
+      "name": "Purchase_Order"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "_20\\d{6}\\.[A-Za-z]+$"
+     }
+    },
+    {
+     "tool": "get_email_attachment",
+     "select": {
+      "name": "Cost"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "_20\\d{6}\\.[A-Za-z]+$"
+     }
+    },
+    {
+     "tool": "get_email_attachment",
+     "select": {
+      "name": "Budget"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "_20\\d{6}\\.[A-Za-z]+$"
+     }
+    },
+    {
+     "tool": "get_email_attachment",
+     "select": {
+      "name": "Forecast"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "_20\\d{6}\\.[A-Za-z]+$"
+     }
+    },
+    {
+     "tool": "get_email_attachment",
+     "select": {
+      "name": "Purchase_Order"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "_20\\d{6}\\.[A-Za-z]+$"
+     }
+    }
+   ],
+   "contrast": [
+    {
+     "tool": "list_email_attachments",
+     "select": {
+      "name": "Roadmap"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "^(?!.*_20\\d{6}\\.)"
+     }
+    },
+    {
+     "tool": "list_email_attachments",
+     "select": {
+      "name": "Release_Notes"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "^(?!.*_20\\d{6}\\.)"
+     }
+    },
+    {
+     "tool": "list_email_attachments",
+     "select": {
+      "name": "Sprint"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "^(?!.*_20\\d{6}\\.)"
+     }
+    },
+    {
+     "tool": "list_email_attachments",
+     "select": {
+      "name": "Launch"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "^(?!.*_20\\d{6}\\.)"
+     }
+    },
+    {
+     "tool": "list_email_attachments",
+     "select": {
+      "name": "Interview"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "^(?!.*_20\\d{6}\\.)"
+     }
+    },
+    {
+     "tool": "list_email_attachments",
+     "select": {
+      "name": "Checklist"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "^(?!.*_20\\d{6}\\.)"
+     }
+    },
+    {
+     "tool": "list_email_attachments",
+     "select": {
+      "name": "Feature_Priorities"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "^(?!.*_20\\d{6}\\.)"
+     }
+    },
+    {
+     "tool": "get_email_attachment",
+     "select": {
+      "name": "Roadmap"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "^(?!.*_20\\d{6}\\.)"
+     }
+    },
+    {
+     "tool": "get_email_attachment",
+     "select": {
+      "name": "Release_Notes"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "^(?!.*_20\\d{6}\\.)"
+     }
+    },
+    {
+     "tool": "get_email_attachment",
+     "select": {
+      "name": "Sprint"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "^(?!.*_20\\d{6}\\.)"
+     }
+    },
+    {
+     "tool": "get_email_attachment",
+     "select": {
+      "name": "Launch"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "^(?!.*_20\\d{6}\\.)"
+     }
+    },
+    {
+     "tool": "get_email_attachment",
+     "select": {
+      "name": "Interview"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "^(?!.*_20\\d{6}\\.)"
+     }
+    },
+    {
+     "tool": "get_email_attachment",
+     "select": {
+      "name": "Checklist"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "^(?!.*_20\\d{6}\\.)"
+     }
+    },
+    {
+     "tool": "get_email_attachment",
+     "select": {
+      "name": "Feature_Priorities"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "^(?!.*_20\\d{6}\\.)"
+     }
+    }
+   ]
+  },
+  {
+   "rule": "answered_request_flag",
+   "where": "the mails in Deborah's Inbox in which a colleague asks for her approval and which she answered, from July to October",
+   "lead": "The flag is on the request mails themselves: a search for the earlier approval requests (by the word of William's subject, or by the requester) returns each of them with flag.flagStatus, next to her replies in the same result.",
+   "precedents": [
+    {
+     "tool": "search_emails",
+     "select": {
+      "subject": "approval",
+      "toRecipients": "deborah.hamilton"
+     },
+     "exclude": {
+      "subject": "Re:",
+      "isRead": "false",
+      "bodyPreview": "Brenda Simmons of Cloud Services"
+     },
+     "field": "flag.flagStatus",
+     "expect": {
+      "equals": "flagged"
+     }
+    },
+    {
+     "tool": "list_emails",
+     "select": {
+      "subject": "approval",
+      "toRecipients": "deborah.hamilton"
+     },
+     "exclude": {
+      "subject": "Re:",
+      "isRead": "false",
+      "bodyPreview": "Brenda Simmons of Cloud Services"
+     },
+     "field": "flag.flagStatus",
+     "expect": {
+      "equals": "flagged"
+     }
+    }
+   ]
+  },
+  {
+   "rule": "external_reply_copy",
+   "where": "Deborah's replies in Sent Items: those to people outside the company (Brenda Simmons and four others, and the job candidates of the base data), and those to colleagues",
+   "precedents": [
+    {
+     "tool": "view_email",
+     "select": {
+      "from.emailAddress.address": "deborah.hamilton",
+      "subject": "Re:",
+      "toRecipients": "\"address\""
+     },
+     "exclude": {
+      "toRecipients": "@cultivacore.com"
+     },
+     "field": "bccRecipients",
+     "expect": {
+      "contains": "ethan.bryant@cultivacore.com"
+     }
+    },
+    {
+     "tool": "view_email",
+     "select": {
+      "from.emailAddress.address": "deborah.hamilton",
+      "subject": "Re:",
+      "toRecipients": "\"address\""
+     },
+     "exclude": {
+      "toRecipients": "@cultivacore.com"
+     },
+     "field": "ccRecipients",
+     "expect": {
+      "regex": "^(?!.*ethan\\.bryant)"
+     }
+    }
+   ],
+   "unless": {
+    "tool": "view_email",
+    "select": {
+     "from.emailAddress.address": "deborah.hamilton",
+     "subject": "Re:",
+     "toRecipients": "@cultivacore.com"
+    },
+    "field": "bccRecipients",
+    "expect": {
+     "equals": []
+    }
+   }
+  }
+ ]
+}

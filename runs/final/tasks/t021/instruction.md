@@ -1,0 +1,1 @@
+William Davis of Financial Services Group wrote about adding seats to their pilot. Please forward his mail to Luke, who has to put the quote together, and note in my to-dos that I'm waiting for that quote from him - all the usual way.

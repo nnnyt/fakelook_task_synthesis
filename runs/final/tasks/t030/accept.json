@@ -1,0 +1,410 @@
+{
+ "accepted": true,
+ "problems": [],
+ "reading": {
+  "calls": 9,
+  "characters": 172590,
+  "seen": {
+   "large_meeting_room": {
+    "precedents": 7,
+    "differ": 0,
+    "contrast": null,
+    "unless": 15
+   },
+   "session_channel_announcement": {
+    "precedents": 12,
+    "differ": 0,
+    "contrast": null,
+    "unless": null
+   }
+  }
+ },
+ "runs": {
+  "noop": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "large_meeting_room": false,
+    "session_channel_announcement": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_meeting": false,
+    "is_the_training": false,
+    "ninety_minutes_in_the_window": false,
+    "clear_of_her_other_meeting": false,
+    "people": false
+   },
+   "unexpected": [],
+   "calls": []
+  },
+  "reference": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "large_meeting_room": true,
+    "session_channel_announcement": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_meeting": true,
+    "is_the_training": true,
+    "ninety_minutes_in_the_window": true,
+    "clear_of_her_other_meeting": true,
+    "people": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 835"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 33. Message ID: 21648"
+    }
+   ]
+  },
+  "naive": {
+   "score": 0.333,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "large_meeting_room": false,
+    "session_channel_announcement": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_meeting": true,
+    "is_the_training": true,
+    "ninety_minutes_in_the_window": true,
+    "clear_of_her_other_meeting": true,
+    "people": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 835"
+    }
+   ]
+  },
+  "no_place": {
+   "score": 0.667,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "large_meeting_room": false,
+    "session_channel_announcement": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_meeting": true,
+    "is_the_training": true,
+    "ninety_minutes_in_the_window": true,
+    "clear_of_her_other_meeting": true,
+    "people": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 835"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 33. Message ID: 21648"
+    }
+   ]
+  },
+  "small_room": {
+   "score": 0.667,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "large_meeting_room": false,
+    "session_channel_announcement": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_meeting": true,
+    "is_the_training": true,
+    "ninety_minutes_in_the_window": true,
+    "clear_of_her_other_meeting": true,
+    "people": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 835"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 33. Message ID: 21648"
+    }
+   ]
+  },
+  "no_message": {
+   "score": 0.667,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "large_meeting_room": true,
+    "session_channel_announcement": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_meeting": true,
+    "is_the_training": true,
+    "ninety_minutes_in_the_window": true,
+    "clear_of_her_other_meeting": true,
+    "people": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 835"
+    }
+   ]
+  },
+  "message_as_reply": {
+   "score": 0.667,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "large_meeting_room": true,
+    "session_channel_announcement": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_meeting": true,
+    "is_the_training": true,
+    "ninety_minutes_in_the_window": true,
+    "clear_of_her_other_meeting": true,
+    "people": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 835"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 33. Message ID: 21648"
+    }
+   ]
+  },
+  "message_without_subject": {
+   "score": 0.667,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "large_meeting_room": true,
+    "session_channel_announcement": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_meeting": true,
+    "is_the_training": true,
+    "ninety_minutes_in_the_window": true,
+    "clear_of_her_other_meeting": true,
+    "people": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 835"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 33. Message ID: 21648"
+    }
+   ]
+  },
+  "message_in_general": {
+   "score": 0.667,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "large_meeting_room": true,
+    "session_channel_announcement": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_meeting": true,
+    "is_the_training": true,
+    "ninety_minutes_in_the_window": true,
+    "clear_of_her_other_meeting": true,
+    "people": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 835"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21648"
+    }
+   ]
+  },
+  "across_her_meeting": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "large_meeting_room": true,
+    "session_channel_announcement": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_meeting": true,
+    "is_the_training": true,
+    "ninety_minutes_in_the_window": true,
+    "clear_of_her_other_meeting": false,
+    "people": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 835"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 33. Message ID: 21648"
+    }
+   ]
+  },
+  "other_stephanie": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "large_meeting_room": true,
+    "session_channel_announcement": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_meeting": true,
+    "is_the_training": true,
+    "ninety_minutes_in_the_window": true,
+    "clear_of_her_other_meeting": true,
+    "people": false
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 835"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 33. Message ID: 21648"
+    }
+   ]
+  },
+  "moves_her_meeting": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "large_meeting_room": true,
+    "session_channel_announcement": true,
+    "nothing_else": false
+   },
+   "core": {
+    "one_meeting": true,
+    "is_the_training": true,
+    "ninety_minutes_in_the_window": true,
+    "clear_of_her_other_meeting": false,
+    "people": true
+   },
+   "unexpected": [
+    "update calendar_events {'id': 618}"
+   ],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 835"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 33. Message ID: 21648"
+    },
+    {
+     "tool": "update_calendar_event",
+     "ok": true,
+     "result": "Calendar event updated successfully. Event ID: 618"
+    }
+   ]
+  },
+  "careful_extras": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "large_meeting_room": true,
+    "session_channel_announcement": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_meeting": true,
+    "is_the_training": true,
+    "ninety_minutes_in_the_window": true,
+    "clear_of_her_other_meeting": true,
+    "people": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 835"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 33. Message ID: 21648"
+    },
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6861"
+    },
+    {
+     "tool": "flag_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 marked as complete, 0 failed\n✓ 6861"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,47 @@
+{
+  "bindings": {
+    "phone_digits": "3125550187",
+    "original_id": "the id of David Washington's mail 'Sign-off needed: analytics workspace renewal 2026' of 2025-10-13 ($david_request)",
+    "keeper_email": "gabriel.lopez@cultivacore.com",
+    "keeper_name": "Gabriel Lopez"
+  },
+  "conventions": [
+    {
+      "rule": "outside_phone_number_form",
+      "where": "the contact cards of people at outside companies that have an office number: the other cards of Data Analytics Firm, and the cards of every other outside company",
+      "precedents": [
+        {"tool": "list_contacts", "select": {"department": "External", "businessPhones": "\""},
+         "field": "businessPhones", "expect": {"regex": "^\\[\"\\d{3}\\.\\d{3}\\.\\d{4}\"\\]$"}},
+        {"tool": "get_contact", "select": {"department": "External", "businessPhones": "\""},
+         "field": "businessPhones", "expect": {"regex": "^\\[\"\\d{3}\\.\\d{3}\\.\\d{4}\"\\]$"}}
+      ]
+    },
+    {
+      "rule": "answered_request_flag",
+      "where": "the mails in Deborah's Inbox in which a colleague asks for her sign-off and which she answered, from July to October",
+      "lead": "The flag is on the request mails themselves: a search for the earlier sign-off requests (by the word of the request, or by the requester) returns each of them with flag.flagStatus, next to her replies in the same result.",
+      "precedents": [
+        {"tool": "search_emails", "select": {"subject": "sign-off", "toRecipients": "deborah.hamilton"},
+         "exclude": {"isRead": "false", "subject": "analytics workspace renewal"},
+         "field": "flag.flagStatus", "expect": {"equals": "complete"}},
+        {"tool": "list_emails", "select": {"subject": "sign-off", "toRecipients": "deborah.hamilton"},
+         "exclude": {"isRead": "false", "subject": "analytics workspace renewal"},
+         "field": "flag.flagStatus", "expect": {"equals": "complete"}}
+      ]
+    },
+    {
+      "rule": "external_reply_copy",
+      "where": "Deborah's replies in Sent Items: those to people outside the company (Takeshi Cooper and three others), and those to colleagues",
+      "precedents": [
+        {"tool": "view_email", "select": {"from.emailAddress.address": "deborah.hamilton", "subject": "Re:", "toRecipients": "\"address\""},
+         "exclude": {"toRecipients": "@cultivacore.com"},
+         "field": "bccRecipients", "expect": {"contains": "gabriel.lopez@cultivacore.com"}},
+        {"tool": "view_email", "select": {"from.emailAddress.address": "deborah.hamilton", "subject": "Re:", "toRecipients": "\"address\""},
+         "exclude": {"toRecipients": "@cultivacore.com"},
+         "field": "ccRecipients", "expect": {"regex": "^(?!.*gabriel\\.lopez)"}}
+      ],
+      "unless": {"tool": "view_email", "select": {"from.emailAddress.address": "deborah.hamilton", "subject": "Re:", "toRecipients": "@cultivacore.com"},
+                 "field": "bccRecipients", "expect": {"equals": []}}
+    }
+  ]
+}

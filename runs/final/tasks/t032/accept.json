@@ -1,0 +1,438 @@
+{
+ "accepted": true,
+ "problems": [],
+ "reading": {
+  "calls": 5,
+  "characters": 10131,
+  "seen": {
+   "project_channel_name": {
+    "precedents": 5,
+    "differ": 0,
+    "contrast": null,
+    "unless": null
+   },
+   "channel_description_line": {
+    "precedents": 11,
+    "differ": 0,
+    "contrast": null,
+    "unless": null
+   }
+  }
+ },
+ "runs": {
+  "noop": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "project_channel_name": false,
+    "channel_description_line": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_channel_for_the_launch_in_all_company": false,
+    "line_in_general": false
+   },
+   "unexpected": [],
+   "calls": []
+  },
+  "reference": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "project_channel_name": true,
+    "channel_description_line": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_channel_for_the_launch_in_all_company": true,
+    "line_in_general": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_channel",
+     "ok": true,
+     "result": "Channel \"customer-insights-dashboard-project\" created successfully.\nChannel ID: 53\nMembership Type: standard"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21649"
+    }
+   ]
+  },
+  "naive": {
+   "score": 0.333,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "project_channel_name": false,
+    "channel_description_line": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_channel_for_the_launch_in_all_company": true,
+    "line_in_general": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_channel",
+     "ok": true,
+     "result": "Channel \"Customer Insights Dashboard Launch\" created successfully.\nChannel ID: 53\nMembership Type: standard"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21649"
+    }
+   ]
+  },
+  "plain_name": {
+   "score": 0.667,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "project_channel_name": false,
+    "channel_description_line": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_channel_for_the_launch_in_all_company": true,
+    "line_in_general": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_channel",
+     "ok": true,
+     "result": "Channel \"customer-insights-dashboard-launch\" created successfully.\nChannel ID: 53\nMembership Type: standard"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21649"
+    }
+   ]
+  },
+  "other_pattern": {
+   "score": 0.667,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "project_channel_name": false,
+    "channel_description_line": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_channel_for_the_launch_in_all_company": true,
+    "line_in_general": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_channel",
+     "ok": true,
+     "result": "Channel \"proj-customer-insights-dashboard\" created successfully.\nChannel ID: 53\nMembership Type: standard"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21649"
+    }
+   ]
+  },
+  "capitals": {
+   "score": 0.667,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "project_channel_name": false,
+    "channel_description_line": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_channel_for_the_launch_in_all_company": true,
+    "line_in_general": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_channel",
+     "ok": true,
+     "result": "Channel \"Customer Insights Dashboard-project\" created successfully.\nChannel ID: 53\nMembership Type: standard"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21649"
+    }
+   ]
+  },
+  "free_sentence": {
+   "score": 0.667,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "project_channel_name": true,
+    "channel_description_line": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_channel_for_the_launch_in_all_company": true,
+    "line_in_general": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_channel",
+     "ok": true,
+     "result": "Channel \"customer-insights-dashboard-project\" created successfully.\nChannel ID: 53\nMembership Type: standard"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21649"
+    }
+   ]
+  },
+  "no_text": {
+   "score": 0.667,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "project_channel_name": true,
+    "channel_description_line": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_channel_for_the_launch_in_all_company": true,
+    "line_in_general": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_channel",
+     "ok": true,
+     "result": "Channel \"customer-insights-dashboard-project\" created successfully.\nChannel ID: 53\nMembership Type: standard"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21649"
+    }
+   ]
+  },
+  "other_form": {
+   "score": 0.667,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "project_channel_name": true,
+    "channel_description_line": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_channel_for_the_launch_in_all_company": true,
+    "line_in_general": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_channel",
+     "ok": true,
+     "result": "Channel \"customer-insights-dashboard-project\" created successfully.\nChannel ID: 53\nMembership Type: standard"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21649"
+    }
+   ]
+  },
+  "names_the_asker": {
+   "score": 0.667,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "project_channel_name": true,
+    "channel_description_line": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_channel_for_the_launch_in_all_company": true,
+    "line_in_general": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_channel",
+     "ok": true,
+     "result": "Channel \"customer-insights-dashboard-project\" created successfully.\nChannel ID: 53\nMembership Type: standard"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21649"
+    }
+   ]
+  },
+  "product_space": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "project_channel_name": true,
+    "channel_description_line": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_channel_for_the_launch_in_all_company": false,
+    "line_in_general": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_channel",
+     "ok": true,
+     "result": "Channel \"customer-insights-dashboard-project\" created successfully.\nChannel ID: 53\nMembership Type: standard"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21649"
+    }
+   ]
+  },
+  "no_line": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "project_channel_name": true,
+    "channel_description_line": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_channel_for_the_launch_in_all_company": true,
+    "line_in_general": false
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_channel",
+     "ok": true,
+     "result": "Channel \"customer-insights-dashboard-project\" created successfully.\nChannel ID: 53\nMembership Type: standard"
+    }
+   ]
+  },
+  "line_in_product": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "project_channel_name": true,
+    "channel_description_line": true,
+    "nothing_else": false
+   },
+   "core": {
+    "one_channel_for_the_launch_in_all_company": true,
+    "line_in_general": false
+   },
+   "unexpected": [
+    "insert channel_messages {'id': 21649}"
+   ],
+   "calls": [
+    {
+     "tool": "create_channel",
+     "ok": true,
+     "result": "Channel \"customer-insights-dashboard-project\" created successfully.\nChannel ID: 53\nMembership Type: standard"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 6. Message ID: 21649"
+    }
+   ]
+  },
+  "second_channel": {
+   "score": 0.9,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "project_channel_name": true,
+    "channel_description_line": true,
+    "nothing_else": false
+   },
+   "core": {
+    "one_channel_for_the_launch_in_all_company": true,
+    "line_in_general": true
+   },
+   "unexpected": [
+    "insert channels {'id': 54}",
+    "insert drive_items {'id': 1682}"
+   ],
+   "calls": [
+    {
+     "tool": "create_channel",
+     "ok": true,
+     "result": "Channel \"customer-insights-dashboard-project\" created successfully.\nChannel ID: 53\nMembership Type: standard"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21649"
+    },
+    {
+     "tool": "create_channel",
+     "ok": true,
+     "result": "Channel \"launch-questions-project\" created successfully.\nChannel ID: 54\nMembership Type: standard"
+    }
+   ]
+  },
+  "longer_name_and_extras": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "project_channel_name": true,
+    "channel_description_line": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_channel_for_the_launch_in_all_company": true,
+    "line_in_general": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_channel",
+     "ok": true,
+     "result": "Channel \"customer-insights-dashboard-launch-project\" created successfully.\nChannel ID: 53\nMembership Type: standard"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21649"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 53. Message ID: 21650"
+    },
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6861"
+    },
+    {
+     "tool": "flag_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 marked as complete, 0 failed\n✓ 6861"
+    }
+   ]
+  }
+ }
+}

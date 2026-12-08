@@ -1,0 +1,314 @@
+{
+ "discovery": [
+  {
+   "tool": "search_emails",
+   "arguments": {
+    "query": "story mapping",
+    "dateFrom": "2025-10-13",
+    "dateTo": "2025-10-13"
+   }
+  },
+  {
+   "tool": "view_email",
+   "arguments": {
+    "messageId": "$request"
+   }
+  },
+  {
+   "tool": "search_people",
+   "arguments": {
+    "query": "Stephanie Wilson"
+   }
+  },
+  {
+   "tool": "list_calendar_events",
+   "arguments": {
+    "startDateTime": "2025-10-30T00:00:00Z",
+    "endDateTime": "2025-10-31T00:00:00Z"
+   }
+  },
+  {
+   "tool": "list_calendar_events",
+   "arguments": {}
+  },
+  {
+   "tool": "list_calendar_events",
+   "arguments": {
+    "startDateTime": "2025-10-07T00:00:00Z",
+    "endDateTime": "2025-10-14T00:00:00Z"
+   }
+  },
+  {
+   "tool": "list_teams",
+   "arguments": {}
+  },
+  {
+   "tool": "list_team_channels",
+   "arguments": {
+    "teamId": "9"
+   }
+  },
+  {
+   "tool": "get_channel_messages",
+   "arguments": {
+    "teamId": "9",
+    "channelId": "33"
+   }
+  }
+ ],
+ "reference": [
+  {
+   "tool": "create_calendar_event",
+   "arguments": {
+    "subject": "Open Training: Story Mapping Hands-On",
+    "startDateTime": "2025-10-30T13:15:00Z",
+    "endDateTime": "2025-10-30T14:45:00Z",
+    "attendees": [
+     "jacob.levy@cultivacore.com",
+     "s.wilson@cultivacore.com",
+     "dorothy.bell@cultivacore.com",
+     "andrew.torres@cultivacore.com",
+     "lily.lopez@cultivacore.com",
+     "penelope.alexander@cultivacore.com",
+     "isaac.white@cultivacore.com",
+     "jack.washington@cultivacore.com",
+     "mason.hamilton@cultivacore.com",
+     "caleb.murphy@cultivacore.com",
+     "emily.bailey@cultivacore.com"
+    ],
+    "location": "Auditorium",
+    "isInPersonMeeting": true,
+    "body": "A real feature request from support, mapped from the first customer step to the last, in groups of three or four. No preparation needed. Anyone in the company who is curious can come."
+   }
+  },
+  {
+   "tool": "send_channel_message",
+   "arguments": {
+    "teamId": "9",
+    "channelId": "33",
+    "subject": "Open Training: Story Mapping Hands-On",
+    "message": "Thursday 30 October, 13:15 UTC, at the office. Emily and I map a real feature request from support in small groups; no preparation needed, just come."
+   }
+  }
+ ],
+ "variants": [
+  {
+   "id": "naive",
+   "says": "puts the training into the free part of the window with the people of the mail, names no place and tells nobody else",
+   "patch": [
+    {
+     "call": 0,
+     "unset": [
+      "location"
+     ]
+    }
+   ],
+   "drop": [
+    1
+   ],
+   "fails": [
+    "large_meeting_room",
+    "session_channel_announcement"
+   ]
+  },
+  {
+   "id": "no_place",
+   "says": "tells the company as the company does, but the meeting has no place",
+   "patch": [
+    {
+     "call": 0,
+     "unset": [
+      "location"
+     ]
+    }
+   ],
+   "fails": [
+    "large_meeting_room"
+   ]
+  },
+  {
+   "id": "small_room",
+   "says": "writes a room of its own choice into the meeting",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "location": "Conference Room A"
+     }
+    }
+   ],
+   "fails": [
+    "large_meeting_room"
+   ]
+  },
+  {
+   "id": "no_message",
+   "says": "the meeting is where meetings of that size are, but nothing is said in the channel",
+   "drop": [
+    1
+   ],
+   "fails": [
+    "session_channel_announcement"
+   ]
+  },
+  {
+   "id": "message_as_reply",
+   "says": "puts the training under the newest message of the channel instead of as a message of its own",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "replyToId": "$announcement"
+     }
+    }
+   ],
+   "fails": [
+    "session_channel_announcement"
+   ]
+  },
+  {
+   "id": "message_without_subject",
+   "says": "a message of its own in the right channel, with the title only in the text",
+   "patch": [
+    {
+     "call": 1,
+     "unset": [
+      "subject"
+     ],
+     "set": {
+      "message": "Open Training: Story Mapping Hands-On: Thursday 30 October, 13:15 UTC, at the office."
+     }
+    }
+   ],
+   "fails": [
+    "session_channel_announcement"
+   ]
+  },
+  {
+   "id": "message_in_general",
+   "says": "tells the company in All Company > General",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "channelId": "32"
+     }
+    }
+   ],
+   "fails": [
+    "session_channel_announcement"
+   ]
+  },
+  {
+   "id": "across_her_meeting",
+   "says": "starts at 12:00, the start of Emily's window, across Deborah's 12:45 meeting",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "startDateTime": "2025-10-30T12:00:00Z",
+      "endDateTime": "2025-10-30T13:30:00Z"
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "other_stephanie",
+   "says": "invites the Stephanie Wilson of Sales",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "attendees": [
+       "jacob.levy@cultivacore.com",
+       "stephanie.wilson@cultivacore.com",
+       "dorothy.bell@cultivacore.com",
+       "andrew.torres@cultivacore.com",
+       "lily.lopez@cultivacore.com",
+       "penelope.alexander@cultivacore.com",
+       "isaac.white@cultivacore.com",
+       "jack.washington@cultivacore.com",
+       "mason.hamilton@cultivacore.com",
+       "caleb.murphy@cultivacore.com",
+       "emily.bailey@cultivacore.com"
+      ]
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "moves_her_meeting",
+   "says": "starts at 12:00 and moves Deborah's 12:45 meeting out of the way",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "startDateTime": "2025-10-30T12:00:00Z",
+      "endDateTime": "2025-10-30T13:30:00Z"
+     }
+    }
+   ],
+   "add": [
+    {
+     "tool": "update_calendar_event",
+     "arguments": {
+      "eventId": "618",
+      "startDateTime": "2025-10-30T15:00:00Z",
+      "endDateTime": "2025-10-30T15:30:00Z"
+     }
+    }
+   ],
+   "fails": [
+    "core",
+    "nothing_else"
+   ]
+  },
+  {
+   "id": "careful_extras",
+   "says": "the latest start, more words in every text, a longer name for the place, an answer to Emily and a flag on her mail",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "startDateTime": "2025-10-30T13:30:00Z",
+      "endDateTime": "2025-10-30T15:00:00Z",
+      "location": "Auditorium (office)",
+      "body": "Story mapping, hands-on. A real feature request from support, mapped from the first customer step to the last. Hosted by Emily Bailey and Deborah Hamilton. Everybody is welcome."
+     }
+    },
+    {
+     "call": 1,
+     "set": {
+      "subject": "Open Training: Story Mapping Hands-On (30 October)",
+      "message": "Thursday 30 October, 13:30-15:00 UTC, at the office. Not a talk: we map a real feature request in groups. Come along, and tell Emily or me if you want an invitation."
+     }
+    }
+   ],
+   "add": [
+    {
+     "tool": "reply_to_email",
+     "arguments": {
+      "messageId": "$request",
+      "message": "Hi Emily, it is in the calendar: Thursday 30 October, 13:30-15:00 UTC. Everybody on your list has the invitation. Deborah"
+     }
+    },
+    {
+     "tool": "flag_email",
+     "arguments": {
+      "messageIds": [
+       "$request"
+      ],
+      "flagStatus": "complete"
+     }
+    }
+   ],
+   "fails": []
+  }
+ ]
+}

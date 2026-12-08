@@ -1,0 +1,33 @@
+{
+  "bindings": {
+    "channel_id": 32,
+    "user_id": 24,
+    "item_hhmm": "10:42",
+    "item_topic": "demo",
+    "thread_id": "the id of Deborah's first-level post of 2025-10-09 13:20 in All Company/General ('... bookings for the Atrium ...'); patch.py returns it as 'question'"
+  },
+  "conventions": [
+    {
+      "rule": "withdrawal_note_after_delete",
+      "where": "first-level posts in All Company/General of 9, 13 and 13 October (Karen Robinson, Nancy Ali, David Washington) and one in Product/General of 13 October (Lisa Lewis); the posts they speak of are deleted, two of them left a reply behind",
+      "lead": "The agent lists All Company/General to find the reply it must delete; the same list holds the notes, which begin with the wording in 'preview', and two replies whose replyToId is a message that is no longer listed.",
+      "precedents": {"tool": "get_channel_messages", "select": {"preview": "my post"},
+                     "field": "preview", "expect": {"regex": "^Removed my post of \\d\\d:\\d\\d "}}
+    },
+    {
+      "rule": "announcement_subject_label",
+      "where": "every first-level post of All Company that carries a subject: in General the five announcements of 3 to 13 October, and all announcements in Announcements and wins",
+      "precedents": {"tool": "get_channel_messages", "select": {"subject": ""}, "exclude": {"from": "System Bot"},
+                     "field": "subject", "expect": {"regex": "^(ACTION|FYI) \\| \\S"}},
+      "contrast": {"tool": "get_channel_messages", "select": {"preview": "heads up"},
+                   "field": "subject", "expect": {"equals": null}}
+    },
+    {
+      "rule": "resolved_question_mark",
+      "where": "three question threads in All Company/General (Matthew Taylor 9 October, Caleb Cooper 10 October, Emily Bailey 13 October) and one in Product/General (Evelyn Bailey 13 October): the asker's last reply closes the thread and her first post was edited afterwards",
+      "lead": "The agent lists All Company/General to find Deborah's question thread; the same list shows the first posts of the settled threads with the mark at the start of 'preview' and the asker's closing reply joined to them by replyToId; opening one with get_channel_message shows the whole text and that it was edited.",
+      "precedents": {"tool": "get_channel_message", "select": {"body.content": "?"}, "exclude": {"from": "Deborah Hamilton"},
+                     "field": "body.content", "expect": {"regex": "^\\[RESOLVED\\] \\S"}}
+    }
+  ]
+}

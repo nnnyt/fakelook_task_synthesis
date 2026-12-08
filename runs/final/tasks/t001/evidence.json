@@ -1,0 +1,81 @@
+{
+ "bindings": {
+  "records_email": "jack.washington@cultivacore.com",
+  "item_title": "Sigrid Solberg"
+ },
+ "conventions": [
+  {
+   "rule": "new_external_contact_reported",
+   "where": "the cards of outside people that Deborah added between 21 August and 8 October (three of them at Healthcare Solutions), and her Sent Items mails 'New contact: <name>' to Jack Washington minutes after each",
+   "precedents": [
+    {
+     "tool": "list_contacts",
+     "select": {
+      "department": "External",
+      "createdDateTime": "2025-08"
+     },
+     "field": "personalNotes",
+     "expect": {
+      "regex": "Reported to Jack \\d{4}-\\d{2}-\\d{2}$"
+     }
+    },
+    {
+     "tool": "list_contacts",
+     "select": {
+      "department": "External",
+      "createdDateTime": "2025-09"
+     },
+     "field": "personalNotes",
+     "expect": {
+      "regex": "Reported to Jack \\d{4}-\\d{2}-\\d{2}$"
+     }
+    },
+    {
+     "tool": "list_contacts",
+     "select": {
+      "department": "External",
+      "createdDateTime": "2025-10-0"
+     },
+     "field": "personalNotes",
+     "expect": {
+      "regex": "Reported to Jack \\d{4}-\\d{2}-\\d{2}$"
+     }
+    },
+    {
+     "tool": "get_contact",
+     "select": {
+      "department": "External",
+      "createdDateTime": "2025-08"
+     },
+     "field": "personalNotes",
+     "expect": {
+      "regex": "Reported to Jack \\d{4}-\\d{2}-\\d{2}$"
+     }
+    },
+    {
+     "tool": "get_contact",
+     "select": {
+      "department": "External",
+      "createdDateTime": "2025-09"
+     },
+     "field": "personalNotes",
+     "expect": {
+      "regex": "Reported to Jack \\d{4}-\\d{2}-\\d{2}$"
+     }
+    },
+    {
+     "tool": "get_contact",
+     "select": {
+      "department": "External",
+      "createdDateTime": "2025-10-0"
+     },
+     "field": "personalNotes",
+     "expect": {
+      "regex": "Reported to Jack \\d{4}-\\d{2}-\\d{2}$"
+     }
+    }
+   ],
+   "lead": "The notes of every card she added end with 'Reported to Jack <date>' (list_contacts and get_contact return personalNotes in full); a mail search for the name of such a card, or for the subject it shows, returns the sent mails with their recipient."
+  }
+ ]
+}

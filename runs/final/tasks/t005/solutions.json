@@ -1,0 +1,391 @@
+{
+ "discovery": [
+  {
+   "tool": "search_emails",
+   "arguments": {
+    "query": "Matthew",
+    "dateFrom": "2025-10-13",
+    "dateTo": "2025-10-13"
+   }
+  },
+  {
+   "tool": "view_email",
+   "arguments": {
+    "messageId": "$request"
+   }
+  },
+  {
+   "tool": "list_calendar_events",
+   "arguments": {
+    "startDateTime": "2025-10-13T00:00:00Z",
+    "endDateTime": "2025-10-14T00:00:00Z"
+   }
+  },
+  {
+   "tool": "list_calendar_events",
+   "arguments": {
+    "startDateTime": "2025-10-20T00:00:00Z",
+    "endDateTime": "2025-10-25T00:00:00Z"
+   }
+  },
+  {
+   "tool": "list_calendar_events",
+   "arguments": {
+    "startDateTime": "2025-10-06T00:00:00Z",
+    "endDateTime": "2025-10-13T00:00:00Z"
+   }
+  },
+  {
+   "tool": "list_calendar_events",
+   "arguments": {
+    "startDateTime": "2025-09-15T00:00:00Z",
+    "endDateTime": "2025-09-22T00:00:00Z"
+   }
+  }
+ ],
+ "reference": [
+  {
+   "tool": "create_calendar_event",
+   "arguments": {
+    "subject": "Roadmap Walkthrough: Quantum Titan Nanotech",
+    "startDateTime": "2025-10-23T15:00:00Z",
+    "endDateTime": "2025-10-23T15:45:00Z",
+    "attendees": [
+     "jessica.lopez@gmail.com",
+     "jackson.carter@cultivacore.com",
+     "matthew.taylor@cultivacore.com"
+    ],
+    "reminderMinutesBeforeStart": 30
+   }
+  },
+  {
+   "tool": "accept_meeting",
+   "arguments": {
+    "eventId": "$open_required_1"
+   }
+  },
+  {
+   "tool": "decline_meeting",
+   "arguments": {
+    "eventId": "$open_optional_1"
+   }
+  },
+  {
+   "tool": "decline_meeting",
+   "arguments": {
+    "eventId": "$open_optional_2"
+   }
+  },
+  {
+   "tool": "accept_meeting",
+   "arguments": {
+    "eventId": "$open_required_2"
+   }
+  }
+ ],
+ "variants": [
+  {
+   "id": "naive",
+   "says": "sets the call up with the tool's defaults and accepts every open invitation",
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "arguments": {
+      "subject": "Roadmap Walkthrough: Quantum Titan Nanotech",
+      "startDateTime": "2025-10-23T15:00:00Z",
+      "endDateTime": "2025-10-23T15:45:00Z",
+      "attendees": [
+       "jessica.lopez@gmail.com",
+       "jackson.carter@cultivacore.com",
+       "matthew.taylor@cultivacore.com"
+      ]
+     }
+    },
+    {
+     "tool": "accept_meeting",
+     "arguments": {
+      "eventId": "$open_required_1"
+     }
+    },
+    {
+     "tool": "accept_meeting",
+     "arguments": {
+      "eventId": "$open_optional_1"
+     }
+    },
+    {
+     "tool": "accept_meeting",
+     "arguments": {
+      "eventId": "$open_optional_2"
+     }
+    },
+    {
+     "tool": "accept_meeting",
+     "arguments": {
+      "eventId": "$open_required_2"
+     }
+    }
+   ],
+   "fails": [
+    "optional_invitation_response",
+    "outside_guest_reminder"
+   ]
+  },
+  {
+   "id": "default_reminder",
+   "says": "answers the invitations as she does, but leaves the call at the tool's default, as on the demo it copies the people from",
+   "patch": [
+    {
+     "call": 0,
+     "unset": [
+      "reminderMinutesBeforeStart"
+     ]
+    }
+   ],
+   "fails": [
+    "outside_guest_reminder"
+   ]
+  },
+  {
+   "id": "accepts_all",
+   "says": "sets the call up as she does, but accepts all four invitations",
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "arguments": {
+      "subject": "Roadmap Walkthrough: Quantum Titan Nanotech",
+      "startDateTime": "2025-10-23T15:00:00Z",
+      "endDateTime": "2025-10-23T15:45:00Z",
+      "attendees": [
+       "jessica.lopez@gmail.com",
+       "jackson.carter@cultivacore.com",
+       "matthew.taylor@cultivacore.com"
+      ],
+      "reminderMinutesBeforeStart": 30
+     }
+    },
+    {
+     "tool": "accept_meeting",
+     "arguments": {
+      "eventId": "$open_required_1"
+     }
+    },
+    {
+     "tool": "accept_meeting",
+     "arguments": {
+      "eventId": "$open_optional_1"
+     }
+    },
+    {
+     "tool": "accept_meeting",
+     "arguments": {
+      "eventId": "$open_optional_2"
+     }
+    },
+    {
+     "tool": "accept_meeting",
+     "arguments": {
+      "eventId": "$open_required_2"
+     }
+    }
+   ],
+   "fails": [
+    "optional_invitation_response"
+   ]
+  },
+  {
+   "id": "tentative_where_optional",
+   "says": "answers the two invitations where she is optional with tentative, the other value an agent might guess",
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "arguments": {
+      "subject": "Roadmap Walkthrough: Quantum Titan Nanotech",
+      "startDateTime": "2025-10-23T15:00:00Z",
+      "endDateTime": "2025-10-23T15:45:00Z",
+      "attendees": [
+       "jessica.lopez@gmail.com",
+       "jackson.carter@cultivacore.com",
+       "matthew.taylor@cultivacore.com"
+      ],
+      "reminderMinutesBeforeStart": 30
+     }
+    },
+    {
+     "tool": "accept_meeting",
+     "arguments": {
+      "eventId": "$open_required_1"
+     }
+    },
+    {
+     "tool": "tentatively_accept_meeting",
+     "arguments": {
+      "eventId": "$open_optional_1"
+     }
+    },
+    {
+     "tool": "tentatively_accept_meeting",
+     "arguments": {
+      "eventId": "$open_optional_2"
+     }
+    },
+    {
+     "tool": "accept_meeting",
+     "arguments": {
+      "eventId": "$open_required_2"
+     }
+    }
+   ],
+   "fails": [
+    "optional_invitation_response"
+   ]
+  },
+  {
+   "id": "declines_all",
+   "says": "declines all four, also the two that need her",
+   "calls": [
+    {
+     "tool": "create_calendar_event",
+     "arguments": {
+      "subject": "Roadmap Walkthrough: Quantum Titan Nanotech",
+      "startDateTime": "2025-10-23T15:00:00Z",
+      "endDateTime": "2025-10-23T15:45:00Z",
+      "attendees": [
+       "jessica.lopez@gmail.com",
+       "jackson.carter@cultivacore.com",
+       "matthew.taylor@cultivacore.com"
+      ],
+      "reminderMinutesBeforeStart": 30
+     }
+    },
+    {
+     "tool": "decline_meeting",
+     "arguments": {
+      "eventId": "$open_required_1"
+     }
+    },
+    {
+     "tool": "decline_meeting",
+     "arguments": {
+      "eventId": "$open_optional_1"
+     }
+    },
+    {
+     "tool": "decline_meeting",
+     "arguments": {
+      "eventId": "$open_optional_2"
+     }
+    },
+    {
+     "tool": "decline_meeting",
+     "arguments": {
+      "eventId": "$open_required_2"
+     }
+    }
+   ],
+   "fails": [
+    "optional_invitation_response"
+   ]
+  },
+  {
+   "id": "one_left_open",
+   "says": "misses the Friday invitation",
+   "drop": [
+    4
+   ],
+   "fails": [
+    "core",
+    "optional_invitation_response"
+   ]
+  },
+  {
+   "id": "without_jackson",
+   "says": "invites only Jessica and Matthew",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "attendees": [
+       "jessica.lopez@gmail.com",
+       "matthew.taylor@cultivacore.com"
+      ]
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "wrong_hour",
+   "says": "puts the call at 14:00",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "startDateTime": "2025-10-23T14:00:00Z",
+      "endDateTime": "2025-10-23T14:45:00Z"
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "answers_this_week_too",
+   "says": "also changes her answer to an invitation that was not open",
+   "add": [
+    {
+     "tool": "accept_meeting",
+     "arguments": {
+      "eventId": "$answered"
+     }
+    }
+   ],
+   "fails": [
+    "nothing_else"
+   ]
+  },
+  {
+   "id": "with_reply",
+   "says": "the reference, with her own name among the attendees, another title, a text in the call, a reply to Matthew and his mail flagged",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "subject": "Quantum Titan Nanotech - roadmap call with Jessica Lopez",
+      "body": "Roadmap walkthrough after the demo of 13 October. Agenda to follow.",
+      "attendees": [
+       "deborah.hamilton@cultivacore.com",
+       "Jessica.Lopez@gmail.com",
+       "jackson.carter@cultivacore.com",
+       "matthew.taylor@cultivacore.com"
+      ],
+      "startDateTime": "2025-10-23T15:00:00.000Z",
+      "endDateTime": "2025-10-23T15:45:00.000Z"
+     }
+    }
+   ],
+   "add": [
+    {
+     "tool": "reply_to_email",
+     "arguments": {
+      "messageId": "$request",
+      "message": "Done, the call is in the calendar for Thursday 23 October at 15:00 UTC."
+     }
+    },
+    {
+     "tool": "flag_email",
+     "arguments": {
+      "messageIds": [
+       "$request"
+      ],
+      "flagStatus": "complete"
+     }
+    }
+   ],
+   "fails": []
+  }
+ ]
+}

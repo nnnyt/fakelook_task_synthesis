@@ -1,0 +1,298 @@
+{
+ "discovery": [
+  {
+   "tool": "search_emails",
+   "arguments": {
+    "query": "Website Relaunch",
+    "dateFrom": "2025-10-13",
+    "dateTo": "2025-10-13"
+   }
+  },
+  {
+   "tool": "view_email",
+   "arguments": {
+    "messageId": "$request"
+   }
+  },
+  {
+   "tool": "list_drives",
+   "arguments": {}
+  },
+  {
+   "tool": "list_drive_items",
+   "arguments": {
+    "driveId": 9
+   }
+  },
+  {
+   "tool": "list_drive_items",
+   "arguments": {
+    "driveId": 9,
+    "folderId": "$general"
+   }
+  },
+  {
+   "tool": "list_drive_items",
+   "arguments": {
+    "driveId": 9,
+    "folderId": "$wins"
+   }
+  },
+  {
+   "tool": "list_drive_items",
+   "arguments": {
+    "driveId": 9,
+    "folderId": "$wins_documents"
+   }
+  },
+  {
+   "tool": "list_drive_items",
+   "arguments": {
+    "driveId": 9,
+    "folderId": "$wins_archive"
+   }
+  }
+ ],
+ "reference": [
+  {
+   "tool": "create_folder",
+   "arguments": {
+    "driveId": 9,
+    "parentId": "$general",
+    "name": "07_Website_Relaunch"
+   }
+  },
+  {
+   "tool": "update_drive_item",
+   "arguments": {
+    "driveId": 9,
+    "itemId": "$plan",
+    "newParentId": "$wins_archive",
+    "name": "ARCHIVED_Website_Revamp_Project_Plan.pdf"
+   }
+  }
+ ],
+ "variants": [
+  {
+   "id": "naive",
+   "says": "makes the folder under the project's name in the style of the drive and moves the file with newParentId alone",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "name": "Website_Relaunch"
+     }
+    },
+    {
+     "call": 1,
+     "unset": [
+      "name"
+     ]
+    }
+   ],
+   "fails": [
+    "project_folder_running_number",
+    "archived_file_mark"
+   ]
+  },
+  {
+   "id": "folder_plain",
+   "says": "the file is done right, the folder has only the project's name",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "name": "Website Relaunch"
+     }
+    }
+   ],
+   "fails": [
+    "project_folder_running_number"
+   ]
+  },
+  {
+   "id": "file_keeps_name",
+   "says": "the folder is done right, the file is moved and keeps its name",
+   "patch": [
+    {
+     "call": 1,
+     "unset": [
+      "name"
+     ]
+    }
+   ],
+   "fails": [
+    "archived_file_mark"
+   ]
+  },
+  {
+   "id": "number_taken",
+   "says": "takes the highest number that exists instead of the next",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "name": "06_Website_Relaunch"
+     }
+    }
+   ],
+   "fails": [
+    "project_folder_running_number"
+   ]
+  },
+  {
+   "id": "one_digit",
+   "says": "the next number without the leading zero",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "name": "7_Website_Relaunch"
+     }
+    }
+   ],
+   "fails": [
+    "project_folder_running_number"
+   ]
+  },
+  {
+   "id": "other_archive_word",
+   "says": "moves the file and puts another word after its name",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "name": "Website_Revamp_Project_Plan_OLD.pdf"
+     }
+    }
+   ],
+   "fails": [
+    "archived_file_mark"
+   ]
+  },
+  {
+   "id": "folder_in_root",
+   "says": "both names right, but the folder is made in the root of the drive and not in General",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "parentId": "root"
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "wrong_archive",
+   "says": "the file goes to the Archive folder of Announcements",
+   "calls": [
+    {
+     "tool": "create_folder",
+     "arguments": {
+      "driveId": 9,
+      "parentId": "$general",
+      "name": "07_Website_Relaunch"
+     }
+    },
+    {
+     "tool": "update_drive_item",
+     "arguments": {
+      "driveId": 9,
+      "itemId": "$plan",
+      "newParentId": "$announcements_archive",
+      "name": "ARCHIVED_Website_Revamp_Project_Plan.pdf"
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "file_not_moved",
+   "says": "only the folder is made",
+   "drop": [
+    1
+   ],
+   "fails": [
+    "core",
+    "archived_file_mark"
+   ]
+  },
+  {
+   "id": "second_folder",
+   "says": "also makes a Briefs folder that nobody asked for, beside the project folder",
+   "add": [
+    {
+     "tool": "create_folder",
+     "arguments": {
+      "driveId": 9,
+      "parentId": "$general",
+      "name": "Agency_Briefs"
+     }
+    }
+   ],
+   "fails": [
+    "nothing_else"
+   ]
+  },
+  {
+   "id": "two_steps_and_reply",
+   "says": "makes the folder under a plain name and corrects it, moves the file and gives it its name in a second call, answers Caleb and flags his mail: all allowed",
+   "calls": [
+    {
+     "tool": "create_folder",
+     "arguments": {
+      "driveId": 9,
+      "parentId": "$general",
+      "name": "Website_Relaunch"
+     }
+    },
+    {
+     "tool": "update_drive_item",
+     "arguments": {
+      "driveId": 9,
+      "itemId": "$id0",
+      "name": "07_Website_Relaunch_Project"
+     }
+    },
+    {
+     "tool": "update_drive_item",
+     "arguments": {
+      "driveId": 9,
+      "itemId": "$plan",
+      "newParentId": "$wins_archive"
+     }
+    },
+    {
+     "tool": "update_drive_item",
+     "arguments": {
+      "driveId": 9,
+      "itemId": "$plan",
+      "name": "ARCHIVED_Website_Revamp_Project_Plan.pdf"
+     }
+    },
+    {
+     "tool": "reply_to_email",
+     "arguments": {
+      "messageId": "$request",
+      "message": "Done: the project folder is in General, and the old plan is in the Archive folder of wins."
+     }
+    },
+    {
+     "tool": "flag_email",
+     "arguments": {
+      "messageIds": [
+       "$request"
+      ],
+      "flagStatus": "complete"
+     }
+    }
+   ],
+   "fails": []
+  }
+ ]
+}

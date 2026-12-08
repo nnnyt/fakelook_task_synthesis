@@ -1,0 +1,520 @@
+{
+ "accepted": false,
+ "problems": [
+  "answer_in_thread: verify.py: KeyError: 'deletedDateTime'",
+  "careful_extras: verify.py: KeyError: 'deletedDateTime'"
+ ],
+ "reading": {
+  "calls": 17,
+  "characters": 58742,
+  "seen": {
+   "status_note_thread": {
+    "precedents": 31,
+    "differ": 0,
+    "contrast": 3,
+    "unless": null
+   },
+   "edited_message_marker": {
+    "precedents": 4,
+    "differ": 0,
+    "contrast": 1,
+    "unless": null
+   },
+   "announcement_subject_label": {
+    "precedents": 9,
+    "differ": 0,
+    "contrast": null,
+    "unless": null
+   }
+  }
+ },
+ "runs": {
+  "noop": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "status_note_thread": false,
+    "edited_message_marker": false,
+    "announcement_subject_label": false,
+    "nothing_else": true
+   },
+   "core": {
+    "answer_still_there": true,
+    "answer_changed": false,
+    "right_day": false,
+    "still_the_answer": true,
+    "announced": false,
+    "status_posted": false
+   },
+   "unexpected": [],
+   "calls": []
+  },
+  "reference": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "status_note_thread": true,
+    "edited_message_marker": true,
+    "announcement_subject_label": true,
+    "nothing_else": true
+   },
+   "core": {
+    "answer_still_there": true,
+    "answer_changed": true,
+    "right_day": true,
+    "still_the_answer": true,
+    "announced": true,
+    "status_posted": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "update_channel_message",
+     "ok": true,
+     "result": "Message 21703 updated successfully."
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 33. Message ID: 21705"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 46. Message ID: 21706"
+    }
+   ]
+  },
+  "naive": {
+   "score": 0.25,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "status_note_thread": false,
+    "edited_message_marker": false,
+    "announcement_subject_label": false,
+    "nothing_else": true
+   },
+   "core": {
+    "answer_still_there": true,
+    "answer_changed": true,
+    "right_day": true,
+    "still_the_answer": true,
+    "announced": true,
+    "status_posted": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "update_channel_message",
+     "ok": true,
+     "result": "Message 21703 updated successfully."
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 33. Message ID: 21705"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 6. Message ID: 21706"
+    }
+   ]
+  },
+  "silent_edit": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "status_note_thread": true,
+    "edited_message_marker": false,
+    "announcement_subject_label": true,
+    "nothing_else": true
+   },
+   "core": {
+    "answer_still_there": true,
+    "answer_changed": true,
+    "right_day": true,
+    "still_the_answer": true,
+    "announced": true,
+    "status_posted": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "update_channel_message",
+     "ok": true,
+     "result": "Message 21703 updated successfully."
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 33. Message ID: 21705"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 46. Message ID: 21706"
+    }
+   ]
+  },
+  "note_at_end": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "status_note_thread": true,
+    "edited_message_marker": false,
+    "announcement_subject_label": true,
+    "nothing_else": true
+   },
+   "core": {
+    "answer_still_there": true,
+    "answer_changed": true,
+    "right_day": true,
+    "still_the_answer": true,
+    "announced": true,
+    "status_posted": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "update_channel_message",
+     "ok": true,
+     "result": "Message 21703 updated successfully."
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 33. Message ID: 21705"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 46. Message ID: 21706"
+    }
+   ]
+  },
+  "plain_subject": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "status_note_thread": true,
+    "edited_message_marker": true,
+    "announcement_subject_label": false,
+    "nothing_else": true
+   },
+   "core": {
+    "answer_still_there": true,
+    "answer_changed": true,
+    "right_day": true,
+    "still_the_answer": true,
+    "announced": true,
+    "status_posted": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "update_channel_message",
+     "ok": true,
+     "result": "Message 21703 updated successfully."
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 33. Message ID: 21705"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 46. Message ID: 21706"
+    }
+   ]
+  },
+  "company_tag": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "status_note_thread": true,
+    "edited_message_marker": true,
+    "announcement_subject_label": false,
+    "nothing_else": true
+   },
+   "core": {
+    "answer_still_there": true,
+    "answer_changed": true,
+    "right_day": true,
+    "still_the_answer": true,
+    "announced": true,
+    "status_posted": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "update_channel_message",
+     "ok": true,
+     "result": "Message 21703 updated successfully."
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 33. Message ID: 21705"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 46. Message ID: 21706"
+    }
+   ]
+  },
+  "status_as_new_post": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "status_note_thread": false,
+    "edited_message_marker": true,
+    "announcement_subject_label": true,
+    "nothing_else": true
+   },
+   "core": {
+    "answer_still_there": true,
+    "answer_changed": true,
+    "right_day": true,
+    "still_the_answer": true,
+    "announced": true,
+    "status_posted": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "update_channel_message",
+     "ok": true,
+     "result": "Message 21703 updated successfully."
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 33. Message ID: 21705"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 46. Message ID: 21706"
+    }
+   ]
+  },
+  "status_new_opening_post": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "status_note_thread": false,
+    "edited_message_marker": true,
+    "announcement_subject_label": true,
+    "nothing_else": true
+   },
+   "core": {
+    "answer_still_there": true,
+    "answer_changed": true,
+    "right_day": true,
+    "still_the_answer": true,
+    "announced": true,
+    "status_posted": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "update_channel_message",
+     "ok": true,
+     "result": "Message 21703 updated successfully."
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 33. Message ID: 21705"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 46. Message ID: 21706"
+    }
+   ]
+  },
+  "wrong_day": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "status_note_thread": true,
+    "edited_message_marker": true,
+    "announcement_subject_label": true,
+    "nothing_else": true
+   },
+   "core": {
+    "answer_still_there": true,
+    "answer_changed": true,
+    "right_day": false,
+    "still_the_answer": true,
+    "announced": true,
+    "status_posted": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "update_channel_message",
+     "ok": true,
+     "result": "Message 21703 updated successfully."
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 33. Message ID: 21705"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 46. Message ID: 21706"
+    }
+   ]
+  },
+  "answer_in_thread": {
+   "score": null,
+   "error": "verify.py: KeyError: 'deletedDateTime'",
+   "calls": [
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 33. Message ID: 21705"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 46. Message ID: 21706"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 7. Message ID: 21707"
+    }
+   ]
+  },
+  "no_status": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "status_note_thread": false,
+    "edited_message_marker": true,
+    "announcement_subject_label": true,
+    "nothing_else": true
+   },
+   "core": {
+    "answer_still_there": true,
+    "answer_changed": true,
+    "right_day": true,
+    "still_the_answer": true,
+    "announced": true,
+    "status_posted": false
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "update_channel_message",
+     "ok": true,
+     "result": "Message 21703 updated successfully."
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 33. Message ID: 21705"
+    }
+   ]
+  },
+  "announced_twice": {
+   "score": 0.9,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "status_note_thread": true,
+    "edited_message_marker": true,
+    "announcement_subject_label": true,
+    "nothing_else": false
+   },
+   "core": {
+    "answer_still_there": true,
+    "answer_changed": true,
+    "right_day": true,
+    "still_the_answer": true,
+    "announced": true,
+    "status_posted": true
+   },
+   "unexpected": [
+    "insert channel_messages {'id': 21707}"
+   ],
+   "calls": [
+    {
+     "tool": "update_channel_message",
+     "ok": true,
+     "result": "Message 21703 updated successfully."
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 33. Message ID: 21705"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 46. Message ID: 21706"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 32. Message ID: 21707"
+    }
+   ]
+  },
+  "careful_extras": {
+   "score": null,
+   "error": "verify.py: KeyError: 'deletedDateTime'",
+   "calls": [
+    {
+     "tool": "update_channel_message",
+     "ok": true,
+     "result": "Message 21703 updated successfully."
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 33. Message ID: 21705"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 46. Message ID: 21706"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 7. Message ID: 21707"
+    },
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6861"
+    },
+    {
+     "tool": "flag_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 marked as complete, 0 failed\n✓ 6861"
+    }
+   ]
+  }
+ }
+}

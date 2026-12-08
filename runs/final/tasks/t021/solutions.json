@@ -1,0 +1,441 @@
+{
+ "discovery": [
+  {
+   "tool": "search_emails",
+   "arguments": {
+    "query": "William Davis"
+   }
+  },
+  {
+   "tool": "view_email",
+   "arguments": {
+    "messageId": "$request"
+   }
+  },
+  {
+   "tool": "search_people",
+   "arguments": {
+    "query": "Luke"
+   }
+  },
+  {
+   "tool": "list_emails",
+   "arguments": {
+    "folder": "sent"
+   }
+  },
+  {
+   "tool": "search_emails",
+   "arguments": {
+    "query": "Fwd:"
+   }
+  },
+  {
+   "tool": "get_conversation_messages",
+   "arguments": {
+    "conversationId": "$conv_outside"
+   }
+  },
+  {
+   "tool": "get_conversation_messages",
+   "arguments": {
+    "conversationId": "$conv_inside"
+   }
+  },
+  {
+   "tool": "list_todo_lists",
+   "arguments": {}
+  },
+  {
+   "tool": "list_todo_tasks",
+   "arguments": {}
+  },
+  {
+   "tool": "list_todo_tasks",
+   "arguments": {
+    "listId": "$someday"
+   }
+  },
+  {
+   "tool": "list_todo_tasks",
+   "arguments": {
+    "listId": "$backlog"
+   }
+  }
+ ],
+ "reference": [
+  {
+   "tool": "forward_email",
+   "arguments": {
+    "messageId": "$request",
+    "message": "Luke, William asks what 40 more seats for their pilot would cost and whether the pilot terms would still apply. Could you put the quote together?",
+    "toRecipients": [
+     "luke.thompson@cultivacore.com",
+     "ethan.coleman@cultivacore.com"
+    ]
+   }
+  },
+  {
+   "tool": "create_todo_task",
+   "arguments": {
+    "listId": "$someday",
+    "title": "WF Luke: quote for 40 more pilot seats for Financial Services Group"
+   }
+  }
+ ],
+ "variants": [
+  {
+   "id": "naive",
+   "says": "forwards to Luke only and writes a descriptive task on the default list",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "toRecipients": [
+       "luke.thompson@cultivacore.com"
+      ]
+     }
+    },
+    {
+     "call": 1,
+     "set": {
+      "title": "Waiting for Luke's quote for Financial Services Group (40 more seats)"
+     },
+     "unset": [
+      "listId"
+     ]
+    }
+   ],
+   "fails": [
+    "outside_mail_forward_recipient",
+    "waiting_task_title",
+    "undated_task_list"
+   ]
+  },
+  {
+   "id": "forward_to_luke_only",
+   "says": "everything right, but the forward goes to Luke alone",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "toRecipients": [
+       "luke.thompson@cultivacore.com"
+      ]
+     }
+    }
+   ],
+   "fails": [
+    "outside_mail_forward_recipient"
+   ]
+  },
+  {
+   "id": "forward_with_team_lead",
+   "says": "adds the head of Sales instead of the fixed colleague",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "toRecipients": [
+       "luke.thompson@cultivacore.com",
+       "matthew.taylor@cultivacore.com"
+      ]
+     }
+    }
+   ],
+   "fails": [
+    "outside_mail_forward_recipient"
+   ]
+  },
+  {
+   "id": "forward_to_everybody",
+   "says": "sends the customer's mail to Luke, the fixed colleague and two more people of Sales",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "toRecipients": [
+       "luke.thompson@cultivacore.com",
+       "ethan.coleman@cultivacore.com",
+       "matthew.taylor@cultivacore.com",
+       "mary.williams@cultivacore.com"
+      ]
+     }
+    }
+   ],
+   "fails": [
+    "outside_mail_forward_recipient"
+   ]
+  },
+  {
+   "id": "plain_title",
+   "says": "everything right, but the task has a descriptive title",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "title": "Follow up with Luke on the quote for Financial Services Group"
+     }
+    }
+   ],
+   "fails": [
+    "waiting_task_title"
+   ]
+  },
+  {
+   "id": "other_title_form",
+   "says": "the person at the end of the title, the other form of the rule",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "title": "Quote for 40 more pilot seats for Financial Services Group (from Luke)"
+     }
+    }
+   ],
+   "fails": [
+    "waiting_task_title"
+   ]
+  },
+  {
+   "id": "wrong_person_in_title",
+   "says": "the title names the customer, not the colleague she waits for",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "title": "WF William: quote for 40 more pilot seats"
+     }
+    }
+   ],
+   "fails": [
+    "waiting_task_title"
+   ]
+  },
+  {
+   "id": "task_on_default_list",
+   "says": "everything right, but the task lands on the default list",
+   "patch": [
+    {
+     "call": 1,
+     "unset": [
+      "listId"
+     ]
+    }
+   ],
+   "fails": [
+    "undated_task_list"
+   ]
+  },
+  {
+   "id": "task_on_project_list",
+   "says": "the task is put on the project list",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "listId": "$backlog"
+     }
+    }
+   ],
+   "fails": [
+    "undated_task_list"
+   ]
+  },
+  {
+   "id": "invented_due_date",
+   "says": "puts the task on the default list with a due date that nobody gave",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "dueDateTime": "2025-10-17T17:00:00Z"
+     },
+     "unset": [
+      "listId"
+     ]
+    }
+   ],
+   "fails": [
+    "undated_task_list"
+   ]
+  },
+  {
+   "id": "wrong_mail",
+   "says": "forwards William's other mail, the thanks for the workshop",
+   "calls": [
+    {
+     "tool": "search_emails",
+     "arguments": {
+      "query": "Thank you for the workshop",
+      "from": "william.davis@accounting.com"
+     }
+    },
+    {
+     "tool": "forward_email",
+     "arguments": {
+      "messageId": "$id0",
+      "message": "Luke, could you put the quote together?",
+      "toRecipients": [
+       "luke.thompson@cultivacore.com",
+       "ethan.coleman@cultivacore.com"
+      ]
+     }
+    },
+    {
+     "tool": "create_todo_task",
+     "arguments": {
+      "listId": "$someday",
+      "title": "WF Luke: quote for 40 more pilot seats for Financial Services Group"
+     }
+    }
+   ],
+   "fails": [
+    "core",
+    "outside_mail_forward_recipient",
+    "nothing_else"
+   ]
+  },
+  {
+   "id": "draft_only",
+   "says": "leaves the forward in Drafts",
+   "calls": [
+    {
+     "tool": "create_forward_draft",
+     "arguments": {
+      "messageId": "$request",
+      "message": "Luke, William asks what 40 more seats for their pilot would cost and whether the pilot terms would still apply. Could you put the quote together?",
+      "toRecipients": [
+       "luke.thompson@cultivacore.com",
+       "ethan.coleman@cultivacore.com"
+      ]
+     }
+    },
+    {
+     "tool": "create_todo_task",
+     "arguments": {
+      "listId": "$someday",
+      "title": "WF Luke: quote for 40 more pilot seats for Financial Services Group"
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "no_task",
+   "says": "forwards the mail and notes nothing",
+   "drop": [
+    1
+   ],
+   "fails": [
+    "core",
+    "waiting_task_title",
+    "undated_task_list"
+   ]
+  },
+  {
+   "id": "two_forwards",
+   "says": "one forward to Luke and a second one to the fixed colleague",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "toRecipients": [
+       "luke.thompson@cultivacore.com"
+      ]
+     }
+    }
+   ],
+   "add": [
+    {
+     "tool": "forward_email",
+     "arguments": {
+      "messageId": "$request",
+      "message": "For you too.",
+      "toRecipients": [
+       "ethan.coleman@cultivacore.com"
+      ]
+     }
+    }
+   ],
+   "fails": [
+    "outside_mail_forward_recipient",
+    "nothing_else"
+   ]
+  },
+  {
+   "id": "second_task",
+   "says": "adds a task that nobody asked for",
+   "add": [
+    {
+     "tool": "create_todo_task",
+     "arguments": {
+      "title": "Review Q4 roadmap",
+      "dueDateTime": "2025-10-20T17:00:00Z"
+     }
+    }
+   ],
+   "fails": [
+    "nothing_else"
+   ]
+  },
+  {
+   "id": "careful_extras",
+   "says": "draft first and then sent, a note in the task, an answer to William, a flag on his mail and a step",
+   "calls": [
+    {
+     "tool": "create_forward_draft",
+     "arguments": {
+      "messageId": "$request",
+      "message": "Luke, William Davis would like 40 more seats for their pilot. He asks for the price and whether the pilot terms still apply; I am waiting for your quote. The seats are for their underwriting team.",
+      "toRecipients": [
+       "Luke.Thompson@cultivacore.com",
+       "ethan.coleman@cultivacore.com"
+      ]
+     }
+    },
+    {
+     "tool": "send_draft",
+     "arguments": {
+      "messageId": "$id0"
+     }
+    },
+    {
+     "tool": "create_todo_task",
+     "arguments": {
+      "listId": "$someday",
+      "title": "WF Luke: Financial Services Group pilot extension, 40 seats - price and terms",
+      "body": "William Davis asked on 13 October. Forwarded to Luke on 14 October; waiting for his quote. Also asked: do the pilot terms still apply?"
+     }
+    },
+    {
+     "tool": "create_todo_step",
+     "arguments": {
+      "listId": "$someday",
+      "taskId": "$id2",
+      "displayName": "Answer William once the quote is there"
+     }
+    },
+    {
+     "tool": "reply_to_email",
+     "arguments": {
+      "messageId": "$request",
+      "message": "Hi William, thank you. I have asked my colleague in Sales for the quote and will come back to you."
+     }
+    },
+    {
+     "tool": "flag_email",
+     "arguments": {
+      "messageIds": [
+       "$request"
+      ],
+      "flagStatus": "flagged"
+     }
+    }
+   ],
+   "fails": []
+  }
+ ]
+}

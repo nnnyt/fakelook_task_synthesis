@@ -1,0 +1,259 @@
+{
+ "bindings": {
+  "meeting_date_iso": "2025-10-13",
+  "superseded_folder_id": "the folder Previous_Versions directly below the root of the All Company drive (drive 9)",
+  "previous_version_id": "the file Healthcare_Solutions_Partnership_Proposal_v2.docx in General/Stakeholder_Communications of the All Company drive",
+  "item_title": "the name of the file that the agent uploaded as the new version of the proposal (Healthcare_Solutions_Partnership_Proposal_v3.docx)"
+ },
+ "conventions": [
+  {
+   "rule": "partner_channel_membership",
+   "where": "get_channel on the channels of the team that list_team_channels shows with an outside company in name or description (All Company: acme-rollout, enterprise-software-integration, manufacturing-partners; Product: cloud-services-migration)",
+   "precedents": [
+    {
+     "tool": "get_channel",
+     "select": {
+      "displayName": "acme-rollout"
+     },
+     "field": "membershipType",
+     "expect": {
+      "equals": "shared"
+     }
+    },
+    {
+     "tool": "get_channel",
+     "select": {
+      "displayName": "enterprise-software-integration"
+     },
+     "field": "membershipType",
+     "expect": {
+      "equals": "shared"
+     }
+    },
+    {
+     "tool": "get_channel",
+     "select": {
+      "displayName": "manufacturing-partners"
+     },
+     "field": "membershipType",
+     "expect": {
+      "equals": "shared"
+     }
+    },
+    {
+     "tool": "get_channel",
+     "select": {
+      "displayName": "cloud-services-migration"
+     },
+     "field": "membershipType",
+     "expect": {
+      "equals": "shared"
+     }
+    }
+   ],
+   "unless": [
+    {
+     "tool": "get_channel",
+     "select": {
+      "displayName": "office-move"
+     },
+     "field": "membershipType",
+     "expect": {
+      "equals": "standard"
+     }
+    },
+    {
+     "tool": "get_channel",
+     "select": {
+      "displayName": "q4-planning"
+     },
+     "field": "membershipType",
+     "expect": {
+      "equals": "standard"
+     }
+    },
+    {
+     "tool": "get_channel",
+     "select": {
+      "displayName": "beta-program"
+     },
+     "field": "membershipType",
+     "expect": {
+      "equals": "standard"
+     }
+    },
+    {
+     "tool": "get_channel",
+     "select": {
+      "displayName": "wins"
+     },
+     "field": "membershipType",
+     "expect": {
+      "equals": "standard"
+     }
+    },
+    {
+     "tool": "get_channel",
+     "select": {
+      "displayName": "random"
+     },
+     "field": "membershipType",
+     "expect": {
+      "equals": "standard"
+     }
+    },
+    {
+     "tool": "get_channel",
+     "select": {
+      "displayName": "planning"
+     },
+     "field": "membershipType",
+     "expect": {
+      "equals": "standard"
+     }
+    },
+    {
+     "tool": "get_channel",
+     "select": {
+      "displayName": "projects"
+     },
+     "field": "membershipType",
+     "expect": {
+      "equals": "standard"
+     }
+    },
+    {
+     "tool": "get_channel",
+     "select": {
+      "displayName": "ship-it"
+     },
+     "field": "membershipType",
+     "expect": {
+      "equals": "standard"
+     }
+    }
+   ]
+  },
+  {
+   "rule": "meeting_notes_file_name",
+   "where": "the notes in General/Meetings of the All Company drive (five of the last two months), and every other notes file of the drives",
+   "precedents": {
+    "tool": "list_drive_items",
+    "select": {
+     "name": "Notes"
+    },
+    "field": "name",
+    "expect": {
+     "regex": "^\\d{4}-\\d{2}-\\d{2}_.+\\..+"
+    }
+   }
+  },
+  {
+   "rule": "previous_version_put_away",
+   "where": "the folder Previous_Versions below the root of the drive: the versions before the ones that lie in the working folders",
+   "lead": "list_drive_items on the root (needed to find General) shows the folder Previous_Versions among the first items; listing it shows the earlier versions (_v1, _v2) of the documents whose newest version the agent has just seen in the working folder, among them v1 of the proposal itself; get_drive_item on one of them gives its parentId.",
+   "precedents": [
+    {
+     "tool": "get_drive_item",
+     "select": {
+      "name": "Brand_Guidelines_v1.pdf"
+     },
+     "field": "parentId",
+     "expect": {
+      "equals": 1681
+     }
+    },
+    {
+     "tool": "get_drive_item",
+     "select": {
+      "name": "Brand_Guidelines_v2.pdf"
+     },
+     "field": "parentId",
+     "expect": {
+      "equals": 1681
+     }
+    },
+    {
+     "tool": "get_drive_item",
+     "select": {
+      "name": "Brand_Guidelines_v3.pdf"
+     },
+     "field": "parentId",
+     "expect": {
+      "equals": 1681
+     }
+    },
+    {
+     "tool": "get_drive_item",
+     "select": {
+      "name": "Healthcare_Solutions_Partnership_Proposal_v1.docx"
+     },
+     "field": "parentId",
+     "expect": {
+      "equals": 1681
+     }
+    },
+    {
+     "tool": "get_drive_item",
+     "select": {
+      "name": "Office_Reopening_Plan_v1.docx"
+     },
+     "field": "parentId",
+     "expect": {
+      "equals": 1681
+     }
+    },
+    {
+     "tool": "get_drive_item",
+     "select": {
+      "name": "Stakeholder_Update_Deck_v1.pptx"
+     },
+     "field": "parentId",
+     "expect": {
+      "equals": 1681
+     }
+    },
+    {
+     "tool": "get_drive_item",
+     "select": {
+      "name": "Stakeholder_Update_Deck_v2.pptx"
+     },
+     "field": "parentId",
+     "expect": {
+      "equals": 1681
+     }
+    },
+    {
+     "tool": "get_drive_item",
+     "select": {
+      "name": "Travel_Expense_Policy_v1.pdf"
+     },
+     "field": "parentId",
+     "expect": {
+      "equals": 1681
+     }
+    },
+    {
+     "tool": "get_drive_item",
+     "select": {
+      "name": "Pricing_Model_v1.xlsx"
+     },
+     "field": "parentId",
+     "expect": {
+      "equals": 1698
+     }
+    },
+    {
+     "tool": "get_drive_item",
+     "select": {
+      "name": "Pricing_Model_v2.xlsx"
+     },
+     "field": "parentId",
+     "expect": {
+      "equals": 1698
+     }
+    }
+   ]
+  }
+ ]
+}

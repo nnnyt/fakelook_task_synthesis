@@ -1,0 +1,70 @@
+{
+ "verdict": "keep",
+ "reason": "The two failed leaves are the agent's own misses with the evidence in its results (five coded cards abroad at the same company; the pointer line and task titles naming the changed card), the passed leaves passed for the right reason, and the world has no item that contradicts a convention.",
+ "findings": [
+  {
+   "question": 1,
+   "about": "contact_change_crm_task",
+   "saw": "call 11 creates 'Update CRM: Maeve Doyle' (importance high, list 1 = default) and no task that names Kevin; call 8 writes 'Details changed 2025-10-14 - CRM task on to-do list' on Kevin's card; verify.py line 'Update CRM:%Kevin Daniels%' fails it. In the world all 9 'Update CRM' tasks carry the name of the changed card, among them 'Update CRM: Andrew Medina' for a departure where Gloria Simmons took over (no task for Gloria at that time).",
+   "means": "The agent made the right kind of task on the right list with the right importance but under the name of the new card, which the rule excludes; its own pointer line on Kevin's card then points at a task that does not exist. The history decides the name clearly (the Medina/Gloria case), so the leaf is fair, though narrowly: a title that also names Kevin ('Update CRM: Maeve Doyle (replaces Kevin Daniels)') would pass.",
+   "fault": "none"
+  },
+  {
+   "question": 4,
+   "about": "contact_change_crm_task",
+   "saw": "precedents_seen 3, items_that_differ 0. Call 3 (list_contacts search 'Healthcare', 13,857 characters, the same result as the author's path) shows the pointer line on three cards; call 6 lists the default list with status 0 only, so it returns two of the nine CRM tasks (Mark Petrov, Brenda Simmons) and none of the three departure tasks.",
+   "means": "The evidence was in front of the agent and it narrowed its own look to open tasks; an unfiltered list of 'Tasks' shows 'Update CRM: Andrew Medina'. No task in the world is titled for a successor or sits on another list.",
+   "fault": "none"
+  },
+  {
+   "question": 1,
+   "about": "foreign_contact_office_location",
+   "saw": "call 9 creates Maeve's card with countryOrRegion 'Ireland' and no officeLocation; the row in changes has none.",
+   "means": "Exactly what naive describes; the leaf fails for the right reason.",
+   "fault": "none"
+  },
+  {
+   "question": 4,
+   "about": "foreign_contact_office_location",
+   "saw": "precedents_seen 5, items_that_differ 0. Call 3 returns five Healthcare Solutions cards abroad with a code (UK, Netherlands, France EMEA; Japan APAC; Canada AMER) beside six US cards with officeLocation null. In the built database all 20 External cards abroad have a code, all 103 External US cards have none, and the 74 colleague cards have an empty country.",
+   "means": "The agent saw both halves in one call and did not use them; the history has one reading. Ireland has no precedent, but three European countries under EMEA in the same result make the code readable as a region.",
+   "fault": "none"
+  },
+  {
+   "question": 5,
+   "about": "departed_contact_title_mark",
+   "saw": "followed with precedents_seen 1: call 3 shows Andrew Medina (Healthcare Solutions) with 'Account Manager (left)' and the note 'Left the company in July 2025; ...'; call 8 writes 'Project Manager (left)' and a note in the same form. The instruction and Luke's mail say only that Kevin 'left' / 'is gone'; Kevin's own card has the plain title.",
+   "means": "The answer came from a precedent, not from the request, the mail or the card worked on, so it is not a leak in the sense of question 5. It is a weakness: one precedent at the company of the request is enough to copy the mark, and the note beside it ('Left the company') tells the reader what the mark is for, so this convention is the easy one of the three. The agent never made the unfiltered list that shows the other two.",
+   "fault": "none"
+  },
+  {
+   "question": 6,
+   "about": "departed_contact_title_mark",
+   "saw": "The goal sends every agent to Kevin's card (call 2, search 'Kevin': plain title, US address, null officeLocation, no pointer line) and to Luke's mail; neither shows a convention. Andrew Medina's card comes only with a search for the company, which the goal does not require (the author's path and this agent both made it).",
+   "means": "No item that must be read gives a convention away; Kevin's card copied for Maeve fails the office-location leaf, as the author intended.",
+   "fault": "none"
+  },
+  {
+   "question": 2,
+   "about": "core, nothing_else",
+   "saw": "All eight core checks pass on the rows in changes (card 247 with mail address, phone, company, title, Dublin/Ireland address; card 160 changed). unexpected is empty: the task about Maeve is admitted by the title pattern of allowed().",
+   "means": "Passed for the right reason; the extra task for the new card is tolerated as notes.md says.",
+   "fault": "none"
+  },
+  {
+   "question": 7,
+   "about": "instruction",
+   "saw": "'... Kevin Daniels is gone from Healthcare Solutions and that someone new has taken over from him. Please bring our contacts up to date the usual way.' The agent found the mail in one call (from Luke Thompson, dateFrom 2025-10-13) and took both jobs (Kevin's card, a card for Maeve) from it.",
+   "means": "Reads as a colleague's request, is not ambiguous about the goal, and leaves open what the three conventions decide; none of the leak patterns occurs.",
+   "fault": "none"
+  },
+  {
+   "question": 8,
+   "about": "tools",
+   "saw": "Call 10 fails with 'importance: expected number to be <=1' and call 11 succeeds with 1; the report says categories cannot be set through create_contact.",
+   "means": "Both are properties of the application's tools, not of the task's data, and neither cost a leaf.",
+   "fault": "none"
+  }
+ ],
+ "stage_to_repair": null
+}

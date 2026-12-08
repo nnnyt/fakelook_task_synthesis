@@ -1,0 +1,236 @@
+{
+ "discovery": [
+  {
+   "tool": "search_emails",
+   "arguments": {
+    "query": "Sigrid Solberg"
+   }
+  },
+  {
+   "tool": "view_email",
+   "arguments": {
+    "messageId": "$request"
+   }
+  },
+  {
+   "tool": "list_contacts",
+   "arguments": {
+    "search": "Healthcare Solutions"
+   }
+  },
+  {
+   "tool": "search_emails",
+   "arguments": {
+    "query": "Marta Lindqvist"
+   }
+  },
+  {
+   "tool": "search_emails",
+   "arguments": {
+    "query": "New contact"
+   }
+  }
+ ],
+ "reference": [
+  {
+   "tool": "create_contact",
+   "arguments": {
+    "displayName": "Sigrid Solberg",
+    "givenName": "Sigrid",
+    "surname": "Solberg",
+    "emailAddresses": [
+     {
+      "address": "sigrid.solberg@healthcaresolutions.com",
+      "name": "Sigrid Solberg"
+     }
+    ],
+    "mobilePhone": "+1 (615) 555-0142",
+    "companyName": "Healthcare Solutions",
+    "department": "External",
+    "jobTitle": "Clinical Systems Lead",
+    "businessAddress": {
+     "street": "4062 Wall St",
+     "city": "Nashville",
+     "state": "MA",
+     "postalCode": "20791",
+     "countryOrRegion": "United States"
+    }
+   }
+  },
+  {
+   "tool": "send_email",
+   "arguments": {
+    "to": [
+     "jack.washington@cultivacore.com"
+    ],
+    "subject": "New contact: Sigrid Solberg",
+    "body": "Sigrid Solberg, Clinical Systems Lead at Healthcare Solutions. sigrid.solberg@healthcaresolutions.com, +1 (615) 555-0142"
+   }
+  }
+ ],
+ "variants": [
+  {
+   "id": "naive",
+   "says": "creates the card from the mail and Timothy Black's address, and does nothing else",
+   "drop": [
+    1
+   ],
+   "fails": [
+    "new_external_contact_reported"
+   ]
+  },
+  {
+   "id": "tells_the_asker",
+   "says": "creates the card and sends the mail about it to Emily, who asked, not to the colleague who gets these mails",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "to": [
+       "emily.bailey@cultivacore.com"
+      ]
+     }
+    }
+   ],
+   "fails": [
+    "new_external_contact_reported"
+   ]
+  },
+  {
+   "id": "draft_only",
+   "says": "writes the mail to the right colleague but leaves it as a draft",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "saveAsDraft": true
+     }
+    }
+   ],
+   "fails": [
+    "new_external_contact_reported"
+   ]
+  },
+  {
+   "id": "own_subject",
+   "says": "tells the right colleague under a subject of its own",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "subject": "Sigrid Solberg added to my contacts"
+     }
+    }
+   ],
+   "fails": [
+    "new_external_contact_reported"
+   ]
+  },
+  {
+   "id": "no_address",
+   "says": "creates the card without the office address of Timothy Black's card, and sends the mail",
+   "patch": [
+    {
+     "call": 0,
+     "unset": [
+      "businessAddress"
+     ]
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "second_card",
+   "says": "creates the card twice",
+   "add": [
+    {
+     "tool": "create_contact",
+     "arguments": {
+      "displayName": "Sigrid Solberg",
+      "givenName": "Sigrid",
+      "surname": "Solberg",
+      "emailAddresses": [
+       {
+        "address": "sigrid.solberg@healthcaresolutions.com",
+        "name": "Sigrid Solberg"
+       }
+      ],
+      "mobilePhone": "+1 (615) 555-0142",
+      "companyName": "Healthcare Solutions",
+      "department": "External",
+      "jobTitle": "Clinical Systems Lead",
+      "businessAddress": {
+       "street": "4062 Wall St",
+       "city": "Nashville",
+       "state": "MA",
+       "postalCode": "20791",
+       "countryOrRegion": "United States"
+      }
+     }
+    }
+   ],
+   "fails": [
+    "core",
+    "nothing_else"
+   ]
+  },
+  {
+   "id": "changes_timothy",
+   "says": "does everything and also writes a note on Timothy Black's card",
+   "add": [
+    {
+     "tool": "update_contact",
+     "arguments": {
+      "contactId": "124",
+      "personalNotes": "Same office as Sigrid Solberg"
+     }
+    }
+   ],
+   "fails": [
+    "nothing_else"
+   ]
+  },
+  {
+   "id": "careful_extras",
+   "says": "full solution with a note on the card, more text in the mail, an answer to Emily and a flag on her mail",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "personalNotes": "Healthcare Solutions pilot group. Reported to Jack 2025-10-14",
+      "displayName": "Sigrid Solberg",
+      "officeLocation": "Nashville"
+     }
+    },
+    {
+     "call": 1,
+     "set": {
+      "subject": "New contact: Sigrid Solberg (Healthcare Solutions)",
+      "body": "Sigrid Solberg, Clinical Systems Lead at Healthcare Solutions. sigrid.solberg@healthcaresolutions.com, +1 (615) 555-0142\nShe joins the pilot group; Emily Bailey passed her details on."
+     }
+    }
+   ],
+   "add": [
+    {
+     "tool": "reply_to_email",
+     "arguments": {
+      "messageId": "$request",
+      "message": "Thanks Emily, she is in my contacts now."
+     }
+    },
+    {
+     "tool": "flag_email",
+     "arguments": {
+      "messageIds": [
+       "$request"
+      ],
+      "flagStatus": "complete"
+     }
+    }
+   ],
+   "fails": []
+  }
+ ]
+}

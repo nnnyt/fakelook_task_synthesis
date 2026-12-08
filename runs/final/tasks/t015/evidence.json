@@ -1,0 +1,21 @@
+{
+  "bindings": {
+    "channel_id": 33,
+    "item_title": "the subject of the announcement mail that the agent sends (the grader reads it from the new mail)"
+  },
+  "conventions": [
+    {
+      "rule": "announcement_mail_channel_post",
+      "where": "six mails between 7 August and 8 October that tell people across the company about a product release (two in Deborah's Sent Items, four in her Inbox from Oliver Baker, Emily Bailey, Richard Bennett and Caleb Cooper), and the first-level message that each sender left in All Company/Announcements (channel 33) three to nine minutes later",
+      "lead": "Every past announcement mail ends with the line 'Also posted in #Announcements.', which view_email returns in the body (and search_emails in bodyPreview for the two short ones); the channel of that name is in the All Company team, and its listing shows the six messages.",
+      "precedents": [
+        {"tool": "view_email", "select": {"body": "release announcement"},
+         "field": "body", "expect": {"regex": "Also posted in #Announcements\\.\\s*$"}},
+        {"tool": "get_channel_messages", "select": {"preview": "By mail: "},
+         "field": "replyToId", "expect": {"equals": null}}
+      ],
+      "contrast": {"tool": "view_email", "select": {"subject": "platform"},
+                   "field": "body", "expect": {"regex": "^(?![\\s\\S]*Also posted in)"}}
+    }
+  ]
+}

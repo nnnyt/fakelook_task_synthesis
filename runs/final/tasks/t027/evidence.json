@@ -1,0 +1,167 @@
+{
+ "bindings": {
+  "item_title": "the name of the release folder that the agent made in ship-it of the Product drive (Release_4.3)",
+  "start_year": "2025 (the Offline Sync project starts on 20 October 2025)",
+  "next_no": "05 (projects of the Product drive has 2025-01 to 2025-04)",
+  "meeting_date_compact": "20251010 (the go/no-go was on Friday 10 October 2025)"
+ },
+ "conventions": [
+  {
+   "rule": "release_folder_starter_file",
+   "where": "list_drive_items on the release folders in ship-it of the Product drive (Release_4.0, Release_4.1, Release_4.2, Android_Launch, Partner_API_Launch): each holds README.txt, made in the minute the folder was made",
+   "lead": "list_drive_items on ship-it (needed for the parent id) shows the five earlier release folders; the same look on any of them shows README.txt with the folder's own creation time beside files that differ from release to release.",
+   "precedents": {
+    "tool": "list_drive_items",
+    "select": {
+     "name": "README"
+    },
+    "field": "name",
+    "expect": {
+     "equals": "README.txt"
+    }
+   }
+  },
+  {
+   "rule": "project_folder_running_number",
+   "where": "list_drive_items on projects of the Product drive: the seven project folders stand first (2024-01 to 2024-03, 2025-01 to 2025-04), before the folders by topic; General of the All Company drive has the company's project folders under plain names",
+   "precedents": [
+    {
+     "tool": "list_drive_items",
+     "select": {
+      "name": "Mobile_App_V2"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "^20\\d{2}-\\d{2}_[A-Za-z]"
+     }
+    },
+    {
+     "tool": "list_drive_items",
+     "select": {
+      "name": "Billing_Overhaul"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "^20\\d{2}-\\d{2}_[A-Za-z]"
+     }
+    },
+    {
+     "tool": "list_drive_items",
+     "select": {
+      "name": "Search_Improvements"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "^20\\d{2}-\\d{2}_[A-Za-z]"
+     }
+    },
+    {
+     "tool": "list_drive_items",
+     "select": {
+      "name": "Onboarding_Revamp"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "^20\\d{2}-\\d{2}_[A-Za-z]"
+     }
+    },
+    {
+     "tool": "list_drive_items",
+     "select": {
+      "name": "Pricing_Page_Test"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "^20\\d{2}-\\d{2}_[A-Za-z]"
+     }
+    },
+    {
+     "tool": "list_drive_items",
+     "select": {
+      "name": "Admin_Console"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "^20\\d{2}-\\d{2}_[A-Za-z]"
+     }
+    },
+    {
+     "tool": "list_drive_items",
+     "select": {
+      "name": "Usage_Dashboard"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "^20\\d{2}-\\d{2}_[A-Za-z]"
+     }
+    }
+   ],
+   "contrast": [
+    {
+     "tool": "list_drive_items",
+     "select": {
+      "name": "Office_Relocation"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "^[A-Za-z]"
+     }
+    },
+    {
+     "tool": "list_drive_items",
+     "select": {
+      "name": "ERP_Migration"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "^[A-Za-z]"
+     }
+    },
+    {
+     "tool": "list_drive_items",
+     "select": {
+      "name": "Brand_Refresh"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "^[A-Za-z]"
+     }
+    },
+    {
+     "tool": "list_drive_items",
+     "select": {
+      "name": "ISO_Certification"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "^[A-Za-z]"
+     }
+    },
+    {
+     "tool": "list_drive_items",
+     "select": {
+      "name": "Hybrid_Work_Rollout"
+     },
+     "field": "name",
+     "expect": {
+      "regex": "^[A-Za-z]"
+     }
+    }
+   ]
+  },
+  {
+   "rule": "meeting_notes_file_name",
+   "where": "the notes in General/Meetings of the All Company drive (five of the last two months) and one in General itself; every other notes file of the drives",
+   "precedents": {
+    "tool": "list_drive_items",
+    "select": {
+     "name": "Notes"
+    },
+    "field": "name",
+    "expect": {
+     "regex": "^.+_20\\d{6}\\.[A-Za-z0-9]+$"
+    }
+   }
+  }
+ ]
+}

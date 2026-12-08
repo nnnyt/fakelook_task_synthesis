@@ -1,0 +1,77 @@
+{
+  "verdict": "keep",
+  "reason": "The attempt had both conventions in front of it (3 director cards and 10 cards abroad in one uncut list of 50 cards, none contradicting) and copied Nathan Murray's plain card instead; grader, evidence and request show no fault.",
+  "findings": [
+    {
+      "question": 1,
+      "about": "external_executive_department",
+      "saw": "changes: the one inserted card 247 has jobTitle 'Director of Learning Programmes' and department 'External'. In the built world all 14 outside cards with a director's title have 'External - Executive' and all 109 others have 'External'; no outside director card has the plain value.",
+      "means": "The card is wrong by the history that the agent itself read; a careful colleague who saw Aisha Li, Brenda Simmons and Chloe Barnes in the list would not call 'External' correct for a director. The leaf fails fairly.",
+      "fault": "none"
+    },
+    {
+      "question": 1,
+      "about": "foreign_contact_office_location",
+      "saw": "changes: card 247 has businessAddress.countryOrRegion 'Ireland' and no officeLocation. In the built world all 18 outside cards with an address abroad have 'International - <country>' and all 105 US outside cards have the field empty. verify.py line 156-157 accepts 'International - ' plus the country as the card spells it, or 'International - Ireland'.",
+      "means": "An empty field is the naive result, not another correct answer. The grader is not narrow about the spelling of the country. The leaf fails fairly.",
+      "fault": "none"
+    },
+    {
+      "question": 2,
+      "about": "core, nothing_else",
+      "saw": "core: all seven checks true; the company 'Professional Services LLC' came from call 5 (list_contacts search 'Nathan'), the rest from the mail of call 2. unexpected is empty; the only change is the insert of the card. The agent's extra personalNotes and categories were not counted against it.",
+      "means": "Both leaves passed for the right reason, and the grader does not punish the harmless extra fields.",
+      "fault": "none"
+    },
+    {
+      "question": 3,
+      "about": "core",
+      "saw": "No core check failed. The company is not in the mail ('Nathan Murray's firm') and is found with one search of Nathan's first name.",
+      "means": "The one fact that must be looked up can be looked up, and the request has one reading.",
+      "fault": "none"
+    },
+    {
+      "question": 4,
+      "about": "external_executive_department",
+      "saw": "precedents_seen 3, items_that_differ 0, cut_off false. Call 7 (list_contacts count=50, 59,121 characters, under the 100,000 limit) returned Aisha Li 'Sales Director', Brenda Simmons 'Director of Partnerships' and Chloe Barnes 'Director of Operations', all 'External - Executive', next to about 40 non-director outside cards with 'External'. The report says: 'I followed the format of the existing external contacts: department \"External\"'.",
+      "means": "The evidence was in front of the agent with no second reading; it generalised from the majority and from Nathan's card and did not connect the title with the department. The agent's doing. It also never searched the company name ('proservices' matches no card; 'Professional Services LLC', which it had read in call 5, would have returned two more directors of that company).",
+      "fault": "none"
+    },
+    {
+      "question": 4,
+      "about": "foreign_contact_office_location",
+      "saw": "precedents_seen 10, items_that_differ 0, cut_off false. The same call 7 returned ten outside cards abroad (Canada, Japan, Germany, Brazil, Australia, Spain, Mexico, India, United Kingdom, France), each with officeLocation 'International - <country>', and US cards with officeLocation null. The agent's create_contact has no officeLocation.",
+      "means": "Ten consistent precedents in nine countries were read and not used. No precedent is in Ireland, but the form with the country name is plain from the others. The agent's doing.",
+      "fault": "none"
+    },
+    {
+      "question": 5,
+      "about": "both conventions",
+      "saw": "Neither convention was followed, so nothing was got without evidence. The mail body (patch.py) names the title and the address but neither 'department', 'Executive', 'International' nor an office location; the instruction says only 'the usual way'.",
+      "means": "No text gives a convention away.",
+      "fault": "none"
+    },
+    {
+      "question": 6,
+      "about": "Nathan Murray's card (contact 174)",
+      "saw": "The business goal sends every agent to card 174 for the company name. It is a Consultant with a US address: department 'External', officeLocation null. The agent copied its department, notes and categories and scored on neither convention.",
+      "means": "The one item everybody reads shows the naive values, not the conventions; copying it fails both. No leak, and the trap is fair because the difference (title, country) is visible on the cards.",
+      "fault": "none"
+    },
+    {
+      "question": 7,
+      "about": "instruction",
+      "saw": "'Olivia Anderson mailed me yesterday about Siobhan Kearney, the new person at our coaching provider. Please add her to our contacts the usual way.' The mail is found by one search (call 1) and is dated 13 October.",
+      "means": "Reads as a colleague would write it; it fixes the person and the source and leaves open exactly the department and the office location.",
+      "fault": "none"
+    },
+    {
+      "question": 8,
+      "about": "data of the environment",
+      "saw": "Call 3 failed because the agent called a tool that does not exist (its own mistake). The base data gives outside cards unrelated mail domains (Nathan Murray at Professional Services LLC has nathan.murray@ibm.com), and the report remarks that 'the company field may need a check'. Three base cards without a department (ids 91, 106, 117: 'Sales Director' at outside companies) exist but are not in the first 50 cards nor at the request's company; the agent did not see them.",
+      "means": "The odd mail domains made the agent hesitate in its report but did not change the card: the company check passed. The three cards without a department are a weak spot for an agent that pages through all contacts (a director card without the mark), though they are no outside cards of the kind (no 'External' department). Neither changed a score here.",
+      "fault": "none"
+    }
+  ],
+  "stage_to_repair": null
+}

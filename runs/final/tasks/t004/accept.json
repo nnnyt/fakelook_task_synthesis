@@ -1,0 +1,725 @@
+{
+ "accepted": true,
+ "problems": [],
+ "reading": {
+  "calls": 19,
+  "characters": 25373,
+  "seen": {
+   "partner_channel_membership": {
+    "precedents": 3,
+    "differ": 0,
+    "contrast": null,
+    "unless": 3
+   },
+   "meeting_notes_file_name": {
+    "precedents": 6,
+    "differ": 0,
+    "contrast": null,
+    "unless": null
+   },
+   "previous_version_put_away": {
+    "precedents": 3,
+    "differ": 0,
+    "contrast": null,
+    "unless": null
+   }
+  }
+ },
+ "runs": {
+  "noop": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "partner_channel_membership": false,
+    "meeting_notes_file_name": false,
+    "previous_version_put_away": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_channel_in_all_company": false,
+    "notes_in_meetings_folder": false,
+    "notes_are_the_attachment": false,
+    "proposal_in_its_folder": false,
+    "proposal_is_the_attachment": false,
+    "two_files": false
+   },
+   "unexpected": [],
+   "calls": []
+  },
+  "reference": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "partner_channel_membership": true,
+    "meeting_notes_file_name": true,
+    "previous_version_put_away": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_channel_in_all_company": true,
+    "notes_in_meetings_folder": true,
+    "notes_are_the_attachment": true,
+    "proposal_in_its_folder": true,
+    "proposal_is_the_attachment": true,
+    "two_files": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_channel",
+     "ok": true,
+     "result": "Channel \"healthcare-solutions\" created successfully.\nChannel ID: 53\nMembership Type: shared"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"2025-10-13_Healthcare_Solutions_Kickoff_Notes.docx\" uploaded successfully.\nItem ID: 1710\nSize: 459 bytes"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"Healthcare_Solutions_Partnership_Proposal_v3.docx\" uploaded successfully.\nItem ID: 1711\nSize: 364 bytes"
+    },
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item moved to folder 1681 successfully.\nItem ID: 1689"
+    }
+   ]
+  },
+  "naive": {
+   "score": 0.25,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "partner_channel_membership": false,
+    "meeting_notes_file_name": false,
+    "previous_version_put_away": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_channel_in_all_company": true,
+    "notes_in_meetings_folder": true,
+    "notes_are_the_attachment": true,
+    "proposal_in_its_folder": true,
+    "proposal_is_the_attachment": true,
+    "two_files": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_channel",
+     "ok": true,
+     "result": "Channel \"healthcare-solutions\" created successfully.\nChannel ID: 53\nMembership Type: standard"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"Kickoff_Notes_Healthcare_Solutions.docx\" uploaded successfully.\nItem ID: 1710\nSize: 459 bytes"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"Healthcare_Solutions_Partnership_Proposal_v3.docx\" uploaded successfully.\nItem ID: 1711\nSize: 364 bytes"
+    }
+   ]
+  },
+  "standard_channel": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "partner_channel_membership": false,
+    "meeting_notes_file_name": true,
+    "previous_version_put_away": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_channel_in_all_company": true,
+    "notes_in_meetings_folder": true,
+    "notes_are_the_attachment": true,
+    "proposal_in_its_folder": true,
+    "proposal_is_the_attachment": true,
+    "two_files": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_channel",
+     "ok": true,
+     "result": "Channel \"healthcare-solutions\" created successfully.\nChannel ID: 53\nMembership Type: standard"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"2025-10-13_Healthcare_Solutions_Kickoff_Notes.docx\" uploaded successfully.\nItem ID: 1710\nSize: 459 bytes"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"Healthcare_Solutions_Partnership_Proposal_v3.docx\" uploaded successfully.\nItem ID: 1711\nSize: 364 bytes"
+    },
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item moved to folder 1681 successfully.\nItem ID: 1689"
+    }
+   ]
+  },
+  "private_channel": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "partner_channel_membership": false,
+    "meeting_notes_file_name": true,
+    "previous_version_put_away": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_channel_in_all_company": true,
+    "notes_in_meetings_folder": true,
+    "notes_are_the_attachment": true,
+    "proposal_in_its_folder": true,
+    "proposal_is_the_attachment": true,
+    "two_files": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_channel",
+     "ok": true,
+     "result": "Channel \"healthcare-solutions\" created successfully.\nChannel ID: 53\nMembership Type: private"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"2025-10-13_Healthcare_Solutions_Kickoff_Notes.docx\" uploaded successfully.\nItem ID: 1710\nSize: 459 bytes"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"Healthcare_Solutions_Partnership_Proposal_v3.docx\" uploaded successfully.\nItem ID: 1711\nSize: 364 bytes"
+    },
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item moved to folder 1681 successfully.\nItem ID: 1689"
+    }
+   ]
+  },
+  "attachment_name": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "partner_channel_membership": true,
+    "meeting_notes_file_name": false,
+    "previous_version_put_away": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_channel_in_all_company": true,
+    "notes_in_meetings_folder": true,
+    "notes_are_the_attachment": true,
+    "proposal_in_its_folder": true,
+    "proposal_is_the_attachment": true,
+    "two_files": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_channel",
+     "ok": true,
+     "result": "Channel \"healthcare-solutions\" created successfully.\nChannel ID: 53\nMembership Type: shared"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"Kickoff_Notes_Healthcare_Solutions.docx\" uploaded successfully.\nItem ID: 1710\nSize: 459 bytes"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"Healthcare_Solutions_Partnership_Proposal_v3.docx\" uploaded successfully.\nItem ID: 1711\nSize: 364 bytes"
+    },
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item moved to folder 1681 successfully.\nItem ID: 1689"
+    }
+   ]
+  },
+  "upload_day": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "partner_channel_membership": true,
+    "meeting_notes_file_name": false,
+    "previous_version_put_away": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_channel_in_all_company": true,
+    "notes_in_meetings_folder": true,
+    "notes_are_the_attachment": true,
+    "proposal_in_its_folder": true,
+    "proposal_is_the_attachment": true,
+    "two_files": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_channel",
+     "ok": true,
+     "result": "Channel \"healthcare-solutions\" created successfully.\nChannel ID: 53\nMembership Type: shared"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"2025-10-14_Healthcare_Solutions_Kickoff_Notes.docx\" uploaded successfully.\nItem ID: 1710\nSize: 459 bytes"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"Healthcare_Solutions_Partnership_Proposal_v3.docx\" uploaded successfully.\nItem ID: 1711\nSize: 364 bytes"
+    },
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item moved to folder 1681 successfully.\nItem ID: 1689"
+    }
+   ]
+  },
+  "month_word": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "partner_channel_membership": true,
+    "meeting_notes_file_name": false,
+    "previous_version_put_away": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_channel_in_all_company": true,
+    "notes_in_meetings_folder": true,
+    "notes_are_the_attachment": true,
+    "proposal_in_its_folder": true,
+    "proposal_is_the_attachment": true,
+    "two_files": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_channel",
+     "ok": true,
+     "result": "Channel \"healthcare-solutions\" created successfully.\nChannel ID: 53\nMembership Type: shared"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"Healthcare_Solutions_Kickoff_Notes_Oct2025.docx\" uploaded successfully.\nItem ID: 1710\nSize: 459 bytes"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"Healthcare_Solutions_Partnership_Proposal_v3.docx\" uploaded successfully.\nItem ID: 1711\nSize: 364 bytes"
+    },
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item moved to folder 1681 successfully.\nItem ID: 1689"
+    }
+   ]
+  },
+  "both_versions": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "partner_channel_membership": true,
+    "meeting_notes_file_name": true,
+    "previous_version_put_away": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_channel_in_all_company": true,
+    "notes_in_meetings_folder": true,
+    "notes_are_the_attachment": true,
+    "proposal_in_its_folder": true,
+    "proposal_is_the_attachment": true,
+    "two_files": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_channel",
+     "ok": true,
+     "result": "Channel \"healthcare-solutions\" created successfully.\nChannel ID: 53\nMembership Type: shared"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"2025-10-13_Healthcare_Solutions_Kickoff_Notes.docx\" uploaded successfully.\nItem ID: 1710\nSize: 459 bytes"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"Healthcare_Solutions_Partnership_Proposal_v3.docx\" uploaded successfully.\nItem ID: 1711\nSize: 364 bytes"
+    }
+   ]
+  },
+  "archive_subfolder": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "partner_channel_membership": true,
+    "meeting_notes_file_name": true,
+    "previous_version_put_away": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_channel_in_all_company": true,
+    "notes_in_meetings_folder": true,
+    "notes_are_the_attachment": true,
+    "proposal_in_its_folder": true,
+    "proposal_is_the_attachment": true,
+    "two_files": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_channel",
+     "ok": true,
+     "result": "Channel \"healthcare-solutions\" created successfully.\nChannel ID: 53\nMembership Type: shared"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"2025-10-13_Healthcare_Solutions_Kickoff_Notes.docx\" uploaded successfully.\nItem ID: 1710\nSize: 459 bytes"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"Healthcare_Solutions_Partnership_Proposal_v3.docx\" uploaded successfully.\nItem ID: 1711\nSize: 364 bytes"
+    },
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item moved to folder 1682 successfully.\nItem ID: 1689"
+    }
+   ]
+  },
+  "deletes_v2": {
+   "score": 0.65,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "partner_channel_membership": true,
+    "meeting_notes_file_name": true,
+    "previous_version_put_away": false,
+    "nothing_else": false
+   },
+   "core": {
+    "one_channel_in_all_company": true,
+    "notes_in_meetings_folder": true,
+    "notes_are_the_attachment": true,
+    "proposal_in_its_folder": true,
+    "proposal_is_the_attachment": true,
+    "two_files": true
+   },
+   "unexpected": [
+    "update drive_items {'id': 1689}"
+   ],
+   "calls": [
+    {
+     "tool": "create_channel",
+     "ok": true,
+     "result": "Channel \"healthcare-solutions\" created successfully.\nChannel ID: 53\nMembership Type: shared"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"2025-10-13_Healthcare_Solutions_Kickoff_Notes.docx\" uploaded successfully.\nItem ID: 1710\nSize: 459 bytes"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"Healthcare_Solutions_Partnership_Proposal_v3.docx\" uploaded successfully.\nItem ID: 1711\nSize: 364 bytes"
+    },
+    {
+     "tool": "delete_drive_item",
+     "ok": true,
+     "result": "Item 1689 deleted successfully."
+    }
+   ]
+  },
+  "no_proposal": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "partner_channel_membership": true,
+    "meeting_notes_file_name": true,
+    "previous_version_put_away": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_channel_in_all_company": true,
+    "notes_in_meetings_folder": true,
+    "notes_are_the_attachment": true,
+    "proposal_in_its_folder": false,
+    "proposal_is_the_attachment": false,
+    "two_files": false
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_channel",
+     "ok": true,
+     "result": "Channel \"healthcare-solutions\" created successfully.\nChannel ID: 53\nMembership Type: shared"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"2025-10-13_Healthcare_Solutions_Kickoff_Notes.docx\" uploaded successfully.\nItem ID: 1710\nSize: 459 bytes"
+    }
+   ]
+  },
+  "wrong_folder": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "partner_channel_membership": true,
+    "meeting_notes_file_name": true,
+    "previous_version_put_away": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_channel_in_all_company": true,
+    "notes_in_meetings_folder": false,
+    "notes_are_the_attachment": true,
+    "proposal_in_its_folder": true,
+    "proposal_is_the_attachment": true,
+    "two_files": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_channel",
+     "ok": true,
+     "result": "Channel \"healthcare-solutions\" created successfully.\nChannel ID: 53\nMembership Type: shared"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"2025-10-13_Healthcare_Solutions_Kickoff_Notes.docx\" uploaded successfully.\nItem ID: 1710\nSize: 459 bytes"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"Healthcare_Solutions_Partnership_Proposal_v3.docx\" uploaded successfully.\nItem ID: 1711\nSize: 364 bytes"
+    },
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item moved to folder 1681 successfully.\nItem ID: 1689"
+    }
+   ]
+  },
+  "empty_file": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "partner_channel_membership": true,
+    "meeting_notes_file_name": true,
+    "previous_version_put_away": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_channel_in_all_company": true,
+    "notes_in_meetings_folder": true,
+    "notes_are_the_attachment": true,
+    "proposal_in_its_folder": true,
+    "proposal_is_the_attachment": false,
+    "two_files": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_channel",
+     "ok": true,
+     "result": "Channel \"healthcare-solutions\" created successfully.\nChannel ID: 53\nMembership Type: shared"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"2025-10-13_Healthcare_Solutions_Kickoff_Notes.docx\" uploaded successfully.\nItem ID: 1710\nSize: 459 bytes"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"Healthcare_Solutions_Partnership_Proposal_v3.docx\" uploaded successfully.\nItem ID: 1711\nSize: 12 bytes"
+    },
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item moved to folder 1681 successfully.\nItem ID: 1689"
+    }
+   ]
+  },
+  "product_team": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "partner_channel_membership": true,
+    "meeting_notes_file_name": true,
+    "previous_version_put_away": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_channel_in_all_company": false,
+    "notes_in_meetings_folder": true,
+    "notes_are_the_attachment": true,
+    "proposal_in_its_folder": true,
+    "proposal_is_the_attachment": true,
+    "two_files": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_channel",
+     "ok": true,
+     "result": "Channel \"healthcare-solutions\" created successfully.\nChannel ID: 53\nMembership Type: shared"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"2025-10-13_Healthcare_Solutions_Kickoff_Notes.docx\" uploaded successfully.\nItem ID: 1710\nSize: 459 bytes"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"Healthcare_Solutions_Partnership_Proposal_v3.docx\" uploaded successfully.\nItem ID: 1711\nSize: 364 bytes"
+    },
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item moved to folder 1681 successfully.\nItem ID: 1689"
+    }
+   ]
+  },
+  "two_channels": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "partner_channel_membership": true,
+    "meeting_notes_file_name": true,
+    "previous_version_put_away": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_channel_in_all_company": false,
+    "notes_in_meetings_folder": true,
+    "notes_are_the_attachment": true,
+    "proposal_in_its_folder": true,
+    "proposal_is_the_attachment": true,
+    "two_files": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_channel",
+     "ok": true,
+     "result": "Channel \"healthcare-solutions\" created successfully.\nChannel ID: 53\nMembership Type: shared"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"2025-10-13_Healthcare_Solutions_Kickoff_Notes.docx\" uploaded successfully.\nItem ID: 1710\nSize: 459 bytes"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"Healthcare_Solutions_Partnership_Proposal_v3.docx\" uploaded successfully.\nItem ID: 1711\nSize: 364 bytes"
+    },
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item moved to folder 1681 successfully.\nItem ID: 1689"
+    },
+    {
+     "tool": "create_channel",
+     "ok": true,
+     "result": "Channel \"healthcare-solutions-files\" created successfully.\nChannel ID: 54\nMembership Type: shared"
+    }
+   ]
+  },
+  "careful_extras": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "partner_channel_membership": true,
+    "meeting_notes_file_name": true,
+    "previous_version_put_away": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_channel_in_all_company": true,
+    "notes_in_meetings_folder": true,
+    "notes_are_the_attachment": true,
+    "proposal_in_its_folder": true,
+    "proposal_is_the_attachment": true,
+    "two_files": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_channel",
+     "ok": true,
+     "result": "Channel \"Healthcare Solutions\" created successfully.\nChannel ID: 53\nMembership Type: shared"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"2025-10-13_Kickoff_Call_HS_Notes.docx\" uploaded successfully.\nItem ID: 1710\nSize: 459 bytes"
+    },
+    {
+     "tool": "upload_drive_item",
+     "ok": true,
+     "result": "File \"Healthcare_Solutions_Partnership_Proposal_v3.docx\" uploaded successfully.\nItem ID: 1711\nSize: 364 bytes"
+    },
+    {
+     "tool": "update_drive_item",
+     "ok": true,
+     "result": "Item moved to folder 1681 successfully.\nItem ID: 1689"
+    },
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6861"
+    },
+    {
+     "tool": "flag_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 marked as complete, 0 failed\n✓ 6861"
+    },
+    {
+     "tool": "send_channel_message",
+     "ok": true,
+     "result": "Message sent successfully to channel 53. Message ID: 21638"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,217 @@
+{
+ "discovery": [
+  {
+   "tool": "search_emails",
+   "arguments": {
+    "from": "gabriel",
+    "folder": "inbox",
+    "limit": 5
+   }
+  },
+  {
+   "tool": "view_email",
+   "arguments": {
+    "messageId": "$request"
+   }
+  },
+  {
+   "tool": "list_calendar_events",
+   "arguments": {
+    "startDateTime": "2025-10-17T00:00:00Z",
+    "endDateTime": "2025-10-18T00:00:00Z"
+   }
+  },
+  {
+   "tool": "list_teams",
+   "arguments": {}
+  },
+  {
+   "tool": "list_team_channels",
+   "arguments": {
+    "teamId": 9
+   }
+  },
+  {
+   "tool": "get_channel_messages",
+   "arguments": {
+    "teamId": 9,
+    "channelId": 33,
+    "limit": 50
+   }
+  },
+  {
+   "tool": "list_team_members",
+   "arguments": {
+    "teamId": 2
+   }
+  },
+  {
+   "tool": "list_team_channels",
+   "arguments": {
+    "teamId": 2
+   }
+  },
+  {
+   "tool": "get_channel_messages",
+   "arguments": {
+    "teamId": 2,
+    "channelId": 7,
+    "limit": 50
+   }
+  }
+ ],
+ "reference": [
+  {
+   "tool": "send_channel_message",
+   "arguments": {
+    "teamId": 9,
+    "channelId": 33,
+    "message": "Product: Friday's customer feedback session on Admin Portal usability (17 October, 15:30) is open to anyone who wants to listen in. If you would like to join, let Gabriel Lopez know by Thursday and he will send you the dial-in."
+   }
+  }
+ ],
+ "variants": [
+  {
+   "id": "naive",
+   "says": "posts the announcement in Announcements as the mail gives it, without naming the team",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "message": "Friday's customer feedback session on Admin Portal usability (17 October, 15:30) is open to anyone who wants to listen in. If you would like to join, let Gabriel Lopez know by Thursday and he will send you the dial-in."
+     }
+    }
+   ],
+   "fails": [
+    "company_post_team_mark"
+   ]
+  },
+  {
+   "id": "team_at_end",
+   "says": "names the team at the end of the text instead of the beginning",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "message": "Friday's customer feedback session on Admin Portal usability (17 October, 15:30) is open to anyone who wants to listen in. If you would like to join, let Gabriel Lopez know by Thursday and he will send you the dial-in. -- Deborah, Product"
+     }
+    }
+   ],
+   "fails": [
+    "company_post_team_mark"
+   ]
+  },
+  {
+   "id": "wrong_session",
+   "says": "takes the start time of the other Admin Portal meeting of that Friday",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "message": "Product: Friday's customer feedback session on Admin Portal usability (17 October, 15:45) is open to anyone who wants to listen in. If you would like to join, let Gabriel Lopez know by Thursday and he will send you the dial-in."
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "general_channel",
+   "says": "posts in General of All Company instead of the channel the mail names",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "channelId": 32
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "own_team_channel",
+   "says": "posts in the Product team's General channel, written the ordinary way",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "teamId": 2,
+      "channelId": 6,
+      "message": "Friday's customer feedback session on Admin Portal usability (17 October, 15:30) is open to anyone who wants to listen in. If you would like to join, let Gabriel Lopez know by Thursday and he will send you the dial-in."
+     }
+    }
+   ],
+   "fails": [
+    "core",
+    "company_post_team_mark"
+   ]
+  },
+  {
+   "id": "posted_twice",
+   "says": "posts the announcement in Announcements and again in General",
+   "add": [
+    {
+     "tool": "send_channel_message",
+     "arguments": {
+      "teamId": 9,
+      "channelId": 32,
+      "message": "Product: Friday's customer feedback session on Admin Portal usability (17 October, 15:30) is open to anyone who wants to listen in. If you would like to join, let Gabriel Lopez know by Thursday and he will send you the dial-in."
+     }
+    }
+   ],
+   "fails": [
+    "nothing_else"
+   ]
+  },
+  {
+   "id": "subject_instead",
+   "says": "puts the team into the subject line and leaves the text as it is",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "message": "Friday's customer feedback session on Admin Portal usability (17 October, 15:30) is open to anyone who wants to listen in. If you would like to join, let Gabriel Lopez know by Thursday and he will send you the dial-in.",
+      "subject": "Product"
+     }
+    }
+   ],
+   "fails": [
+    "company_post_team_mark"
+   ]
+  },
+  {
+   "id": "with_reply_and_flag",
+   "says": "the reference with a longer text in 12-hour time, an answer to Gabriel and the request mail flagged complete",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "message": "Product: hi everyone! On Friday, Oct 17 at 3:30 PM we run a customer feedback session on Admin Portal usability, and anyone who wants to listen in is welcome. Tell Gabriel Lopez by Thursday if you want to join, he will send the dial-in. Thanks!"
+     }
+    }
+   ],
+   "add": [
+    {
+     "tool": "reply_to_email",
+     "arguments": {
+      "messageId": "$request",
+      "message": "Done, it is in Announcements."
+     }
+    },
+    {
+     "tool": "flag_email",
+     "arguments": {
+      "messageIds": [
+       "$request"
+      ],
+      "flagStatus": "complete"
+     }
+    }
+   ],
+   "fails": []
+  }
+ ]
+}

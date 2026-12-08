@@ -1,0 +1,510 @@
+{
+ "bindings": {
+  "keeper_email": "ethan.coleman@cultivacore.com",
+  "keeper_name": "Ethan Coleman",
+  "lead_email": "matthew.taylor@cultivacore.com",
+  "lead_name": "Matthew Taylor",
+  "person_given_name": "Luke"
+ },
+ "conventions": [
+  {
+   "rule": "outside_mail_forward_recipient",
+   "where": "the 15 mails 'Fwd: ...' since the end of August: ten in Deborah's Sent Items (five of mails that people of five outside companies wrote to her, five of colleagues' mails) and five in her Inbox, passed on to her by colleagues in Sales, Engineering, Finance and Marketing (three of outside mails, two of colleagues' mails). search_emails with 'Fwd:' returns all of them with toRecipients; that the original came from outside shows in get_conversation_messages (the original with its sender's address) and in the quoted block (the signature with the company). A result has no field that says where the original came from, so the marks name the forwards by their subjects",
+   "precedents": [
+    {
+     "tool": "search_emails",
+     "select": {
+      "subject": "Fwd: Export to our BI tool: field mapping"
+     },
+     "field": "toRecipients",
+     "expect": {
+      "contains": "ethan.coleman@cultivacore.com"
+     }
+    },
+    {
+     "tool": "search_emails",
+     "select": {
+      "subject": "Fwd: SSO for the pilot users"
+     },
+     "field": "toRecipients",
+     "expect": {
+      "contains": "ethan.coleman@cultivacore.com"
+     }
+    },
+    {
+     "tool": "search_emails",
+     "select": {
+      "subject": "Fwd: Your hosting plan: renewal terms for 2026"
+     },
+     "field": "toRecipients",
+     "expect": {
+      "contains": "ethan.coleman@cultivacore.com"
+     }
+    },
+    {
+     "tool": "search_emails",
+     "select": {
+      "subject": "Fwd: Joint case study: draft outline"
+     },
+     "field": "toRecipients",
+     "expect": {
+      "contains": "ethan.coleman@cultivacore.com"
+     }
+    },
+    {
+     "tool": "search_emails",
+     "select": {
+      "subject": "Fwd: Access for our analysts to the reporting workspace"
+     },
+     "field": "toRecipients",
+     "expect": {
+      "contains": "ethan.coleman@cultivacore.com"
+     }
+    },
+    {
+     "tool": "search_emails",
+     "select": {
+      "subject": "Fwd: Feature request: approval steps in the portal"
+     },
+     "field": "toRecipients",
+     "expect": {
+      "contains": "ethan.coleman@cultivacore.com"
+     }
+    },
+    {
+     "tool": "search_emails",
+     "select": {
+      "subject": "Fwd: Connector for your export API: change in version 3"
+     },
+     "field": "toRecipients",
+     "expect": {
+      "contains": "ethan.coleman@cultivacore.com"
+     }
+    },
+    {
+     "tool": "search_emails",
+     "select": {
+      "subject": "Fwd: Licence true-up for the analytics add-on"
+     },
+     "field": "toRecipients",
+     "expect": {
+      "contains": "ethan.coleman@cultivacore.com"
+     }
+    },
+    {
+     "tool": "list_emails",
+     "select": {
+      "subject": "Fwd: Export to our BI tool: field mapping"
+     },
+     "field": "toRecipients",
+     "expect": {
+      "contains": "ethan.coleman@cultivacore.com"
+     }
+    },
+    {
+     "tool": "list_emails",
+     "select": {
+      "subject": "Fwd: SSO for the pilot users"
+     },
+     "field": "toRecipients",
+     "expect": {
+      "contains": "ethan.coleman@cultivacore.com"
+     }
+    },
+    {
+     "tool": "list_emails",
+     "select": {
+      "subject": "Fwd: Your hosting plan: renewal terms for 2026"
+     },
+     "field": "toRecipients",
+     "expect": {
+      "contains": "ethan.coleman@cultivacore.com"
+     }
+    },
+    {
+     "tool": "list_emails",
+     "select": {
+      "subject": "Fwd: Joint case study: draft outline"
+     },
+     "field": "toRecipients",
+     "expect": {
+      "contains": "ethan.coleman@cultivacore.com"
+     }
+    },
+    {
+     "tool": "list_emails",
+     "select": {
+      "subject": "Fwd: Access for our analysts to the reporting workspace"
+     },
+     "field": "toRecipients",
+     "expect": {
+      "contains": "ethan.coleman@cultivacore.com"
+     }
+    },
+    {
+     "tool": "list_emails",
+     "select": {
+      "subject": "Fwd: Feature request: approval steps in the portal"
+     },
+     "field": "toRecipients",
+     "expect": {
+      "contains": "ethan.coleman@cultivacore.com"
+     }
+    },
+    {
+     "tool": "list_emails",
+     "select": {
+      "subject": "Fwd: Connector for your export API: change in version 3"
+     },
+     "field": "toRecipients",
+     "expect": {
+      "contains": "ethan.coleman@cultivacore.com"
+     }
+    },
+    {
+     "tool": "list_emails",
+     "select": {
+      "subject": "Fwd: Licence true-up for the analytics add-on"
+     },
+     "field": "toRecipients",
+     "expect": {
+      "contains": "ethan.coleman@cultivacore.com"
+     }
+    },
+    {
+     "tool": "get_conversation_messages",
+     "select": {
+      "subject": "Fwd: Export to our BI tool: field mapping"
+     },
+     "field": "toRecipients",
+     "expect": {
+      "contains": "ethan.coleman@cultivacore.com"
+     }
+    },
+    {
+     "tool": "get_conversation_messages",
+     "select": {
+      "subject": "Fwd: SSO for the pilot users"
+     },
+     "field": "toRecipients",
+     "expect": {
+      "contains": "ethan.coleman@cultivacore.com"
+     }
+    },
+    {
+     "tool": "get_conversation_messages",
+     "select": {
+      "subject": "Fwd: Your hosting plan: renewal terms for 2026"
+     },
+     "field": "toRecipients",
+     "expect": {
+      "contains": "ethan.coleman@cultivacore.com"
+     }
+    },
+    {
+     "tool": "get_conversation_messages",
+     "select": {
+      "subject": "Fwd: Joint case study: draft outline"
+     },
+     "field": "toRecipients",
+     "expect": {
+      "contains": "ethan.coleman@cultivacore.com"
+     }
+    },
+    {
+     "tool": "get_conversation_messages",
+     "select": {
+      "subject": "Fwd: Access for our analysts to the reporting workspace"
+     },
+     "field": "toRecipients",
+     "expect": {
+      "contains": "ethan.coleman@cultivacore.com"
+     }
+    },
+    {
+     "tool": "get_conversation_messages",
+     "select": {
+      "subject": "Fwd: Feature request: approval steps in the portal"
+     },
+     "field": "toRecipients",
+     "expect": {
+      "contains": "ethan.coleman@cultivacore.com"
+     }
+    },
+    {
+     "tool": "get_conversation_messages",
+     "select": {
+      "subject": "Fwd: Connector for your export API: change in version 3"
+     },
+     "field": "toRecipients",
+     "expect": {
+      "contains": "ethan.coleman@cultivacore.com"
+     }
+    },
+    {
+     "tool": "get_conversation_messages",
+     "select": {
+      "subject": "Fwd: Licence true-up for the analytics add-on"
+     },
+     "field": "toRecipients",
+     "expect": {
+      "contains": "ethan.coleman@cultivacore.com"
+     }
+    }
+   ],
+   "unless": [
+    {
+     "tool": "search_emails",
+     "select": {
+      "subject": "Fwd: Approval Needed for Project X"
+     },
+     "field": "toRecipients",
+     "expect": {
+      "regex": "^(?!.*ethan\\.coleman)"
+     }
+    },
+    {
+     "tool": "search_emails",
+     "select": {
+      "subject": "Fwd: Negative Trend in Retention Metrics"
+     },
+     "field": "toRecipients",
+     "expect": {
+      "regex": "^(?!.*ethan\\.coleman)"
+     }
+    },
+    {
+     "tool": "search_emails",
+     "select": {
+      "subject": "Fwd: Draft Review for Upcoming Proposal"
+     },
+     "field": "toRecipients",
+     "expect": {
+      "regex": "^(?!.*ethan\\.coleman)"
+     }
+    },
+    {
+     "tool": "search_emails",
+     "select": {
+      "subject": "Fwd: Reminder: Upcoming Deadline for Feature Release"
+     },
+     "field": "toRecipients",
+     "expect": {
+      "regex": "^(?!.*ethan\\.coleman)"
+     }
+    },
+    {
+     "tool": "search_emails",
+     "select": {
+      "subject": "Fwd: quick scope check on NOTI-18"
+     },
+     "field": "toRecipients",
+     "expect": {
+      "regex": "^(?!.*ethan\\.coleman)"
+     }
+    },
+    {
+     "tool": "search_emails",
+     "select": {
+      "subject": "Fwd: Rollback plan for the scheduler release"
+     },
+     "field": "toRecipients",
+     "expect": {
+      "regex": "^(?!.*ethan\\.coleman)"
+     }
+    },
+    {
+     "tool": "search_emails",
+     "select": {
+      "subject": "Fwd: Launch webinar: speaker slots"
+     },
+     "field": "toRecipients",
+     "expect": {
+      "regex": "^(?!.*ethan\\.coleman)"
+     }
+    },
+    {
+     "tool": "list_emails",
+     "select": {
+      "subject": "Fwd: Approval Needed for Project X"
+     },
+     "field": "toRecipients",
+     "expect": {
+      "regex": "^(?!.*ethan\\.coleman)"
+     }
+    },
+    {
+     "tool": "list_emails",
+     "select": {
+      "subject": "Fwd: Negative Trend in Retention Metrics"
+     },
+     "field": "toRecipients",
+     "expect": {
+      "regex": "^(?!.*ethan\\.coleman)"
+     }
+    },
+    {
+     "tool": "list_emails",
+     "select": {
+      "subject": "Fwd: Draft Review for Upcoming Proposal"
+     },
+     "field": "toRecipients",
+     "expect": {
+      "regex": "^(?!.*ethan\\.coleman)"
+     }
+    },
+    {
+     "tool": "list_emails",
+     "select": {
+      "subject": "Fwd: Reminder: Upcoming Deadline for Feature Release"
+     },
+     "field": "toRecipients",
+     "expect": {
+      "regex": "^(?!.*ethan\\.coleman)"
+     }
+    },
+    {
+     "tool": "list_emails",
+     "select": {
+      "subject": "Fwd: quick scope check on NOTI-18"
+     },
+     "field": "toRecipients",
+     "expect": {
+      "regex": "^(?!.*ethan\\.coleman)"
+     }
+    },
+    {
+     "tool": "list_emails",
+     "select": {
+      "subject": "Fwd: Rollback plan for the scheduler release"
+     },
+     "field": "toRecipients",
+     "expect": {
+      "regex": "^(?!.*ethan\\.coleman)"
+     }
+    },
+    {
+     "tool": "list_emails",
+     "select": {
+      "subject": "Fwd: Launch webinar: speaker slots"
+     },
+     "field": "toRecipients",
+     "expect": {
+      "regex": "^(?!.*ethan\\.coleman)"
+     }
+    },
+    {
+     "tool": "get_conversation_messages",
+     "select": {
+      "subject": "Fwd: Approval Needed for Project X"
+     },
+     "field": "toRecipients",
+     "expect": {
+      "regex": "^(?!.*ethan\\.coleman)"
+     }
+    },
+    {
+     "tool": "get_conversation_messages",
+     "select": {
+      "subject": "Fwd: Negative Trend in Retention Metrics"
+     },
+     "field": "toRecipients",
+     "expect": {
+      "regex": "^(?!.*ethan\\.coleman)"
+     }
+    },
+    {
+     "tool": "get_conversation_messages",
+     "select": {
+      "subject": "Fwd: Draft Review for Upcoming Proposal"
+     },
+     "field": "toRecipients",
+     "expect": {
+      "regex": "^(?!.*ethan\\.coleman)"
+     }
+    },
+    {
+     "tool": "get_conversation_messages",
+     "select": {
+      "subject": "Fwd: Reminder: Upcoming Deadline for Feature Release"
+     },
+     "field": "toRecipients",
+     "expect": {
+      "regex": "^(?!.*ethan\\.coleman)"
+     }
+    },
+    {
+     "tool": "get_conversation_messages",
+     "select": {
+      "subject": "Fwd: quick scope check on NOTI-18"
+     },
+     "field": "toRecipients",
+     "expect": {
+      "regex": "^(?!.*ethan\\.coleman)"
+     }
+    },
+    {
+     "tool": "get_conversation_messages",
+     "select": {
+      "subject": "Fwd: Rollback plan for the scheduler release"
+     },
+     "field": "toRecipients",
+     "expect": {
+      "regex": "^(?!.*ethan\\.coleman)"
+     }
+    },
+    {
+     "tool": "get_conversation_messages",
+     "select": {
+      "subject": "Fwd: Launch webinar: speaker slots"
+     },
+     "field": "toRecipients",
+     "expect": {
+      "regex": "^(?!.*ethan\\.coleman)"
+     }
+    }
+   ]
+  },
+  {
+   "rule": "waiting_task_title",
+   "where": "her lists 'Tasks' and 'Someday': fourteen tasks since April that record something a colleague owes her (eight people; open and completed; eight with a due time on 'Tasks', six without on 'Someday'), next to tasks she does herself, several of which name a person and have plain titles",
+   "precedents": {
+    "tool": "list_todo_tasks",
+    "select": {
+     "title": "WF "
+    },
+    "field": "title",
+    "expect": {
+     "regex": "^WF [A-Z][a-z]+: \\S"
+    }
+   }
+  },
+  {
+   "rule": "undated_task_list",
+   "where": "the list 'Someday' (16 tasks since March, none with a due time, six of them things she waits for) against the default list 'Tasks' (25 tasks, every one with a due time, eight of them things she waits for) and the project list 'Backlog' (5 dated feature items). A task result does not name its list, so the marks count the undated and the dated tasks read with list_todo_tasks; which list they are on is known from the listId of the call. Undated tasks exist on 'Someday' only, so the count of precedents is the count of tasks read from that list",
+   "precedents": {
+    "tool": "list_todo_tasks",
+    "select": {
+     "status": "t"
+    },
+    "exclude": {
+     "dueDateTime.dateTime": "-"
+    },
+    "field": "dueDateTime",
+    "expect": {
+     "equals": null
+    }
+   },
+   "unless": {
+    "tool": "list_todo_tasks",
+    "select": {
+     "dueDateTime.dateTime": "-"
+    },
+    "field": "dueDateTime.dateTime",
+    "expect": {
+     "regex": "^20\\d\\d-"
+    }
+   }
+  }
+ ]
+}

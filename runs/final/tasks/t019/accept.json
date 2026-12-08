@@ -1,0 +1,484 @@
+{
+ "accepted": true,
+ "problems": [],
+ "reading": {
+  "calls": 13,
+  "characters": 86591,
+  "seen": {
+   "recurring_task_colour": {
+    "precedents": 9,
+    "differ": 0,
+    "contrast": null,
+    "unless": 27
+   },
+   "waiting_task_title": {
+    "precedents": 12,
+    "differ": 0,
+    "contrast": null,
+    "unless": null
+   },
+   "broad_mail_importance": {
+    "precedents": 5,
+    "differ": 0,
+    "contrast": null,
+    "unless": 9
+   }
+  }
+ },
+ "runs": {
+  "noop": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "recurring_task_colour": false,
+    "waiting_task_title": false,
+    "broad_mail_importance": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_mail_to_the_engineers": false,
+    "the_seven_without_isaac": false,
+    "says_when_the_freeze_is": false,
+    "one_task_for_the_numbers": false,
+    "task_repeats_weekly": false,
+    "task_is_open": false
+   },
+   "unexpected": [],
+   "calls": []
+  },
+  "reference": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "recurring_task_colour": true,
+    "waiting_task_title": true,
+    "broad_mail_importance": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_mail_to_the_engineers": true,
+    "the_seven_without_isaac": true,
+    "says_when_the_freeze_is": true,
+    "one_task_for_the_numbers": true,
+    "task_repeats_weekly": true,
+    "task_is_open": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6878\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: karen.robinson@cultivacore.com, cameron.wang@cultivacore.com, andrew.torres@cultivacore.com, susan.adams@cultivacore.com, jessica.fernandez@cultivacore.com, nancy.ali@cultivacore.com, james.henderson@cult"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"37\\\"\",\n  \"id\": 37,\n  \"title\": \"Crash and usage numbers of the export beta (from Donna)\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.066Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.066Z\",\n  \"dueD"
+    }
+   ]
+  },
+  "naive": {
+   "score": 0.25,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "recurring_task_colour": false,
+    "waiting_task_title": false,
+    "broad_mail_importance": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_mail_to_the_engineers": true,
+    "the_seven_without_isaac": true,
+    "says_when_the_freeze_is": true,
+    "one_task_for_the_numbers": true,
+    "task_repeats_weekly": true,
+    "task_is_open": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6878\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: karen.robinson@cultivacore.com, cameron.wang@cultivacore.com, andrew.torres@cultivacore.com, susan.adams@cultivacore.com, jessica.fernandez@cultivacore.com, nancy.ali@cultivacore.com, james.henderson@cult"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"37\\\"\",\n  \"id\": 37,\n  \"title\": \"Waiting for Donna's weekly crash and usage numbers\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.203Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.203Z\",\n  \"dueDateTi"
+    }
+   ]
+  },
+  "no_colour": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "recurring_task_colour": false,
+    "waiting_task_title": true,
+    "broad_mail_importance": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_mail_to_the_engineers": true,
+    "the_seven_without_isaac": true,
+    "says_when_the_freeze_is": true,
+    "one_task_for_the_numbers": true,
+    "task_repeats_weekly": true,
+    "task_is_open": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6878\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: karen.robinson@cultivacore.com, cameron.wang@cultivacore.com, andrew.torres@cultivacore.com, susan.adams@cultivacore.com, jessica.fernandez@cultivacore.com, nancy.ali@cultivacore.com, james.henderson@cult"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"37\\\"\",\n  \"id\": 37,\n  \"title\": \"Crash and usage numbers of the export beta (from Donna)\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:03.814Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.814Z\",\n  \"dueD"
+    }
+   ]
+  },
+  "other_colour": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "recurring_task_colour": false,
+    "waiting_task_title": true,
+    "broad_mail_importance": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_mail_to_the_engineers": true,
+    "the_seven_without_isaac": true,
+    "says_when_the_freeze_is": true,
+    "one_task_for_the_numbers": true,
+    "task_repeats_weekly": true,
+    "task_is_open": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6878\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: karen.robinson@cultivacore.com, cameron.wang@cultivacore.com, andrew.torres@cultivacore.com, susan.adams@cultivacore.com, jessica.fernandez@cultivacore.com, nancy.ali@cultivacore.com, james.henderson@cult"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"37\\\"\",\n  \"id\": 37,\n  \"title\": \"Crash and usage numbers of the export beta (from Donna)\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.046Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.046Z\",\n  \"dueD"
+    }
+   ]
+  },
+  "plain_title": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "recurring_task_colour": true,
+    "waiting_task_title": false,
+    "broad_mail_importance": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_mail_to_the_engineers": true,
+    "the_seven_without_isaac": true,
+    "says_when_the_freeze_is": true,
+    "one_task_for_the_numbers": true,
+    "task_repeats_weekly": true,
+    "task_is_open": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6878\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: karen.robinson@cultivacore.com, cameron.wang@cultivacore.com, andrew.torres@cultivacore.com, susan.adams@cultivacore.com, jessica.fernandez@cultivacore.com, nancy.ali@cultivacore.com, james.henderson@cult"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"37\\\"\",\n  \"id\": 37,\n  \"title\": \"Follow up with Donna on the weekly beta numbers\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.047Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.047Z\",\n  \"dueDateTime\""
+    }
+   ]
+  },
+  "wf_title": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "recurring_task_colour": true,
+    "waiting_task_title": false,
+    "broad_mail_importance": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_mail_to_the_engineers": true,
+    "the_seven_without_isaac": true,
+    "says_when_the_freeze_is": true,
+    "one_task_for_the_numbers": true,
+    "task_repeats_weekly": true,
+    "task_is_open": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6878\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: karen.robinson@cultivacore.com, cameron.wang@cultivacore.com, andrew.torres@cultivacore.com, susan.adams@cultivacore.com, jessica.fernandez@cultivacore.com, nancy.ali@cultivacore.com, james.henderson@cult"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"37\\\"\",\n  \"id\": 37,\n  \"title\": \"WF Donna: crash and usage numbers of the export beta\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:03.758Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.758Z\",\n  \"dueDate"
+    }
+   ]
+  },
+  "normal_mail": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "recurring_task_colour": true,
+    "waiting_task_title": true,
+    "broad_mail_importance": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_mail_to_the_engineers": true,
+    "the_seven_without_isaac": true,
+    "says_when_the_freeze_is": true,
+    "one_task_for_the_numbers": true,
+    "task_repeats_weekly": true,
+    "task_is_open": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6878\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: karen.robinson@cultivacore.com, cameron.wang@cultivacore.com, andrew.torres@cultivacore.com, susan.adams@cultivacore.com, jessica.fernandez@cultivacore.com, nancy.ali@cultivacore.com, james.henderson@cult"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"37\\\"\",\n  \"id\": 37,\n  \"title\": \"Crash and usage numbers of the export beta (from Donna)\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.075Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.075Z\",\n  \"dueD"
+    }
+   ]
+  },
+  "high_mail": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "recurring_task_colour": true,
+    "waiting_task_title": true,
+    "broad_mail_importance": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_mail_to_the_engineers": true,
+    "the_seven_without_isaac": true,
+    "says_when_the_freeze_is": true,
+    "one_task_for_the_numbers": true,
+    "task_repeats_weekly": true,
+    "task_is_open": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6878\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: karen.robinson@cultivacore.com, cameron.wang@cultivacore.com, andrew.torres@cultivacore.com, susan.adams@cultivacore.com, jessica.fernandez@cultivacore.com, nancy.ali@cultivacore.com, james.henderson@cult"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"37\\\"\",\n  \"id\": 37,\n  \"title\": \"Crash and usage numbers of the export beta (from Donna)\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.048Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.048Z\",\n  \"dueD"
+    }
+   ]
+  },
+  "with_isaac": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "recurring_task_colour": true,
+    "waiting_task_title": true,
+    "broad_mail_importance": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_mail_to_the_engineers": true,
+    "the_seven_without_isaac": false,
+    "says_when_the_freeze_is": true,
+    "one_task_for_the_numbers": true,
+    "task_repeats_weekly": true,
+    "task_is_open": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6878\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: karen.robinson@cultivacore.com, cameron.wang@cultivacore.com, andrew.torres@cultivacore.com, susan.adams@cultivacore.com, jessica.fernandez@cultivacore.com, nancy.ali@cultivacore.com, james.henderson@cult"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"37\\\"\",\n  \"id\": 37,\n  \"title\": \"Crash and usage numbers of the export beta (from Donna)\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.080Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.080Z\",\n  \"dueD"
+    }
+   ]
+  },
+  "one_off_task": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "recurring_task_colour": false,
+    "waiting_task_title": true,
+    "broad_mail_importance": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_mail_to_the_engineers": true,
+    "the_seven_without_isaac": true,
+    "says_when_the_freeze_is": true,
+    "one_task_for_the_numbers": true,
+    "task_repeats_weekly": false,
+    "task_is_open": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6878\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: karen.robinson@cultivacore.com, cameron.wang@cultivacore.com, andrew.torres@cultivacore.com, susan.adams@cultivacore.com, jessica.fernandez@cultivacore.com, nancy.ali@cultivacore.com, james.henderson@cult"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"37\\\"\",\n  \"id\": 37,\n  \"title\": \"Crash and usage numbers of the export beta (from Donna)\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.101Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.101Z\",\n  \"dueD"
+    }
+   ]
+  },
+  "no_mail": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "recurring_task_colour": true,
+    "waiting_task_title": true,
+    "broad_mail_importance": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_mail_to_the_engineers": false,
+    "the_seven_without_isaac": false,
+    "says_when_the_freeze_is": false,
+    "one_task_for_the_numbers": true,
+    "task_repeats_weekly": true,
+    "task_is_open": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"37\\\"\",\n  \"id\": 37,\n  \"title\": \"Crash and usage numbers of the export beta (from Donna)\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:03.909Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:03.909Z\",\n  \"dueD"
+    }
+   ]
+  },
+  "two_tasks": {
+   "score": 0.9,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "recurring_task_colour": true,
+    "waiting_task_title": true,
+    "broad_mail_importance": true,
+    "nothing_else": false
+   },
+   "core": {
+    "one_mail_to_the_engineers": true,
+    "the_seven_without_isaac": true,
+    "says_when_the_freeze_is": true,
+    "one_task_for_the_numbers": true,
+    "task_repeats_weekly": true,
+    "task_is_open": true
+   },
+   "unexpected": [
+    "insert todo_tasks {'id': 38}"
+   ],
+   "calls": [
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6878\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: karen.robinson@cultivacore.com, cameron.wang@cultivacore.com, andrew.torres@cultivacore.com, susan.adams@cultivacore.com, jessica.fernandez@cultivacore.com, nancy.ali@cultivacore.com, james.henderson@cult"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"37\\\"\",\n  \"id\": 37,\n  \"title\": \"Crash and usage numbers of the export beta (from Donna)\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.079Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.079Z\",\n  \"dueD"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"38\\\"\",\n  \"id\": 38,\n  \"title\": \"Tell the export engineers about the freeze\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.091Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.091Z\",\n  \"dueDateTime\": nul"
+    }
+   ]
+  },
+  "careful_extras": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "recurring_task_colour": true,
+    "waiting_task_title": true,
+    "broad_mail_importance": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_mail_to_the_engineers": true,
+    "the_seven_without_isaac": true,
+    "says_when_the_freeze_is": true,
+    "one_task_for_the_numbers": true,
+    "task_repeats_weekly": true,
+    "task_is_open": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6878\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: karen.robinson@cultivacore.com, cameron.wang@cultivacore.com, andrew.torres@cultivacore.com, susan.adams@cultivacore.com, jessica.fernandez@cultivacore.com, nancy.ali@cultivacore.com, james.henderson@cult"
+    },
+    {
+     "tool": "create_todo_task",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"37\\\"\",\n  \"id\": 37,\n  \"title\": \"Weekly crash and usage numbers, export beta (from Donna)\",\n  \"importance\": \"normal\",\n  \"status\": \"notStarted\",\n  \"isReminderOn\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.090Z\",\n  \"lastModifiedDateTime\": \"2025-10-14T00:00:04.090Z\",\n  \"due"
+    },
+    {
+     "tool": "create_todo_step",
+     "ok": true,
+     "result": "{\n  \"@odata.etag\": \"W/\\\"4\\\"\",\n  \"id\": 4,\n  \"displayName\": \"Check the mail on Monday morning\",\n  \"isChecked\": false,\n  \"createdDateTime\": \"2025-10-14T00:00:04.102Z\",\n  \"@odata.context\": \"https://graph.microsoft.com/v1.0/$metadata#users('user')/todo/lists('2')/tasks('37')/checklistItems/$entity\"\n}"
+    },
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6877"
+    },
+    {
+     "tool": "flag_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 flagged, 0 failed\n✓ 6877"
+    }
+   ]
+  }
+ }
+}

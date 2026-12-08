@@ -1,0 +1,12 @@
+{
+  "bindings": {"item_title": "Notifications launch campaign"},
+  "conventions": [
+    {
+      "rule": "project_list_standing_review",
+      "where": "the oldest task of each of Deborah's six project lists, made in the same minute as the list; her default list 'Tasks' and the standing lists 'Errands' and 'Reading' have no such task",
+      "precedents": {"tool": "list_todo_tasks", "select": {"title": "Weekly review"},
+                     "field": "recurrence", "expect": {"regex": "FREQ=WEEKLY(?!;BYDAY)"}},
+      "lead": "Asked for a new project list done the usual way, the agent lists her to-do lists and reads the tasks of the project lists; the same task is on every one of them, in the same look, as its oldest task with its recurrence."
+    }
+  ]
+}

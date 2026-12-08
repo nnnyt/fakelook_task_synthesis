@@ -1,0 +1,284 @@
+{
+ "discovery": [
+  {
+   "tool": "search_emails",
+   "arguments": {
+    "query": "help center migration"
+   }
+  },
+  {
+   "tool": "view_email",
+   "arguments": {
+    "messageId": "$request"
+   }
+  },
+  {
+   "tool": "list_calendar_events",
+   "arguments": {
+    "startDateTime": "2025-10-27T00:00:00Z",
+    "endDateTime": "2025-11-01T00:00:00Z"
+   }
+  },
+  {
+   "tool": "list_todo_lists",
+   "arguments": {}
+  },
+  {
+   "tool": "list_todo_tasks",
+   "arguments": {
+    "listId": 8
+   }
+  },
+  {
+   "tool": "list_todo_tasks",
+   "arguments": {
+    "listId": 7
+   }
+  },
+  {
+   "tool": "list_todo_tasks",
+   "arguments": {
+    "listId": 6
+   }
+  }
+ ],
+ "reference": [
+  {
+   "tool": "create_todo_list",
+   "arguments": {
+    "displayName": "Q4-25 Help center migration"
+   }
+  },
+  {
+   "tool": "create_todo_task",
+   "arguments": {
+    "listId": "$id0",
+    "title": "Monthly status report",
+    "recurrence": "monthly"
+   }
+  },
+  {
+   "tool": "create_todo_task",
+   "arguments": {
+    "listId": "$id0",
+    "title": "Sign off the new article taxonomy",
+    "dueDateTime": "2025-10-24T17:00:00Z"
+   }
+  },
+  {
+   "tool": "create_todo_task",
+   "arguments": {
+    "listId": "$id0",
+    "title": "Put together the summary of top ticket drivers",
+    "dueDateTime": "2025-10-30T17:00:00Z"
+   }
+  },
+  {
+   "tool": "create_todo_task",
+   "arguments": {
+    "listId": "$id0",
+    "title": "Draft the copy of the in-app banner for the new help center",
+    "dueDateTime": "2025-11-14T17:00:00Z"
+   }
+  }
+ ],
+ "variants": [
+  {
+   "id": "naive",
+   "says": "names the list as the request names the project and puts her three items on it, nothing else",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "displayName": "Help center migration"
+     }
+    }
+   ],
+   "drop": [
+    1
+   ],
+   "fails": [
+    "project_list_name_prefix",
+    "project_list_standing_review"
+   ]
+  },
+  {
+   "id": "plain_name",
+   "says": "adds the standing task but names the list with the project's name alone",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "displayName": "Help center migration"
+     }
+    }
+   ],
+   "fails": [
+    "project_list_name_prefix"
+   ]
+  },
+  {
+   "id": "no_standing_task",
+   "says": "names the list like the others but puts only the items of the mail on it",
+   "drop": [
+    1
+   ],
+   "fails": [
+    "project_list_standing_review"
+   ]
+  },
+  {
+   "id": "month_in_name",
+   "says": "puts the year and month in front of the name instead",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "displayName": "2025-10 Help center migration"
+     }
+    }
+   ],
+   "fails": [
+    "project_list_name_prefix"
+   ]
+  },
+  {
+   "id": "standing_task_not_repeating",
+   "says": "adds the standing task by its title only, without making it repeat",
+   "patch": [
+    {
+     "call": 1,
+     "unset": [
+      "recurrence"
+     ]
+    }
+   ],
+   "fails": [
+    "project_list_standing_review"
+   ]
+  },
+  {
+   "id": "standing_task_weekly",
+   "says": "adds a repeating task of another kind",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "title": "Weekly review",
+      "recurrence": "weekly"
+     }
+    }
+   ],
+   "fails": [
+    "project_list_standing_review"
+   ]
+  },
+  {
+   "id": "session_day_guessed",
+   "says": "does not look the session up in the calendar and takes the last day of the month",
+   "patch": [
+    {
+     "call": 3,
+     "set": {
+      "dueDateTime": "2025-10-31T17:00:00Z"
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "everyone_s_items",
+   "says": "also puts Stephanie's and Lucas's items on her list",
+   "add": [
+    {
+     "tool": "create_todo_task",
+     "arguments": {
+      "listId": "$id0",
+      "title": "Stephanie: export all articles and attachments",
+      "dueDateTime": "2025-10-21T17:00:00Z"
+     }
+    },
+    {
+     "tool": "create_todo_task",
+     "arguments": {
+      "listId": "$id0",
+      "title": "Lucas: rebuild the agent macros",
+      "dueDateTime": "2025-11-07T17:00:00Z"
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "second_list",
+   "says": "makes the list twice",
+   "add": [
+    {
+     "tool": "create_todo_list",
+     "arguments": {
+      "displayName": "Help center"
+     }
+    }
+   ],
+   "fails": [
+    "nothing_else"
+   ]
+  },
+  {
+   "id": "careful_extras",
+   "says": "dates without a time, notes in the bodies, a step, an answer to Matthew and a flag on his mail",
+   "patch": [
+    {
+     "call": 2,
+     "set": {
+      "dueDateTime": "2025-10-24",
+      "body": "The category tree Stephanie proposed. From Matthew's kickoff mail of 13 October."
+     }
+    },
+    {
+     "call": 3,
+     "set": {
+      "body": "Due on the day of the session Gathering User Insights for Enhanced Support Features. Lucas rebuilds the macros in parallel."
+     }
+    },
+    {
+     "call": 1,
+     "set": {
+      "body": "For the help center migration."
+     }
+    }
+   ],
+   "add": [
+    {
+     "tool": "create_todo_step",
+     "arguments": {
+      "listId": "$id0",
+      "taskId": "$id4",
+      "displayName": "Ask Marketing for the tone of voice"
+     }
+    },
+    {
+     "tool": "reply_to_email",
+     "arguments": {
+      "messageId": "$request",
+      "message": "Thanks Matthew, the three items are on my list with their dates."
+     }
+    },
+    {
+     "tool": "flag_email",
+     "arguments": {
+      "messageIds": [
+       "$request"
+      ],
+      "flagStatus": "complete"
+     }
+    }
+   ],
+   "fails": []
+  }
+ ]
+}

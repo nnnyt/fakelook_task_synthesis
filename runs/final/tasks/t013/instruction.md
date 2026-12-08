@@ -1,0 +1,1 @@
+Please give David my sign-off on the analytics workspace renewal he wrote about yesterday, and answer Takeshi Cooper's mail with the quote we are taking. Takeshi also has a new office number, it is in his mail - get it onto his card. All the usual way, please.

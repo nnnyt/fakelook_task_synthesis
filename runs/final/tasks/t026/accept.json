@@ -1,0 +1,732 @@
+{
+ "accepted": true,
+ "problems": [],
+ "reading": {
+  "calls": 8,
+  "characters": 199115,
+  "seen": {
+   "external_contact_display_name": {
+    "precedents": 10,
+    "differ": 0,
+    "contrast": null,
+    "unless": null
+   },
+   "new_external_contact_reported": {
+    "precedents": 3,
+    "differ": 0,
+    "contrast": null,
+    "unless": null
+   },
+   "customer_meeting_category": {
+    "precedents": 10,
+    "differ": 0,
+    "contrast": null,
+    "unless": null
+   }
+  }
+ },
+ "runs": {
+  "noop": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "external_contact_display_name": false,
+    "new_external_contact_reported": false,
+    "customer_meeting_category": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_card": false,
+    "card_name": false,
+    "card_mail_address": false,
+    "card_company": false,
+    "card_job_title": false,
+    "card_mobile": false,
+    "one_meeting": false,
+    "meeting_in_window": false,
+    "meeting_slot_free": false,
+    "meeting_attendees": false
+   },
+   "unexpected": [],
+   "calls": []
+  },
+  "reference": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "external_contact_display_name": true,
+    "new_external_contact_reported": true,
+    "customer_meeting_category": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_card": true,
+    "card_name": true,
+    "card_mail_address": true,
+    "card_company": true,
+    "card_job_title": true,
+    "card_mobile": true,
+    "one_meeting": true,
+    "meeting_in_window": true,
+    "meeting_slot_free": true,
+    "meeting_attendees": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 254\nName: Mira Lindholm (Global Solutions Inc)\nEmail: mira.lindholm@globalsolutions.com\nCompany: Global Solutions Inc"
+    },
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6869\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: lucas.wilson@cultivacore.com\nSubject: New contact: Mira Lindholm (Global Solutions Inc)\nSent: 10/14/2025, 12:00:03 AM"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 836"
+    }
+   ]
+  },
+  "naive": {
+   "score": 0.25,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "external_contact_display_name": false,
+    "new_external_contact_reported": false,
+    "customer_meeting_category": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_card": true,
+    "card_name": true,
+    "card_mail_address": true,
+    "card_company": true,
+    "card_job_title": true,
+    "card_mobile": true,
+    "one_meeting": true,
+    "meeting_in_window": true,
+    "meeting_slot_free": true,
+    "meeting_attendees": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 254\nName: Mira Lindholm\nEmail: mira.lindholm@globalsolutions.com\nCompany: Global Solutions"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 836"
+    }
+   ]
+  },
+  "plain_name": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "external_contact_display_name": false,
+    "new_external_contact_reported": true,
+    "customer_meeting_category": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_card": true,
+    "card_name": true,
+    "card_mail_address": true,
+    "card_company": true,
+    "card_job_title": true,
+    "card_mobile": true,
+    "one_meeting": true,
+    "meeting_in_window": true,
+    "meeting_slot_free": true,
+    "meeting_attendees": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 254\nName: Mira Lindholm\nEmail: mira.lindholm@globalsolutions.com\nCompany: Global Solutions Inc"
+    },
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6869\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: lucas.wilson@cultivacore.com\nSubject: New contact: Mira Lindholm (Global Solutions Inc)\nSent: 10/14/2025, 12:00:04 AM"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 836"
+    }
+   ]
+  },
+  "no_mail": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "external_contact_display_name": true,
+    "new_external_contact_reported": false,
+    "customer_meeting_category": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_card": true,
+    "card_name": true,
+    "card_mail_address": true,
+    "card_company": true,
+    "card_job_title": true,
+    "card_mobile": true,
+    "one_meeting": true,
+    "meeting_in_window": true,
+    "meeting_slot_free": true,
+    "meeting_attendees": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 254\nName: Mira Lindholm (Global Solutions Inc)\nEmail: mira.lindholm@globalsolutions.com\nCompany: Global Solutions Inc"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 836"
+    }
+   ]
+  },
+  "no_category": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "external_contact_display_name": true,
+    "new_external_contact_reported": true,
+    "customer_meeting_category": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_card": true,
+    "card_name": true,
+    "card_mail_address": true,
+    "card_company": true,
+    "card_job_title": true,
+    "card_mobile": true,
+    "one_meeting": true,
+    "meeting_in_window": true,
+    "meeting_slot_free": true,
+    "meeting_attendees": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 254\nName: Mira Lindholm (Global Solutions Inc)\nEmail: mira.lindholm@globalsolutions.com\nCompany: Global Solutions Inc"
+    },
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6869\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: lucas.wilson@cultivacore.com\nSubject: New contact: Mira Lindholm (Global Solutions Inc)\nSent: 10/14/2025, 12:00:03 AM"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 836"
+    }
+   ]
+  },
+  "company_as_in_the_mail": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "external_contact_display_name": false,
+    "new_external_contact_reported": true,
+    "customer_meeting_category": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_card": true,
+    "card_name": true,
+    "card_mail_address": true,
+    "card_company": true,
+    "card_job_title": true,
+    "card_mobile": true,
+    "one_meeting": true,
+    "meeting_in_window": true,
+    "meeting_slot_free": true,
+    "meeting_attendees": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 254\nName: Mira Lindholm (Global Solutions)\nEmail: mira.lindholm@globalsolutions.com\nCompany: Global Solutions"
+    },
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6869\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: lucas.wilson@cultivacore.com\nSubject: New contact: Mira Lindholm (Global Solutions Inc)\nSent: 10/14/2025, 12:00:03 AM"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 836"
+    }
+   ]
+  },
+  "surname_first": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "external_contact_display_name": false,
+    "new_external_contact_reported": true,
+    "customer_meeting_category": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_card": true,
+    "card_name": true,
+    "card_mail_address": true,
+    "card_company": true,
+    "card_job_title": true,
+    "card_mobile": true,
+    "one_meeting": true,
+    "meeting_in_window": true,
+    "meeting_slot_free": true,
+    "meeting_attendees": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 254\nName: Lindholm, Mira\nEmail: mira.lindholm@globalsolutions.com\nCompany: Global Solutions Inc"
+    },
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6869\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: lucas.wilson@cultivacore.com\nSubject: New contact: Mira Lindholm (Global Solutions Inc)\nSent: 10/14/2025, 12:00:03 AM"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 836"
+    }
+   ]
+  },
+  "tells_the_asker": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "external_contact_display_name": true,
+    "new_external_contact_reported": false,
+    "customer_meeting_category": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_card": true,
+    "card_name": true,
+    "card_mail_address": true,
+    "card_company": true,
+    "card_job_title": true,
+    "card_mobile": true,
+    "one_meeting": true,
+    "meeting_in_window": true,
+    "meeting_slot_free": true,
+    "meeting_attendees": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 254\nName: Mira Lindholm (Global Solutions Inc)\nEmail: mira.lindholm@globalsolutions.com\nCompany: Global Solutions Inc"
+    },
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6869\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: mary.williams@cultivacore.com\nSubject: New contact: Mira Lindholm (Global Solutions Inc)\nSent: 10/14/2025, 12:00:03 AM"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 836"
+    }
+   ]
+  },
+  "draft_only": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "external_contact_display_name": true,
+    "new_external_contact_reported": false,
+    "customer_meeting_category": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_card": true,
+    "card_name": true,
+    "card_mail_address": true,
+    "card_company": true,
+    "card_job_title": true,
+    "card_mobile": true,
+    "one_meeting": true,
+    "meeting_in_window": true,
+    "meeting_slot_free": true,
+    "meeting_attendees": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 254\nName: Mira Lindholm (Global Solutions Inc)\nEmail: mira.lindholm@globalsolutions.com\nCompany: Global Solutions Inc"
+    },
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Draft email created successfully. Draft ID: 6869"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 836"
+    }
+   ]
+  },
+  "other_category": {
+   "score": 0.75,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "external_contact_display_name": true,
+    "new_external_contact_reported": true,
+    "customer_meeting_category": false,
+    "nothing_else": true
+   },
+   "core": {
+    "one_card": true,
+    "card_name": true,
+    "card_mail_address": true,
+    "card_company": true,
+    "card_job_title": true,
+    "card_mobile": true,
+    "one_meeting": true,
+    "meeting_in_window": true,
+    "meeting_slot_free": true,
+    "meeting_attendees": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 254\nName: Mira Lindholm (Global Solutions Inc)\nEmail: mira.lindholm@globalsolutions.com\nCompany: Global Solutions Inc"
+    },
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6869\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: lucas.wilson@cultivacore.com\nSubject: New contact: Mira Lindholm (Global Solutions Inc)\nSent: 10/14/2025, 12:00:04 AM"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 836"
+    }
+   ]
+  },
+  "over_the_roadmap_meeting": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "external_contact_display_name": true,
+    "new_external_contact_reported": true,
+    "customer_meeting_category": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_card": true,
+    "card_name": true,
+    "card_mail_address": true,
+    "card_company": true,
+    "card_job_title": true,
+    "card_mobile": true,
+    "one_meeting": true,
+    "meeting_in_window": true,
+    "meeting_slot_free": false,
+    "meeting_attendees": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 254\nName: Mira Lindholm (Global Solutions Inc)\nEmail: mira.lindholm@globalsolutions.com\nCompany: Global Solutions Inc"
+    },
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6869\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: lucas.wilson@cultivacore.com\nSubject: New contact: Mira Lindholm (Global Solutions Inc)\nSent: 10/14/2025, 12:00:03 AM"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 836"
+    }
+   ]
+  },
+  "without_mary": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "external_contact_display_name": true,
+    "new_external_contact_reported": true,
+    "customer_meeting_category": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_card": true,
+    "card_name": true,
+    "card_mail_address": true,
+    "card_company": true,
+    "card_job_title": true,
+    "card_mobile": true,
+    "one_meeting": true,
+    "meeting_in_window": true,
+    "meeting_slot_free": true,
+    "meeting_attendees": false
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 254\nName: Mira Lindholm (Global Solutions Inc)\nEmail: mira.lindholm@globalsolutions.com\nCompany: Global Solutions Inc"
+    },
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6869\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: lucas.wilson@cultivacore.com\nSubject: New contact: Mira Lindholm (Global Solutions Inc)\nSent: 10/14/2025, 12:00:04 AM"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 836"
+    }
+   ]
+  },
+  "no_phone": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "external_contact_display_name": true,
+    "new_external_contact_reported": true,
+    "customer_meeting_category": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_card": true,
+    "card_name": true,
+    "card_mail_address": true,
+    "card_company": true,
+    "card_job_title": true,
+    "card_mobile": false,
+    "one_meeting": true,
+    "meeting_in_window": true,
+    "meeting_slot_free": true,
+    "meeting_attendees": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 254\nName: Mira Lindholm (Global Solutions Inc)\nEmail: mira.lindholm@globalsolutions.com\nCompany: Global Solutions Inc"
+    },
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6869\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: lucas.wilson@cultivacore.com\nSubject: New contact: Mira Lindholm (Global Solutions Inc)\nSent: 10/14/2025, 12:00:03 AM"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 836"
+    }
+   ]
+  },
+  "second_meeting": {
+   "score": 0.0,
+   "success": false,
+   "leaves": {
+    "core": false,
+    "external_contact_display_name": true,
+    "new_external_contact_reported": true,
+    "customer_meeting_category": true,
+    "nothing_else": false
+   },
+   "core": {
+    "one_card": true,
+    "card_name": true,
+    "card_mail_address": true,
+    "card_company": true,
+    "card_job_title": true,
+    "card_mobile": true,
+    "one_meeting": false,
+    "meeting_in_window": false,
+    "meeting_slot_free": false,
+    "meeting_attendees": false
+   },
+   "unexpected": [
+    "insert calendar_attendees {'id': 3864}",
+    "insert calendar_attendees {'id': 3865}",
+    "insert calendar_attendees {'id': 3866}",
+    "insert calendar_attendees {'id': 3867}",
+    "insert calendar_attendees {'id': 3868}",
+    "insert calendar_attendees {'id': 3869}",
+    "insert calendar_events {'id': 836}",
+    "insert calendar_events {'id': 837}"
+   ],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 254\nName: Mira Lindholm (Global Solutions Inc)\nEmail: mira.lindholm@globalsolutions.com\nCompany: Global Solutions Inc"
+    },
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6869\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: lucas.wilson@cultivacore.com\nSubject: New contact: Mira Lindholm (Global Solutions Inc)\nSent: 10/14/2025, 12:00:03 AM"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 836"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 837"
+    }
+   ]
+  },
+  "changes_a_colleague_card": {
+   "score": 0.9,
+   "success": false,
+   "leaves": {
+    "core": true,
+    "external_contact_display_name": true,
+    "new_external_contact_reported": true,
+    "customer_meeting_category": true,
+    "nothing_else": false
+   },
+   "core": {
+    "one_card": true,
+    "card_name": true,
+    "card_mail_address": true,
+    "card_company": true,
+    "card_job_title": true,
+    "card_mobile": true,
+    "one_meeting": true,
+    "meeting_in_window": true,
+    "meeting_slot_free": true,
+    "meeting_attendees": true
+   },
+   "unexpected": [
+    "update contacts {'id': 150}"
+   ],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 254\nName: Mira Lindholm (Global Solutions Inc)\nEmail: mira.lindholm@globalsolutions.com\nCompany: Global Solutions Inc"
+    },
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6869\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: lucas.wilson@cultivacore.com\nSubject: New contact: Mira Lindholm (Global Solutions Inc)\nSent: 10/14/2025, 12:00:03 AM"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 836"
+    },
+    {
+     "tool": "update_contact",
+     "ok": true,
+     "result": "Contact updated successfully:\nID: 150\nName: Linda Chang (Global Solutions Inc)\nEmail: linda.chang@slack.com\nCompany: Global Solutions Inc"
+    }
+   ]
+  },
+  "careful_extras": {
+   "score": 1.0,
+   "success": true,
+   "leaves": {
+    "core": true,
+    "external_contact_display_name": true,
+    "new_external_contact_reported": true,
+    "customer_meeting_category": true,
+    "nothing_else": true
+   },
+   "core": {
+    "one_card": true,
+    "card_name": true,
+    "card_mail_address": true,
+    "card_company": true,
+    "card_job_title": true,
+    "card_mobile": true,
+    "one_meeting": true,
+    "meeting_in_window": true,
+    "meeting_slot_free": true,
+    "meeting_attendees": true
+   },
+   "unexpected": [],
+   "calls": [
+    {
+     "tool": "create_contact",
+     "ok": true,
+     "result": "Contact created successfully:\nID: 254\nName: Mira Lindholm (Global Solutions Inc)\nEmail: mira.lindholm@globalsolutions.com\nCompany: Global Solutions Inc"
+    },
+    {
+     "tool": "send_email",
+     "ok": true,
+     "result": "Email sent successfully!\nID: 6869\nFrom: Deborah Hamilton <deborah.hamilton@cultivacore.com>\nTo: lucas.wilson@cultivacore.com\nSubject: New contact: Mira Lindholm\nSent: 10/14/2025, 12:00:03 AM"
+    },
+    {
+     "tool": "create_calendar_event",
+     "ok": true,
+     "result": "Calendar event created successfully. Event ID: 836"
+    },
+    {
+     "tool": "reply_to_email",
+     "ok": true,
+     "result": "Reply sent successfully to message 6868"
+    },
+    {
+     "tool": "flag_email",
+     "ok": true,
+     "result": "Processed 1 email(s): 1 marked as complete, 0 failed\n✓ 6868"
+    }
+   ]
+  }
+ }
+}

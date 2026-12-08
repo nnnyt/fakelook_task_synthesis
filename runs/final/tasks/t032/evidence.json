@@ -1,0 +1,184 @@
+{
+ "bindings": {
+  "user_name": "Deborah Hamilton"
+ },
+ "conventions": [
+  {
+   "rule": "project_channel_name",
+   "where": "the channels opened for one piece of work, in the result of list_team_channels: benefits-enrollment-project, office-move-project and rebrand-project in All Company, atlas-project and onboarding-redesign-project in Product; next to them the standing channels with plain names",
+   "note": "list_team_channels returns id, displayName and description and no field that says what kind a channel is, so each mark picks one channel by the words of its piece of work.",
+   "precedents": [
+    {
+     "tool": "list_team_channels",
+     "select": {
+      "displayName": "benefits-enrollment"
+     },
+     "field": "displayName",
+     "expect": {
+      "regex": "^[a-z0-9]+(-[a-z0-9]+)*-project$"
+     }
+    },
+    {
+     "tool": "list_team_channels",
+     "select": {
+      "displayName": "office-move"
+     },
+     "field": "displayName",
+     "expect": {
+      "regex": "^[a-z0-9]+(-[a-z0-9]+)*-project$"
+     }
+    },
+    {
+     "tool": "list_team_channels",
+     "select": {
+      "displayName": "rebrand"
+     },
+     "field": "displayName",
+     "expect": {
+      "regex": "^[a-z0-9]+(-[a-z0-9]+)*-project$"
+     }
+    },
+    {
+     "tool": "list_team_channels",
+     "select": {
+      "displayName": "atlas"
+     },
+     "field": "displayName",
+     "expect": {
+      "regex": "^[a-z0-9]+(-[a-z0-9]+)*-project$"
+     }
+    },
+    {
+     "tool": "list_team_channels",
+     "select": {
+      "displayName": "onboarding-redesign"
+     },
+     "field": "displayName",
+     "expect": {
+      "regex": "^[a-z0-9]+(-[a-z0-9]+)*-project$"
+     }
+    }
+   ]
+  },
+  {
+   "rule": "channel_description_line",
+   "where": "every channel besides General and System Announcements, in the result of list_team_channels of All Company (Announcements, wins, random and the three opened later) and of Product (planning, projects, ship-it and the two opened later)",
+   "note": "the marks pick the channels by their names, as list_team_channels gives no other field to tell them from the standard channels.",
+   "precedents": [
+    {
+     "tool": "list_team_channels",
+     "select": {
+      "displayName": "Announcements"
+     },
+     "exclude": {
+      "displayName": "System"
+     },
+     "field": "description",
+     "expect": {
+      "regex": "^Purpose: \\S.* \\| Owner: [A-Z][a-z]+ [A-Z][a-z]+$"
+     }
+    },
+    {
+     "tool": "list_team_channels",
+     "select": {
+      "displayName": "planning"
+     },
+     "field": "description",
+     "expect": {
+      "regex": "^Purpose: \\S.* \\| Owner: [A-Z][a-z]+ [A-Z][a-z]+$"
+     }
+    },
+    {
+     "tool": "list_team_channels",
+     "select": {
+      "displayName": "projects"
+     },
+     "field": "description",
+     "expect": {
+      "regex": "^Purpose: \\S.* \\| Owner: [A-Z][a-z]+ [A-Z][a-z]+$"
+     }
+    },
+    {
+     "tool": "list_team_channels",
+     "select": {
+      "displayName": "ship-it"
+     },
+     "field": "description",
+     "expect": {
+      "regex": "^Purpose: \\S.* \\| Owner: [A-Z][a-z]+ [A-Z][a-z]+$"
+     }
+    },
+    {
+     "tool": "list_team_channels",
+     "select": {
+      "displayName": "wins"
+     },
+     "field": "description",
+     "expect": {
+      "regex": "^Purpose: \\S.* \\| Owner: [A-Z][a-z]+ [A-Z][a-z]+$"
+     }
+    },
+    {
+     "tool": "list_team_channels",
+     "select": {
+      "displayName": "random"
+     },
+     "field": "description",
+     "expect": {
+      "regex": "^Purpose: \\S.* \\| Owner: [A-Z][a-z]+ [A-Z][a-z]+$"
+     }
+    },
+    {
+     "tool": "list_team_channels",
+     "select": {
+      "displayName": "benefits-enrollment"
+     },
+     "field": "description",
+     "expect": {
+      "regex": "^Purpose: \\S.* \\| Owner: [A-Z][a-z]+ [A-Z][a-z]+$"
+     }
+    },
+    {
+     "tool": "list_team_channels",
+     "select": {
+      "displayName": "office-move"
+     },
+     "field": "description",
+     "expect": {
+      "regex": "^Purpose: \\S.* \\| Owner: [A-Z][a-z]+ [A-Z][a-z]+$"
+     }
+    },
+    {
+     "tool": "list_team_channels",
+     "select": {
+      "displayName": "rebrand"
+     },
+     "field": "description",
+     "expect": {
+      "regex": "^Purpose: \\S.* \\| Owner: [A-Z][a-z]+ [A-Z][a-z]+$"
+     }
+    },
+    {
+     "tool": "list_team_channels",
+     "select": {
+      "displayName": "atlas"
+     },
+     "field": "description",
+     "expect": {
+      "regex": "^Purpose: \\S.* \\| Owner: [A-Z][a-z]+ [A-Z][a-z]+$"
+     }
+    },
+    {
+     "tool": "list_team_channels",
+     "select": {
+      "displayName": "onboarding-redesign"
+     },
+     "field": "description",
+     "expect": {
+      "regex": "^Purpose: \\S.* \\| Owner: [A-Z][a-z]+ [A-Z][a-z]+$"
+     }
+    }
+   ]
+  }
+ ]
+}

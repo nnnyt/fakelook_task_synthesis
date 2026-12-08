@@ -1,0 +1,71 @@
+{
+ "bindings": {
+  "channel_id": 33,
+  "item_title": "the title the agent gave its meeting, or the one Emily's mail gives: 'Open Training: Story Mapping Hands-On'"
+ },
+ "conventions": [
+  {
+   "rule": "large_meeting_room",
+   "where": "every single office meeting of the company's calendars with eight or more people in it (about 70 of the base data, of all teams, 2024 to 2026, with 8 to 12 people) and the four open sessions with eight or more on the invitation: all are in the Auditorium. Office meetings with up to seven people have no place or one of the small rooms the base data gives them.",
+   "note": "A mark cannot count, so the eight people are found this way: the path 'attendees.n' gives one null for each attendee row (no attendee has a field 'n'), and eight nulls in a row mean eight or more rows. Online calls, all-day entries and the two standing series of the whole company ('... - CultivaCore') are not of the kind and are left out.",
+   "precedents": {
+    "tool": "list_calendar_events",
+    "select": {
+     "attendees.n": "null, null, null, null, null, null, null, null"
+    },
+    "exclude": {
+     "isOnlineMeeting": "true",
+     "isAllDay": "true",
+     "subject": "- CultivaCore"
+    },
+    "field": "location.displayName",
+    "expect": {
+     "contains": "Auditorium"
+    }
+   },
+   "unless": {
+    "tool": "list_calendar_events",
+    "select": {
+     "start.timeZone": "UTC"
+    },
+    "exclude": {
+     "attendees.n": "null, null, null, null, null, null, null, null",
+     "isOnlineMeeting": "true",
+     "isAllDay": "true",
+     "subject": "- CultivaCore"
+    },
+    "field": "location",
+    "expect": {
+     "equals": null
+    }
+   }
+  },
+  {
+   "rule": "session_channel_announcement",
+   "where": "nine sessions open to the whole company between 12 August and 16 October, set up by people of eight teams (one by Deborah), the all-hands of February, and the message that each organizer left in All Company > Announcements minutes after setting the session up, with the title of the session as its subject",
+   "lead": "The text of every past open session ends with the line 'Open to everyone - see the announcement in All Company > Announcements.', which list_calendar_events returns in body.content (one such session in the default listing of the coming week, two in last week's); get_channel_messages on that channel then shows the messages, each a first-level message with the session's title as subject (all nine among the 20 newest).",
+   "precedents": [
+    {
+     "tool": "list_calendar_events",
+     "select": {
+      "body.content": "Open to everyone"
+     },
+     "field": "body.content",
+     "expect": {
+      "regex": "see the announcement in All Company > Announcements\\.(</p>)?\\s*(</body>\\s*</html>)?\\s*$"
+     }
+    },
+    {
+     "tool": "get_channel_messages",
+     "select": {
+      "subject": ":"
+     },
+     "field": "replyToId",
+     "expect": {
+      "equals": null
+     }
+    }
+   ]
+  }
+ ]
+}

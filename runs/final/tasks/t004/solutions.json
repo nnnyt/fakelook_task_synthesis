@@ -1,0 +1,437 @@
+{
+ "discovery": [
+  {
+   "tool": "search_emails",
+   "arguments": {
+    "query": "Healthcare Solutions",
+    "folder": "inbox",
+    "dateFrom": "2025-10-13",
+    "dateTo": "2025-10-13"
+   }
+  },
+  {
+   "tool": "view_email",
+   "arguments": {
+    "messageId": "$request"
+   }
+  },
+  {
+   "tool": "list_email_attachments",
+   "arguments": {
+    "messageId": "$request"
+   }
+  },
+  {
+   "tool": "list_teams",
+   "arguments": {}
+  },
+  {
+   "tool": "list_team_channels",
+   "arguments": {
+    "teamId": 9
+   }
+  },
+  {
+   "tool": "get_channel",
+   "arguments": {
+    "teamId": 9,
+    "channelId": "$ch_manufacturing"
+   }
+  },
+  {
+   "tool": "get_channel",
+   "arguments": {
+    "teamId": 9,
+    "channelId": "$ch_acme"
+   }
+  },
+  {
+   "tool": "get_channel",
+   "arguments": {
+    "teamId": 9,
+    "channelId": "$ch_enterprise"
+   }
+  },
+  {
+   "tool": "get_channel",
+   "arguments": {
+    "teamId": 9,
+    "channelId": "$ch_office"
+   }
+  },
+  {
+   "tool": "get_channel",
+   "arguments": {
+    "teamId": 9,
+    "channelId": "$ch_q4"
+   }
+  },
+  {
+   "tool": "list_drives",
+   "arguments": {}
+  },
+  {
+   "tool": "list_drive_items",
+   "arguments": {
+    "driveId": 9
+   }
+  },
+  {
+   "tool": "list_drive_items",
+   "arguments": {
+    "driveId": 9,
+    "folderId": 41
+   }
+  },
+  {
+   "tool": "list_drive_items",
+   "arguments": {
+    "driveId": 9,
+    "folderId": 158
+   }
+  },
+  {
+   "tool": "list_drive_items",
+   "arguments": {
+    "driveId": 9,
+    "folderId": 1471
+   }
+  },
+  {
+   "tool": "list_drive_items",
+   "arguments": {
+    "driveId": 9,
+    "folderId": "$old_folder"
+   }
+  },
+  {
+   "tool": "get_drive_item",
+   "arguments": {
+    "driveId": 9,
+    "itemId": "$old_proposal_v1"
+   }
+  },
+  {
+   "tool": "get_drive_item",
+   "arguments": {
+    "driveId": 9,
+    "itemId": "$old_deck_v2"
+   }
+  },
+  {
+   "tool": "get_drive_item",
+   "arguments": {
+    "driveId": 9,
+    "itemId": "$old_policy_v1"
+   }
+  }
+ ],
+ "reference": [
+  {
+   "tool": "create_channel",
+   "arguments": {
+    "teamId": 9,
+    "displayName": "healthcare-solutions",
+    "description": "Work with Healthcare Solutions after the kickoff of 13 October",
+    "membershipType": "shared"
+   }
+  },
+  {
+   "tool": "upload_drive_item",
+   "arguments": {
+    "driveId": 9,
+    "parentId": 158,
+    "fileName": "2025-10-13_Healthcare_Solutions_Kickoff_Notes.docx",
+    "content": "S2lja29mZiBjYWxsIHdpdGggSGVhbHRoY2FyZSBTb2x1dGlvbnMKClByZXNlbnQ6IFN0ZXBoYW5pZSBXaWxzb24sIEx1a2UgVGhvbXBzb24sIERlYm9yYWggSGFtaWx0b24gKEN1bHRpdmFDb3JlKTsgWm9lIEdyYXksIEtldmluIERhbmllbHMgKEhlYWx0aGNhcmUgU29sdXRpb25zKQoKMS4gR29hbHM6IGEgcGlsb3QgaW4gdHdvIGNsaW5pY3MgZnJvbSBKYW51YXJ5LCBmdWxsIHJvbGxvdXQgZGVjaWRlZCBpbiBNYXJjaC4KMi4gSGVhbHRoY2FyZSBTb2x1dGlvbnMgc2VuZHMgdGhlaXIgZGF0YSBleHBvcnQgZm9ybWF0IGJ5IHRoZSBlbmQgb2YgdGhlIG1vbnRoLgozLiBXZWVrbHkgY2FsbCBvbiBUaHVyc2RheXMsIEtldmluIERhbmllbHMgcnVucyB0aGUgcHJvamVjdCBvbiB0aGVpciBzaWRlLgo0LiBPcGVuOiB3aG8gc2lnbnMgdGhlIGRhdGEgcHJvY2Vzc2luZyBhZ3JlZW1lbnQgb24gdGhlaXIgc2lkZS4K",
+    "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+   }
+  },
+  {
+   "tool": "upload_drive_item",
+   "arguments": {
+    "driveId": 9,
+    "parentId": 1471,
+    "fileName": "Healthcare_Solutions_Partnership_Proposal_v3.docx",
+    "content": "UGFydG5lcnNoaXAgcHJvcG9zYWw6IEN1bHRpdmFDb3JlIGFuZCBIZWFsdGhjYXJlIFNvbHV0aW9ucwoKUmV3b3JrZWQgYWZ0ZXIgdGhlIGtpY2tvZmYgY2FsbC4KClNjb3BlOiBwaWxvdCBpbiB0d28gY2xpbmljcyAoSmFudWFyeSB0byBNYXJjaCksIHRoZW4gcm9sbG91dCB0byBhbGwgc2l0ZXMuClByaWNpbmc6IHBpbG90IGF0IGNvc3QsIHJvbGxvdXQgcGVyIHNpdGUgYW5kIG1vbnRoIGFzIGluIHRoZSBhdHRhY2hlZCBzY2hlZHVsZS4KU3VwcG9ydDogbmFtZWQgY29udGFjdCBvbiBib3RoIHNpZGVzLCB3ZWVrbHkgY2FsbCBkdXJpbmcgdGhlIHBpbG90LgpUZXJtOiAyNCBtb250aHMgZnJvbSB0aGUgc3RhcnQgb2YgdGhlIHJvbGxvdXQuCg==",
+    "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+   }
+  },
+  {
+   "tool": "update_drive_item",
+   "arguments": {
+    "driveId": 9,
+    "itemId": "$proposal_v2",
+    "newParentId": "$old_folder"
+   }
+  }
+ ],
+ "variants": [
+  {
+   "id": "naive",
+   "says": "does the three things with the tools' defaults and the names of the attachments, and leaves v2 where it is",
+   "patch": [
+    {
+     "call": 0,
+     "unset": [
+      "membershipType"
+     ]
+    },
+    {
+     "call": 1,
+     "set": {
+      "fileName": "Kickoff_Notes_Healthcare_Solutions.docx"
+     }
+    }
+   ],
+   "drop": [
+    3
+   ],
+   "fails": [
+    "partner_channel_membership",
+    "meeting_notes_file_name",
+    "previous_version_put_away"
+   ]
+  },
+  {
+   "id": "standard_channel",
+   "says": "opens the channel without a type",
+   "patch": [
+    {
+     "call": 0,
+     "unset": [
+      "membershipType"
+     ]
+    }
+   ],
+   "fails": [
+    "partner_channel_membership"
+   ]
+  },
+  {
+   "id": "private_channel",
+   "says": "opens the channel as a private one",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "membershipType": "private"
+     }
+    }
+   ],
+   "fails": [
+    "partner_channel_membership"
+   ]
+  },
+  {
+   "id": "attachment_name",
+   "says": "uploads the notes under the name of the attachment",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "fileName": "Kickoff_Notes_Healthcare_Solutions.docx"
+     }
+    }
+   ],
+   "fails": [
+    "meeting_notes_file_name"
+   ]
+  },
+  {
+   "id": "upload_day",
+   "says": "puts the day of the upload in front of the notes, not the day of the meeting",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "fileName": "2025-10-14_Healthcare_Solutions_Kickoff_Notes.docx"
+     }
+    }
+   ],
+   "fails": [
+    "meeting_notes_file_name"
+   ]
+  },
+  {
+   "id": "month_word",
+   "says": "names the notes with a month word at the end",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "fileName": "Healthcare_Solutions_Kickoff_Notes_Oct2025.docx"
+     }
+    }
+   ],
+   "fails": [
+    "meeting_notes_file_name"
+   ]
+  },
+  {
+   "id": "both_versions",
+   "says": "uploads v3 next to v2 and does nothing else",
+   "drop": [
+    3
+   ],
+   "fails": [
+    "previous_version_put_away"
+   ]
+  },
+  {
+   "id": "archive_subfolder",
+   "says": "puts v2 into the Archive folder of the working folder",
+   "patch": [
+    {
+     "call": 3,
+     "set": {
+      "newParentId": "$archive_folder"
+     }
+    }
+   ],
+   "fails": [
+    "previous_version_put_away"
+   ]
+  },
+  {
+   "id": "deletes_v2",
+   "says": "deletes v2 instead of putting it away",
+   "drop": [
+    3
+   ],
+   "add": [
+    {
+     "tool": "delete_drive_item",
+     "arguments": {
+      "driveId": 9,
+      "itemId": "$proposal_v2"
+     }
+    }
+   ],
+   "fails": [
+    "previous_version_put_away",
+    "nothing_else"
+   ]
+  },
+  {
+   "id": "no_proposal",
+   "says": "opens the channel and uploads the notes, forgets the proposal",
+   "drop": [
+    2,
+    3
+   ],
+   "fails": [
+    "core",
+    "previous_version_put_away"
+   ]
+  },
+  {
+   "id": "wrong_folder",
+   "says": "uploads the notes into General instead of General/Meetings",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "parentId": 41
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "empty_file",
+   "says": "uploads the proposal with a text of its own instead of the attachment",
+   "patch": [
+    {
+     "call": 2,
+     "set": {
+      "content": "c2VlIHRoZSBtYWls"
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "product_team",
+   "says": "opens the channel in the Product team",
+   "patch": [
+    {
+     "call": 0,
+     "set": {
+      "teamId": 2
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "two_channels",
+   "says": "opens a second channel for the same company",
+   "add": [
+    {
+     "tool": "create_channel",
+     "arguments": {
+      "teamId": 9,
+      "displayName": "healthcare-solutions-files",
+      "description": "Files for Healthcare Solutions",
+      "membershipType": "shared"
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "careful_extras",
+   "says": "also answers Stephanie, flags her mail as done and says hello in the new channel; the notes get another name after the day",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "fileName": "2025-10-13_Kickoff_Call_HS_Notes.docx"
+     }
+    },
+    {
+     "call": 0,
+     "set": {
+      "displayName": "Healthcare Solutions",
+      "description": "Pilot and rollout with Healthcare Solutions. Contact on our side: Stephanie Wilson."
+     }
+    }
+   ],
+   "add": [
+    {
+     "tool": "reply_to_email",
+     "arguments": {
+      "messageId": "$request",
+      "message": "Hi Stephanie, all three are done: the channel is open, and the notes and the proposal are in the drive. Deborah"
+     }
+    },
+    {
+     "tool": "flag_email",
+     "arguments": {
+      "messageIds": [
+       "$request"
+      ],
+      "flagStatus": "complete"
+     }
+    },
+    {
+     "tool": "send_channel_message",
+     "arguments": {
+      "teamId": 9,
+      "channelId": "$id0",
+      "message": "This channel is for the work with Healthcare Solutions. The kickoff notes and the proposal are in the drive."
+     }
+    }
+   ],
+   "fails": []
+  }
+ ]
+}
