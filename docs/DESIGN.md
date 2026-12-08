@@ -204,7 +204,7 @@ python3 -m synth.sample tasks --n 10 --k 1-3 [--areas ..] [--kinds ..] [--only .
 
 ## 10. 导出成 Harbor 任务（阶段 8，程序）
 
-这是一个纯转换步骤，不影响前面的阶段：`python3 -m synth.harbor --kept` 把通过验收且评审保留的任务写成 [Harbor](https://harborframework.com) 的任务目录。目录的内容、隔离方式，以及在 Docker 下验证过什么，见 [HARBOR.md](HARBOR.md)。
+这是一个纯转换步骤，不影响前面的阶段：`python3 -m synth.harbor --kept` 把通过验收且评审保留的任务写成 [Harbor](https://harborframework.com) 的任务目录。目录的内容、隔离方式和运行方法见 [HARBOR.md](HARBOR.md)。
 
 ## 11. 已知的局限
 

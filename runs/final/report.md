@@ -12,7 +12,7 @@
 | 评审拒收 | 5 |
 | **评审保留** | **44（88%）** |
 
-保留的 44 道已导出为 Harbor 任务（`harbor/final-t0xx/`，见 [docs/HARBOR.md](../../docs/HARBOR.md)；在 Docker 下用 Harbor 跑参考解，44 道的 reward 都是 1.0）。
+保留的 44 道已导出为 Harbor 任务（`harbor/final-t0xx/`，见 [docs/HARBOR.md](../../docs/HARBOR.md)；用 Harbor 跑参考解，44 道的 reward 都是 1.0）。
 
 **保留任务的构成**
 
