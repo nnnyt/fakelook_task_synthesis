@@ -1,0 +1,57 @@
+[
+ {
+  "tool": "create_calendar_event",
+  "arguments": {
+   "subject": "Doctor's appointment",
+   "startDateTime": "2025-10-23T14:00:00Z",
+   "endDateTime": "2025-10-23T16:00:00Z",
+   "calendarId": "5",
+   "showAs": "oof"
+  }
+ },
+ {
+  "tool": "create_calendar_event",
+  "arguments": {
+   "subject": "Reporting Module Design Review",
+   "startDateTime": "2025-10-23T14:00:00Z",
+   "endDateTime": "2025-10-23T15:00:00Z",
+   "attendees": [
+    "gabriel.lopez@cultivacore.com",
+    "emily.bailey@cultivacore.com",
+    "lisa.lewis@cultivacore.com"
+   ],
+   "body": "Decisions on the export formats, the scheduling screen, and who may see which report. Gabriel, Emily and Lisa bring the drafts."
+  }
+ },
+ {
+  "tool": "send_email",
+  "arguments": {
+   "to": [
+    "gabriel.lopez@cultivacore.com",
+    "emily.bailey@cultivacore.com",
+    "lisa.lewis@cultivacore.com"
+   ],
+   "cc": [
+    "olivia.anderson@cultivacore.com"
+   ],
+   "subject": "Agenda: Reporting Module Design Review",
+   "body": "Hi Gabriel, Emily, Lisa,\n\nfor the Reporting Module Design Review on Thursday 23 October:\n1. export formats\n2. the scheduling screen\n3. who may see which report\n\nPlease bring the drafts; we want a decision on each point.\n\nDeborah"
+  }
+ },
+ {
+  "tool": "create_calendar_event",
+  "arguments": {
+   "subject": "Demo: Scheduled Exports for Healthcare Solutions",
+   "startDateTime": "2025-10-23T09:00:00Z",
+   "endDateTime": "2025-10-23T09:45:00Z",
+   "attendees": [
+    "noah.tucker@amazon.com",
+    "mary.williams@cultivacore.com"
+   ],
+   "body": "The new scheduled exports, shown for Noah's team before their budget round.",
+   "categories": [
+    "Customer"
+   ]
+  }
+ }
+]

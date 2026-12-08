@@ -1,0 +1,27 @@
+[
+ {
+  "tool": "send_email",
+  "arguments": {
+   "to": [
+    "jessica.hernandez@dropbox.com"
+   ],
+   "subject": "Your visit on 21 October: what your team needs to know",
+   "body": "Hi Jessica,\n\nwe look forward to having your team at our head office on Tuesday, 21 October. Everything your people need for the day is in the attached sheet from our Operations team: reception, badges, parking, room and lunch.\n\nBest regards,\nDeborah",
+   "saveAsDraft": true
+  }
+ },
+ {
+  "tool": "add_email_attachment",
+  "arguments": {
+   "messageId": "$id0",
+   "name": "Visitor_Information_Retail_Solutions.txt",
+   "textContent": "Visit of Retail Solutions Inc to the CultivaCore head office, Tuesday 21 October 2025\n- Reception on the ground floor from 9:15; a badge is ready for each visitor; bring a photo ID.\n- Visitor parking on level P2, spaces 40 to 46; gate code 4471, valid on that day only.\n- Workshop in the room Harbour, third floor; guest Wi-Fi CC-Guest, password at reception.\n- Lunch at 12:30 in the third floor kitchen; visitors leave the building by 17:30.\n"
+  }
+ },
+ {
+  "tool": "send_draft",
+  "arguments": {
+   "messageId": "$id0"
+  }
+ }
+]

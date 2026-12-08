@@ -1,0 +1,27 @@
+[
+ {
+  "tool": "search_emails",
+  "arguments": {
+   "query": "Thank you for the workshop",
+   "from": "william.davis@accounting.com"
+  }
+ },
+ {
+  "tool": "forward_email",
+  "arguments": {
+   "messageId": "$id0",
+   "message": "Luke, could you put the quote together?",
+   "toRecipients": [
+    "luke.thompson@cultivacore.com",
+    "ethan.coleman@cultivacore.com"
+   ]
+  }
+ },
+ {
+  "tool": "create_todo_task",
+  "arguments": {
+   "listId": "2",
+   "title": "WF Luke: quote for 40 more pilot seats for Financial Services Group"
+  }
+ }
+]

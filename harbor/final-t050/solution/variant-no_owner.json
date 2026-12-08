@@ -1,0 +1,10 @@
+[
+ {
+  "tool": "send_channel_message",
+  "arguments": {
+   "teamId": 9,
+   "channelId": 32,
+   "message": "Product: Heads-up on PMGT-235: tasks in the PMGT dashboard can show up twice. It happens when someone with admin rights and someone without them change the same task at the same time. If you see duplicated tasks, open a support ticket."
+  }
+ }
+]

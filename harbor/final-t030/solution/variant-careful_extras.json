@@ -1,0 +1,51 @@
+[
+ {
+  "tool": "create_calendar_event",
+  "arguments": {
+   "subject": "Open Training: Story Mapping Hands-On",
+   "startDateTime": "2025-10-30T13:30:00Z",
+   "endDateTime": "2025-10-30T15:00:00Z",
+   "attendees": [
+    "jacob.levy@cultivacore.com",
+    "s.wilson@cultivacore.com",
+    "dorothy.bell@cultivacore.com",
+    "andrew.torres@cultivacore.com",
+    "lily.lopez@cultivacore.com",
+    "penelope.alexander@cultivacore.com",
+    "isaac.white@cultivacore.com",
+    "jack.washington@cultivacore.com",
+    "mason.hamilton@cultivacore.com",
+    "caleb.murphy@cultivacore.com",
+    "emily.bailey@cultivacore.com"
+   ],
+   "location": "Auditorium (office)",
+   "isInPersonMeeting": true,
+   "body": "Story mapping, hands-on. A real feature request from support, mapped from the first customer step to the last. Hosted by Emily Bailey and Deborah Hamilton. Everybody is welcome."
+  }
+ },
+ {
+  "tool": "send_channel_message",
+  "arguments": {
+   "teamId": "9",
+   "channelId": "33",
+   "subject": "Open Training: Story Mapping Hands-On (30 October)",
+   "message": "Thursday 30 October, 13:30-15:00 UTC, at the office. Not a talk: we map a real feature request in groups. Come along, and tell Emily or me if you want an invitation."
+  }
+ },
+ {
+  "tool": "reply_to_email",
+  "arguments": {
+   "messageId": "6861",
+   "message": "Hi Emily, it is in the calendar: Thursday 30 October, 13:30-15:00 UTC. Everybody on your list has the invitation. Deborah"
+  }
+ },
+ {
+  "tool": "flag_email",
+  "arguments": {
+   "messageIds": [
+    "6861"
+   ],
+   "flagStatus": "complete"
+  }
+ }
+]

@@ -1,148 +1,160 @@
-"""The world of t008: cancelled meetings, Deborah's own meetings with and without outside guests,
-and the customer meetings of Sales and of other teams; then Stephanie Wilson's mail about Central Apex."""
+"""The world of t008: customer meetings of the Sales team, meetings Deborah set up herself with and without
+guests from outside, meetings of several teams that were cancelled; then Mary Williams's mail about the
+Healthcare Solutions prep meeting and the call with their team."""
+import json
 
-ME = "deborah.hamilton@cultivacore.com"
-ROOM = '{"displayName": "Room Juniper"}'
-TEAMS = '{"displayName": "Microsoft Teams Meeting"}'
+D = "@cultivacore.com"
+ME = "deborah.hamilton" + D
+CALL = "Microsoft Teams Meeting"
+
+
+def _a(names):
+    return [n if "@" in n else n + D for n in names]
+
+
+SALES_PEOPLE = ("matthew.taylor", "stephanie.wilson", "mason.hamilton", "mary.williams", "luke.thompson", "ethan.coleman",
+                "elizabeth.foster", "cameron.bryant")
+
+# Customer meetings that Sales people set up, added: (title, start, end, organizer, people, online, text)
+SALES = [
+    ("Demo: Titan Agtech Reporting Add-on", "2025-10-15 12:00", "2025-10-15 12:45", "stephanie.wilson",
+     ["david.davis@apple.com", "mason.hamilton"], 1,
+     "Short demo of the reporting add-on for David, who asked about it in the contract review."),
+    ("Contract Review: Olympus Traveltech Annual Contract", "2025-09-25 14:00", "2025-09-25 15:00", "mason.hamilton",
+     ["michael.williams@yahoo.com", "cameron.bryant"], 0,
+     "Last open points of the annual contract: payment terms and the notice period."),
+]
+
+# Meetings that Deborah set up herself: (title, start, end, people, online, text, minutes, categories)
+OWN = [
+    # customer meetings she set up with Sales people
+    ("Customer Workshop: Reporting Needs at Central Apex", "2025-09-23 09:30", "2025-09-23 10:45",
+     ["james.brown770@hubspot.com", "stephanie.wilson", "gabriel.lopez", "ella.chen"], 0,
+     "Their reports today and what is missing, with Stephanie, who owns the account.", 60, ["Client"]),
+    ("Customer Feedback Session: Momentum Cosmos", "2025-10-09 11:00", "2025-10-09 11:45",
+     ["william.davis@accounting.com", "luke.thompson"], 1,
+     "Luke asked for this one: William's feedback after the first month on the Data Integration Suite.", 60, ["Client"]),
+    ("Customer Roadmap Preview: Olympus Traveltech", "2025-10-20 10:00", "2025-10-20 10:45",
+     ["william.lopez@slack.com", "mason.hamilton", "lucas.wilson"], 1,
+     "Roadmap items that matter for their annual contract. Mason leads, I show the admin portal.", 60, ["Client"]),
+    # vendors, an analyst, a candidate
+    ("Analyst Briefing: Admin Portal", "2025-09-30 15:00", "2025-09-30 16:00",
+     ["hannah.price@analystview.com", "joseph.moore"], 1,
+     "Preview of the admin portal for the analyst's autumn report.", 60, None),
+    ("Interview: Product Analyst Candidate Priya Shah", "2025-10-10 10:00", "2025-10-10 10:45",
+     ["priya.shah@protonmail.com", "olivia.anderson"], 0,
+     "First interview, with the case study on churn data.", 60, None),
+    ("Vendor Call: Survey Tool Renewal", "2025-10-17 11:00", "2025-10-17 11:30",
+     ["nicole.adams@surveyspark.io"], 1,
+     "Renewal terms for the survey tool; we want the panel add-on in the same price.", 60, None),
+    # with colleagues only
+    ("Q4 Priorities Prep", "2025-10-02 15:00", "2025-10-02 16:00", ["lucas.wilson", "oliver.baker", "michelle.garcia"], 0,
+     "Prepare the Q4 priorities for the leadership review.", 15, None),
+    ("Launch Checklist Review", "2025-10-13 16:00", "2025-10-13 16:30", ["emily.bailey", "caleb.cooper"], 1,
+     "Open points of the admin portal launch checklist.", 15, None),
+    ("Admin Portal Pricing Sync", "2025-10-20 11:30", "2025-10-20 12:00", ["stephanie.wilson", "joseph.moore"], 1,
+     "Which of the three price points we take into the customer conversations.", 15, None),
+]
+
+# Customer meetings that other teams set up (Customer Service, Marketing): (title, start, end, organizer, people, online, text)
+OTHERS = [
+    ("Customer Onboarding Review: Acme Corp", "2025-10-01 14:00", "2025-10-01 14:30", "matthew.kelly",
+     ["walter.garcia@linkedin.com", "jacob.levy", "deborah.hamilton"], 1,
+     "How the first month went for Acme's admins, and what support still owes them."),
+    ("Customer Case Study Interview: Data Analytics Firm", "2025-10-07 10:30", "2025-10-07 11:15", "joseph.moore",
+     ["marie.garza@linkedin.com", "aria.cooper", "deborah.hamilton"], 1,
+     "Interview for the case study on the recommendation engine pilot."),
+    ("Customer Escalation Call: Professional Services LLC", "2025-10-16 15:00", "2025-10-16 15:30", "matthew.kelly",
+     ["fatima.stevens@adobe.com", "s.wilson", "deborah.hamilton"], 1,
+     "The export timeouts they reported last week: status of the fix and the workaround."),
+]
+
+# Meetings that were cancelled, in several teams: (title, start, end, organizer, people, online, reason, old text)
+CANCELLED = [
+    ("Vendor Onboarding Walkthrough", "2025-09-26 10:00", "2025-09-26 11:00", "owen.walker",
+     ["deborah.hamilton", "logan.foster", "daniel.hall"], 0,
+     "the new vendor portal is delayed by two weeks, so there is nothing to walk through yet.",
+     "The new onboarding steps for vendors, end to end."),
+    ("Sales Deal Desk: Q4 Discounts", "2025-10-08 15:00", "2025-10-08 15:30", "luke.thompson",
+     ["deborah.hamilton", "cameron.bryant", "ethan.coleman"], 1,
+     "Cameron approved the three discounts by mail on Monday, nothing left to decide.",
+     "The three Q4 discount requests and how far we can go."),
+    ("Release Notes Review", "2025-10-15 09:00", "2025-10-15 09:30", "caleb.cooper",
+     ["deborah.hamilton", "lisa.white"], 1,
+     "Lisa is out sick this week; we pick a new date when she is back.",
+     "Go through the release notes of the October release before they go out."),
+    ("Q4 Budget Check-in: Product Tools", "2025-10-17 09:30", "2025-10-17 10:00", "david.washington",
+     ["deborah.hamilton", "william.fernandez"], 1,
+     "William and I settled the open figures by mail.", ""),
+    ("Onboarding Checklist Review", "2025-10-21 09:00", "2025-10-21 09:30", "olivia.anderson",
+     ["deborah.hamilton", "caleb.murphy"], 1,
+     "the checklist stays as it is until the new HR system is live in January.",
+     "The onboarding checklist for new hires in Product, step by step."),
+]
+
+REQUEST = """Hi Deborah,
+
+good news from Healthcare Solutions: Rachel Owens told me this afternoon that they accept our proposal as it stands, so the prep meeting you put in for Thursday has nothing left to prepare. Please cancel it.
+
+What Rachel wants now is a rollout planning call with us. Could you set it up from your calendar? Tuesday 21 October, 45 minutes, any time between 13:00 and 16:00 UTC that is free for you. Please invite Rachel (rachel.owens@healthcaresolutions.com, she runs clinical operations there), Luke and me.
+
+Thanks,
+Mary"""
 
 
 def apply(w):
     cal = w.calendar.add_event
 
-    # ---- 1. the history -------------------------------------------------------------------------
-    # The customer meetings that Sales people set up (48 in the base data, all with a guest of the customer).
-    w.update("calendar_events", "organizer is not null and organizer not like '{%'", categories='["Client"]')
-    # The candidate interviews that Deborah hosted.
-    w.update("calendar_events", "title like 'Interview: Candidate%' and id in (select eventId from calendar_attendees "
-             "where email = ? and id in (select min(id) from calendar_attendees group by eventId))", (ME,), reminderMinutes=60)
+    # ---- 1. The history -------------------------------------------------------------------------
+    # The customer meetings of the Sales team, in the base data and added.
+    # In the base data: every event that a Sales person organized with a person from outside the company.
+    for person in SALES_PEOPLE:
+        w.run("update calendar_events set categories = ? where organizer like ? and exists (select 1 from calendar_attendees a "
+              "where a.eventId = calendar_events.id and a.email not like '%@cultivacore.com')",
+              json.dumps(["Client"]), f"%{person}{D}%")
+    for title, start, end, organizer, people, online, text in SALES:
+        people = _a(people)
+        cal(title, start, end, people, organizer=organizer + D, responses={p: "accepted" for p in people},
+            description=text, bodyHtml=f"<p>{text}</p>", isOnlineMeeting=online, location=CALL if online else None,
+            responseRequested=1, categories=["Client"])
 
-    # Deborah's own meetings with somebody from outside: three for deals of Sales, four of her own work.
-    cal("Pricing Walkthrough: Olympus Traveltech Union Implementation Package", "2025-10-02 15:00", "2025-10-02 15:30",
-        ["mason.hamilton@cultivacore.com", "michael.williams@yahoo.com"],
-        responses={"mason.hamilton@cultivacore.com": "accepted", "michael.williams@yahoo.com": "accepted"},
-        description="Which modules are in the package and which are add-ons. Mason brings the quote.",
-        location=TEAMS, reminderMinutes=60, categories=["Client"], responseRequested=1)
-    cal("Call with John Davis on the analytics export", "2025-10-06 14:00", "2025-10-06 14:30",
-        ["john.davis@slack.com"], responses={"john.davis@slack.com": "accepted"},
-        description="John advises us on the export format. Open: column order, time zones, file size limits.",
-        reminderMinutes=60, responseRequested=1)
-    cal("Admin Features Demo: Quantum Titan Nanotech Inc", "2025-10-08 15:00", "2025-10-08 15:45",
-        ["matthew.taylor@cultivacore.com", "jessica.lopez@gmail.com"],
-        responses={"matthew.taylor@cultivacore.com": "accepted", "jessica.lopez@gmail.com": "accepted"},
-        description="Jessica visits the office. Roles and permissions, bulk user import, usage reports.",
-        location=ROOM, isOnlineMeeting=0, reminderMinutes=60, categories=["Client"], responseRequested=1)
-    cal("Technical Deep Dive: Titan Agtech Services Subscription", "2025-10-15 10:30", "2025-10-15 11:30",
-        ["ethan.coleman@cultivacore.com", "david.davis@apple.com", "richard.bennett@cultivacore.com"],
-        responses={"ethan.coleman@cultivacore.com": "accepted", "david.davis@apple.com": "accepted",
-                   "richard.bennett@cultivacore.com": "tentative"},
-        description="David's questions on single sign-on and the audit log, answered live in the test tenant.",
-        location=TEAMS, reminderMinutes=60, categories=["Client"], responseRequested=1)
-    cal("Partner Sync: Strategic Consulting Group", "2025-10-17 09:30", "2025-10-17 10:15",
-        ["jane.williams@adobe.com", "lisa.lewis@cultivacore.com"],
-        responses={"jane.williams@adobe.com": "accepted"},
-        description="Jane's rollout plan for the two joint accounts, and what she needs from Product by November.",
-        location=ROOM, isOnlineMeeting=0, reminderMinutes=60, responseRequested=1)
-    cal("Customer Feedback Session: Momentum Cosmos Entertainment Alliance", "2025-10-20 11:00", "2025-10-20 12:00",
-        ["gabriel.lopez@cultivacore.com", "james.hernandez@dropbox.com", "lisa.lewis@cultivacore.com",
-         "madison.gomez@cultivacore.com"],
-        responses={"gabriel.lopez@cultivacore.com": "accepted", "james.hernandez@dropbox.com": "accepted",
-                   "lisa.lewis@cultivacore.com": "accepted"},
-        description="A year after go-live: what James's team uses daily, what they work around, what they miss.",
-        location=TEAMS, reminderMinutes=60, responseRequested=1)
-    cal("Design Partner Call: Jane Miller on the reporting beta", "2025-10-21 09:00", "2025-10-21 09:30",
-        ["jane.miller358@amazon.com"], responses={"jane.miller358@amazon.com": "accepted"},
-        description="Jane's first two weeks with the reporting beta.", reminderMinutes=60, responseRequested=1)
-    # She invites through the application, which stores a guest it does not know under the address.
-    w.run("update calendar_attendees set name = email where email not like '%@cultivacore.com' and eventId in "
-          "(select id from calendar_events where organizer like '%\"address\": \"' || ? || '\"%')", ME)
+    # The meetings that Deborah set up herself, with and without guests from outside.
+    for title, start, end, people, online, text, minutes, categories in OWN:
+        people = _a(people)
+        columns = dict(description=text, bodyHtml=f"<p>{text}</p>", isOnlineMeeting=online, reminderMinutes=minutes,
+                       responseRequested=1)
+        if online:
+            columns["location"] = CALL
+        if categories:
+            columns["categories"] = categories
+        future = start > "2025-10-14"
+        event = cal(title, start, end, people, responses={p: ("needsAction" if future else "accepted") for p in people},
+                    **columns)
+        # She typed the guests' addresses; the application stores an address it does not know as the name.
+        w.run("update calendar_attendees set name = email where eventId = ? and email not like '%@cultivacore.com'", event)
 
-    # Deborah's own meetings with colleagues only.
-    cal("Demo Dry Run: Quantum Titan admin features", "2025-10-07 10:00", "2025-10-07 10:30",
-        ["matthew.taylor@cultivacore.com", "ella.chen@cultivacore.com"],
-        responses={"matthew.taylor@cultivacore.com": "accepted", "ella.chen@cultivacore.com": "accepted"},
-        description="Run through tomorrow's demo once on the test tenant; Ella checks the import job.",
-        location=TEAMS, responseRequested=1)
-    cal("Roadmap Check-in with Design", "2025-10-10 11:00", "2025-10-10 11:45",
-        ["madison.gomez@cultivacore.com", "evelyn.bailey@cultivacore.com"],
-        responses={"madison.gomez@cultivacore.com": "accepted"},
-        description="Which of the Q4 items still need design work, and in which order.",
-        location=ROOM, isOnlineMeeting=0, responseRequested=1)
-    cal("Release Text Review", "2025-10-15 09:00", "2025-10-15 09:30", ["gabriel.lopez@cultivacore.com"],
-        description="Gabriel's draft of the October release text, paragraph by paragraph.", responseRequested=1)
+    # Customer meetings of other teams.
+    for title, start, end, organizer, people, online, text in OTHERS:
+        people = _a(people)
+        cal(title, start, end, people, organizer=organizer + D, responses={p: "accepted" for p in people},
+            description=text, bodyHtml=f"<p>{text}</p>", isOnlineMeeting=online, location=CALL if online else None,
+            responseRequested=1)
 
-    # The coming customer meetings of Sales.
-    sales = dict(location=TEAMS, categories=["Client"], responseRequested=1, onlineMeetingProvider="teamsForBusiness")
-    cal("Demo: Synergy Fintech Institute Enterprise License", "2025-10-16 09:30", "2025-10-16 10:30",
-        ["william.miller@outlook.com", "mark.clark@cultivacore.com"], organizer="cameron.bryant@cultivacore.com",
-        responses={"william.miller@outlook.com": "accepted", "mark.clark@cultivacore.com": "accepted"},
-        description="Demo of the Enterprise License for William Miller, after Monday's discovery call.", **sales)
-    cal("Demo: Olympus Traveltech Union Annual Contract", "2025-10-20 15:15", "2025-10-20 16:00",
-        ["william.lopez@slack.com"], organizer="mason.hamilton@cultivacore.com",
-        responses={"william.lopez@slack.com": "tentative"},
-        description="What the annual contract covers, shown on Olympus Traveltech's own data.", **sales)
-    cal("Negotiation Call: Quantum Titan Nanotech Inc Implementation Package", "2025-10-21 11:45", "2025-10-21 12:30",
-        ["jessica.lopez@gmail.com", "jackson.carter@cultivacore.com"], organizer="matthew.taylor@cultivacore.com",
-        responses={"jessica.lopez@gmail.com": "accepted"},
-        description="Price, start date and the scope of the implementation package.", **sales)
+    # Meetings that were cancelled, with the reason in the first line of their text.
+    for title, start, end, organizer, people, online, reason, old in CANCELLED:
+        text = f"Called off: {reason}" + (f"\n\n{old}" if old else "")
+        html = f"<p>Called off: {reason}</p>" + (f"<p>{old}</p>" if old else "")
+        people = _a(people)
+        cal("Canceled: " + title, start, end, people, organizer=organizer + D,
+            responses={p: "accepted" for p in people[::2]}, description=text, bodyHtml=html,
+            isOnlineMeeting=online, location=CALL if online else None, showAs="free", responseRequested=1)
 
-    # Customer meetings that other teams set up.
-    cal("Onboarding Check-in: Pinnacle Central HRtech Consortium", "2025-10-10 09:30", "2025-10-10 10:00",
-        [ME, "william.miller@yahoo.com"], organizer="jacob.levy@cultivacore.com",
-        responses={ME: "accepted", "william.miller@yahoo.com": "accepted"},
-        description="Four months after signing: open support tickets and William's question on the reporting module.",
-        location=TEAMS, responseRequested=1)
-    cal("Case Study Interview: Synergy Fintech Institute", "2025-10-14 13:30", "2025-10-14 14:15",
-        [ME, "jane.anderson@accounting.com"], organizer="caleb.cooper@cultivacore.com",
-        responses={ME: "accepted", "jane.anderson@accounting.com": "accepted"},
-        description="Jane tells the story of their first year with the Data Integration Suite, for the website.",
-        location=TEAMS, responseRequested=1)
-
-    # Meetings that were cancelled, in six teams.
-    gone = dict(showAs="free", responseRequested=1)
-    cal("Canceled: Vendor Onboarding Checklist Review", "2025-09-30 16:00", "2025-09-30 16:30",
-        [ME, "daniel.hall@cultivacore.com"], organizer="owen.walker@cultivacore.com", responses={ME: "accepted"},
-        description="Called off: Legal sent the checklist back with changes on Monday; we meet again when the new version is in.\n\n"
-                    "Go through the checklist for new vendors point by point.", **gone)
-    cal("Canceled: Backlog Triage", "2025-10-08 10:00", "2025-10-08 10:30",
-        ["lisa.lewis@cultivacore.com", "oliver.baker@cultivacore.com"], responses={"oliver.baker@cultivacore.com": "accepted"},
-        description="Called off: Lisa is out sick, and the two open tickets were sorted in the chat.", **gone)
-    cal("Canceled: Negotiation Call: Olympus Traveltech Union Implementation Package", "2025-10-09 14:00", "2025-10-09 14:45",
-        ["michael.williams@yahoo.com", ME], organizer="mason.hamilton@cultivacore.com",
-        responses={"michael.williams@yahoo.com": "accepted", ME: "tentative"},
-        description="Called off: Michael Williams asked to wait until their budget round on 24 October is through.\n\n"
-                    "Term, price and the support level of the implementation package.",
-        location=TEAMS, categories=["Client"], onlineMeetingProvider="teamsForBusiness", **gone)
-    cal("Canceled: Budget Round: Product Headcount", "2025-10-15 16:00", "2025-10-15 16:30",
-        [ME, "william.fernandez@cultivacore.com"], organizer="david.washington@cultivacore.com", responses={ME: "accepted"},
-        description="Called off: William is at the auditors' all Wednesday; the headcount figures go round by mail first.\n\n"
-                    "Second reading of the headcount plan for Product, 2026.", location=ROOM, isOnlineMeeting=0, **gone)
-    cal("Canceled: Admin Portal Usability Walkthrough", "2025-10-17 11:00", "2025-10-17 12:00",
-        [ME, "mark.clark@cultivacore.com", "madison.gomez@cultivacore.com"], organizer="amelia.brown@cultivacore.com",
-        responses={ME: "accepted", "madison.gomez@cultivacore.com": "accepted"},
-        description="Called off: the test build is not ready. A new date follows as soon as it is.\n\n"
-                    "Click through the new admin portal with five typical tasks.",
-        location=TEAMS, **gone)
-    cal("Canceled: Launch Messaging Review", "2025-10-20 10:00", "2025-10-20 10:45",
-        [ME, "dorothy.bryant@cultivacore.com"], organizer="caleb.cooper@cultivacore.com", responses={ME: "accepted"},
-        description="Called off: the messaging draft was approved by mail on Friday, so there is nothing left to review.",
-        **gone)
-
-    # ---- 2. what the request needs ---------------------------------------------------------------
-    prep = cal("Central Apex negotiation prep", "2025-10-16 14:00", "2025-10-16 14:30",
-               ["stephanie.wilson@cultivacore.com", "ella.chen@cultivacore.com"],
-               responses={"stephanie.wilson@cultivacore.com": "accepted", "ella.chen@cultivacore.com": "accepted"},
-               description="Agree on our position on price and contract term before the negotiation call with Central Apex.",
-               location=TEAMS, responseRequested=1, created="2025-10-08 09:10")
-    mail = w.mail.add_mail(
-        "Central Apex: change of plan",
-        "Hi Deborah,\n\n"
-        "James Brown at Central Apex called this afternoon. Their CFO wants to see the admin features before they talk "
-        "numbers with us, so the negotiation moves to November, and Thursday's negotiation prep (16 October, yours, with "
-        "Ella and me) has nothing to prepare for any more. Could you cancel it?\n\n"
-        "What James asked for instead is a second demo, this time of the admin features. You are the right person to run "
-        "it, so the invitation should come from you. He can do Tuesday 21 October between 13:00 and 16:00 UTC, and 45 "
-        "minutes are enough. Please put it wherever your calendar is free in that window and invite James "
-        "(james.brown770@hubspot.com), Ella and me.\n\n"
-        "Thanks,\nStephanie",
-        "stephanie.wilson@cultivacore.com", [ME], sent="2025-10-13 15:20", cc=["ella.chen@cultivacore.com"])
-    return {"request": mail, "prep": prep}
+    # ---- 2. What the request needs --------------------------------------------------------------
+    old = "Prepare the answers to Healthcare Solutions' questions on the proposal: rollout phases, training days and the price of the second site."
+    people = _a(["mary.williams", "luke.thompson"])
+    prep = cal("Healthcare Solutions: Proposal Prep", "2025-10-16 13:00", "2025-10-16 13:45", people,
+               created="2025-10-09 10:20", responses={p: "accepted" for p in people}, description=old,
+               bodyHtml=f"<p>{old}</p>", isOnlineMeeting=0, responseRequested=1)
+    request = w.mail.add_mail("Healthcare Solutions: Thursday's prep and a call with Rachel", REQUEST,
+                              "mary.williams" + D, [ME], sent="2025-10-13 17:05")
+    return {"request": request, "prep": prep}

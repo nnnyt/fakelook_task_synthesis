@@ -1,0 +1,53 @@
+[
+ {
+  "tool": "create_contact",
+  "arguments": {
+   "displayName": "Katharina Vogel",
+   "givenName": "Katharina",
+   "surname": "Vogel",
+   "emailAddresses": [
+    {
+     "address": "katharina.vogel@consulting.com",
+     "name": "Katharina Vogel"
+    }
+   ],
+   "companyName": "Strategic Consulting Group",
+   "jobTitle": "Client Success Manager",
+   "officeLocation": "EMEA",
+   "businessAddress": {
+    "street": "Leopoldstr. 28",
+    "city": "München",
+    "state": "Bayern",
+    "postalCode": "80802",
+    "countryOrRegion": "Germany"
+   },
+   "mobilePhone": "+49 89 5550-1432",
+   "personalNotes": "External contact - Strategic Consulting Group. Joined Akiko Henry's team in October 2025; runs the customer interviews of the onboarding study from November. Added on Lisa Lewis's request."
+  }
+ },
+ {
+  "tool": "reply_to_email",
+  "arguments": {
+   "messageId": "6861",
+   "message": "Hi Lisa, Katharina Vogel is in the contacts now, with the Munich address and the phone number from your mail. Deborah"
+  }
+ },
+ {
+  "tool": "flag_email",
+  "arguments": {
+   "messageIds": [
+    "6861"
+   ],
+   "flagStatus": "complete"
+  }
+ },
+ {
+  "tool": "mark_email_read",
+  "arguments": {
+   "messageIds": [
+    "6861"
+   ],
+   "isRead": true
+  }
+ }
+]

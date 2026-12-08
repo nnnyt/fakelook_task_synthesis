@@ -1,0 +1,30 @@
+[
+ {
+  "tool": "create_contact",
+  "arguments": {
+   "displayName": "Katharina Vogel",
+   "givenName": "Katharina",
+   "surname": "Vogel",
+   "emailAddresses": [
+    {
+     "address": "katharina.vogel@consulting.com",
+     "name": "Katharina Vogel"
+    }
+   ],
+   "businessPhones": [
+    "+49 89 5550 1432"
+   ],
+   "companyName": "Strategic Consulting Group",
+   "jobTitle": "Client Success Manager",
+   "department": "External",
+   "officeLocation": "EMEA",
+   "businessAddress": {
+    "street": "Leopoldstraße 28",
+    "city": "Munich",
+    "state": "",
+    "postalCode": "80802",
+    "countryOrRegion": "Germany"
+   }
+  }
+ }
+]

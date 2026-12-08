@@ -1,0 +1,11 @@
+[
+ {
+  "tool": "send_channel_message",
+  "arguments": {
+   "teamId": 9,
+   "channelId": 32,
+   "replyToId": "21658",
+   "message": "Sorted: Daniel Hall from Operations is lending us the BenQ for Monday. Thanks Jack and Susan!"
+  }
+ }
+]

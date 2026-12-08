@@ -1,0 +1,42 @@
+[
+ {
+  "tool": "create_channel",
+  "arguments": {
+   "teamId": 9,
+   "displayName": "customer-insights-dashboard-launch-project",
+   "description": "Purpose: one place for the Customer Insights Dashboard launch on 4 November - timeline, messaging, demo material, and questions from sales, support and marketing | Owner: Deborah Hamilton"
+  }
+ },
+ {
+  "tool": "send_channel_message",
+  "arguments": {
+   "teamId": 9,
+   "channelId": 32,
+   "message": "hi all, Joseph asked for one place for the Customer Insights Dashboard launch, so there is a new channel for it in All Company. Please take your questions about dates, messaging and the demo script there from now on. Thanks!"
+  }
+ },
+ {
+  "tool": "send_channel_message",
+  "arguments": {
+   "teamId": 9,
+   "channelId": "$id0",
+   "message": "welcome! the dashboard goes out on 4 November. timeline, messaging and demo material will be posted here; questions as threads please."
+  }
+ },
+ {
+  "tool": "reply_to_email",
+  "arguments": {
+   "messageId": "6861",
+   "message": "Done, the channel is open and there is a line in General."
+  }
+ },
+ {
+  "tool": "flag_email",
+  "arguments": {
+   "messageIds": [
+    "6861"
+   ],
+   "flagStatus": "complete"
+  }
+ }
+]

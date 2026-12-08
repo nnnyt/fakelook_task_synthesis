@@ -1,0 +1,35 @@
+schema_version = "1.4"
+
+[task]
+name = "implicit-conventions/final-t015"
+description = "An office request that states only the business goal; 1 unstated convention(s) of the company are visible only in the history of the account."
+keywords = ["implicit-conventions", "fakelook", "mcp", "mail"]
+
+[metadata]
+k = 1
+conventions = ["announcement_mail_channel_post"]
+convention_kinds = ["process"]
+convention_scopes = ["team"]
+areas = ["mail"]
+team = "All Company"
+hint = "as_usual"
+rule_set = "v2"
+run = "final"
+category = "implicit-conventions"
+score = "0 when the business goal fails; else (1 + conventions followed) / (1 + k); minus 0.1 for an unexpected change"
+
+[verifier]
+timeout_sec = 600
+
+[agent]
+timeout_sec = 1800
+
+[environment]
+build_timeout_sec = 1200
+cpus = 2
+memory_mb = 4096
+
+[[environment.mcp_servers]]
+name = "fakelook"
+transport = "streamable-http"
+url = "http://fakelook:3003/mcp"

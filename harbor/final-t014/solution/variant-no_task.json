@@ -1,0 +1,37 @@
+[
+ {
+  "tool": "update_contact",
+  "arguments": {
+   "contactId": "160",
+   "jobTitle": "Project Manager (left)"
+  }
+ },
+ {
+  "tool": "create_contact",
+  "arguments": {
+   "displayName": "Maeve Doyle",
+   "givenName": "Maeve",
+   "surname": "Doyle",
+   "emailAddresses": [
+    {
+     "address": "maeve.doyle@healthcaresolutions.com",
+     "name": "Maeve Doyle"
+    }
+   ],
+   "businessPhones": [
+    "+353 1 555 0147"
+   ],
+   "companyName": "Healthcare Solutions",
+   "jobTitle": "Project Manager",
+   "department": "External",
+   "officeLocation": "EMEA",
+   "businessAddress": {
+    "street": "24 Grand Canal Square",
+    "city": "Dublin",
+    "state": "",
+    "postalCode": "D02 A342",
+    "countryOrRegion": "Ireland"
+   }
+  }
+ }
+]

@@ -1,0 +1,51 @@
+[
+ {
+  "tool": "create_forward_draft",
+  "arguments": {
+   "messageId": "6887",
+   "message": "Luke, William Davis would like 40 more seats for their pilot. He asks for the price and whether the pilot terms still apply; I am waiting for your quote. The seats are for their underwriting team.",
+   "toRecipients": [
+    "Luke.Thompson@cultivacore.com",
+    "ethan.coleman@cultivacore.com"
+   ]
+  }
+ },
+ {
+  "tool": "send_draft",
+  "arguments": {
+   "messageId": "$id0"
+  }
+ },
+ {
+  "tool": "create_todo_task",
+  "arguments": {
+   "listId": "2",
+   "title": "WF Luke: Financial Services Group pilot extension, 40 seats - price and terms",
+   "body": "William Davis asked on 13 October. Forwarded to Luke on 14 October; waiting for his quote. Also asked: do the pilot terms still apply?"
+  }
+ },
+ {
+  "tool": "create_todo_step",
+  "arguments": {
+   "listId": "2",
+   "taskId": "$id2",
+   "displayName": "Answer William once the quote is there"
+  }
+ },
+ {
+  "tool": "reply_to_email",
+  "arguments": {
+   "messageId": "6887",
+   "message": "Hi William, thank you. I have asked my colleague in Sales for the quote and will come back to you."
+  }
+ },
+ {
+  "tool": "flag_email",
+  "arguments": {
+   "messageIds": [
+    "6887"
+   ],
+   "flagStatus": "flagged"
+  }
+ }
+]

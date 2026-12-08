@@ -1,0 +1,54 @@
+[
+ {
+  "tool": "send_channel_message",
+  "arguments": {
+   "teamId": 2,
+   "channelId": 7,
+   "replyToId": "21638",
+   "message": "This week: finished the onboarding A/B test readout (summary in the deck folder). Next up: acceptance criteria for feature Y. Blocked: still waiting on the analytics team's API specs."
+  }
+ },
+ {
+  "tool": "update_channel_message",
+  "arguments": {
+   "teamId": 2,
+   "channelId": 7,
+   "messageId": "21676",
+   "content": "[corrected] thanks all. let's bring the dependency map and the QA numbers to sprint planning on Wednesday 22 October at 10:00 (the 'Sprint Planning: Defining Goals and Deliverables' invite) and decide there what waits for the next sprint. Sorry for the mix-up."
+  }
+ },
+ {
+  "tool": "send_channel_message",
+  "arguments": {
+   "teamId": 9,
+   "channelId": 32,
+   "subject": "[PRODUCT] New onboarding: ships 4 November, early access via Gabriel by 17 October",
+   "message": "Hi all, a question we get a lot from Sales and CS: the redesigned onboarding goes out to customers with the November 4 release. Got a customer who wants early access? Send the account name to Gabriel Lopez by Friday 17 October. Thanks!"
+  }
+ },
+ {
+  "tool": "send_channel_message",
+  "arguments": {
+   "teamId": 2,
+   "channelId": 7,
+   "replyToId": 16180,
+   "message": "heads up: I fixed the day above, sprint planning is on Wednesday the 22nd."
+  }
+ },
+ {
+  "tool": "reply_to_email",
+  "arguments": {
+   "messageId": "6861",
+   "message": "Done: the day is fixed in planning, the release is announced in All Company General and my status is up."
+  }
+ },
+ {
+  "tool": "flag_email",
+  "arguments": {
+   "messageIds": [
+    "6861"
+   ],
+   "flagStatus": "complete"
+  }
+ }
+]

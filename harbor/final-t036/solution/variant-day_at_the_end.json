@@ -1,0 +1,40 @@
+[
+ {
+  "tool": "upload_drive_item",
+  "arguments": {
+   "driveId": 9,
+   "parentId": "158",
+   "fileName": "Roadmap_Session_Notes_20251013.docx",
+   "content": "Um9hZG1hcCBzZXNzaW9uLCBNb25kYXkgMTMgT2N0b2JlcgoKUHJlc2VudDogRW1pbHkgQmFpbGV5LCBEZWJvcmFoIEhhbWlsdG9uLCBPbGl2ZXIgQmFrZXIsIExpc2EgTGV3aXMgKFByb2R1Y3QpOyBNYXJ5IFdpbGxpYW1zIChTYWxlcyk7IHR3byBjb2xsZWFndWVzIGZyb20gQ3VzdG9tZXIgU2VydmljZQoKMS4gUmVsZWFzZSA0LjMgc3RheXMgb24gMTggTm92ZW1iZXIuIEJ1bGsgZXhwb3J0IG1vdmVzIGZyb20gNC4zIHRvIDQuNC4KMi4gQ3VzdG9tZXIgU2VydmljZSBhc2tlZCBmb3IgdGhlIG5ldyB0aWNrZXQgdmlldyBpbiA0LjM6IGFncmVlZCwgTGlzYSBMZXdpcyBvd25zIGl0LgozLiBTYWxlcyBuZWVkcyB0aGUgbGlzdCBvZiBjaGFuZ2VzIGZvciBjdXN0b21lcnMgdHdvIHdlZWtzIGJlZm9yZSBlYWNoIHJlbGVhc2UuCjQuIENhbmRpZGF0ZXMgZm9yIHRoZSBmaXJzdCBxdWFydGVyIGFyZSBvbiB0aGUgd2hpdGVib2FyZCBwaG90bzsgZGVjaXNpb24gaW4gdGhlIG5leHQgc2Vzc2lvbi4KNS4gT3BlbjogdGhlIGRhdGUgb2YgdGhlIDQuNCBiZXRhLgo=",
+   "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+  }
+ },
+ {
+  "tool": "upload_drive_item",
+  "arguments": {
+   "driveId": 2,
+   "parentId": "1675",
+   "fileName": "whiteboard.jpg",
+   "content": "SkZJRiBwaG90byBvZiB0aGUgd2hpdGVib2FyZCwgcm9hZG1hcCBzZXNzaW9uIDEzIE9jdG9iZXI6IGNhbmRpZGF0ZXMgZm9yIHRoZSBmaXJzdCBxdWFydGVyIChwbGFjZWhvbGRlciBpbWFnZSBkYXRhKQo=",
+   "contentType": "image/jpeg"
+  }
+ },
+ {
+  "tool": "upload_drive_item",
+  "arguments": {
+   "driveId": 2,
+   "parentId": "9",
+   "fileName": "Q4_Release_Roadmap_v3.docx",
+   "content": "UTQgUmVsZWFzZSBSb2FkbWFwCgpDaGFuZ2VkIGFmdGVyIHRoZSByb2FkbWFwIHNlc3Npb24gb2YgMTMgT2N0b2Jlci4KCjQuMyAoMTggTm92ZW1iZXIpOiBuZXcgdGlja2V0IHZpZXcsIG9mZmxpbmUgZHJhZnRzLCBmYXN0ZXIgc2VhcmNoLgo0LjQgKDE2IERlY2VtYmVyKTogYnVsayBleHBvcnQsIGFkbWluIGF1ZGl0IGxvZy4KTW92ZWQgb3V0IG9mIHRoZSBxdWFydGVyOiBjdXN0b20gcmVwb3J0IGJ1aWxkZXIuCk93bmVyczogNC4zIExpc2EgTGV3aXMsIDQuNCBPbGl2ZXIgQmFrZXIuCg==",
+   "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+  }
+ },
+ {
+  "tool": "update_drive_item",
+  "arguments": {
+   "driveId": 2,
+   "itemId": "1723",
+   "newParentId": "77"
+  }
+ }
+]

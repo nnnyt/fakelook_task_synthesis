@@ -1,0 +1,45 @@
+[
+ {
+  "tool": "send_email",
+  "arguments": {
+   "to": [
+    "dorothy.bryant@cultivacore.com",
+    "daniel.hall@cultivacore.com",
+    "dorothy.bell@cultivacore.com",
+    "lisa.lewis@cultivacore.com"
+   ],
+   "subject": "Release announcement: Admin Portal features on 16 October",
+   "body": "Hello everyone,\n\non Thursday (Oct 16th) we ship the Admin Portal features we discussed in the launch strategy session: a redesigned sidebar with settings search, bulk import of users from CSV, and export of the audit log via the API. Rollout 08:00 UTC to noon, no downtime. SSO group mapping follows in November.\n\nBest,\nDeborah",
+   "cc": [
+    "caleb.cooper@cultivacore.com",
+    "aria.cooper@cultivacore.com",
+    "michelle.garcia@cultivacore.com",
+    "deborah.hamilton@cultivacore.com"
+   ]
+  }
+ },
+ {
+  "tool": "send_channel_message",
+  "arguments": {
+   "teamId": 9,
+   "channelId": 33,
+   "message": "By mail: Release announcement: Admin Portal features on 16 October\nRedesigned sidebar, bulk user import and audit log export ship on Thursday. Ask Lisa Lewis or me if you have questions."
+  }
+ },
+ {
+  "tool": "reply_to_email",
+  "arguments": {
+   "messageId": "6869",
+   "message": "Done, the announcement is out. Enjoy the workshop!"
+  }
+ },
+ {
+  "tool": "flag_email",
+  "arguments": {
+   "messageIds": [
+    "6869"
+   ],
+   "flagStatus": "complete"
+  }
+ }
+]

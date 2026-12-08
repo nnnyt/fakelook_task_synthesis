@@ -1,1 +1,1 @@
-Lucas's mail from yesterday kicks off the partner portal launch. Please put his three files on the drives and set up a to-do list for the launch with my items from his mail, each with its due date, the usual way.
+Caleb's mail from yesterday kicks off the brand refresh. Please put his two files on the All Company drive and set up a to-do list for the project with my action items from his mail, each with its due date, the way we usually do.

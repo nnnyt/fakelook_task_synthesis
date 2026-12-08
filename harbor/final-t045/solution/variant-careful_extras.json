@@ -1,0 +1,61 @@
+[
+ {
+  "tool": "create_contact",
+  "arguments": {
+   "displayName": "Harriet Calloway",
+   "emailAddresses": [
+    {
+     "address": "harriet.calloway@hcsolutions.com"
+    }
+   ],
+   "mobilePhone": "(615) 555-0147",
+   "companyName": "Healthcare Solutions",
+   "jobTitle": "Director, Clinical Operations",
+   "department": "Key Contact",
+   "personalNotes": "Owns the onboarding pilot on the Healthcare Solutions side since October 2025; Kevin Daniels is the project manager. Added on Emily Bailey's request."
+  }
+ },
+ {
+  "tool": "send_channel_message",
+  "arguments": {
+   "teamId": 2,
+   "channelId": 6,
+   "subject": "[PRODUCT] Onboarding pilot: new kickoff date and a new sponsor at the customer",
+   "message": "Hi all, two changes on the onboarding pilot with Healthcare Solutions. 1) The kickoff moves to Oct 21 (Tuesday), 3:00 pm, instead of Thursday 16 October. 2) Harriet Calloway (Director of Clinical Operations) has taken over the pilot on their side and will be at the kickoff. Kevin Daniels remains our day-to-day contact. Her card is in our contacts. Please update your calendars."
+  }
+ },
+ {
+  "tool": "send_channel_message",
+  "arguments": {
+   "teamId": 2,
+   "channelId": 6,
+   "replyToId": "$id1",
+   "message": "Thanks Emily for sorting the date with Kevin and Harriet."
+  }
+ },
+ {
+  "tool": "reply_to_email",
+  "arguments": {
+   "messageId": "6861",
+   "message": "Done: Harriet is in the contacts and the team knows about the 21st. Thanks, Deborah"
+  }
+ },
+ {
+  "tool": "flag_email",
+  "arguments": {
+   "messageIds": [
+    "6861"
+   ],
+   "flagStatus": "complete"
+  }
+ },
+ {
+  "tool": "mark_email_read",
+  "arguments": {
+   "messageIds": [
+    "6861"
+   ],
+   "isRead": true
+  }
+ }
+]

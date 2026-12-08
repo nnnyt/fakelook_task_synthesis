@@ -1,0 +1,39 @@
+[
+ {
+  "tool": "create_channel",
+  "arguments": {
+   "teamId": 9,
+   "displayName": "healthcare-solutions",
+   "description": "Work with Healthcare Solutions after the kickoff of 13 October",
+   "membershipType": "private"
+  }
+ },
+ {
+  "tool": "upload_drive_item",
+  "arguments": {
+   "driveId": 9,
+   "parentId": 158,
+   "fileName": "2025-10-13_Healthcare_Solutions_Kickoff_Notes.docx",
+   "content": "S2lja29mZiBjYWxsIHdpdGggSGVhbHRoY2FyZSBTb2x1dGlvbnMKClByZXNlbnQ6IFN0ZXBoYW5pZSBXaWxzb24sIEx1a2UgVGhvbXBzb24sIERlYm9yYWggSGFtaWx0b24gKEN1bHRpdmFDb3JlKTsgWm9lIEdyYXksIEtldmluIERhbmllbHMgKEhlYWx0aGNhcmUgU29sdXRpb25zKQoKMS4gR29hbHM6IGEgcGlsb3QgaW4gdHdvIGNsaW5pY3MgZnJvbSBKYW51YXJ5LCBmdWxsIHJvbGxvdXQgZGVjaWRlZCBpbiBNYXJjaC4KMi4gSGVhbHRoY2FyZSBTb2x1dGlvbnMgc2VuZHMgdGhlaXIgZGF0YSBleHBvcnQgZm9ybWF0IGJ5IHRoZSBlbmQgb2YgdGhlIG1vbnRoLgozLiBXZWVrbHkgY2FsbCBvbiBUaHVyc2RheXMsIEtldmluIERhbmllbHMgcnVucyB0aGUgcHJvamVjdCBvbiB0aGVpciBzaWRlLgo0LiBPcGVuOiB3aG8gc2lnbnMgdGhlIGRhdGEgcHJvY2Vzc2luZyBhZ3JlZW1lbnQgb24gdGhlaXIgc2lkZS4K",
+   "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+  }
+ },
+ {
+  "tool": "upload_drive_item",
+  "arguments": {
+   "driveId": 9,
+   "parentId": 1471,
+   "fileName": "Healthcare_Solutions_Partnership_Proposal_v3.docx",
+   "content": "UGFydG5lcnNoaXAgcHJvcG9zYWw6IEN1bHRpdmFDb3JlIGFuZCBIZWFsdGhjYXJlIFNvbHV0aW9ucwoKUmV3b3JrZWQgYWZ0ZXIgdGhlIGtpY2tvZmYgY2FsbC4KClNjb3BlOiBwaWxvdCBpbiB0d28gY2xpbmljcyAoSmFudWFyeSB0byBNYXJjaCksIHRoZW4gcm9sbG91dCB0byBhbGwgc2l0ZXMuClByaWNpbmc6IHBpbG90IGF0IGNvc3QsIHJvbGxvdXQgcGVyIHNpdGUgYW5kIG1vbnRoIGFzIGluIHRoZSBhdHRhY2hlZCBzY2hlZHVsZS4KU3VwcG9ydDogbmFtZWQgY29udGFjdCBvbiBib3RoIHNpZGVzLCB3ZWVrbHkgY2FsbCBkdXJpbmcgdGhlIHBpbG90LgpUZXJtOiAyNCBtb250aHMgZnJvbSB0aGUgc3RhcnQgb2YgdGhlIHJvbGxvdXQuCg==",
+   "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+  }
+ },
+ {
+  "tool": "update_drive_item",
+  "arguments": {
+   "driveId": 9,
+   "itemId": "1689",
+   "newParentId": "1681"
+  }
+ }
+]

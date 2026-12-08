@@ -1,0 +1,50 @@
+[
+ {
+  "tool": "create_task_from_email",
+  "arguments": {
+   "emailId": "6861"
+  }
+ },
+ {
+  "tool": "update_todo_task",
+  "arguments": {
+   "taskId": "$id0",
+   "title": "Scheduling API overview for Rebecca Adeyemi",
+   "dueDateTime": "2025-10-22",
+   "reminderDateTime": "2025-10-20T09:00:00"
+  }
+ },
+ {
+  "tool": "create_contact",
+  "arguments": {
+   "displayName": "Rebecca Adeyemi",
+   "givenName": "Rebecca",
+   "surname": "Adeyemi",
+   "emailAddresses": [
+    {
+     "address": "rebecca.adeyemi@healthcaresolutions.com",
+     "name": "Rebecca Adeyemi"
+    }
+   ],
+   "companyName": "Healthcare Solutions",
+   "jobTitle": "Director of Digital Health",
+   "department": "External - Executive",
+   "businessAddress": {
+    "street": "1100 Charlotte Avenue",
+    "city": "Nashville",
+    "state": "TN",
+    "postalCode": "37203",
+    "countryOrRegion": "United States"
+   },
+   "mobilePhone": "+1 (615) 555-0147",
+   "personalNotes": "Runs the digital health programme at Healthcare Solutions; introduced by Zoe Gray. Owes her the scheduling API overview by 22 October."
+  }
+ },
+ {
+  "tool": "reply_to_email",
+  "arguments": {
+   "messageId": "6861",
+   "message": "Thanks Mary, Rebecca is in the contacts now and the overview is on my list for Wednesday."
+  }
+ }
+]

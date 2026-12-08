@@ -1,0 +1,10 @@
+[
+ {
+  "tool": "update_todo_task",
+  "arguments": {
+   "listId": "2",
+   "taskId": "7",
+   "status": 1
+  }
+ }
+]

@@ -1,0 +1,50 @@
+[
+ {
+  "tool": "create_folder",
+  "arguments": {
+   "driveId": 9,
+   "parentId": "41",
+   "name": "Website_Relaunch"
+  }
+ },
+ {
+  "tool": "update_drive_item",
+  "arguments": {
+   "driveId": 9,
+   "itemId": "$id0",
+   "name": "07_Website_Relaunch_Project"
+  }
+ },
+ {
+  "tool": "update_drive_item",
+  "arguments": {
+   "driveId": 9,
+   "itemId": "1412",
+   "newParentId": "168"
+  }
+ },
+ {
+  "tool": "update_drive_item",
+  "arguments": {
+   "driveId": 9,
+   "itemId": "1412",
+   "name": "ARCHIVED_Website_Revamp_Project_Plan.pdf"
+  }
+ },
+ {
+  "tool": "reply_to_email",
+  "arguments": {
+   "messageId": "6861",
+   "message": "Done: the project folder is in General, and the old plan is in the Archive folder of wins."
+  }
+ },
+ {
+  "tool": "flag_email",
+  "arguments": {
+   "messageIds": [
+    "6861"
+   ],
+   "flagStatus": "complete"
+  }
+ }
+]

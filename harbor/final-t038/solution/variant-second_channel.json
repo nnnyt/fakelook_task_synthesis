@@ -1,0 +1,34 @@
+[
+ {
+  "tool": "delete_channel_message",
+  "arguments": {
+   "teamId": 9,
+   "channelId": 32,
+   "messageId": "21659"
+  }
+ },
+ {
+  "tool": "send_channel_message",
+  "arguments": {
+   "teamId": 9,
+   "channelId": 32,
+   "message": "Withdrawn: my post about the ideas portal pilot (3 November start, 20 votes per team, sign-up link). none of it is approved yet."
+  }
+ },
+ {
+  "tool": "create_channel",
+  "arguments": {
+   "teamId": 9,
+   "displayName": "ideas-portal-pilot-project",
+   "description": "Contact: Deborah Hamilton - questions, sign-ups and updates of the ideas portal pilot"
+  }
+ },
+ {
+  "tool": "create_channel",
+  "arguments": {
+   "teamId": 9,
+   "displayName": "team-signups-project",
+   "description": "Contact: Deborah Hamilton - team sign-ups for the ideas portal pilot"
+  }
+ }
+]

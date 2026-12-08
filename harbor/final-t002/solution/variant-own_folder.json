@@ -1,0 +1,37 @@
+[
+ {
+  "tool": "forward_email",
+  "arguments": {
+   "messageId": "6895",
+   "toRecipients": [
+    "logan.foster@cultivacore.com"
+   ],
+   "message": "Logan, purchase orders are with your team rather than with me - could you raise this one? The final quote from SecureNet is SN-Q-4431: 40 seats for 2026, total USD 14,400 (it replaces SN-Q-4417). David needs the order before the end of the month."
+  }
+ },
+ {
+  "tool": "move_email",
+  "arguments": {
+   "messageIds": [
+    "6891",
+    "6893"
+   ],
+   "destinationFolder": "SecureNet Inc"
+  }
+ },
+ {
+  "tool": "create_mail_folder",
+  "arguments": {
+   "displayName": "Handed over"
+  }
+ },
+ {
+  "tool": "move_email",
+  "arguments": {
+   "messageIds": [
+    "6895"
+   ],
+   "destinationFolder": "Handed over"
+  }
+ }
+]

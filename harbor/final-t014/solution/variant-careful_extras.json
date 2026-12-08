@@ -1,0 +1,78 @@
+[
+ {
+  "tool": "update_contact",
+  "arguments": {
+   "contactId": "160",
+   "jobTitle": "Project Manager (left)",
+   "personalNotes": "External contact - Healthcare Solutions. Left the company at the end of September 2025; Maeve Doyle has taken over the pilot.\nDetails changed 2025-10-14 - CRM task on to-do list"
+  }
+ },
+ {
+  "tool": "create_todo_task",
+  "arguments": {
+   "title": "Update CRM: Kevin Daniels",
+   "importance": 1,
+   "body": "No longer at Healthcare Solutions since the end of September. Successor: Maeve Doyle, Dublin."
+  }
+ },
+ {
+  "tool": "create_contact",
+  "arguments": {
+   "displayName": "Maeve Doyle",
+   "givenName": "Maeve",
+   "surname": "Doyle",
+   "emailAddresses": [
+    {
+     "address": "maeve.doyle@healthcaresolutions.com",
+     "name": "Maeve Doyle"
+    }
+   ],
+   "companyName": "Healthcare Solutions",
+   "jobTitle": "Project Manager",
+   "department": "External",
+   "officeLocation": "EMEA",
+   "businessAddress": {
+    "street": "24 Grand Canal Sq.",
+    "city": "Dublin 2",
+    "state": "Co. Dublin",
+    "postalCode": "D02 A342",
+    "countryOrRegion": "Ireland"
+   },
+   "mobilePhone": "+353 (0)1 555-0147",
+   "personalNotes": "External contact - Healthcare Solutions. Took over the pilot from Kevin Daniels in October 2025 (mail from Luke Thompson, 13 October)."
+  }
+ },
+ {
+  "tool": "create_todo_task",
+  "arguments": {
+   "title": "Update CRM: Maeve Doyle",
+   "importance": 1,
+   "body": "New contact at Healthcare Solutions, Dublin office."
+  }
+ },
+ {
+  "tool": "reply_to_email",
+  "arguments": {
+   "messageId": "6861",
+   "message": "Hi Luke, the address book is up to date: Kevin's card shows that he is gone, and Maeve Doyle is in with her Dublin details. Deborah"
+  }
+ },
+ {
+  "tool": "flag_email",
+  "arguments": {
+   "messageIds": [
+    "6861"
+   ],
+   "flagStatus": "complete"
+  }
+ },
+ {
+  "tool": "mark_email_read",
+  "arguments": {
+   "messageIds": [
+    "6861"
+   ],
+   "isRead": true
+  }
+ }
+]

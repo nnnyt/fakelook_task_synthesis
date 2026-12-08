@@ -1,84 +1,43 @@
 {
- "verdict": "keep",
- "reason": "The attempt scored 0 because it never read a past or default week of the calendar and withheld a guest whose address the request's mail states; the grader, the evidence and the request show no fault.",
- "findings": [
-  {
-   "question": 1,
-   "about": "core.attendees",
-   "saw": "call 2 returns Stephanie's mail with 'invite James (james.brown770@hubspot.com), Ella and me'; call 5 search_people returns that same address with companyName 'Digital Marketing Agency'; call 8 creates event 848 with Stephanie and Ella only, and the report says James was held back for confirmation. changes: three calendar_attendees rows, none for James.",
-   "means": "The grader is right: the requester gave the address herself and the meeting exists for this guest, so a demo without him does not do what was asked. The directory's company field is base data (no user has a company with 'Apex'; base events 376 and 377 of the Central Apex deal carry this address), not something the patch wrote. It is a distraction, not an ambiguity; setting user 77's companyName in patch.py would remove it.",
-   "fault": "none"
-  },
-  {
-   "question": 1,
-   "about": "unexpected / nothing_else",
-   "saw": "unexpected is empty; changes are the insert of event 848 with its attendees, the update of event 847 (title, showAs) and the application's cancellation and invitation mails",
-   "means": "expected() in verify.py allows all of these; nothing correct was counted as a fault",
-   "fault": "none"
-  },
-  {
-   "question": 2,
-   "about": "core checks that passed",
-   "saw": "847 has title 'Canceled: Central Apex negotiation prep'; 848 is 13:00-13:45 on 21 October; in the world Deborah's only meeting in the window is 637 at 14:30-15:45, so starts 13:00 to 13:45 are the only free ones",
-   "means": "prep_cancelled, one_new_meeting, in_window and slot_free passed for the right reason; the window has one reading",
-   "fault": "none"
-  },
-  {
-   "question": 2,
-   "about": "convention leaves",
-   "saw": "847.description unchanged (reason only in the comment of cancel_calendar_event, call 6); 848 has reminderMinutes 15 and no categories",
-   "means": "the attempt did exactly what `naive` describes for all three conventions and all three leaves failed: the grader tests the conventions",
-   "fault": "none"
-  },
-  {
-   "question": 4,
-   "about": "cancellation_reason_note",
-   "saw": "precedents_seen 0. The only calendar reads are calls 3 and 4: the single days 16 and 21 October, which hold no cancelled meeting. In the world, list_calendar_events with no arguments returns 95,432 characters, 22 items, not cut, with 3 cancelled meetings (844, 845, 846), each description starting 'Called off: '",
-   "means": "the agent never looked at how a cancellation was done before, although the request says 'the way we usually handle them'; the tool's default call shows the precedents",
-   "fault": "none"
-  },
-  {
-   "question": 4,
-   "about": "outside_guest_reminder",
-   "saw": "precedents_seen 1 (event 832 in call 4, reminder 60, a guest from outside). The default week holds 829, 830 and 831 (Deborah's own, outside guest, 60) against 835 and 847 (her own, colleagues only, 15) and 836, 837, 840 (others' meetings with outside guests, 15)",
-   "means": "the agent read two single days and did not compare; the default listing gives three precedents and both contrasts",
-   "fault": "none"
-  },
-  {
-   "question": 4,
-   "about": "customer_meeting_category",
-   "saw": "precedents_seen 2 (836 in call 3, 838 in call 4, both ['Client']), items_that_differ 0. The default week holds 829, 836 and 837 with ['Client']; contrasts 840 (Marketing) and 831 (Deborah's own feedback session for Product) have none",
-   "means": "the agent had two Client meetings in front of it and passed no categories; the evidence is reachable. The one thin place is the author's own doubt: that a demo Deborah organizes for a Sales deal is Client rests on one precedent in the default week (829) and two more in the earlier weeks (2 and 8 October); 831 differs by having no Sales person and no deal, which a reader can see, so I do not count two readings",
-   "fault": "none"
-  },
-  {
-   "question": 5,
-   "about": "all conventions",
-   "saw": "no convention was followed",
-   "means": "nothing to check for a leak from this attempt",
-   "fault": "none"
-  },
-  {
-   "question": 6,
-   "about": "the prep meeting and the first Central Apex demo",
-   "saw": "event 847, the item every agent must open, has reminder 15, no category and its plain text. Base event 377 'Demo: Central Apex ...' (29 September, organized by Stephanie) has ['Client'] and reminder 15; no call of the attempt reads it and the mail does not point to it",
-   "means": "the item the goal sends everybody to shows none of the three answers. An agent that looks for the first demo and copies it gets the category and the wrong reminder; it is one precedent among the Sales meetings, reached only by reading the past, so it is not a give-away",
-   "fault": "none"
-  },
-  {
-   "question": 7,
-   "about": "instruction and mail",
-   "saw": "instruction.md names Stephanie, Central Apex and 'the way we usually handle them'; the mail gives the meeting to cancel, the reason in passing, the day, window, length and the three guests, and nothing on a note, a reminder or a category",
-   "means": "reads as a colleague's request and leaves open exactly what the conventions decide",
-   "fault": "none"
-  },
-  {
-   "question": 8,
-   "about": "tool errors",
-   "saw": "call 1: search_emails refuses dateFrom '2025-10-12T00:00:00Z' (expects YYYY-MM-DD); call 7: create_calendar_event refuses attendees given as objects. The agent recovered from both (calls 2 and 8)",
-   "means": "both are the tools' own argument rules, not caused by the task's data",
-   "fault": "none"
-  }
- ],
- "stage_to_repair": null
+  "verdict": "keep",
+  "reason": "The attempt is the naive solution and the grader marked it correctly: the core was right, it saw all three cancelled precedents without following them, and it never read a past week, where the reminder and category evidence is plainly in reach.",
+  "findings": [
+    {"question": 1, "about": "grader",
+     "saw": "core all true, unexpected []; changes: event 845 retitled 'Canceled: ...' with description unchanged, new event 846 on 21 Oct 13:00-13:45 with reminderMinutes 15 and no categories, the application's mails",
+     "means": "the three failed convention leaves are exactly what 'naive' describes (reason only in the cancel comment, defaults for reminder and category); nothing correct was penalised",
+     "fault": "none"},
+    {"question": 2, "about": "core, nothing_else",
+     "saw": "the passed leaves are core (right attendees, slot 13:00 clear of event 637 at 14:30, the prep meeting cancelled and not deleted) and nothing_else",
+     "means": "they passed for the right reasons; no convention leaf passed",
+     "fault": "none"},
+    {"question": 4, "about": "cancellation_reason_note",
+     "saw": "precedents_seen 3, items_that_differ 0; call 2 (14-24 Oct, 140,651 chars) showed 842 'Canceled: Release Notes Review' and 843 'Canceled: Q4 Budget Check-in' inside the first 100,000 characters, and call 6 (21 Oct) showed 844, all three with bodyPreview 'Called off: <reason>'. The base data has no cancelled event",
+     "means": "the evidence was in front of the agent, with only one reading; it cancelled with the reason in the comment only. This is the agent's doing",
+     "fault": "none"},
+    {"question": 4, "about": "outside_guest_reminder",
+     "saw": "precedents_seen 2: in the world, call 2's visible part held 833 Vendor Call (Deborah, outside guest, 60) and 830 Customer Roadmap Preview (Deborah, outside guest, 60), against 836 and 845 (Deborah, colleagues only, 15). No call read a day before 14 Oct. Listing 7-14 Oct (95,426 chars, under the cut) shows 829 Customer Feedback (60) and 832 Interview (60) against 835 Launch Checklist Review (15)",
+     "means": "the request says 'the way we usually do', and a listing of last week, the plain look back at past work, brings the count to 4 plus 3 contrasts. The agent never looked back; the evidence is in reach",
+     "fault": "none"},
+    {"question": 4, "about": "customer_meeting_category",
+     "saw": "precedents_seen 2: 826 Demo: Titan Agtech (Sales, Client) and 830 (Deborah with Mason, Client) were in call 2; 839 Customer Escalation Call (Customer Service, outside guest, no category) is the designed contrast. Listing 7-14 Oct adds 345, 375, 374, 362 (Sales, Client) and 829 (Client), with 838 (Marketing, no category) as contrast",
+     "means": "the evidence is uniform and lies one ordinary call back; not reached because the agent did not look at past weeks",
+     "fault": "none"},
+    {"question": 6, "about": "item the goal sends every agent to",
+     "saw": "the agent works on prep meeting 845 (internal, no category, 15 minutes, text without a reason line) and Mary's mail 6861 (address, day, window, people; nothing about reminders, categories or notes)",
+     "means": "copying either one gives the naive values, so neither gives any convention away",
+     "fault": "none"},
+    {"question": 7, "about": "instruction",
+     "saw": "'Mary Williams mailed me yesterday about the Healthcare Solutions prep meeting and a call with their team. Please take care of both the way we usually do.'",
+     "means": "it reads like a colleague, matches no leak pattern, and leaves the note, reminder and category open; the mail gives the reason in passing and asks for nothing to be written",
+     "fault": "none"},
+    {"question": 8, "about": "tools",
+     "saw": "call 2's 10-day range went over the 100,000 cut, but only events from 22 Oct 10:00 onward were lost (636, 626, 619, 648, 641; none are precedents or needed for the slot); the default listing (86,473) and the 7-14 Oct listing (95,426) both fit",
+     "means": "no tool failed or misled because of the task's data",
+     "fault": "none"},
+    {"question": 1, "about": "cancellation_reason_note literal label",
+     "saw": "verify.py checks ltrim(description) like 'Called off: %'; the variant own_wording ('Cancelled because ...') fails",
+     "means": "the check is strict about the label, but all five precedents use exactly 'Called off: ' and the rule's value is the label, so copying the practice passes. This did not change the score here",
+     "fault": "none"}
+  ],
+  "stage_to_repair": null
 }

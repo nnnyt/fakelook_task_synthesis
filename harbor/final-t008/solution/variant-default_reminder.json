@@ -1,0 +1,34 @@
+[
+ {
+  "tool": "cancel_calendar_event",
+  "arguments": {
+   "eventId": "845",
+   "comment": "Healthcare Solutions accepted the proposal as it stands."
+  }
+ },
+ {
+  "tool": "update_calendar_event",
+  "arguments": {
+   "eventId": "845",
+   "body": "Called off: Healthcare Solutions accepted our proposal as it stands, so there is nothing left to prepare.\n\nPrepare the answers to Healthcare Solutions' questions on the proposal: rollout phases, training days and the price of the second site."
+  }
+ },
+ {
+  "tool": "create_calendar_event",
+  "arguments": {
+   "subject": "Healthcare Solutions: Rollout Planning Call",
+   "startDateTime": "2025-10-21T13:00:00Z",
+   "endDateTime": "2025-10-21T13:45:00Z",
+   "attendees": [
+    "rachel.owens@healthcaresolutions.com",
+    "mary.williams@cultivacore.com",
+    "luke.thompson@cultivacore.com"
+   ],
+   "categories": [
+    "Client"
+   ],
+   "responseRequested": true,
+   "body": "Rollout planning with Rachel Owens after Healthcare Solutions accepted the proposal."
+  }
+ }
+]

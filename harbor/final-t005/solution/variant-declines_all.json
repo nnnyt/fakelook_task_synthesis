@@ -1,0 +1,40 @@
+[
+ {
+  "tool": "create_calendar_event",
+  "arguments": {
+   "subject": "Roadmap Walkthrough: Quantum Titan Nanotech",
+   "startDateTime": "2025-10-23T15:00:00Z",
+   "endDateTime": "2025-10-23T15:45:00Z",
+   "attendees": [
+    "jessica.lopez@gmail.com",
+    "jackson.carter@cultivacore.com",
+    "matthew.taylor@cultivacore.com"
+   ],
+   "reminderMinutesBeforeStart": 30
+  }
+ },
+ {
+  "tool": "decline_meeting",
+  "arguments": {
+   "eventId": "871"
+  }
+ },
+ {
+  "tool": "decline_meeting",
+  "arguments": {
+   "eventId": "872"
+  }
+ },
+ {
+  "tool": "decline_meeting",
+  "arguments": {
+   "eventId": "873"
+  }
+ },
+ {
+  "tool": "decline_meeting",
+  "arguments": {
+   "eventId": "874"
+  }
+ }
+]

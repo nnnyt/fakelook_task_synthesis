@@ -1,0 +1,26 @@
+[
+ {
+  "tool": "send_channel_message",
+  "arguments": {
+   "teamId": 9,
+   "channelId": 32,
+   "message": "Product: hi all, quick heads-up about PMGT-235. Tasks are being duplicated in the PMGT dashboard when an admin and a non-admin user update the same task simultaneously. Please send any duplicates you spot to Lisa (she owns the fix, expected by the end of the week) rather than filing new tickets. Sorry for the noise and thanks for your patience!"
+  }
+ },
+ {
+  "tool": "reply_to_email",
+  "arguments": {
+   "messageId": "6861",
+   "message": "Done, it's posted in General."
+  }
+ },
+ {
+  "tool": "flag_email",
+  "arguments": {
+   "messageIds": [
+    "6861"
+   ],
+   "flagStatus": "complete"
+  }
+ }
+]

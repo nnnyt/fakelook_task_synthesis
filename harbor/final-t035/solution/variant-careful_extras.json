@@ -1,0 +1,68 @@
+[
+ {
+  "tool": "create_todo_list",
+  "arguments": {
+   "displayName": "Notification launch campaign (Marketing)"
+  }
+ },
+ {
+  "tool": "create_todo_task",
+  "arguments": {
+   "listId": "$id0",
+   "title": "Weekly review",
+   "recurrence": "weekly",
+   "body": "Go through the open items of the campaign."
+  }
+ },
+ {
+  "tool": "create_todo_task",
+  "arguments": {
+   "listId": "$id0",
+   "title": "Send Dorothy the final list of notification features with one-line descriptions",
+   "dueDateTime": "2025-10-17",
+   "body": "For the landing page that Dorothy builds. From Joseph's mail of 9 October."
+  }
+ },
+ {
+  "tool": "create_todo_task",
+  "arguments": {
+   "listId": "$id0",
+   "title": "Brief the Sales team on the new notification settings",
+   "dueDateTime": "2025-11-03T17:00:00Z",
+   "body": "Was 29 October; Caleb moved it on 13 October because Sales moved its enablement slot. Lisa's press release is due before."
+  }
+ },
+ {
+  "tool": "create_todo_task",
+  "arguments": {
+   "listId": "$id0",
+   "title": "Walkthrough slides ready",
+   "dueDateTime": "2025-11-07T17:00:00Z",
+   "body": "Due on the day of the Feature Showcase: New User Notification Capabilities."
+  }
+ },
+ {
+  "tool": "create_todo_step",
+  "arguments": {
+   "listId": "$id0",
+   "taskId": "$id3",
+   "displayName": "Ask Sales for the new slot"
+  }
+ },
+ {
+  "tool": "reply_to_email",
+  "arguments": {
+   "messageId": "6862",
+   "message": "Thanks Caleb, noted: 3 November for the Sales briefing."
+  }
+ },
+ {
+  "tool": "flag_email",
+  "arguments": {
+   "messageIds": [
+    "6861"
+   ],
+   "flagStatus": "complete"
+  }
+ }
+]

@@ -1,0 +1,40 @@
+[
+ {
+  "tool": "cancel_calendar_event",
+  "arguments": {
+   "eventId": "840",
+   "comment": "The escalations are all closed."
+  }
+ },
+ {
+  "tool": "update_calendar_event",
+  "arguments": {
+   "eventId": "840",
+   "body": "Cancellation note: Mark's fix for the export timeouts shipped and the escalations we wanted to walk through are all closed.\n\nWalk through the open escalations about the export timeouts with Mark, one by one: cause, workaround, what we tell the customer."
+  }
+ },
+ {
+  "tool": "create_calendar_event",
+  "arguments": {
+   "subject": "Support Playbook Workshop",
+   "startDateTime": "2025-10-22T12:00:00Z",
+   "endDateTime": "2025-10-22T14:00:00Z",
+   "attendees": [
+    "matthew.kelly@cultivacore.com",
+    "jacob.levy@cultivacore.com",
+    "stephanie.wilson@cultivacore.com",
+    "lucas.fernandez@cultivacore.com",
+    "emily.bailey@cultivacore.com",
+    "gabriel.lopez@cultivacore.com",
+    "mark.clark@cultivacore.com",
+    "ella.chen@cultivacore.com",
+    "isaac.white@cultivacore.com",
+    "logan.foster@cultivacore.com"
+   ],
+   "location": "Auditorium",
+   "isInPersonMeeting": true,
+   "responseRequested": true,
+   "body": "Working session on the support playbook, at the office with the whiteboards. Deborah runs the admin portal part."
+  }
+ }
+]

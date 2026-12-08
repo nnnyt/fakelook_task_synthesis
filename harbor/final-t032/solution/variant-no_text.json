@@ -1,0 +1,17 @@
+[
+ {
+  "tool": "create_channel",
+  "arguments": {
+   "teamId": 9,
+   "displayName": "customer-insights-dashboard-project"
+  }
+ },
+ {
+  "tool": "send_channel_message",
+  "arguments": {
+   "teamId": 9,
+   "channelId": 32,
+   "message": "there is now a channel customer-insights-dashboard-project here in All Company: everything around the Customer Insights Dashboard launch on 4 November (timeline, messaging, demo material, your questions) goes there."
+  }
+ }
+]

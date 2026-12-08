@@ -1,0 +1,18 @@
+[
+ {
+  "tool": "send_channel_message",
+  "arguments": {
+   "teamId": 9,
+   "channelId": 33,
+   "message": "Product: Friday's customer feedback session on Admin Portal usability (17 October, 15:30) is open to anyone who wants to listen in. If you would like to join, let Gabriel Lopez know by Thursday and he will send you the dial-in."
+  }
+ },
+ {
+  "tool": "send_channel_message",
+  "arguments": {
+   "teamId": 9,
+   "channelId": 32,
+   "message": "Product: Friday's customer feedback session on Admin Portal usability (17 October, 15:30) is open to anyone who wants to listen in. If you would like to join, let Gabriel Lopez know by Thursday and he will send you the dial-in."
+  }
+ }
+]

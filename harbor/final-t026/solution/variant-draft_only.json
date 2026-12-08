@@ -1,0 +1,47 @@
+[
+ {
+  "tool": "create_contact",
+  "arguments": {
+   "displayName": "Mira Lindholm (Global Solutions Inc)",
+   "givenName": "Mira",
+   "surname": "Lindholm",
+   "emailAddresses": [
+    {
+     "address": "mira.lindholm@globalsolutions.com",
+     "name": "Mira Lindholm"
+    }
+   ],
+   "mobilePhone": "+1 (303) 555-0148",
+   "companyName": "Global Solutions Inc",
+   "department": "External",
+   "jobTitle": "Head of Data Platforms"
+  }
+ },
+ {
+  "tool": "send_email",
+  "arguments": {
+   "to": [
+    "lucas.wilson@cultivacore.com"
+   ],
+   "subject": "New contact: Mira Lindholm (Global Solutions Inc)",
+   "body": "Mira Lindholm, Head of Data Platforms at Global Solutions Inc.\nmira.lindholm@globalsolutions.com, +1 (303) 555-0148",
+   "saveAsDraft": true
+  }
+ },
+ {
+  "tool": "create_calendar_event",
+  "arguments": {
+   "subject": "Intro call: Mira Lindholm (Global Solutions Inc)",
+   "startDateTime": "2025-10-20T15:00:00Z",
+   "endDateTime": "2025-10-20T15:30:00Z",
+   "attendees": [
+    "mira.lindholm@globalsolutions.com",
+    "mary.williams@cultivacore.com"
+   ],
+   "body": "Where the reporting module is heading.",
+   "categories": [
+    "Customer"
+   ]
+  }
+ }
+]

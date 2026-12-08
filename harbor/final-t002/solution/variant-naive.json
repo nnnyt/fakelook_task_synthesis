@@ -1,0 +1,21 @@
+[
+ {
+  "tool": "forward_email",
+  "arguments": {
+   "messageId": "6895",
+   "toRecipients": [
+    "logan.foster@cultivacore.com"
+   ],
+   "message": "Hi Logan, could you take this over? The final quote is SN-Q-4431, total USD 14,400."
+  }
+ },
+ {
+  "tool": "archive_email",
+  "arguments": {
+   "messageIds": [
+    "6891",
+    "6893"
+   ]
+  }
+ }
+]

@@ -1,0 +1,10 @@
+[
+ {
+  "tool": "create_todo_task",
+  "arguments": {
+   "title": "Send Rebecca Adeyemi (Healthcare Solutions) the scheduling API overview for the next two releases",
+   "dueDateTime": "2025-10-22T17:00:00Z",
+   "reminderDateTime": "2025-10-20T09:00:00Z"
+  }
+ }
+]

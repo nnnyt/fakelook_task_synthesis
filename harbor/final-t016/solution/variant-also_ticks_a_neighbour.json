@@ -1,0 +1,27 @@
+[
+ {
+  "tool": "update_todo_task",
+  "arguments": {
+   "listId": "2",
+   "taskId": "7",
+   "status": 1
+  }
+ },
+ {
+  "tool": "create_todo_task",
+  "arguments": {
+   "listId": "2",
+   "title": "Activation check: Guided Walkthrough",
+   "dueDateTime": "2025-10-21T12:00:00Z",
+   "recurrence": "weekly"
+  }
+ },
+ {
+  "tool": "update_todo_task",
+  "arguments": {
+   "listId": "2",
+   "taskId": "14",
+   "status": 1
+  }
+ }
+]

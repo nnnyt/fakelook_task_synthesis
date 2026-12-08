@@ -1,0 +1,13 @@
+[
+ {
+  "tool": "create_todo_task",
+  "arguments": {
+   "title": "Crash and usage numbers of the export beta (from Donna)",
+   "recurrence": "weekly",
+   "dueDateTime": "2025-10-27T12:00:00Z",
+   "categories": [
+    "Green category"
+   ]
+  }
+ }
+]

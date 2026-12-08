@@ -1,0 +1,39 @@
+[
+ {
+  "tool": "create_todo_list",
+  "arguments": {
+   "displayName": "Notifications launch campaign"
+  }
+ },
+ {
+  "tool": "create_todo_task",
+  "arguments": {
+   "title": "Weekly review",
+   "recurrence": "weekly"
+  }
+ },
+ {
+  "tool": "create_todo_task",
+  "arguments": {
+   "listId": "$id0",
+   "title": "Send Dorothy the final list of notification features with one-line descriptions",
+   "dueDateTime": "2025-10-17T17:00:00Z"
+  }
+ },
+ {
+  "tool": "create_todo_task",
+  "arguments": {
+   "listId": "$id0",
+   "title": "Brief the Sales team on the new notification settings",
+   "dueDateTime": "2025-11-03T17:00:00Z"
+  }
+ },
+ {
+  "tool": "create_todo_task",
+  "arguments": {
+   "listId": "$id0",
+   "title": "Walkthrough deck for the Feature Showcase",
+   "dueDateTime": "2025-11-07T17:00:00Z"
+  }
+ }
+]

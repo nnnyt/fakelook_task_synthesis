@@ -1,0 +1,23 @@
+[
+ {
+  "tool": "send_email",
+  "arguments": {
+   "to": [
+    "luke.thompson@cultivacore.com",
+    "logan.garcia@cultivacore.com",
+    "mason.hamilton@cultivacore.com",
+    "james.henderson@cultivacore.com"
+   ],
+   "subject": "Admin Portal: new navigation, bulk user import and audit log export from Thursday",
+   "body": "Hi all,\n\nthe release announcement for the Admin Portal: the new features go out on Thursday 16 October. The rollout starts at 08:00 UTC and should have reached every workspace by noon; there is no downtime.\n\nWhat is in:\n- the redesigned navigation, with a new sidebar and a search over all settings\n- bulk user import from a CSV file\n- audit log export through the API\n\nSSO group mapping is not part of this release.\n\nQuestions go to Lisa Lewis, who is back on Monday.\n\nDeborah\n\nAlso posted in #Announcements."
+  }
+ },
+ {
+  "tool": "send_channel_message",
+  "arguments": {
+   "teamId": 9,
+   "channelId": 33,
+   "message": "By mail: Admin Portal: new navigation, bulk user import and audit log export from Thursday - redesigned navigation, bulk user import from CSV and audit log export through the API, rollout on Thursday 16 October from 08:00 UTC."
+  }
+ }
+]

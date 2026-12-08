@@ -1,0 +1,42 @@
+[
+ {
+  "tool": "create_channel",
+  "arguments": {
+   "teamId": 2,
+   "displayName": "churn-interviews",
+   "description": "Contact: Deborah Hamilton - notes of every interview with a customer who cancelled, and the patterns we see across them. Interviews start on 20 October."
+  }
+ },
+ {
+  "tool": "send_channel_message",
+  "arguments": {
+   "teamId": 2,
+   "channelId": 6,
+   "message": "hi all, the churn interviews start on Monday. Madison asked for a place for the notes, so there is now a channel churn-interviews in our space. Please put every interview note there from now on. Thanks!"
+  }
+ },
+ {
+  "tool": "send_channel_message",
+  "arguments": {
+   "teamId": 2,
+   "channelId": "$id0",
+   "message": "welcome! notes of every churn interview go here, one thread per customer."
+  }
+ },
+ {
+  "tool": "reply_to_email",
+  "arguments": {
+   "messageId": "6861",
+   "message": "Done, the channel is there and I posted a note in General."
+  }
+ },
+ {
+  "tool": "flag_email",
+  "arguments": {
+   "messageIds": [
+    "6861"
+   ],
+   "flagStatus": "complete"
+  }
+ }
+]

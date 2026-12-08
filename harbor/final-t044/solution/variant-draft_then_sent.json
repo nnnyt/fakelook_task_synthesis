@@ -1,0 +1,56 @@
+[
+ {
+  "tool": "create_forward_draft",
+  "arguments": {
+   "messageId": "6906",
+   "toRecipients": [
+    "s.wilson@cultivacore.com",
+    "matthew.kelly@cultivacore.com"
+   ],
+   "message": "Stephanie, could you look at their exports?"
+  }
+ },
+ {
+  "tool": "send_draft",
+  "arguments": {
+   "messageId": "$id0"
+  }
+ },
+ {
+  "tool": "forward_email",
+  "arguments": {
+   "messageId": "6907",
+   "toRecipients": [
+    "jacob.levy@cultivacore.com"
+   ],
+   "message": "Jacob, could you take this over?"
+  }
+ },
+ {
+  "tool": "move_email",
+  "arguments": {
+   "messageIds": [
+    "6907"
+   ],
+   "destinationFolder": "archive"
+  }
+ },
+ {
+  "tool": "move_email",
+  "arguments": {
+   "messageIds": [
+    "6902"
+   ],
+   "destinationFolder": "2025-09"
+  }
+ },
+ {
+  "tool": "move_email",
+  "arguments": {
+   "messageIds": [
+    "6904"
+   ],
+   "destinationFolder": "2025-10"
+  }
+ }
+]

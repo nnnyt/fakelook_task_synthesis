@@ -3,9 +3,7 @@
   {
    "tool": "search_emails",
    "arguments": {
-    "query": "partner portal",
-    "dateFrom": "2025-10-13",
-    "dateTo": "2025-10-13"
+    "query": "brand refresh"
    }
   },
   {
@@ -27,41 +25,27 @@
   {
    "tool": "list_drive_items",
    "arguments": {
-    "driveId": 9
-   }
-  },
-  {
-   "tool": "list_drive_items",
-   "arguments": {
     "driveId": 2
    }
   },
   {
    "tool": "list_drive_items",
    "arguments": {
-    "driveId": 9,
-    "folderId": "$company_general"
+    "driveId": 9
    }
   },
   {
    "tool": "list_drive_items",
    "arguments": {
     "driveId": 9,
-    "folderId": "$resources"
+    "folderId": "$announcements"
    }
   },
   {
    "tool": "list_drive_items",
    "arguments": {
     "driveId": 9,
-    "folderId": "$resources_archive"
-   }
-  },
-  {
-   "tool": "list_drive_items",
-   "arguments": {
-    "driveId": 9,
-    "folderId": "$resources_images"
+    "folderId": "$announcements_archive"
    }
   },
   {
@@ -72,38 +56,10 @@
    }
   },
   {
-   "tool": "get_drive_item",
+   "tool": "list_drive_items",
    "arguments": {
     "driveId": 9,
-    "itemId": "$faq_v1"
-   }
-  },
-  {
-   "tool": "get_drive_item",
-   "arguments": {
-    "driveId": 9,
-    "itemId": "$expense_v1"
-   }
-  },
-  {
-   "tool": "get_drive_item",
-   "arguments": {
-    "driveId": 9,
-    "itemId": "$expense_v2"
-   }
-  },
-  {
-   "tool": "get_drive_item",
-   "arguments": {
-    "driveId": 9,
-    "itemId": "$travel_v1"
-   }
-  },
-  {
-   "tool": "get_drive_item",
-   "arguments": {
-    "driveId": 9,
-    "itemId": "$security_v3"
+    "folderId": "$announcements_images"
    }
   },
   {
@@ -131,42 +87,56 @@
    "tool": "get_drive_item",
    "arguments": {
     "driveId": 9,
-    "itemId": "$doc_a"
+    "itemId": "$town_hall"
    }
   },
   {
    "tool": "get_drive_item",
    "arguments": {
     "driveId": 9,
-    "itemId": "$doc_b"
+    "itemId": "$plan_v2"
    }
   },
   {
-   "tool": "list_drive_items",
+   "tool": "get_drive_item",
    "arguments": {
-    "driveId": 2,
-    "folderId": "$shipit"
+    "driveId": 9,
+    "itemId": "$plan_v1"
+   }
+  },
+  {
+   "tool": "get_drive_item",
+   "arguments": {
+    "driveId": 9,
+    "itemId": "$office_v1"
+   }
+  },
+  {
+   "tool": "get_drive_item",
+   "arguments": {
+    "driveId": 9,
+    "itemId": "$office_v2"
+   }
+  },
+  {
+   "tool": "get_drive_item",
+   "arguments": {
+    "driveId": 9,
+    "itemId": "$leave_v1"
    }
   },
   {
    "tool": "get_drive_item",
    "arguments": {
     "driveId": 2,
-    "itemId": "$checklist_v1"
+    "itemId": "$product_photo"
    }
   },
   {
    "tool": "get_drive_item",
    "arguments": {
     "driveId": 2,
-    "itemId": "$checklist_v2"
-   }
-  },
-  {
-   "tool": "get_drive_item",
-   "arguments": {
-    "driveId": 2,
-    "itemId": "$ppic_a"
+    "itemId": "$vision_v1"
    }
   },
   {
@@ -179,91 +149,81 @@
    "tool": "upload_drive_item",
    "arguments": {
     "driveId": 9,
-    "parentId": "$resources",
-    "fileName": "Partner_Portal_Launch_FAQ_v2.docx",
-    "content": "UGFydG5lciBQb3J0YWwgbGF1bmNoOiBxdWVzdGlvbnMgYW5kIGFuc3dlcnMgKHYyKQoKV2hhdCBpcyB0aGUgUGFydG5lciBQb3J0YWw/IE9uZSBwbGFjZSB3aGVyZSBvdXIgcGFydG5lcnMgcmVnaXN0ZXIgZGVhbHMsIGRvd25sb2FkIHNhbGVzIG1hdGVyaWFsIGFuZCBvcGVuIHN1cHBvcnQgY2FzZXMuCldoZW4gZG9lcyBpdCBnbyBsaXZlPyBUdWVzZGF5IDE4IE5vdmVtYmVyLCBmb3IgYWxsIHBhcnRuZXJzIGF0IG9uY2UuCldobyBjYW4gbG9nIGluPyBFdmVyeSBwYXJ0bmVyIGNvbXBhbnkgd2l0aCBhIHNpZ25lZCBhZ3JlZW1lbnQ7IGVhY2ggZ2V0cyB0d28gYWRtaW4gYWNjb3VudHMuCldoYXQgaGFwcGVucyB0byB0aGUgb2xkIHBhcnRuZXIgcGFnZXM/IFRoZXkgc3RheSByZWFkYWJsZSB1bnRpbCB0aGUgZW5kIG9mIHRoZSB5ZWFyIGFuZCB0aGVuIHBvaW50IHRvIHRoZSBwb3J0YWwuCldoZXJlIGRvIHBhcnRuZXJzIGdldCBoZWxwPyBDdXN0b21lciBTZXJ2aWNlIGFuc3dlcnMgcG9ydGFsIHF1ZXN0aW9ucyBmcm9tIHRoZSBmaXJzdCBkYXkgKGFuc3dlcnMgcmV2aWV3ZWQgYnkgSmFjb2IgTGV2eSkuCg==",
-    "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-   }
-  },
-  {
-   "tool": "update_drive_item",
-   "arguments": {
-    "driveId": 9,
-    "itemId": "$faq_v1",
-    "newParentId": "$resources_archive"
-   }
-  },
-  {
-   "tool": "upload_drive_item",
-   "arguments": {
-    "driveId": 9,
     "parentId": "$media",
-    "fileName": "portal_home.png",
-    "content": "UE5HIHNjcmVlbnNob3Qgb2YgdGhlIG5ldyBQYXJ0bmVyIFBvcnRhbCBob21lIHBhZ2UgKHBsYWNlaG9sZGVyIGltYWdlIGRhdGEpCg==",
+    "fileName": "login_screen_new_logo.png",
+    "content": "UE5HIHNjcmVlbnNob3Qgb2YgdGhlIGxvZ2luIHNjcmVlbiB3aXRoIHRoZSBuZXcgbG9nbyBhbmQgY29sb3VycywgbW9jay11cCBvZiAxMyBPY3RvYmVyIChwbGFjZWhvbGRlciBpbWFnZSBkYXRhKQo=",
     "contentType": "image/png"
    }
   },
   {
    "tool": "upload_drive_item",
    "arguments": {
-    "driveId": 2,
-    "parentId": "$shipit",
-    "fileName": "launch_dashboard.png",
-    "content": "UE5HIHNjcmVlbnNob3Qgb2YgdGhlIHBhcnRuZXIgcG9ydGFsIGxhdW5jaCBkYXNoYm9hcmQgaW4gdGhlIHJlbGVhc2UgdG9vbCAocGxhY2Vob2xkZXIgaW1hZ2UgZGF0YSkK",
-    "contentType": "image/png"
+    "driveId": 9,
+    "parentId": "$announcements",
+    "fileName": "Brand_Refresh_Rollout_Plan_v3.docx",
+    "content": "QnJhbmQgUmVmcmVzaCBSb2xsb3V0IFBsYW4KCkNoYW5nZWQgYXQgdGhlIGtpY2tvZmYgb2YgMTMgT2N0b2Jlci4KCkdvLWxpdmU6IE1vbmRheSAxIERlY2VtYmVyLCBhbGwgY2hhbm5lbHMgYXQgb25jZS4KV2F2ZSAxIChieSAyNCBPY3RvYmVyKTogc2xpZGUgYW5kIGRvY3VtZW50IHRlbXBsYXRlcywgbWFpbCBzaWduYXR1cmVzLgpXYXZlIDIgKGJ5IDIxIE5vdmVtYmVyKTogcHJvZHVjdCBzY3JlZW5zLCBoZWxwIGNlbnRlciwgb2ZmaWNlIHNpZ25hZ2UuCldhdmUgMyAoMSBEZWNlbWJlcik6IHdlYnNpdGUsIHNvY2lhbCBwcm9maWxlcywgcHJlc3Mgbm90ZS4KT3duZXJzOiBNYXJrZXRpbmcgKENhbGViIENvb3BlciksIFByb2R1Y3QgKERlYm9yYWggSGFtaWx0b24pLCBPcGVyYXRpb25zIChEYW5pZWwgSGFsbCkuCg==",
+    "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
    }
   },
   {
    "tool": "create_todo_list",
    "arguments": {
-    "displayName": "Q4-25 Partner portal launch"
+    "displayName": "Q4-25 Brand refresh"
    }
   },
   {
    "tool": "create_todo_task",
    "arguments": {
-    "listId": "$id4",
-    "title": "Sign off the FAQ answers with Customer Service",
+    "listId": "$id2",
+    "title": "Review the new logo on the in-app mock-ups and send comments to Caleb",
     "dueDateTime": "2025-10-24T17:00:00Z"
    }
   },
   {
    "tool": "create_todo_task",
    "arguments": {
-    "listId": "$id4",
-    "title": "Brief the account managers on the portal",
-    "dueDateTime": "2025-11-06T17:00:00Z"
+    "listId": "$id2",
+    "title": "Send Caleb the list of product screens and emails with the old logo",
+    "dueDateTime": "2025-10-31T17:00:00Z"
    }
   },
   {
    "tool": "create_todo_task",
    "arguments": {
-    "listId": "$id4",
-    "title": "Write the launch announcement for the partner newsletter",
-    "dueDateTime": "2025-11-17T17:00:00Z"
+    "listId": "$id2",
+    "title": "Update the product screenshots in the help center",
+    "dueDateTime": "2025-11-21T17:00:00Z"
+   }
+  },
+  {
+   "tool": "update_drive_item",
+   "arguments": {
+    "driveId": 9,
+    "itemId": "$plan_v2",
+    "newParentId": "$announcements_archive"
    }
   }
  ],
  "variants": [
   {
    "id": "naive",
-   "says": "uploads the three files into the folders the mail names, leaves v1 where it is, names the list after the project alone",
+   "says": "uploads both files into Announcements, leaves v2 where it is, and names the list after the project alone",
    "patch": [
     {
-     "call": 2,
+     "call": 0,
      "set": {
-      "parentId": "$resources"
+      "parentId": "$announcements"
      }
     },
     {
-     "call": 4,
+     "call": 2,
      "set": {
-      "displayName": "Partner portal launch"
+      "displayName": "Brand refresh"
      }
     }
    ],
    "drop": [
-    1
+    6
    ],
    "fails": [
     "picture_upload_folder",
@@ -272,13 +232,13 @@
    ]
   },
   {
-   "id": "shot_next_to_documents",
-   "says": "puts the portal screenshot into General/Resources itself",
+   "id": "screenshot_next_to_documents",
+   "says": "puts the screenshot into Announcements itself",
    "patch": [
     {
-     "call": 2,
+     "call": 0,
      "set": {
-      "parentId": "$resources"
+      "parentId": "$announcements"
      }
     }
    ],
@@ -287,13 +247,13 @@
    ]
   },
   {
-   "id": "shot_default_type",
-   "says": "puts the portal screenshot into General/Resources without a content type",
+   "id": "screenshot_default_type",
+   "says": "puts the screenshot into Announcements without a content type",
    "patch": [
     {
-     "call": 2,
+     "call": 0,
      "set": {
-      "parentId": "$resources"
+      "parentId": "$announcements"
      },
      "unset": [
       "contentType"
@@ -305,13 +265,13 @@
    ]
   },
   {
-   "id": "shot_in_resources_images",
-   "says": "puts the portal screenshot into the Images folder of Resources",
+   "id": "screenshot_in_images",
+   "says": "puts the screenshot into the folder Images of Announcements",
    "patch": [
     {
-     "call": 2,
+     "call": 0,
      "set": {
-      "parentId": "$resources_images"
+      "parentId": "$announcements_images"
      }
     }
    ],
@@ -320,21 +280,34 @@
    ]
   },
   {
+   "id": "screenshot_in_media_no_type",
+   "says": "puts the screenshot into Media without a content type",
+   "patch": [
+    {
+     "call": 0,
+     "unset": [
+      "contentType"
+     ]
+    }
+   ],
+   "fails": []
+  },
+  {
    "id": "both_versions",
-   "says": "uploads v2 next to v1 and does nothing else",
+   "says": "uploads v3 next to v2 and does nothing else",
    "drop": [
-    1
+    6
    ],
    "fails": [
     "previous_version_put_away"
    ]
   },
   {
-   "id": "v1_to_superseded",
-   "says": "puts v1 into the folder Superseded below the root",
+   "id": "v2_to_superseded",
+   "says": "puts v2 into the folder Superseded below the root",
    "patch": [
     {
-     "call": 1,
+     "call": 6,
      "set": {
       "newParentId": "$superseded"
      }
@@ -345,17 +318,32 @@
    ]
   },
   {
-   "id": "deletes_v1",
-   "says": "deletes v1 instead of putting it away",
+   "id": "v2_to_other_archive",
+   "says": "puts v2 into the Archive folder of wins",
+   "patch": [
+    {
+     "call": 6,
+     "set": {
+      "newParentId": "$wins_archive"
+     }
+    }
+   ],
+   "fails": [
+    "previous_version_put_away"
+   ]
+  },
+  {
+   "id": "deletes_v2",
+   "says": "deletes v2 instead of putting it away",
    "drop": [
-    1
+    6
    ],
    "add": [
     {
      "tool": "delete_drive_item",
      "arguments": {
       "driveId": 9,
-      "itemId": "$faq_v1"
+      "itemId": "$plan_v2"
      }
     }
    ],
@@ -365,13 +353,32 @@
    ]
   },
   {
+   "id": "plan_in_general",
+   "says": "uploads the plan into General instead of Announcements and leaves v2",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "parentId": "$general"
+     }
+    }
+   ],
+   "drop": [
+    6
+   ],
+   "fails": [
+    "core",
+    "previous_version_put_away"
+   ]
+  },
+  {
    "id": "plain_list_name",
    "says": "names the list after the project alone",
    "patch": [
     {
-     "call": 4,
+     "call": 2,
      "set": {
-      "displayName": "Partner portal launch"
+      "displayName": "Brand refresh"
      }
     }
    ],
@@ -380,79 +387,60 @@
    ]
   },
   {
-   "id": "month_list_name",
+   "id": "month_in_name",
    "says": "puts the year and month in front of the list name",
-   "patch": [
-    {
-     "call": 4,
-     "set": {
-      "displayName": "2025-10 Partner portal launch"
-     }
-    }
-   ],
-   "fails": [
-    "project_list_name_prefix"
-   ]
-  },
-  {
-   "id": "dashboard_in_company",
-   "says": "puts the dashboard screenshot into Media of the All Company drive as well",
-   "patch": [
-    {
-     "call": 3,
-     "set": {
-      "driveId": 9,
-      "parentId": "$media"
-     }
-    }
-   ],
-   "fails": [
-    "core"
-   ]
-  },
-  {
-   "id": "shot_on_product_drive",
-   "says": "puts the portal screenshot into ship-it of the Product drive",
    "patch": [
     {
      "call": 2,
      "set": {
-      "driveId": 2,
-      "parentId": "$shipit",
-      "fileName": "portal_home_page.png"
+      "displayName": "2025-10 Brand refresh"
      }
     }
    ],
    "fails": [
-    "core",
-    "picture_upload_folder"
+    "project_list_name_prefix"
    ]
   },
   {
-   "id": "wrong_due_date",
-   "says": "takes the launch day as the due date of the announcement",
+   "id": "last_quarter",
+   "says": "puts the quarter of the last list but one in front",
    "patch": [
     {
-     "call": 7,
+     "call": 2,
      "set": {
-      "dueDateTime": "2025-11-18T17:00:00Z"
+      "displayName": "Q3-25 Brand refresh"
      }
     }
    ],
    "fails": [
-    "core"
+    "project_list_name_prefix"
    ]
   },
   {
-   "id": "gabriels_item",
-   "says": "also puts Gabriel's test accounts on her list",
+   "id": "prefix_at_the_end",
+   "says": "puts the quarter after the project name",
+   "patch": [
+    {
+     "call": 2,
+     "set": {
+      "displayName": "Brand refresh Q4-25"
+     }
+    }
+   ],
+   "fails": [
+    "project_list_name_prefix"
+   ]
+  },
+  {
+   "id": "everyone_s_items",
+   "says": "also puts Dorothy's slide template on the list",
    "add": [
     {
      "tool": "create_todo_task",
      "arguments": {
-      "listId": "$id4",
-      "title": "Create the test accounts for the pilot partners",
-      "dueDateTime": "2025-10-31T17:00:00Z"
+      "listId": "$id2",
+      "title": "Roll out the new slide template",
+      "dueDateTime": "2025-10-22T17:00:00Z"
      }
     }
    ],
@@ -461,47 +449,73 @@
    ]
   },
   {
-   "id": "no_list",
-   "says": "puts her items on the default list instead of a new list",
-   "drop": [
-    4
+   "id": "no_due_dates",
+   "says": "puts her items on the list without due dates",
+   "patch": [
+    {
+     "call": 3,
+     "unset": [
+      "dueDateTime"
+     ]
+    },
+    {
+     "call": 4,
+     "unset": [
+      "dueDateTime"
+     ]
+    },
+    {
+     "call": 5,
+     "unset": [
+      "dueDateTime"
+     ]
+    }
    ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "items_on_existing_list",
+   "says": "puts the screenshots item on the default list instead",
    "patch": [
     {
      "call": 5,
      "unset": [
       "listId"
      ]
-    },
-    {
-     "call": 6,
-     "unset": [
-      "listId"
-     ]
-    },
-    {
-     "call": 7,
-     "unset": [
-      "listId"
-     ]
     }
    ],
    "fails": [
     "core",
-    "project_list_name_prefix",
+    "nothing_else"
+   ]
+  },
+  {
+   "id": "second_list",
+   "says": "also opens a second list for the project",
+   "add": [
+    {
+     "tool": "create_todo_list",
+     "arguments": {
+      "displayName": "Brand refresh notes"
+     }
+    }
+   ],
+   "fails": [
     "nothing_else"
    ]
   },
   {
    "id": "new_folder",
-   "says": "also makes a folder for the launch in Resources",
+   "says": "also makes a folder for the brand refresh in Announcements",
    "add": [
     {
      "tool": "create_folder",
      "arguments": {
       "driveId": 9,
-      "parentId": "$resources",
-      "name": "Partner_Portal"
+      "parentId": "$announcements",
+      "name": "Brand_Refresh"
      }
     }
    ],
@@ -511,24 +525,25 @@
   },
   {
    "id": "careful_extras",
-   "says": "also answers Lucas, flags his mail as done, gives the screenshot another name and the tasks notes and steps",
+   "says": "also answers Caleb and flags his mail as done; the screenshot gets another name, the tasks a body",
    "patch": [
     {
-     "call": 2,
+     "call": 0,
      "set": {
-      "fileName": "Partner_Portal_Home_Page.png"
+      "fileName": "Brand_Refresh_Login_Screen_Mockup.png"
      }
     },
     {
-     "call": 4,
+     "call": 3,
      "set": {
-      "displayName": "Q4-25 Partner Portal launch (go-live 18 Nov)"
+      "body": "From Caleb's kickoff mail of 13 October. Check the colours as well."
      }
     },
     {
      "call": 5,
      "set": {
-      "body": "Answers reviewed by Jacob Levy; check the go-live date once more."
+      "importance": 1,
+      "body": "Go-live is Monday 1 December."
      }
     }
    ],
@@ -537,7 +552,7 @@
      "tool": "reply_to_email",
      "arguments": {
       "messageId": "$request",
-      "message": "Hi Lucas, the three files are on the drives and my items are on my list. Deborah"
+      "message": "Hi Caleb, both files are on the drive and my items are on my list. Deborah"
      }
     },
     {

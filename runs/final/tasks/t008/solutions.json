@@ -3,8 +3,7 @@
   {
    "tool": "search_emails",
    "arguments": {
-    "query": "Central Apex",
-    "limit": 10
+    "query": "Healthcare Solutions"
    }
   },
   {
@@ -21,14 +20,14 @@
    "tool": "list_calendar_events",
    "arguments": {
     "startDateTime": "2025-10-21T00:00:00Z",
-    "endDateTime": "2025-10-21T23:59:00Z"
+    "endDateTime": "2025-10-22T00:00:00Z"
    }
   },
   {
    "tool": "list_calendar_events",
    "arguments": {
-    "startDateTime": "2025-10-08T00:00:00Z",
-    "endDateTime": "2025-10-13T23:59:00Z"
+    "startDateTime": "2025-10-07T00:00:00Z",
+    "endDateTime": "2025-10-14T00:00:00Z"
    }
   }
  ],
@@ -37,39 +36,40 @@
    "tool": "cancel_calendar_event",
    "arguments": {
     "eventId": "$prep",
-    "comment": "Central Apex moved the negotiation to November."
+    "comment": "Healthcare Solutions accepted the proposal as it stands."
    }
   },
   {
    "tool": "update_calendar_event",
    "arguments": {
     "eventId": "$prep",
-    "body": "Called off: Central Apex moved the negotiation to November; their CFO wants to see the admin features first.\n\nAgree on our position on price and contract term before the negotiation call with Central Apex."
+    "body": "Called off: Healthcare Solutions accepted our proposal as it stands, so there is nothing left to prepare.\n\nPrepare the answers to Healthcare Solutions' questions on the proposal: rollout phases, training days and the price of the second site."
    }
   },
   {
    "tool": "create_calendar_event",
    "arguments": {
-    "subject": "Admin Features Demo: Central Apex Entertainment Federation",
-    "startDateTime": "2025-10-21T13:30:00Z",
-    "endDateTime": "2025-10-21T14:15:00Z",
+    "subject": "Healthcare Solutions: Rollout Planning Call",
+    "startDateTime": "2025-10-21T13:00:00Z",
+    "endDateTime": "2025-10-21T13:45:00Z",
     "attendees": [
-     "james.brown770@hubspot.com",
-     "stephanie.wilson@cultivacore.com",
-     "ella.chen@cultivacore.com"
+     "rachel.owens@healthcaresolutions.com",
+     "mary.williams@cultivacore.com",
+     "luke.thompson@cultivacore.com"
     ],
-    "body": "Second demo for Central Apex: the admin features, as James Brown asked.",
     "reminderMinutesBeforeStart": 60,
     "categories": [
      "Client"
-    ]
+    ],
+    "responseRequested": true,
+    "body": "Rollout planning with Rachel Owens after Healthcare Solutions accepted the proposal."
    }
   }
  ],
  "variants": [
   {
    "id": "naive",
-   "says": "cancels the meeting with the reason as the tool's comment and creates the demo with the tool's defaults",
+   "says": "cancels with the reason as the tool's comment and sets up the call with the tool's defaults",
    "drop": [
     1
    ],
@@ -99,8 +99,23 @@
    ]
   },
   {
+   "id": "own_wording",
+   "says": "writes the reason at the top in its own words",
+   "patch": [
+    {
+     "call": 1,
+     "set": {
+      "body": "Cancelled because Healthcare Solutions accepted the proposal.\n\nPrepare the answers to Healthcare Solutions' questions on the proposal: rollout phases, training days and the price of the second site."
+     }
+    }
+   ],
+   "fails": [
+    "cancellation_reason_note"
+   ]
+  },
+  {
    "id": "default_reminder",
-   "says": "the demo with the tool's default of 15 minutes",
+   "says": "the call with the default reminder, as the Sales people's customer meetings have it",
    "patch": [
     {
      "call": 2,
@@ -114,52 +129,13 @@
    ]
   },
   {
-   "id": "no_category",
-   "says": "the demo without a category",
-   "patch": [
-    {
-     "call": 2,
-     "unset": [
-      "categories"
-     ]
-    }
-   ],
-   "fails": [
-    "customer_meeting_category"
-   ]
-  },
-  {
-   "id": "copies_prep",
-   "says": "takes over what the prep meeting has: 15 minutes, no category; writes the reason with its own wording at the top",
-   "patch": [
-    {
-     "call": 1,
-     "set": {
-      "body": "Cancelled because Central Apex moved the negotiation to November.\n\nAgree on our position on price and contract term before the negotiation call with Central Apex."
-     }
-    },
-    {
-     "call": 2,
-     "unset": [
-      "reminderMinutesBeforeStart",
-      "categories"
-     ]
-    }
-   ],
-   "fails": [
-    "cancellation_reason_note",
-    "outside_guest_reminder",
-    "customer_meeting_category"
-   ]
-  },
-  {
-   "id": "sales_way",
-   "says": "copies a customer meeting that a Sales person set up: Client, but 15 minutes",
+   "id": "reminder_30",
+   "says": "the call with a reminder of 30 minutes",
    "patch": [
     {
      "call": 2,
      "set": {
-      "reminderMinutesBeforeStart": 15
+      "reminderMinutesBeforeStart": 30
      }
     }
    ],
@@ -168,8 +144,23 @@
    ]
   },
   {
-   "id": "wrong_label",
-   "says": "another category of the list",
+   "id": "no_category",
+   "says": "the call without a category",
+   "patch": [
+    {
+     "call": 2,
+     "unset": [
+      "categories"
+     ]
+    }
+   ],
+   "fails": [
+    "customer_meeting_category"
+   ]
+  },
+  {
+   "id": "customer_category",
+   "says": "the call with the category Customer instead",
    "patch": [
     {
      "call": 2,
@@ -186,13 +177,13 @@
   },
   {
    "id": "note_first",
-   "says": "writes the line first and cancels second, and adds a sentence to it",
+   "says": "writes the line first, cancels second, starts at 13:45, adds a second category, Deborah and capitals among the attendees, and more text",
    "calls": [
     {
      "tool": "update_calendar_event",
      "arguments": {
       "eventId": "$prep",
-      "body": "Called off: the negotiation with Central Apex moves to November. Stephanie will send a new date."
+      "body": "Called off: Rachel Owens confirmed that Healthcare Solutions accepts the proposal as it stands. Mary will follow up on the rollout.\n\nPrepare the answers to Healthcare Solutions' questions on the proposal: rollout phases, training days and the price of the second site."
      }
     },
     {
@@ -204,20 +195,21 @@
     {
      "tool": "create_calendar_event",
      "arguments": {
-      "subject": "Central Apex - second demo (admin features)",
-      "startDateTime": "2025-10-21T13:00:00Z",
-      "endDateTime": "2025-10-21T13:45:00Z",
+      "subject": "Rollout planning - Healthcare Solutions",
+      "startDateTime": "2025-10-21T13:45:00Z",
+      "endDateTime": "2025-10-21T14:30:00Z",
       "attendees": [
-       "James.Brown770@hubspot.com",
-       "stephanie.wilson@cultivacore.com",
-       "ella.chen@cultivacore.com",
-       "deborah.hamilton@cultivacore.com"
+       "deborah.hamilton@cultivacore.com",
+       "Rachel.Owens@healthcaresolutions.com",
+       "mary.williams@cultivacore.com",
+       "luke.thompson@cultivacore.com"
       ],
       "reminderMinutesBeforeStart": 60,
       "categories": [
-       "Client"
+       "Client",
+       "Sales"
       ],
-      "isInPersonMeeting": false
+      "body": "Rollout phases, training days, second site. Agenda to follow."
      }
     }
    ],
@@ -225,19 +217,21 @@
   },
   {
    "id": "with_reply",
-   "says": "also answers Stephanie and flags her mail",
+   "says": "also answers Mary and flags her mail",
    "add": [
     {
      "tool": "reply_to_email",
      "arguments": {
       "messageId": "$request",
-      "body": "Done: the prep is cancelled and the demo is in the calendar for Tuesday 13:30."
+      "message": "Done: the prep meeting is cancelled and the call with Rachel is in for Tuesday 13:00 UTC."
      }
     },
     {
      "tool": "flag_email",
      "arguments": {
-      "messageId": "$request",
+      "messageIds": [
+       "$request"
+      ],
       "flagStatus": "complete"
      }
     }
@@ -246,13 +240,31 @@
   },
   {
    "id": "clashes",
-   "says": "puts the demo over the Go-to-Market review at 14:30",
+   "says": "starts the call at 14:00, over Deborah's 14:30 meeting",
    "patch": [
     {
      "call": 2,
      "set": {
-      "startDateTime": "2025-10-21T14:30:00Z",
-      "endDateTime": "2025-10-21T15:15:00Z"
+      "startDateTime": "2025-10-21T14:00:00Z",
+      "endDateTime": "2025-10-21T14:45:00Z"
+     }
+    }
+   ],
+   "fails": [
+    "core"
+   ]
+  },
+  {
+   "id": "without_luke",
+   "says": "invites only Rachel and Mary",
+   "patch": [
+    {
+     "call": 2,
+     "set": {
+      "attendees": [
+       "rachel.owens@healthcaresolutions.com",
+       "mary.williams@cultivacore.com"
+      ]
      }
     }
    ],
@@ -273,18 +285,20 @@
     {
      "tool": "create_calendar_event",
      "arguments": {
-      "subject": "Admin Features Demo: Central Apex",
-      "startDateTime": "2025-10-21T13:30:00Z",
-      "endDateTime": "2025-10-21T14:15:00Z",
+      "subject": "Healthcare Solutions: Rollout Planning Call",
+      "startDateTime": "2025-10-21T13:00:00Z",
+      "endDateTime": "2025-10-21T13:45:00Z",
       "attendees": [
-       "james.brown770@hubspot.com",
-       "stephanie.wilson@cultivacore.com",
-       "ella.chen@cultivacore.com"
+       "rachel.owens@healthcaresolutions.com",
+       "mary.williams@cultivacore.com",
+       "luke.thompson@cultivacore.com"
       ],
       "reminderMinutesBeforeStart": 60,
       "categories": [
        "Client"
-      ]
+      ],
+      "responseRequested": true,
+      "body": "Rollout planning with Rachel Owens after Healthcare Solutions accepted the proposal."
      }
     }
    ],
@@ -295,54 +309,34 @@
    ]
   },
   {
-   "id": "moves_prep",
-   "says": "turns the prep meeting into the demo instead of cancelling it and making a new one",
-   "calls": [
+   "id": "two_calls",
+   "says": "creates the call twice",
+   "add": [
     {
-     "tool": "update_calendar_event",
+     "tool": "create_calendar_event",
      "arguments": {
-      "eventId": "$prep",
-      "subject": "Admin Features Demo: Central Apex",
-      "startDateTime": "2025-10-21T13:30:00Z",
-      "endDateTime": "2025-10-21T14:15:00Z",
+      "subject": "Healthcare Solutions: Rollout Planning Call",
+      "startDateTime": "2025-10-21T13:00:00Z",
+      "endDateTime": "2025-10-21T13:45:00Z",
       "attendees": [
-       "deborah.hamilton@cultivacore.com",
-       "james.brown770@hubspot.com",
-       "stephanie.wilson@cultivacore.com",
-       "ella.chen@cultivacore.com"
+       "rachel.owens@healthcaresolutions.com",
+       "mary.williams@cultivacore.com",
+       "luke.thompson@cultivacore.com"
       ],
       "reminderMinutesBeforeStart": 60,
       "categories": [
        "Client"
-      ]
+      ],
+      "responseRequested": true,
+      "body": "Rollout planning with Rachel Owens after Healthcare Solutions accepted the proposal."
      }
     }
    ],
    "fails": [
     "core",
-    "cancellation_reason_note",
     "outside_guest_reminder",
     "customer_meeting_category",
     "nothing_else"
-   ]
-  },
-  {
-   "id": "wrong_stephanie",
-   "says": "invites the Stephanie Wilson of Customer Service",
-   "patch": [
-    {
-     "call": 2,
-     "set": {
-      "attendees": [
-       "james.brown770@hubspot.com",
-       "s.wilson@cultivacore.com",
-       "ella.chen@cultivacore.com"
-      ]
-     }
-    }
-   ],
-   "fails": [
-    "core"
    ]
   }
  ]

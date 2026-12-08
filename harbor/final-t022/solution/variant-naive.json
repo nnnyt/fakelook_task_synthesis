@@ -1,0 +1,30 @@
+[
+ {
+  "tool": "create_calendar_event",
+  "arguments": {
+   "subject": "Returns Portal Post-Launch Review",
+   "startDateTime": "2025-10-23T11:45:00Z",
+   "endDateTime": "2025-10-23T12:30:00Z",
+   "attendees": [
+    "grace.watson@cultivacore.com",
+    "daniel.hall@cultivacore.com",
+    "isaac.white@cultivacore.com",
+    "owen.walker@cultivacore.com"
+   ],
+   "body": "Three weeks of the returns portal: return volumes, the label printing problem at the Reno dock, and what has to change before the holiday peak."
+  }
+ },
+ {
+  "tool": "create_calendar_event",
+  "arguments": {
+   "subject": "Brown Bag: The Returns Portal in Practice",
+   "startDateTime": "2025-10-28T12:00:00Z",
+   "endDateTime": "2025-10-28T12:45:00Z",
+   "attendees": [
+    "logan.foster@cultivacore.com",
+    "owen.walker@cultivacore.com"
+   ],
+   "body": "What a customer goes through in the returns portal now. Open to everyone, just drop in."
+  }
+ }
+]

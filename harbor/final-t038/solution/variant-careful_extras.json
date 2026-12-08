@@ -1,0 +1,58 @@
+[
+ {
+  "tool": "delete_channel_message",
+  "arguments": {
+   "teamId": 9,
+   "channelId": 32,
+   "messageId": "21659"
+  }
+ },
+ {
+  "tool": "send_channel_message",
+  "arguments": {
+   "teamId": 9,
+   "channelId": 32,
+   "message": "Withdrawn: my post of Friday about the Ideas Portal pilot, with the 3 November start, the 20 votes per team and the sign-up link. None of it is approved yet, so please don't sign up through that link for now. Sorry for the confusion!"
+  }
+ },
+ {
+  "tool": "create_channel",
+  "arguments": {
+   "teamId": 9,
+   "displayName": "ideas-portal-project",
+   "description": "Contact: Deborah Hamilton - one place for the ideas portal pilot: questions, team sign-ups and updates once the plan is final."
+  }
+ },
+ {
+  "tool": "send_channel_message",
+  "arguments": {
+   "teamId": 9,
+   "channelId": "$id2",
+   "message": "welcome! the plan for the ideas portal pilot is not final yet; dates and sign-ups will be posted here."
+  }
+ },
+ {
+  "tool": "send_channel_message",
+  "arguments": {
+   "teamId": 9,
+   "channelId": 32,
+   "message": "questions about the ideas portal pilot from now on in the new channel ideas-portal-project, please."
+  }
+ },
+ {
+  "tool": "reply_to_email",
+  "arguments": {
+   "messageId": "6861",
+   "message": "Done: the post is down and the channel is open in All Company."
+  }
+ },
+ {
+  "tool": "flag_email",
+  "arguments": {
+   "messageIds": [
+    "6861"
+   ],
+   "flagStatus": "complete"
+  }
+ }
+]

@@ -1,0 +1,11 @@
+[
+ {
+  "tool": "send_channel_message",
+  "arguments": {
+   "teamId": 9,
+   "channelId": 33,
+   "replyToId": "21642",
+   "message": "sorry all, i had the wrong day in the post above. it is tuesday the 21st."
+  }
+ }
+]

@@ -1,0 +1,45 @@
+[
+ {
+  "tool": "create_forward_draft",
+  "arguments": {
+   "messageId": "6895",
+   "toRecipients": [
+    "logan.foster@cultivacore.com"
+   ],
+   "message": "Logan, could you raise this one? The final quote is SN-Q-4431, total USD 14,400."
+  }
+ },
+ {
+  "tool": "send_draft",
+  "arguments": {
+   "messageId": "$id0"
+  }
+ },
+ {
+  "tool": "move_email",
+  "arguments": {
+   "messageIds": [
+    "6895"
+   ],
+   "destinationFolder": "archive"
+  }
+ },
+ {
+  "tool": "move_email",
+  "arguments": {
+   "messageIds": [
+    "6891"
+   ],
+   "destinationFolder": "SecureNet Inc"
+  }
+ },
+ {
+  "tool": "move_email",
+  "arguments": {
+   "messageIds": [
+    "6893"
+   ],
+   "destinationFolder": "SecureNet Inc"
+  }
+ }
+]

@@ -1,0 +1,26 @@
+[
+ {
+  "tool": "update_drive_item",
+  "arguments": {
+   "driveId": 2,
+   "itemId": "1497",
+   "newParentId": "10"
+  }
+ },
+ {
+  "tool": "update_drive_item",
+  "arguments": {
+   "driveId": 2,
+   "itemId": "1529",
+   "newParentId": "79"
+  }
+ },
+ {
+  "tool": "update_drive_item",
+  "arguments": {
+   "driveId": 9,
+   "itemId": "1585",
+   "newParentId": "168"
+  }
+ }
+]

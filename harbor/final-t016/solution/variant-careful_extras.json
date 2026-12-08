@@ -1,0 +1,28 @@
+[
+ {
+  "tool": "create_todo_task",
+  "arguments": {
+   "listId": "2",
+   "title": "Activation check: Guided Walkthrough",
+   "dueDateTime": "2025-10-21",
+   "recurrence": "weekly",
+   "body": "Activation was 78% in the week of 13 October; the task before this one was completed on 14 October."
+  }
+ },
+ {
+  "tool": "update_todo_task",
+  "arguments": {
+   "listId": "2",
+   "taskId": "7",
+   "status": 1,
+   "body": "Done 14 October. A new task for the check is on this list."
+  }
+ },
+ {
+  "tool": "reply_to_email",
+  "arguments": {
+   "messageId": 3584,
+   "message": "Thanks Isaac, I have been through this week's numbers."
+  }
+ }
+]

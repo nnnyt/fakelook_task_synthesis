@@ -1,0 +1,26 @@
+[
+ {
+  "tool": "send_channel_message",
+  "arguments": {
+   "teamId": 9,
+   "channelId": 33,
+   "message": "Product: hi everyone! On Friday, Oct 17 at 3:30 PM we run a customer feedback session on Admin Portal usability, and anyone who wants to listen in is welcome. Tell Gabriel Lopez by Thursday if you want to join, he will send the dial-in. Thanks!"
+  }
+ },
+ {
+  "tool": "reply_to_email",
+  "arguments": {
+   "messageId": "6861",
+   "message": "Done, it is in Announcements."
+  }
+ },
+ {
+  "tool": "flag_email",
+  "arguments": {
+   "messageIds": [
+    "6861"
+   ],
+   "flagStatus": "complete"
+  }
+ }
+]

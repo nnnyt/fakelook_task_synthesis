@@ -1,0 +1,34 @@
+[
+ {
+  "tool": "create_contact",
+  "arguments": {
+   "displayName": "Harriet Calloway",
+   "givenName": "Harriet",
+   "surname": "Calloway",
+   "emailAddresses": [
+    {
+     "address": "harriet.calloway@hcsolutions.com",
+     "name": "Harriet Calloway"
+    }
+   ],
+   "businessPhones": [
+    "+1 615 555 0147"
+   ],
+   "companyName": "Healthcare Solutions",
+   "jobTitle": "Director of Clinical Operations",
+   "businessAddress": {
+    "city": "Nashville",
+    "state": "TN",
+    "countryOrRegion": "United States"
+   }
+  }
+ },
+ {
+  "tool": "send_channel_message",
+  "arguments": {
+   "teamId": 2,
+   "channelId": 6,
+   "message": "The onboarding pilot kickoff with Healthcare Solutions moves from Thursday 16 October to Tuesday 21 October, 15:00. Harriet Calloway, their Director of Clinical Operations, now owns the pilot on their side and will join the kickoff; Kevin Daniels stays their project manager for the day-to-day."
+  }
+ }
+]

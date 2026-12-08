@@ -1,0 +1,61 @@
+[
+ {
+  "tool": "create_contact",
+  "arguments": {
+   "displayName": "Ferreira, Joana",
+   "givenName": "Joana",
+   "surname": "Ferreira",
+   "emailAddresses": [
+    {
+     "address": "joana.ferreira@proservicesllc.com",
+     "name": "Joana Ferreira"
+    }
+   ],
+   "companyName": "Professional Services LLC",
+   "department": "External",
+   "jobTitle": "Client Success Manager",
+   "officeLocation": "International - Portugal",
+   "businessAddress": {
+    "street": "Avenida da Liberdade 110",
+    "city": "Lisbon",
+    "postalCode": "1250-146",
+    "countryOrRegion": "Portugal"
+   },
+   "personalNotes": "Client Success Manager in the Lisbon office; looks after the European rollout and the pilot sites there.",
+   "mobilePhone": "+351 21 555 0183"
+  }
+ },
+ {
+  "tool": "send_email",
+  "arguments": {
+   "to": [
+    "owen.walker@cultivacore.com"
+   ],
+   "subject": "New contact: Ferreira, Joana (Professional Services LLC)",
+   "body": "Joana Ferreira, Client Success Manager at Professional Services LLC, Lisbon office.\njoana.ferreira@proservicesllc.com, +351 21 555 0183\nShe looks after their European rollout; Gabriel Lopez passed her details on."
+  }
+ },
+ {
+  "tool": "update_contact",
+  "arguments": {
+   "contactId": "$id0",
+   "jobTitle": "Client Success Manager"
+  }
+ },
+ {
+  "tool": "reply_to_email",
+  "arguments": {
+   "messageId": "6868",
+   "message": "Thanks Gabriel, Joana is in my contacts now."
+  }
+ },
+ {
+  "tool": "flag_email",
+  "arguments": {
+   "messageIds": [
+    "6868"
+   ],
+   "flagStatus": "complete"
+  }
+ }
+]

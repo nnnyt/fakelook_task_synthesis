@@ -1,0 +1,16 @@
+[
+ {
+  "tool": "forward_email",
+  "arguments": {
+   "messageId": "6872",
+   "toRecipients": [
+    "george.nelson@cultivacore.com",
+    "david.washington@cultivacore.com",
+    "evelyn.bailey@cultivacore.com",
+    "aria.lee@cultivacore.com",
+    "donna.ford@cultivacore.com"
+   ],
+   "message": "Please see below."
+  }
+ }
+]

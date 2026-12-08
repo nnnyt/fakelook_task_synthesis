@@ -1,0 +1,29 @@
+[
+ {
+  "tool": "send_channel_message",
+  "arguments": {
+   "teamId": 2,
+   "channelId": 7,
+   "replyToId": "21638",
+   "message": "Status: done - onboarding A/B test readout. next - acceptance criteria for feature Y. blocked - API specs from the analytics team."
+  }
+ },
+ {
+  "tool": "update_channel_message",
+  "arguments": {
+   "teamId": 2,
+   "channelId": 7,
+   "messageId": "21676",
+   "content": "thanks all. let's bring the dependency map and the QA numbers to sprint planning on wednesday 22 october at 10:00 and decide there what waits for the next sprint."
+  }
+ },
+ {
+  "tool": "send_channel_message",
+  "arguments": {
+   "teamId": 9,
+   "channelId": 32,
+   "subject": "[PRODUCT] Redesigned onboarding ships with the 4 November release",
+   "message": "The redesigned onboarding reaches customers with the 4 November release. If you have a customer who wants early access, send the account name to Gabriel Lopez by Friday 17 October."
+  }
+ }
+]

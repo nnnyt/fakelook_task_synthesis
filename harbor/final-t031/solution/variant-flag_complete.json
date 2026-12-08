@@ -1,0 +1,42 @@
+[
+ {
+  "tool": "reply_to_email",
+  "arguments": {
+   "messageId": "6901",
+   "message": "Hello William,\n\napproved: four instalments of USD 9,600 as you propose. I am sending the plan to Brenda today.\n\nDeborah"
+  }
+ },
+ {
+  "tool": "create_reply_draft",
+  "arguments": {
+   "messageId": "6900",
+   "message": "Hi Brenda,\n\nboth things for the order:\n\n1. Our payment plan is attached: four instalments of USD 9,600, order PO-2026-0147.\n2. Lisa Lewis runs the migration on our side, lisa.lewis@cultivacore.com.\n\nDeborah",
+   "bcc": [
+    "ethan.bryant@cultivacore.com"
+   ]
+  }
+ },
+ {
+  "tool": "add_email_attachment",
+  "arguments": {
+   "messageId": "$id1",
+   "name": "Payment_Plan_Usability_Sandbox_2026_20251014.txt",
+   "textContent": "Payment plan, usability sandbox 2026 (Cloud Services Inc)\nOrder PO-2026-0147, USD 38,400 in four instalments of USD 9,600:\n15 January 2026\n15 April 2026\n15 July 2026\n15 October 2026\nEach by bank transfer, 30 days after invoice."
+  }
+ },
+ {
+  "tool": "send_draft",
+  "arguments": {
+   "messageId": "$id1"
+  }
+ },
+ {
+  "tool": "flag_email",
+  "arguments": {
+   "messageIds": [
+    "6901"
+   ],
+   "flagStatus": "complete"
+  }
+ }
+]

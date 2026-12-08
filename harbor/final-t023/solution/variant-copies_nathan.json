@@ -1,0 +1,29 @@
+[
+ {
+  "tool": "create_contact",
+  "arguments": {
+   "displayName": "Siobhan Kearney",
+   "givenName": "Siobhan",
+   "surname": "Kearney",
+   "emailAddresses": [
+    {
+     "address": "siobhan.kearney@proservices-llc.com",
+     "name": "Siobhan Kearney"
+    }
+   ],
+   "businessPhones": [
+    "+353 1 555 0182"
+   ],
+   "companyName": "Professional Services LLC",
+   "jobTitle": "Director of Learning Programmes",
+   "department": "External",
+   "businessAddress": {
+    "street": "40 Mespil Road",
+    "city": "Dublin",
+    "state": "",
+    "postalCode": "D04 C2N4",
+    "countryOrRegion": "Ireland"
+   }
+  }
+ }
+]

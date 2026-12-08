@@ -1,0 +1,18 @@
+[
+ {
+  "tool": "create_channel",
+  "arguments": {
+   "teamId": 2,
+   "displayName": "churn-research",
+   "description": "Contact: Deborah Hamilton - notes of the interviews with customers who cancelled, and the patterns we see across them"
+  }
+ },
+ {
+  "tool": "send_channel_message",
+  "arguments": {
+   "teamId": 2,
+   "channelId": 6,
+   "message": "there is a new channel churn-interviews: from now on the notes of the churn interviews go there, not here."
+  }
+ }
+]

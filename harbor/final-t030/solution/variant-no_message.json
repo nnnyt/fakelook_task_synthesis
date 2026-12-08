@@ -1,0 +1,26 @@
+[
+ {
+  "tool": "create_calendar_event",
+  "arguments": {
+   "subject": "Open Training: Story Mapping Hands-On",
+   "startDateTime": "2025-10-30T13:15:00Z",
+   "endDateTime": "2025-10-30T14:45:00Z",
+   "attendees": [
+    "jacob.levy@cultivacore.com",
+    "s.wilson@cultivacore.com",
+    "dorothy.bell@cultivacore.com",
+    "andrew.torres@cultivacore.com",
+    "lily.lopez@cultivacore.com",
+    "penelope.alexander@cultivacore.com",
+    "isaac.white@cultivacore.com",
+    "jack.washington@cultivacore.com",
+    "mason.hamilton@cultivacore.com",
+    "caleb.murphy@cultivacore.com",
+    "emily.bailey@cultivacore.com"
+   ],
+   "location": "Auditorium",
+   "isInPersonMeeting": true,
+   "body": "A real feature request from support, mapped from the first customer step to the last, in groups of three or four. No preparation needed. Anyone in the company who is curious can come."
+  }
+ }
+]

@@ -1,0 +1,53 @@
+[
+ {
+  "tool": "create_calendar_event",
+  "arguments": {
+   "subject": "Vendor Onboarding Walkthrough",
+   "startDateTime": "2025-10-29T14:00:00Z",
+   "endDateTime": "2025-10-29T15:00:00Z",
+   "attendees": [
+    "owen.walker@cultivacore.com",
+    "grace.watson@cultivacore.com"
+   ],
+   "body": "Walkthrough of the new vendor onboarding process. Open to everyone."
+  }
+ },
+ {
+  "tool": "send_channel_message",
+  "arguments": {
+   "teamId": "9",
+   "channelId": "33",
+   "replyToId": "21638",
+   "message": "Vendor Onboarding Walkthrough - Wednesday 29 October, 14:00 UTC, online. Owen, Grace and I walk through the new vendor onboarding process."
+  }
+ },
+ {
+  "tool": "create_calendar_event",
+  "arguments": {
+   "subject": "Vendor Onboarding Check-in",
+   "startDateTime": "2025-10-30T15:00:00Z",
+   "endDateTime": "2025-10-30T15:30:00Z",
+   "attendees": [
+    "owen.walker@cultivacore.com",
+    "grace.watson@cultivacore.com",
+    "daniel.hall@cultivacore.com"
+   ],
+   "isRecurring": true,
+   "recurrenceType": "weekly",
+   "recurrenceDaysOfWeek": [
+    "thursday"
+   ],
+   "recurrenceEndDate": "2025-12-18"
+  }
+ },
+ {
+  "tool": "create_calendar_event",
+  "arguments": {
+   "subject": "Site visit: Reno distribution center",
+   "startDateTime": "2025-10-31T00:00:00Z",
+   "endDateTime": "2025-11-01T00:00:00Z",
+   "isAllDay": true,
+   "showAs": "oof"
+  }
+ }
+]

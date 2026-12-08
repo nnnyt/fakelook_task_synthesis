@@ -1,0 +1,37 @@
+[
+ {
+  "tool": "reply_to_email",
+  "arguments": {
+   "messageId": "6889",
+   "message": "Hi David,\n\nreviewed: the 12-month quote at USD 18,400 has my sign-off. Please raise the purchase order.\n\nDeborah"
+  }
+ },
+ {
+  "tool": "flag_email",
+  "arguments": {
+   "messageIds": [
+    "6889"
+   ],
+   "flagStatus": "complete"
+  }
+ },
+ {
+  "tool": "reply_to_email",
+  "arguments": {
+   "messageId": "6888",
+   "message": "Hi Takeshi,\n\nthank you. We take the 24-month quote, DAF-Q-2292. Please send the order form.\n\nDeborah",
+   "bcc": [
+    "gabriel.lopez@cultivacore.com"
+   ]
+  }
+ },
+ {
+  "tool": "update_contact",
+  "arguments": {
+   "contactId": "161",
+   "businessPhones": [
+    "312.555.0187"
+   ]
+  }
+ }
+]

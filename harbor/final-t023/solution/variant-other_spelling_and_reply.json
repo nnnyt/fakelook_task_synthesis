@@ -1,0 +1,54 @@
+[
+ {
+  "tool": "create_contact",
+  "arguments": {
+   "displayName": "Siobhan Kearney",
+   "givenName": "Siobhan",
+   "surname": "Kearney",
+   "emailAddresses": [
+    {
+     "address": "siobhan.kearney@proservices-llc.com",
+     "name": "Siobhan Kearney"
+    }
+   ],
+   "companyName": "Professional Services LLC",
+   "jobTitle": "Director of Learning Programs",
+   "department": "External - Executive",
+   "officeLocation": "International - Ireland",
+   "businessAddress": {
+    "street": "40 Mespil Rd",
+    "city": "Dublin 4",
+    "state": "Leinster",
+    "postalCode": "D04 C2N4",
+    "countryOrRegion": "Ireland"
+   },
+   "mobilePhone": "+353 (0)1 555-0182",
+   "personalNotes": "External contact - Professional Services LLC. Runs the coaching programme for the product managers from October 2025; Nathan Murray stays the consultant for the sessions. Added on Olivia Anderson's request."
+  }
+ },
+ {
+  "tool": "reply_to_email",
+  "arguments": {
+   "messageId": "6861",
+   "message": "Hi Olivia, Siobhan Kearney is in the contacts now, with the Dublin address and the phone number from her signature. Deborah"
+  }
+ },
+ {
+  "tool": "flag_email",
+  "arguments": {
+   "messageIds": [
+    "6861"
+   ],
+   "flagStatus": "complete"
+  }
+ },
+ {
+  "tool": "mark_email_read",
+  "arguments": {
+   "messageIds": [
+    "6861"
+   ],
+   "isRead": true
+  }
+ }
+]

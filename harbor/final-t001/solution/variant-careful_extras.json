@@ -1,0 +1,55 @@
+[
+ {
+  "tool": "create_contact",
+  "arguments": {
+   "displayName": "Sigrid Solberg",
+   "givenName": "Sigrid",
+   "surname": "Solberg",
+   "emailAddresses": [
+    {
+     "address": "sigrid.solberg@healthcaresolutions.com",
+     "name": "Sigrid Solberg"
+    }
+   ],
+   "mobilePhone": "+1 (615) 555-0142",
+   "companyName": "Healthcare Solutions",
+   "department": "External",
+   "jobTitle": "Clinical Systems Lead",
+   "businessAddress": {
+    "street": "4062 Wall St",
+    "city": "Nashville",
+    "state": "MA",
+    "postalCode": "20791",
+    "countryOrRegion": "United States"
+   },
+   "personalNotes": "Healthcare Solutions pilot group. Reported to Jack 2025-10-14",
+   "officeLocation": "Nashville"
+  }
+ },
+ {
+  "tool": "send_email",
+  "arguments": {
+   "to": [
+    "jack.washington@cultivacore.com"
+   ],
+   "subject": "New contact: Sigrid Solberg (Healthcare Solutions)",
+   "body": "Sigrid Solberg, Clinical Systems Lead at Healthcare Solutions. sigrid.solberg@healthcaresolutions.com, +1 (615) 555-0142\nShe joins the pilot group; Emily Bailey passed her details on."
+  }
+ },
+ {
+  "tool": "reply_to_email",
+  "arguments": {
+   "messageId": "6868",
+   "message": "Thanks Emily, she is in my contacts now."
+  }
+ },
+ {
+  "tool": "flag_email",
+  "arguments": {
+   "messageIds": [
+    "6868"
+   ],
+   "flagStatus": "complete"
+  }
+ }
+]

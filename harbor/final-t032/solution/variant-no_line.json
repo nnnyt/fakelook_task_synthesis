@@ -1,0 +1,10 @@
+[
+ {
+  "tool": "create_channel",
+  "arguments": {
+   "teamId": 9,
+   "displayName": "customer-insights-dashboard-project",
+   "description": "Purpose: timeline, messaging, demo material and questions around the Customer Insights Dashboard launch | Owner: Deborah Hamilton"
+  }
+ }
+]

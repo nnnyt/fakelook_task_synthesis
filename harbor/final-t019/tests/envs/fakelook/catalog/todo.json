@@ -1,0 +1,9 @@
+{
+ "ignore": [
+  {
+   "table": "todo_task_lists",
+   "change": "insert",
+   "why": "the default list 'Tasks' (wellknownListName 'defaultList') is made on first use: list_todo_tasks without listId inserted it, though it only reads. This rule hides every inserted list from the list of changes, also one the agent made with create_todo_list: a grader that wants a new list must ask the table for it"
+  }
+ ]
+}

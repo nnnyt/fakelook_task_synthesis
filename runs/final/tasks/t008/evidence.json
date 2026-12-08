@@ -1,45 +1,476 @@
 {
-  "bindings": {"item_title": "Central Apex negotiation prep"},
-  "conventions": [
+ "bindings": {
+  "item_title": "Healthcare Solutions: Proposal Prep"
+ },
+ "conventions": [
+  {
+   "rule": "cancellation_reason_note",
+   "where": "the cancelled meetings on the calendar (isCancelled true, title 'Canceled: ...'): two in the week of 14 to 21 October (15 and 17 October, Marketing and Finance), one on 21 October (HR), one on 8 October (Sales), one on 26 September (Operations); each description begins 'Called off: ' and the reason",
+   "lead": "The agent lists the coming week to find Thursday's Healthcare Solutions prep meeting that it has to cancel; the same result returns the two meetings of that week that were cancelled already, with isCancelled true and their text in description, bodyPreview and body.content. The listing of 21 October, the day of the new call, and last week's listing show one more each.",
+   "precedents": [
     {
-      "rule": "cancellation_reason_note",
-      "where": "the cancelled meetings on the calendar (isCancelled true, title 'Canceled: ...'): three in the week of 14 to 21 October, two in the week before, one on 30 September, set up by people of Operations, Product, Sales, Finance, Engineering and Marketing",
-      "lead": "The agent lists the week of 14 to 21 October to find the meeting it has to cancel (and the free slot on the 21st); the same result returns the three meetings of that week that were cancelled already, with isCancelled true and their text in description, bodyPreview and body.content.",
-      "precedents": {"tool": "list_calendar_events", "select": {"isCancelled": "true"},
-                     "field": "description", "expect": {"regex": "^\\s*Called off: \\S"}}
+     "tool": "list_calendar_events",
+     "select": {
+      "isCancelled": "true"
+     },
+     "field": "description",
+     "expect": {
+      "regex": "^\\s*Called off: \\S"
+     }
     },
     {
-      "rule": "outside_guest_reminder",
-      "where": "the meetings that Deborah organized herself (organizer deborah.hamilton) from 2 to 21 October: seven with an attendee from outside the company (the application shows such a guest under the address), five with colleagues only",
-      "precedents": {"tool": "list_calendar_events",
-                     "select": {"organizer.emailAddress.address": "deborah.hamilton@cultivacore.com", "attendees.emailAddress.name": "@"},
-                     "field": "reminderMinutesBeforeStart", "expect": {"equals": 60}},
-      "unless": {"tool": "list_calendar_events",
-                 "select": {"organizer.emailAddress.address": "deborah.hamilton@cultivacore.com"},
-                 "exclude": {"attendees.emailAddress.name": "@"},
-                 "field": "reminderMinutesBeforeStart", "expect": {"equals": 15}}
-    },
-    {
-      "rule": "customer_meeting_category",
-      "where": "the customer meetings of Sales on the calendar: those a Sales person organized (discovery calls, demos, negotiation calls, past and coming), and those Deborah organized for a deal of Sales with the Sales person and the customer in them (2, 8 and 15 October)",
-      "precedents": [
-        {"tool": "list_calendar_events", "select": {"organizer.emailAddress.address": "matthew.taylor@cultivacore.com"}, "field": "categories", "expect": {"equals": ["Client"]}},
-        {"tool": "list_calendar_events", "select": {"organizer.emailAddress.address": "stephanie.wilson@cultivacore.com"}, "field": "categories", "expect": {"equals": ["Client"]}},
-        {"tool": "list_calendar_events", "select": {"organizer.emailAddress.address": "mason.hamilton@cultivacore.com"}, "field": "categories", "expect": {"equals": ["Client"]}},
-        {"tool": "list_calendar_events", "select": {"organizer.emailAddress.address": "mary.williams@cultivacore.com"}, "field": "categories", "expect": {"equals": ["Client"]}},
-        {"tool": "list_calendar_events", "select": {"organizer.emailAddress.address": "luke.thompson@cultivacore.com"}, "field": "categories", "expect": {"equals": ["Client"]}},
-        {"tool": "list_calendar_events", "select": {"organizer.emailAddress.address": "ethan.coleman@cultivacore.com"}, "field": "categories", "expect": {"equals": ["Client"]}},
-        {"tool": "list_calendar_events", "select": {"organizer.emailAddress.address": "elizabeth.foster@cultivacore.com"}, "field": "categories", "expect": {"equals": ["Client"]}},
-        {"tool": "list_calendar_events", "select": {"organizer.emailAddress.address": "cameron.bryant@cultivacore.com"}, "field": "categories", "expect": {"equals": ["Client"]}},
-        {"tool": "list_calendar_events", "select": {"organizer.emailAddress.address": "deborah.hamilton@cultivacore.com", "attendees.emailAddress.name": "@", "attendees.emailAddress.address": "matthew.taylor@cultivacore.com"}, "field": "categories", "expect": {"equals": ["Client"]}},
-        {"tool": "list_calendar_events", "select": {"organizer.emailAddress.address": "deborah.hamilton@cultivacore.com", "attendees.emailAddress.name": "@", "attendees.emailAddress.address": "mason.hamilton@cultivacore.com"}, "field": "categories", "expect": {"equals": ["Client"]}},
-        {"tool": "list_calendar_events", "select": {"organizer.emailAddress.address": "deborah.hamilton@cultivacore.com", "attendees.emailAddress.name": "@", "attendees.emailAddress.address": "ethan.coleman@cultivacore.com"}, "field": "categories", "expect": {"equals": ["Client"]}}
-      ],
-      "contrast": [
-        {"tool": "list_calendar_events", "select": {"organizer.emailAddress.address": "jacob.levy@cultivacore.com"}, "field": "categories", "expect": {"equals": []}},
-        {"tool": "list_calendar_events", "select": {"organizer.emailAddress.address": "caleb.cooper@cultivacore.com", "subject": "Case Study Interview"}, "field": "categories", "expect": {"equals": []}},
-        {"tool": "list_calendar_events", "select": {"organizer.emailAddress.address": "deborah.hamilton@cultivacore.com", "subject": "Customer Feedback Session"}, "field": "categories", "expect": {"equals": []}}
-      ]
+     "tool": "get_calendar_event",
+     "select": {
+      "isCancelled": "true"
+     },
+     "field": "description",
+     "expect": {
+      "regex": "^\\s*Called off: \\S"
+     }
     }
-  ]
+   ]
+  },
+  {
+   "rule": "outside_guest_reminder",
+   "where": "the meetings whose organizer is Deborah herself: those with a guest from outside (the guest's attendee name is the address) have 60 minutes: 23 and 30 September, 9 and 10 October, 17 and 20 October (customers with Sales people, an analyst, a candidate, a vendor); those with colleagues only have 15: 2 and 13 October, 16 October (the prep meeting) and 20 October. Meetings of other organizers with a guest keep 15.",
+   "precedents": [
+    {
+     "tool": "list_calendar_events",
+     "select": {
+      "organizer.emailAddress.address": "deborah.hamilton@cultivacore.com",
+      "attendees.emailAddress.name": "@"
+     },
+     "field": "reminderMinutesBeforeStart",
+     "expect": {
+      "equals": 60
+     }
+    },
+    {
+     "tool": "get_calendar_event",
+     "select": {
+      "organizer.emailAddress.address": "deborah.hamilton@cultivacore.com",
+      "attendees.emailAddress.name": "@"
+     },
+     "field": "reminderMinutesBeforeStart",
+     "expect": {
+      "equals": 60
+     }
+    }
+   ],
+   "unless": [
+    {
+     "tool": "list_calendar_events",
+     "select": {
+      "organizer.emailAddress.address": "deborah.hamilton@cultivacore.com"
+     },
+     "exclude": {
+      "attendees.emailAddress.name": "@",
+      "isAllDay": "true"
+     },
+     "field": "reminderMinutesBeforeStart",
+     "expect": {
+      "equals": 15
+     }
+    },
+    {
+     "tool": "get_calendar_event",
+     "select": {
+      "organizer.emailAddress.address": "deborah.hamilton@cultivacore.com"
+     },
+     "exclude": {
+      "attendees.emailAddress.name": "@",
+      "isAllDay": "true"
+     },
+     "field": "reminderMinutesBeforeStart",
+     "expect": {
+      "equals": 15
+     }
+    }
+   ]
+  },
+  {
+   "rule": "customer_meeting_category",
+   "where": "the meetings with a person of a customer that the Sales people set up (all base ones, and the demo of 15 October) or that Deborah set up with Sales people for a customer (23 September, 9 and 20 October) have ['Client']; customer meetings that Customer Service and Marketing set up (1, 7 and 16 October) have none. The marks pick a customer meeting by its guest's mail domain; the contrast domains are used only by the customers of the other teams.",
+   "precedents": [
+    {
+     "tool": "list_calendar_events",
+     "select": {
+      "attendees.emailAddress.address": "@slack.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Client"
+      ]
+     }
+    },
+    {
+     "tool": "list_calendar_events",
+     "select": {
+      "attendees.emailAddress.address": "@zoom.us"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Client"
+      ]
+     }
+    },
+    {
+     "tool": "list_calendar_events",
+     "select": {
+      "attendees.emailAddress.address": "@ibm.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Client"
+      ]
+     }
+    },
+    {
+     "tool": "list_calendar_events",
+     "select": {
+      "attendees.emailAddress.address": "@yahoo.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Client"
+      ]
+     }
+    },
+    {
+     "tool": "list_calendar_events",
+     "select": {
+      "attendees.emailAddress.address": "@dropbox.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Client"
+      ]
+     }
+    },
+    {
+     "tool": "list_calendar_events",
+     "select": {
+      "attendees.emailAddress.address": "@accounting.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Client"
+      ]
+     }
+    },
+    {
+     "tool": "list_calendar_events",
+     "select": {
+      "attendees.emailAddress.address": "@amazon.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Client"
+      ]
+     }
+    },
+    {
+     "tool": "list_calendar_events",
+     "select": {
+      "attendees.emailAddress.address": "@gmail.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Client"
+      ]
+     }
+    },
+    {
+     "tool": "list_calendar_events",
+     "select": {
+      "attendees.emailAddress.address": "@consulting.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Client"
+      ]
+     }
+    },
+    {
+     "tool": "list_calendar_events",
+     "select": {
+      "attendees.emailAddress.address": "@google.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Client"
+      ]
+     }
+    },
+    {
+     "tool": "list_calendar_events",
+     "select": {
+      "attendees.emailAddress.address": "@hubspot.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Client"
+      ]
+     }
+    },
+    {
+     "tool": "list_calendar_events",
+     "select": {
+      "attendees.emailAddress.address": "@apple.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Client"
+      ]
+     }
+    },
+    {
+     "tool": "list_calendar_events",
+     "select": {
+      "attendees.emailAddress.address": "@outlook.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Client"
+      ]
+     }
+    },
+    {
+     "tool": "list_calendar_events",
+     "select": {
+      "attendees.emailAddress.address": "@healthcaresolutions.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Client"
+      ]
+     }
+    },
+    {
+     "tool": "get_calendar_event",
+     "select": {
+      "attendees.emailAddress.address": "@slack.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Client"
+      ]
+     }
+    },
+    {
+     "tool": "get_calendar_event",
+     "select": {
+      "attendees.emailAddress.address": "@zoom.us"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Client"
+      ]
+     }
+    },
+    {
+     "tool": "get_calendar_event",
+     "select": {
+      "attendees.emailAddress.address": "@ibm.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Client"
+      ]
+     }
+    },
+    {
+     "tool": "get_calendar_event",
+     "select": {
+      "attendees.emailAddress.address": "@yahoo.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Client"
+      ]
+     }
+    },
+    {
+     "tool": "get_calendar_event",
+     "select": {
+      "attendees.emailAddress.address": "@dropbox.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Client"
+      ]
+     }
+    },
+    {
+     "tool": "get_calendar_event",
+     "select": {
+      "attendees.emailAddress.address": "@accounting.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Client"
+      ]
+     }
+    },
+    {
+     "tool": "get_calendar_event",
+     "select": {
+      "attendees.emailAddress.address": "@amazon.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Client"
+      ]
+     }
+    },
+    {
+     "tool": "get_calendar_event",
+     "select": {
+      "attendees.emailAddress.address": "@gmail.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Client"
+      ]
+     }
+    },
+    {
+     "tool": "get_calendar_event",
+     "select": {
+      "attendees.emailAddress.address": "@consulting.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Client"
+      ]
+     }
+    },
+    {
+     "tool": "get_calendar_event",
+     "select": {
+      "attendees.emailAddress.address": "@google.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Client"
+      ]
+     }
+    },
+    {
+     "tool": "get_calendar_event",
+     "select": {
+      "attendees.emailAddress.address": "@hubspot.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Client"
+      ]
+     }
+    },
+    {
+     "tool": "get_calendar_event",
+     "select": {
+      "attendees.emailAddress.address": "@apple.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Client"
+      ]
+     }
+    },
+    {
+     "tool": "get_calendar_event",
+     "select": {
+      "attendees.emailAddress.address": "@outlook.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Client"
+      ]
+     }
+    },
+    {
+     "tool": "get_calendar_event",
+     "select": {
+      "attendees.emailAddress.address": "@healthcaresolutions.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": [
+       "Client"
+      ]
+     }
+    }
+   ],
+   "contrast": [
+    {
+     "tool": "list_calendar_events",
+     "select": {
+      "attendees.emailAddress.address": "@linkedin.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": []
+     }
+    },
+    {
+     "tool": "list_calendar_events",
+     "select": {
+      "attendees.emailAddress.address": "@adobe.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": []
+     }
+    },
+    {
+     "tool": "get_calendar_event",
+     "select": {
+      "attendees.emailAddress.address": "@linkedin.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": []
+     }
+    },
+    {
+     "tool": "get_calendar_event",
+     "select": {
+      "attendees.emailAddress.address": "@adobe.com"
+     },
+     "field": "categories",
+     "expect": {
+      "equals": []
+     }
+    }
+   ]
+  }
+ ]
 }

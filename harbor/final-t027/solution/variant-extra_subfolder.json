@@ -1,0 +1,46 @@
+[
+ {
+  "tool": "create_folder",
+  "arguments": {
+   "driveId": 2,
+   "parentId": "11",
+   "name": "Release_4.3"
+  }
+ },
+ {
+  "tool": "upload_drive_item",
+  "arguments": {
+   "driveId": 2,
+   "parentId": "$id0",
+   "fileName": "README.txt",
+   "content": "UmVsZWFzZSA0LjMgLSBzaGlwcyBvbiAxOCBOb3ZlbWJlciAyMDI1Lgo=",
+   "contentType": "text/plain"
+  }
+ },
+ {
+  "tool": "create_folder",
+  "arguments": {
+   "driveId": 2,
+   "parentId": "10",
+   "name": "2025-05_Offline_Sync"
+  }
+ },
+ {
+  "tool": "upload_drive_item",
+  "arguments": {
+   "driveId": 9,
+   "parentId": "158",
+   "fileName": "Release_4.3_Go_No_Go_Notes_20251010.docx",
+   "content": "R28vbm8tZ28gNC4zCgpQcmVzZW50OiBFbWlseSBCYWlsZXksIERlYm9yYWggSGFtaWx0b24sIEdhYnJpZWwgTG9wZXosIExpc2EgTGV3aXMgKFByb2R1Y3QpOyBNYXJ5IFdpbGxpYW1zIChTYWxlcyk7IHR3byBjb2xsZWFndWVzIGZyb20gQ3VzdG9tZXIgU2VydmljZQoKMS4gRGVjaXNpb246IGdvLiA0LjMgc2hpcHMgb24gMTggTm92ZW1iZXIuCjIuIE9mZmxpbmUgU3luYyBpcyB0YWtlbiBvdXQgb2YgNC4zIGFuZCBjb250aW51ZXMgYXMgYSBwcm9qZWN0IG9mIGl0cyBvd24uIEdhYnJpZWwgTG9wZXogbGVhZHMgaXQgYW5kIHN0YXJ0cyBvbiAyMCBPY3RvYmVyLgozLiBRQSBmaWxlcyB0aGUgdGVzdCByZXBvcnRzIG9mIDQuMyBmcm9tIHRoaXMgd2VlayBvbi4KNC4gU2FsZXMgZ2V0cyB0aGUgbGlzdCBvZiBjaGFuZ2VzIGZvciBjdXN0b21lcnMgdHdvIHdlZWtzIGJlZm9yZSB0aGUgc2hpcCBkYXRlLgo1LiBPcGVuOiB0aGUgZGF0ZSBvZiB0aGUgY3VzdG9tZXIgd2ViaW5hci4K",
+   "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+  }
+ },
+ {
+  "tool": "create_folder",
+  "arguments": {
+   "driveId": 2,
+   "parentId": "$id0",
+   "name": "Test_Reports"
+  }
+ }
+]

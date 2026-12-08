@@ -1,0 +1,37 @@
+[
+ {
+  "tool": "update_channel_message",
+  "arguments": {
+   "teamId": 9,
+   "channelId": 33,
+   "messageId": "21642",
+   "content": "EDIT: Hi all, Product is running a market validation session for the Recommendation Engine release on Tuesday, 21 October (not Thursday the 23rd as first posted), 10:15 to 11:30. If you talk to customers and want to sit in, tell Evelyn Bailey and she will add you to the invite. Sorry for the mix-up!",
+   "contentType": "html"
+  }
+ },
+ {
+  "tool": "reply_to_email",
+  "arguments": {
+   "messageId": "6861",
+   "message": "Done, the post now says Tuesday the 21st."
+  }
+ },
+ {
+  "tool": "flag_email",
+  "arguments": {
+   "messageIds": [
+    "6861"
+   ],
+   "flagStatus": "complete"
+  }
+ },
+ {
+  "tool": "send_channel_message",
+  "arguments": {
+   "teamId": 9,
+   "channelId": 33,
+   "replyToId": "21642",
+   "message": "sorry all, i had the wrong day in the post above. it is tuesday the 21st."
+  }
+ }
+]

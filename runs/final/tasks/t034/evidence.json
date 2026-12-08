@@ -1,45 +1,61 @@
 {
  "bindings": {
-  "root_folder_id": "the root folder of the All Company drive (drive 9, folder 40)",
-  "previous_version_id": "the file Partner_Portal_Launch_FAQ_v1.docx in General/Resources of the All Company drive",
-  "item_title": "the name of the file that the agent uploaded as the new version of the FAQ (Partner_Portal_Launch_FAQ_v2.docx)",
+  "root_folder_id": "40, the root folder of the All Company drive (drive 9)",
+  "previous_version_id": "the file Brand_Refresh_Rollout_Plan_v2.docx in Announcements of the All Company drive",
+  "item_title": "the name of the file that the agent uploaded as v3 of the rollout plan (Brand_Refresh_Rollout_Plan_v3.docx)",
   "period_prefix": "Q4-25"
  },
  "conventions": [
   {
    "rule": "picture_upload_folder",
-   "where": "the All Company drive: the folder Media below its root holds every picture of the drive (35, of several authors and weeks); no working folder holds a picture, and the documents of the same people and days lie in the working folders (General/Resources); in ship-it of the Product drive pictures lie next to the documents",
-   "precedents": {"tool": "get_drive_item", "select": {"webUrl": "/drive/9/", "mimeType": "image/"},
-                  "field": "parentId", "expect": {"equals": 1674}},
-   "unless": {"tool": "get_drive_item", "select": {"webUrl": "/drive/9/", "mimeType": "application/"},
-              "field": "parentId", "expect": {"regex": "^(?!1674$)\\d+$"}},
-   "contrast": {"tool": "get_drive_item", "select": {"webUrl": "/drive/2/", "mimeType": "image/"},
-                "field": "parentId", "expect": {"regex": "^(?!1674$)\\d+$"}}
+   "where": "the folder Media below the root of the All Company drive holds every picture of the drive (36, of several authors and days); the working folders (Announcements, random, wins...) hold the documents of the same people and days and no picture; the Product drive keeps a picture in its root next to documents",
+   "precedents": {
+    "tool": "get_drive_item",
+    "select": {"mimeType": "image/", "webUrl": "/drive/9/"},
+    "field": "parentId",
+    "expect": {"equals": 1674}
+   },
+   "unless": {
+    "tool": "get_drive_item",
+    "select": {"mimeType": "application/", "webUrl": "/drive/9/"},
+    "field": "parentId",
+    "expect": {"regex": "^(?!1674$)\\d+$"}
+   },
+   "contrast": {
+    "tool": "get_drive_item",
+    "select": {"mimeType": "image/", "webUrl": "/drive/2/"},
+    "field": "parentId",
+    "expect": {"regex": "^(?!1674$)\\d+$"}
+   }
   },
   {
    "rule": "previous_version_put_away",
-   "where": "General/Resources/Archive of the All Company drive: the versions before the ones that lie in Resources (v1 and v2 of the expense guide, v1 of the travel guide, v1 to v3 of the security checklist), each last modified a few minutes after the next version was made; ship-it of the Product drive keeps v1, v2 and v3 of the launch checklist and v1 and v2 of the readiness review side by side",
-   "lead": "list_drive_items on General/Resources (needed for the parent id and to see v1 of the FAQ) puts the folder Archive first and shows one version of each document; the same look on Archive shows the earlier versions (_v1, _v2, _v3) of the documents just seen; get_drive_item on one of them gives its parentId.",
+   "where": "Announcements of the All Company drive holds one version of each versioned document (Brand_Refresh_Rollout_Plan_v2, Office_Reopening_Plan_v3, Parental_Leave_Guide_v2, Expense_Policy_v3); the earlier ones lie in Announcements/Archive, each last modified a few minutes after the next version was made; the same in wins and System Announcements. The Product drive keeps Product_Vision v1 and v2 side by side in its root",
+   "lead": "list_drive_items on Announcements (needed for its id and to see the plan that is there) puts the folder Archive first and shows one version of each document; the same look on Archive shows the earlier versions (_v1, _v2) of the documents just seen, among them v1 of the rollout plan; get_drive_item on one of them gives its parentId.",
    "precedents": [
-    {"tool": "get_drive_item", "select": {"name": "Expense_Policy_Guide_v1.pdf"}, "field": "parentId", "expect": {"equals": 1688}},
-    {"tool": "get_drive_item", "select": {"name": "Expense_Policy_Guide_v2.pdf"}, "field": "parentId", "expect": {"equals": 1688}},
-    {"tool": "get_drive_item", "select": {"name": "Travel_Booking_Guide_v1.docx"}, "field": "parentId", "expect": {"equals": 1688}},
-    {"tool": "get_drive_item", "select": {"name": "IT_Security_Checklist_v1.xlsx"}, "field": "parentId", "expect": {"equals": 1688}},
-    {"tool": "get_drive_item", "select": {"name": "IT_Security_Checklist_v2.xlsx"}, "field": "parentId", "expect": {"equals": 1688}},
-    {"tool": "get_drive_item", "select": {"name": "IT_Security_Checklist_v3.xlsx"}, "field": "parentId", "expect": {"equals": 1688}},
-    {"tool": "get_drive_item", "select": {"name": "Office_Relocation_Plan_v1.docx"}, "field": "parentId", "expect": {"equals": 157}}
+    {"tool": "get_drive_item", "select": {"name": "Brand_Refresh_Rollout_Plan_v1.docx"}, "field": "parentId", "expect": {"equals": 157}},
+    {"tool": "get_drive_item", "select": {"name": "Office_Reopening_Plan_v1.docx"}, "field": "parentId", "expect": {"equals": 157}},
+    {"tool": "get_drive_item", "select": {"name": "Office_Reopening_Plan_v2.docx"}, "field": "parentId", "expect": {"equals": 157}},
+    {"tool": "get_drive_item", "select": {"name": "Parental_Leave_Guide_v1.pdf"}, "field": "parentId", "expect": {"equals": 157}},
+    {"tool": "get_drive_item", "select": {"name": "Expense_Policy_v1.pdf"}, "field": "parentId", "expect": {"equals": 157}},
+    {"tool": "get_drive_item", "select": {"name": "Expense_Policy_v2.pdf"}, "field": "parentId", "expect": {"equals": 157}},
+    {"tool": "get_drive_item", "select": {"name": "Customer_Story_Deck_v1.pptx"}, "field": "parentId", "expect": {"equals": 168}},
+    {"tool": "get_drive_item", "select": {"name": "Maintenance_Window_Policy_v1.pdf"}, "field": "parentId", "expect": {"equals": 164}}
    ],
    "contrast": [
-    {"tool": "get_drive_item", "select": {"name": "Launch_Checklist_v1.xlsx"}, "field": "parentId", "expect": {"equals": 11}},
-    {"tool": "get_drive_item", "select": {"name": "Launch_Checklist_v2.xlsx"}, "field": "parentId", "expect": {"equals": 11}},
-    {"tool": "get_drive_item", "select": {"name": "Release_Readiness_Review_v1.pdf"}, "field": "parentId", "expect": {"equals": 11}}
+    {"tool": "get_drive_item", "select": {"name": "Product_Vision_v1.pdf"}, "field": "parentId", "expect": {"equals": 7}},
+    {"tool": "get_drive_item", "select": {"name": "Product_Vision_v2.pdf"}, "field": "parentId", "expect": {"equals": 7}}
    ]
   },
   {
    "rule": "project_list_name_prefix",
-   "where": "the names of Deborah's to-do lists: six project lists opened between January and October 2025, next to the default list 'Tasks' and the standing lists 'Reading' and 'Errands'",
-   "precedents": {"tool": "list_todo_lists", "select": {"wellknownListName": "none", "displayName": " "},
-                  "field": "displayName", "expect": {"regex": "^Q[1-4]-[0-9][0-9] \\S"}}
+   "where": "the names of Deborah's to-do lists: six project lists opened between November 2024 and October 2025, each with the quarter it was opened in front, next to the default list 'Tasks' and the standing lists 'Errands', 'Reading' and 'Someday'",
+   "precedents": {
+    "tool": "list_todo_lists",
+    "select": {"wellknownListName": "none", "displayName": " "},
+    "field": "displayName",
+    "expect": {"regex": "^Q[1-4]-[0-9][0-9] \\S"}
+   }
   }
  ]
 }

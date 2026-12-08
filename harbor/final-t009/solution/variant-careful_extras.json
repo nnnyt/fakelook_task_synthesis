@@ -1,0 +1,67 @@
+[
+ {
+  "tool": "create_todo_list",
+  "arguments": {
+   "displayName": "Q4-25 Help center migration"
+  }
+ },
+ {
+  "tool": "create_todo_task",
+  "arguments": {
+   "listId": "$id0",
+   "title": "Monthly status report",
+   "recurrence": "monthly",
+   "body": "For the help center migration."
+  }
+ },
+ {
+  "tool": "create_todo_task",
+  "arguments": {
+   "listId": "$id0",
+   "title": "Sign off the new article taxonomy",
+   "dueDateTime": "2025-10-24",
+   "body": "The category tree Stephanie proposed. From Matthew's kickoff mail of 13 October."
+  }
+ },
+ {
+  "tool": "create_todo_task",
+  "arguments": {
+   "listId": "$id0",
+   "title": "Put together the summary of top ticket drivers",
+   "dueDateTime": "2025-10-30T17:00:00Z",
+   "body": "Due on the day of the session Gathering User Insights for Enhanced Support Features. Lucas rebuilds the macros in parallel."
+  }
+ },
+ {
+  "tool": "create_todo_task",
+  "arguments": {
+   "listId": "$id0",
+   "title": "Draft the copy of the in-app banner for the new help center",
+   "dueDateTime": "2025-11-14T17:00:00Z"
+  }
+ },
+ {
+  "tool": "create_todo_step",
+  "arguments": {
+   "listId": "$id0",
+   "taskId": "$id4",
+   "displayName": "Ask Marketing for the tone of voice"
+  }
+ },
+ {
+  "tool": "reply_to_email",
+  "arguments": {
+   "messageId": "6861",
+   "message": "Thanks Matthew, the three items are on my list with their dates."
+  }
+ },
+ {
+  "tool": "flag_email",
+  "arguments": {
+   "messageIds": [
+    "6861"
+   ],
+   "flagStatus": "complete"
+  }
+ }
+]

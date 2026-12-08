@@ -1,0 +1,41 @@
+[
+ {
+  "tool": "create_contact",
+  "arguments": {
+   "displayName": "Ferreira, Joana",
+   "givenName": "Joana",
+   "surname": "Ferreira",
+   "emailAddresses": [
+    {
+     "address": "joana.ferreira@proservicesllc.com",
+     "name": "Joana Ferreira"
+    }
+   ],
+   "businessPhones": [
+    "+351 21 555 0183"
+   ],
+   "companyName": "Professional Services LLC",
+   "department": "External",
+   "jobTitle": "Client Success Manager",
+   "officeLocation": "International - Portugal",
+   "businessAddress": {
+    "street": "Avenida da Liberdade 110",
+    "city": "Lisbon",
+    "postalCode": "1250-146",
+    "countryOrRegion": "Portugal"
+   },
+   "personalNotes": "Looks after the European rollout. Reported to Owen 2025-10-14"
+  }
+ },
+ {
+  "tool": "send_email",
+  "arguments": {
+   "to": [
+    "owen.walker@cultivacore.com"
+   ],
+   "subject": "New contact: Ferreira, Joana",
+   "body": "Joana Ferreira, Client Success Manager at Professional Services LLC (Lisbon).\njoana.ferreira@proservicesllc.com, +351 21 555 0183",
+   "saveAsDraft": true
+  }
+ }
+]

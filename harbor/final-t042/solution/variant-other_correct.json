@@ -1,0 +1,111 @@
+[
+ {
+  "tool": "create_contact",
+  "arguments": {
+   "displayName": "Aoife Brennan",
+   "emailAddresses": [
+    {
+     "address": "aoife.brennan@proservicesllc.com"
+    }
+   ],
+   "mobilePhone": "+353-1-555-0142",
+   "companyName": "Professional Services LLC",
+   "officeLocation": "EMEA",
+   "businessAddress": {
+    "street": "5 Grand Canal Square",
+    "city": "Dublin",
+    "state": "Dublin 2",
+    "postalCode": "D02X285",
+    "countryOrRegion": "Ireland"
+   },
+   "personalNotes": "Team lead of the after-hours support partner from November 2025."
+  }
+ },
+ {
+  "tool": "create_calendar_event",
+  "arguments": {
+   "subject": "After-Hours Partner Support: Launch Review",
+   "startDateTime": "2025-10-24T10:00:00Z",
+   "endDateTime": "2025-10-24T10:45:00Z",
+   "attendees": [
+    "matthew.kelly@cultivacore.com",
+    "jacob.levy@cultivacore.com",
+    "s.wilson@cultivacore.com"
+   ]
+  }
+ },
+ {
+  "tool": "send_email",
+  "arguments": {
+   "to": [
+    "matthew.kelly@cultivacore.com"
+   ],
+   "cc": [
+    "lucas.fernandez@cultivacore.com"
+   ],
+   "subject": "Agenda: After-Hours Partner Support: Launch Review",
+   "body": "Points for Friday, see the invitation. One more note on the go-live date."
+  }
+ },
+ {
+  "tool": "send_email",
+  "arguments": {
+   "to": [
+    "jacob.levy@cultivacore.com"
+   ],
+   "cc": [
+    "lucas.fernandez@cultivacore.com"
+   ],
+   "subject": "Agenda: After-Hours Partner Support: Launch Review",
+   "body": "Points for Friday."
+  }
+ },
+ {
+  "tool": "send_email",
+  "arguments": {
+   "to": [
+    "s.wilson@cultivacore.com"
+   ],
+   "cc": [
+    "lucas.fernandez@cultivacore.com"
+   ],
+   "subject": "Agenda: After-Hours Partner Support: Launch Review",
+   "body": "Points for Friday."
+  }
+ },
+ {
+  "tool": "create_calendar_event",
+  "arguments": {
+   "subject": "After-Hours Partner Check-in",
+   "startDateTime": "2025-10-22T14:00:00Z",
+   "endDateTime": "2025-10-22T14:30:00Z",
+   "attendees": [
+    "aoife.brennan@proservicesllc.com",
+    "matthew.kelly@cultivacore.com",
+    "jacob.levy@cultivacore.com"
+   ],
+   "isRecurring": true,
+   "recurrenceType": "weekly",
+   "recurrenceDaysOfWeek": [
+    "wednesday"
+   ],
+   "recurrenceEndDate": "2025-12-16"
+  }
+ },
+ {
+  "tool": "reply_to_email",
+  "arguments": {
+   "messageId": "6868",
+   "message": "Hi Matthew, all three are set up: Aoife's card, the launch review on Friday at 10:00 and the weekly check-in from 22 October. Deborah"
+  }
+ },
+ {
+  "tool": "flag_email",
+  "arguments": {
+   "messageIds": [
+    "6868"
+   ],
+   "flagStatus": "complete"
+  }
+ }
+]

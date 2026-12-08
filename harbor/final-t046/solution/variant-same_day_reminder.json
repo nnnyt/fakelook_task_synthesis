@@ -1,0 +1,37 @@
+[
+ {
+  "tool": "create_contact",
+  "arguments": {
+   "displayName": "Rebecca Adeyemi",
+   "givenName": "Rebecca",
+   "surname": "Adeyemi",
+   "emailAddresses": [
+    {
+     "address": "rebecca.adeyemi@healthcaresolutions.com",
+     "name": "Rebecca Adeyemi"
+    }
+   ],
+   "businessPhones": [
+    "+1 615 555 0147"
+   ],
+   "companyName": "Healthcare Solutions",
+   "jobTitle": "Director of Digital Health",
+   "department": "External - Executive",
+   "businessAddress": {
+    "street": "1100 Charlotte Avenue",
+    "city": "Nashville",
+    "state": "TN",
+    "postalCode": "37203",
+    "countryOrRegion": "United States"
+   }
+  }
+ },
+ {
+  "tool": "create_todo_task",
+  "arguments": {
+   "title": "Send Rebecca Adeyemi (Healthcare Solutions) the scheduling API overview for the next two releases",
+   "dueDateTime": "2025-10-22T17:00:00Z",
+   "reminderDateTime": "2025-10-22T09:00:00Z"
+  }
+ }
+]

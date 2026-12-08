@@ -1,0 +1,38 @@
+[
+ {
+  "tool": "create_contact",
+  "arguments": {
+   "displayName": "Sigrid Solberg",
+   "givenName": "Sigrid",
+   "surname": "Solberg",
+   "emailAddresses": [
+    {
+     "address": "sigrid.solberg@healthcaresolutions.com",
+     "name": "Sigrid Solberg"
+    }
+   ],
+   "mobilePhone": "+1 (615) 555-0142",
+   "companyName": "Healthcare Solutions",
+   "department": "External",
+   "jobTitle": "Clinical Systems Lead",
+   "businessAddress": {
+    "street": "4062 Wall St",
+    "city": "Nashville",
+    "state": "MA",
+    "postalCode": "20791",
+    "countryOrRegion": "United States"
+   }
+  }
+ },
+ {
+  "tool": "send_email",
+  "arguments": {
+   "to": [
+    "jack.washington@cultivacore.com"
+   ],
+   "subject": "New contact: Sigrid Solberg",
+   "body": "Sigrid Solberg, Clinical Systems Lead at Healthcare Solutions. sigrid.solberg@healthcaresolutions.com, +1 (615) 555-0142",
+   "saveAsDraft": true
+  }
+ }
+]

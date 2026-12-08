@@ -1,0 +1,79 @@
+[
+ {
+  "tool": "create_contact",
+  "arguments": {
+   "displayName": "Aoife Brennan",
+   "givenName": "Aoife",
+   "surname": "Brennan",
+   "emailAddresses": [
+    {
+     "address": "aoife.brennan@proservicesllc.com",
+     "name": "Aoife Brennan"
+    }
+   ],
+   "businessPhones": [
+    "+353 1 555 0142"
+   ],
+   "companyName": "Professional Services LLC",
+   "jobTitle": "Support Operations Lead",
+   "department": "External",
+   "officeLocation": "EMEA",
+   "businessAddress": {
+    "street": "5 Grand Canal Square",
+    "city": "Dublin 2",
+    "state": "",
+    "postalCode": "D02 X285",
+    "countryOrRegion": "Ireland"
+   }
+  }
+ },
+ {
+  "tool": "create_calendar_event",
+  "arguments": {
+   "subject": "After-Hours Partner Support: Launch Review",
+   "startDateTime": "2025-10-24T11:30:00Z",
+   "endDateTime": "2025-10-24T12:15:00Z",
+   "attendees": [
+    "matthew.kelly@cultivacore.com",
+    "jacob.levy@cultivacore.com",
+    "stephanie.wilson@cultivacore.com"
+   ],
+   "body": "The handover checklist, the escalation path at night, and the go-live date.\n\nAgenda sent by mail."
+  }
+ },
+ {
+  "tool": "send_email",
+  "arguments": {
+   "to": [
+    "matthew.kelly@cultivacore.com",
+    "jacob.levy@cultivacore.com",
+    "stephanie.wilson@cultivacore.com"
+   ],
+   "cc": [
+    "lucas.fernandez@cultivacore.com"
+   ],
+   "subject": "Agenda: After-Hours Partner Support: Launch Review",
+   "body": "Hi Matthew, Jacob, Stephanie,\n\n1. The handover checklist.\n2. The escalation path at night.\n3. The go-live date.\n\nDeborah"
+  }
+ },
+ {
+  "tool": "create_calendar_event",
+  "arguments": {
+   "subject": "After-Hours Partner Check-in",
+   "startDateTime": "2025-10-22T14:00:00Z",
+   "endDateTime": "2025-10-22T14:30:00Z",
+   "attendees": [
+    "aoife.brennan@proservicesllc.com",
+    "matthew.kelly@cultivacore.com",
+    "jacob.levy@cultivacore.com"
+   ],
+   "isRecurring": true,
+   "recurrenceType": "weekly",
+   "recurrenceInterval": 1,
+   "recurrenceDaysOfWeek": [
+    "wednesday"
+   ],
+   "recurrenceEndDate": "2025-12-10"
+  }
+ }
+]

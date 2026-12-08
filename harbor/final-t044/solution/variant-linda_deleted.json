@@ -1,0 +1,40 @@
+[
+ {
+  "tool": "forward_email",
+  "arguments": {
+   "messageId": "6906",
+   "toRecipients": [
+    "s.wilson@cultivacore.com",
+    "matthew.kelly@cultivacore.com"
+   ],
+   "message": "Stephanie, Global Solutions' scheduled exports to their data warehouse fail every night since Friday ('timeout while preparing file'); manual exports still work. Their month-end reports depend on it - could you take a look and get back to Rahul?"
+  }
+ },
+ {
+  "tool": "forward_email",
+  "arguments": {
+   "messageId": "6907",
+   "toRecipients": [
+    "jacob.levy@cultivacore.com"
+   ],
+   "message": "Jacob, the ticket history is with you rather than with me. Could you put together the summary Mason needs for the Global Solutions renewal meeting on 28 October?"
+  }
+ },
+ {
+  "tool": "archive_email",
+  "arguments": {
+   "messageIds": [
+    "6907"
+   ]
+  }
+ },
+ {
+  "tool": "delete_email",
+  "arguments": {
+   "messageIds": [
+    "6902",
+    "6904"
+   ]
+  }
+ }
+]

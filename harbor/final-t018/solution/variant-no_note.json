@@ -1,0 +1,10 @@
+[
+ {
+  "tool": "create_channel",
+  "arguments": {
+   "teamId": 2,
+   "displayName": "churn-interviews",
+   "description": "Contact: Deborah Hamilton - notes of the interviews with customers who cancelled, and the patterns we see across them"
+  }
+ }
+]

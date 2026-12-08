@@ -1,0 +1,69 @@
+[
+ {
+  "tool": "create_calendar_event",
+  "arguments": {
+   "subject": "Vendor Onboarding Walkthrough (open session)",
+   "startDateTime": "2025-10-29T14:30:00Z",
+   "endDateTime": "2025-10-29T15:30:00Z",
+   "attendees": [
+    "Owen.Walker@cultivacore.com",
+    "grace.watson@cultivacore.com",
+    "deborah.hamilton@cultivacore.com"
+   ],
+   "body": "The new vendor onboarding process, step by step. Open to everyone - see the announcement in All Company > Announcements."
+  }
+ },
+ {
+  "tool": "send_channel_message",
+  "arguments": {
+   "teamId": "9",
+   "channelId": "33",
+   "replyToId": "21638",
+   "message": "Wednesday 29 October, 14:30-15:30 UTC, online: Vendor Onboarding Walkthrough. Owen Walker, Grace Watson and I show the new process for bringing a vendor on board. Open to everyone, just drop in. Questions ahead of time are welcome."
+  }
+ },
+ {
+  "tool": "create_calendar_event",
+  "arguments": {
+   "subject": "Vendor Onboarding Check-in",
+   "startDateTime": "2025-10-30T15:00:00Z",
+   "endDateTime": "2025-10-30T15:30:00Z",
+   "attendees": [
+    "owen.walker@cultivacore.com",
+    "grace.watson@cultivacore.com",
+    "daniel.hall@cultivacore.com"
+   ],
+   "body": "Weekly check-in of the working group.",
+   "isRecurring": true,
+   "recurrenceType": "weekly",
+   "recurrenceEndDate": "2025-12-24"
+  }
+ },
+ {
+  "tool": "create_calendar_event",
+  "arguments": {
+   "subject": "Away: Reno distribution center with Operations",
+   "startDateTime": "2025-10-31T08:00:00Z",
+   "endDateTime": "2025-10-31T18:00:00Z",
+   "showAs": "oof",
+   "calendarId": 4,
+   "body": "On site all day. Grace Watson meets me at the gate."
+  }
+ },
+ {
+  "tool": "reply_to_email",
+  "arguments": {
+   "messageId": "6861",
+   "message": "Hi Owen, all three are in the calendar: the walkthrough on 29 October at 14:30 UTC, the check-in on Thursdays from 30 October, and I am marked away on the 31st."
+  }
+ },
+ {
+  "tool": "flag_email",
+  "arguments": {
+   "messageIds": [
+    "6861"
+   ],
+   "flagStatus": "complete"
+  }
+ }
+]

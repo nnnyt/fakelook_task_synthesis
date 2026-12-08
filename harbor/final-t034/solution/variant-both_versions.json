@@ -1,0 +1,52 @@
+[
+ {
+  "tool": "upload_drive_item",
+  "arguments": {
+   "driveId": 9,
+   "parentId": "1674",
+   "fileName": "login_screen_new_logo.png",
+   "content": "UE5HIHNjcmVlbnNob3Qgb2YgdGhlIGxvZ2luIHNjcmVlbiB3aXRoIHRoZSBuZXcgbG9nbyBhbmQgY29sb3VycywgbW9jay11cCBvZiAxMyBPY3RvYmVyIChwbGFjZWhvbGRlciBpbWFnZSBkYXRhKQo=",
+   "contentType": "image/png"
+  }
+ },
+ {
+  "tool": "upload_drive_item",
+  "arguments": {
+   "driveId": 9,
+   "parentId": "42",
+   "fileName": "Brand_Refresh_Rollout_Plan_v3.docx",
+   "content": "QnJhbmQgUmVmcmVzaCBSb2xsb3V0IFBsYW4KCkNoYW5nZWQgYXQgdGhlIGtpY2tvZmYgb2YgMTMgT2N0b2Jlci4KCkdvLWxpdmU6IE1vbmRheSAxIERlY2VtYmVyLCBhbGwgY2hhbm5lbHMgYXQgb25jZS4KV2F2ZSAxIChieSAyNCBPY3RvYmVyKTogc2xpZGUgYW5kIGRvY3VtZW50IHRlbXBsYXRlcywgbWFpbCBzaWduYXR1cmVzLgpXYXZlIDIgKGJ5IDIxIE5vdmVtYmVyKTogcHJvZHVjdCBzY3JlZW5zLCBoZWxwIGNlbnRlciwgb2ZmaWNlIHNpZ25hZ2UuCldhdmUgMyAoMSBEZWNlbWJlcik6IHdlYnNpdGUsIHNvY2lhbCBwcm9maWxlcywgcHJlc3Mgbm90ZS4KT3duZXJzOiBNYXJrZXRpbmcgKENhbGViIENvb3BlciksIFByb2R1Y3QgKERlYm9yYWggSGFtaWx0b24pLCBPcGVyYXRpb25zIChEYW5pZWwgSGFsbCkuCg==",
+   "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+  }
+ },
+ {
+  "tool": "create_todo_list",
+  "arguments": {
+   "displayName": "Q4-25 Brand refresh"
+  }
+ },
+ {
+  "tool": "create_todo_task",
+  "arguments": {
+   "listId": "$id2",
+   "title": "Review the new logo on the in-app mock-ups and send comments to Caleb",
+   "dueDateTime": "2025-10-24T17:00:00Z"
+  }
+ },
+ {
+  "tool": "create_todo_task",
+  "arguments": {
+   "listId": "$id2",
+   "title": "Send Caleb the list of product screens and emails with the old logo",
+   "dueDateTime": "2025-10-31T17:00:00Z"
+  }
+ },
+ {
+  "tool": "create_todo_task",
+  "arguments": {
+   "listId": "$id2",
+   "title": "Update the product screenshots in the help center",
+   "dueDateTime": "2025-11-21T17:00:00Z"
+  }
+ }
+]

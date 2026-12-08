@@ -1,0 +1,20 @@
+[
+ {
+  "tool": "update_drive_item",
+  "arguments": {
+   "driveId": 9,
+   "itemId": "1379",
+   "newParentId": "42"
+  }
+ },
+ {
+  "tool": "upload_drive_item",
+  "arguments": {
+   "driveId": 9,
+   "parentId": "44",
+   "fileName": "Employee_Conduct_Policy_MOVED_TO_Announcements.txt",
+   "content": "RW1wbG95ZWVfQ29uZHVjdF9Qb2xpY3kucGRmIGlzIGluIHRoZSBmb2xkZXIgQW5ub3VuY2VtZW50cyBub3cuCg==",
+   "contentType": "text/plain"
+  }
+ }
+]

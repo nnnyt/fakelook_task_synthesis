@@ -1,0 +1,26 @@
+[
+ {
+  "tool": "delete_channel_message",
+  "arguments": {
+   "teamId": 9,
+   "channelId": 32,
+   "messageId": "21659"
+  }
+ },
+ {
+  "tool": "send_channel_message",
+  "arguments": {
+   "teamId": 9,
+   "channelId": 32,
+   "message": "I took down my post about the ideas portal pilot: the 3 November start and the 20 votes per team are not approved yet."
+  }
+ },
+ {
+  "tool": "create_channel",
+  "arguments": {
+   "teamId": 9,
+   "displayName": "ideas-portal-pilot-project",
+   "description": "Contact: Deborah Hamilton - questions, sign-ups and updates of the ideas portal pilot"
+  }
+ }
+]

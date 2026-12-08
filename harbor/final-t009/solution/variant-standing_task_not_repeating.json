@@ -1,0 +1,39 @@
+[
+ {
+  "tool": "create_todo_list",
+  "arguments": {
+   "displayName": "Q4-25 Help center migration"
+  }
+ },
+ {
+  "tool": "create_todo_task",
+  "arguments": {
+   "listId": "$id0",
+   "title": "Monthly status report"
+  }
+ },
+ {
+  "tool": "create_todo_task",
+  "arguments": {
+   "listId": "$id0",
+   "title": "Sign off the new article taxonomy",
+   "dueDateTime": "2025-10-24T17:00:00Z"
+  }
+ },
+ {
+  "tool": "create_todo_task",
+  "arguments": {
+   "listId": "$id0",
+   "title": "Put together the summary of top ticket drivers",
+   "dueDateTime": "2025-10-30T17:00:00Z"
+  }
+ },
+ {
+  "tool": "create_todo_task",
+  "arguments": {
+   "listId": "$id0",
+   "title": "Draft the copy of the in-app banner for the new help center",
+   "dueDateTime": "2025-11-14T17:00:00Z"
+  }
+ }
+]

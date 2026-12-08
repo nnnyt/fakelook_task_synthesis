@@ -1,0 +1,14 @@
+{
+ "ignore": [
+  {
+   "table": "calendar_event_changes",
+   "change": "any",
+   "why": "the application's change log of events; a row is written on every create, update, cancel and delete, and the rows of an event are deleted with the event or its calendar"
+  },
+  {
+   "table": "calendar_changes",
+   "change": "any",
+   "why": "the application's change log of calendars; written on create and update, deleted with the calendar"
+  }
+ ]
+}

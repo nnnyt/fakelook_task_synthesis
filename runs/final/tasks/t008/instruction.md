@@ -1,1 +1,1 @@
-Stephanie wrote yesterday about Central Apex and a change of plan. Please take care of both things she asks me for, the way we usually handle them.
+Mary Williams mailed me yesterday about the Healthcare Solutions prep meeting and a call with their team. Please take care of both the way we usually do.

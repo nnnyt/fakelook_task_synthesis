@@ -1,0 +1,37 @@
+[
+ {
+  "tool": "update_drive_item",
+  "arguments": {
+   "driveId": 2,
+   "itemId": "1497",
+   "newParentId": "10"
+  }
+ },
+ {
+  "tool": "upload_drive_item",
+  "arguments": {
+   "driveId": 2,
+   "parentId": "10",
+   "fileName": "Q3_Feature_Backlog_MOVED_TO_projects.txt",
+   "content": "UTNfRmVhdHVyZV9CYWNrbG9nLnBwdHggaXMgaW4gdGhlIGZvbGRlciBwcm9qZWN0cyBub3cuCg==",
+   "contentType": "text/plain"
+  }
+ },
+ {
+  "tool": "update_drive_item",
+  "arguments": {
+   "driveId": 2,
+   "itemId": "1529",
+   "newParentId": "79",
+   "name": "Q4_2023_Product_Roadmap_OLD.docx"
+  }
+ },
+ {
+  "tool": "update_drive_item",
+  "arguments": {
+   "driveId": 9,
+   "itemId": "1585",
+   "newParentId": "168"
+  }
+ }
+]

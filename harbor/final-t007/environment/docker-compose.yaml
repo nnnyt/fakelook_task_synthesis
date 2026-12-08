@@ -1,0 +1,17 @@
+services:
+  main:
+    depends_on:
+      fakelook:
+        condition: service_healthy
+  fakelook:
+    build:
+      context: ./fakelook
+    expose:
+      - "3003"
+      - "8099"
+    healthcheck:
+      test: test -f /alloc/data/ready
+      interval: 5s
+      timeout: 5s
+      retries: 60
+      start_period: 20s

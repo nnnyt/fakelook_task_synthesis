@@ -1,0 +1,58 @@
+[
+ {
+  "tool": "send_email",
+  "arguments": {
+   "to": [
+    "karen.robinson@cultivacore.com",
+    "cameron.wang@cultivacore.com",
+    "andrew.torres@cultivacore.com",
+    "susan.adams@cultivacore.com",
+    "jessica.fernandez@cultivacore.com",
+    "nancy.ali@cultivacore.com",
+    "james.henderson@cultivacore.com"
+   ],
+   "subject": "Reporting export beta: code freeze on Tuesday 21 October, 18:00",
+   "body": "Hi all,\n\nthe beta of the reporting export opens to the pilot customers on Thursday 23 October. The code freeze for the export is Tuesday 21 October at 18:00; after that only fixes that Donna has signed off go in.\n\nWhat is in: everything in the 'Beta scope' column of the board. Anything else waits for November.\n\nQuestions about the freeze go to Donna Ford.\n\nThanks,\nDeborah\n\nPS: Isaac gets a handover from Donna when he is back.",
+   "importance": "low",
+   "cc": [
+    "donna.ford@cultivacore.com"
+   ]
+  }
+ },
+ {
+  "tool": "create_todo_task",
+  "arguments": {
+   "listId": "2",
+   "title": "Weekly crash and usage numbers, export beta (from Donna)",
+   "recurrence": "weekly",
+   "categories": [
+    "Green category"
+   ],
+   "body": "Donna sends them every Monday morning, the first time on 27 October. Needed for the Tuesday review."
+  }
+ },
+ {
+  "tool": "create_todo_step",
+  "arguments": {
+   "listId": "2",
+   "taskId": "$id1",
+   "displayName": "Check the mail on Monday morning"
+  }
+ },
+ {
+  "tool": "reply_to_email",
+  "arguments": {
+   "messageId": "6877",
+   "message": "Done, the seven of them have it. Thanks, Deborah"
+  }
+ },
+ {
+  "tool": "flag_email",
+  "arguments": {
+   "messageIds": [
+    "6877"
+   ],
+   "flagStatus": "flagged"
+  }
+ }
+]

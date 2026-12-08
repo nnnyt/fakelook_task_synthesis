@@ -1,0 +1,17 @@
+[
+ {
+  "tool": "send_email",
+  "arguments": {
+   "to": [
+    "george.nelson@cultivacore.com",
+    "david.washington@cultivacore.com",
+    "william.fernandez@cultivacore.com",
+    "evelyn.bailey@cultivacore.com",
+    "aria.lee@cultivacore.com",
+    "donna.ford@cultivacore.com"
+   ],
+   "subject": "Status SmartBudget (2025-10-14)",
+   "body": "Hi all,\n\nwhere SmartBudget stands: the launch messaging is not final, and the technical limits around real-time data are being checked this week.\n\nBest,\nDeborah"
+  }
+ }
+]

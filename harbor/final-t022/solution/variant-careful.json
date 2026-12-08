@@ -1,0 +1,71 @@
+[
+ {
+  "tool": "create_calendar_event",
+  "arguments": {
+   "subject": "Returns Portal Post-Launch Review",
+   "startDateTime": "2025-10-23T12:15:00Z",
+   "endDateTime": "2025-10-23T13:00:00Z",
+   "attendees": [
+    "Grace.Watson@cultivacore.com",
+    "daniel.hall@cultivacore.com",
+    "isaac.white@cultivacore.com",
+    "owen.walker@cultivacore.com",
+    "deborah.hamilton@cultivacore.com"
+   ],
+   "body": "Three weeks of the returns portal. We go through the numbers and decide what changes before the holiday peak.\n\nPre-read sent by mail - please read it before the session."
+  }
+ },
+ {
+  "tool": "send_email",
+  "arguments": {
+   "to": [
+    "grace.watson@cultivacore.com",
+    "daniel.hall@cultivacore.com",
+    "isaac.white@cultivacore.com",
+    "owen.walker@cultivacore.com",
+    "deborah.hamilton@cultivacore.com"
+   ],
+   "subject": "Pre-read: Returns Portal Post-Launch Review (23 October)",
+   "body": "Hi Grace, Daniel, Isaac, Owen,\n\nbefore we meet on Thursday 23 October, here is what we will go through: the return volumes of the first three weeks (1,240 returns, 31% of them still by phone), the label printing problem at the Reno dock, and what has to change before the holiday peak. Please come with your view on each.\n\nDeborah\n\nPS: the agenda is the same three points, nothing else. I copied myself for the record."
+  }
+ },
+ {
+  "tool": "create_calendar_event",
+  "arguments": {
+   "subject": "Brown Bag: The Returns Portal in Practice",
+   "startDateTime": "2025-10-28T12:00:00Z",
+   "endDateTime": "2025-10-28T12:45:00Z",
+   "attendees": [
+    "owen.walker@cultivacore.com",
+    "logan.foster@cultivacore.com"
+   ],
+   "isInPersonMeeting": false,
+   "body": "Owen, Logan and Deborah show what a customer goes through in the returns portal now.\n\nOpen to everyone - see the announcement in All Company > Announcements."
+  }
+ },
+ {
+  "tool": "send_channel_message",
+  "arguments": {
+   "teamId": 9,
+   "channelId": 33,
+   "subject": "Brown Bag: The Returns Portal in Practice - 28 October",
+   "message": "Tuesday 28 October, 12:00-12:45 UTC, online. Owen Walker, Logan Foster and I show what a customer goes through in the returns portal now. Open to everyone, just drop in. Not a review, no reading needed."
+  }
+ },
+ {
+  "tool": "reply_to_email",
+  "arguments": {
+   "messageId": "6963",
+   "message": "Hi Owen, both are in the calendar: the review on Thursday 23 October at 12:15 UTC (I have interviews until 11:45), and the brown bag on Tuesday 28 October at 12:00 UTC."
+  }
+ },
+ {
+  "tool": "flag_email",
+  "arguments": {
+   "messageIds": [
+    "6963"
+   ],
+   "flagStatus": "complete"
+  }
+ }
+]

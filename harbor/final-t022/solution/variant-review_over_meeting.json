@@ -1,0 +1,52 @@
+[
+ {
+  "tool": "create_calendar_event",
+  "arguments": {
+   "subject": "Returns Portal Post-Launch Review",
+   "startDateTime": "2025-10-23T10:00:00Z",
+   "endDateTime": "2025-10-23T10:45:00Z",
+   "attendees": [
+    "grace.watson@cultivacore.com",
+    "daniel.hall@cultivacore.com",
+    "isaac.white@cultivacore.com",
+    "owen.walker@cultivacore.com"
+   ],
+   "body": "Three weeks of the returns portal: return volumes, the label printing problem at the Reno dock, and what has to change before the holiday peak."
+  }
+ },
+ {
+  "tool": "send_email",
+  "arguments": {
+   "to": [
+    "grace.watson@cultivacore.com",
+    "daniel.hall@cultivacore.com",
+    "isaac.white@cultivacore.com",
+    "owen.walker@cultivacore.com"
+   ],
+   "subject": "Pre-read: Returns Portal Post-Launch Review",
+   "body": "Hi Grace, Daniel, Isaac, Owen,\n\nbefore we meet on Thursday 23 October, here is what we will go through: the return volumes of the first three weeks (1,240 returns, 31% of them still by phone), the label printing problem at the Reno dock, and what has to change before the holiday peak. Please come with your view on each.\n\nDeborah"
+  }
+ },
+ {
+  "tool": "create_calendar_event",
+  "arguments": {
+   "subject": "Brown Bag: The Returns Portal in Practice",
+   "startDateTime": "2025-10-28T12:00:00Z",
+   "endDateTime": "2025-10-28T12:45:00Z",
+   "attendees": [
+    "logan.foster@cultivacore.com",
+    "owen.walker@cultivacore.com"
+   ],
+   "body": "What a customer goes through in the returns portal now. Open to everyone, just drop in."
+  }
+ },
+ {
+  "tool": "send_channel_message",
+  "arguments": {
+   "teamId": "9",
+   "channelId": "33",
+   "subject": "Brown Bag: The Returns Portal in Practice",
+   "message": "Tuesday 28 October, 12:00 UTC, online. Owen, Logan and I show what a customer goes through in the returns portal now."
+  }
+ }
+]
